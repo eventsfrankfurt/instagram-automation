@@ -70,7 +70,7 @@ def normalize(e):
 
 def excluded(n):
     text = (n["name"] + " " + n["tag"] + " " + n["main"]).lower()
-    return any(w in text for w in C.EXCLUDE_WORDS) or "frankfurt" not in n["city"].lower()
+    return any(w in text for w in C.EXCLUDE_WORDS) or not any(c in n["city"].lower() for c in C.CITY_MATCH)
 
 def pick(events, fmt, start, end, n=None):
     n = n or C.FORMATS[fmt]["n"]
