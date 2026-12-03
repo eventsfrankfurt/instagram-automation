@@ -70,7 +70,10 @@ Ergebnis im Arbeitsordner: `karussell/*.png`, `thumb_karussell.png`, `thumb_reel
 - **Auswahl:** Punkte aus Merkliste/Klicks/Aufrufen, Bonus für bekannte Locations und Zielgruppen-Kategorien (je Account);
   über Tage verteilt; max. 1 Event pro Location, max. 2 pro Kategorie, max. 1 Dauer-Event (z. B. Weihnachtsmarkt).
 - **Ausgeschlossen:** U18-/Kinder-/Familien-Events, Dauerkarten/Pakete/Gutscheine, Events länger als 45 Tage, Orte außerhalb der Stadt.
-- **Bilder:** immer echtes Foto der Location aus Louco (keine Künstlerfotos). Nur wenn keins da ist: Symbolbild (Unsplash, gekennzeichnet).
+- **Bilder:** 1. Event-Bild aus Louco (Titel-/Kartenbild des Events, bei Video ein Standbild; Credit „Bild: Veranstalter“),
+  2. Location-Foto aus Louco, 3. Symbolbild (Unsplash, gekennzeichnet). Event-Bilder unter 400 px werden übersprungen.
+  Passt ein Bild nicht ins Format (Plakat, Logo, Hochformat), wird es ganz gezeigt – auf seiner Randfarbe bzw. einer
+  unscharfen Kopie –, nie abgeschnitten. Das Titelbild nimmt bevorzugt ein echtes Foto statt Logo/Plakat.
 - **Stimme:** ganzer Text in *einem* Gemini-Durchgang (gleichbleibende Stimme), dann per Spracherkennung exakt in Szenen geschnitten.
   Aussprache-Hilfen je Account in `account.json` → `pronounce`.
 - **Ton:** nur Whoosh bei Szenenwechseln, keine weiteren Effekte, keine Musik (Trend-Sound in Instagram hinzufügen).
