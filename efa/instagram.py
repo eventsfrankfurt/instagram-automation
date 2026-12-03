@@ -1,38 +1,80 @@
-"""Veröffentlichen über die offizielle Instagram-API (Instagram Login).
+"""Veröffentlichen über die offizielle Instagram-API (Instagram Login), streng pro Account.
 
-Zugangsdaten sind pro Account getrennt. <SUFFIX> = "env_suffix" aus accounts/<handle>/account.json
-(events.frankfurt → EVENTS_FRANKFURT). Es gibt bewusst keinen Rückgriff auf Variablen ohne Suffix.
-  IG_ACCESS_TOKEN_<SUFFIX>   langlebiger Token des Business/Creator-Accounts
-  IG_USER_ID_<SUFFIX>        Instagram-User-ID
-  MEDIA_BASE_URL             öffentliche Basis-URL, unter der hochgeladene Bilder erreichbar sind (für Karussells)
-  + Speicher (S3/R2): S3_BUCKET, S3_ENDPOINT, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
-    Dateien landen unter <handle>/<ordner>/…, also je Account getrennt.
+Konfiguration in accounts/<handle>/account.json, Block "instagram":
+  "user_id":         Instagram-User-ID des Accounts (nicht geheim)
+  "token_via_proxy": true  → der Token wird vom Proxy der Cloud-Umgebung als „Authorization: Bearer“
+                              eingesetzt (Netzwerk-Secret für graph.instagram.com / rupload.facebook.com).
+                              Das geht nur für EINEN Account pro Umgebung.
+                     false → Token aus der Umgebungsvariable IG_ACCESS_TOKEN_<SUFFIX>.
+  "autopost":        welche Typen geplante Läufe automatisch posten, z. B. ["reel"] oder ["reel", "carousel"]
 
-  python -m efa.instagram carousel --account HANDLE --out DIR
+Vor jedem Post wird über /me geprüft, dass der Token zum Handle des Accounts gehört – sonst Abbruch.
+Karussells brauchen öffentlichen Speicher: MEDIA_BASE_URL, S3_BUCKET, S3_ENDPOINT, AWS_ACCESS_KEY_ID,
+AWS_SECRET_ACCESS_KEY (Dateien unter <handle>/<ordner>/…). Ohne Speicher: Reel ohne eigenes Titelbild.
+
+  python -m efa.instagram check    --account HANDLE                 Verbindung prüfen, postet nichts
   python -m efa.instagram reel     --account HANDLE --out DIR
+  python -m efa.instagram carousel --account HANDLE --out DIR
+  python -m efa.instagram auto     --account HANDLE --out DIR [--posts DIR]
+        postet, was "autopost" erlaubt, und schreibt posted.json (in --posts, sonst DIR).
+        Ist Instagram für den Account nicht eingerichtet, wird übersprungen (Exit 0).
 """
-import argparse, json, os, pathlib, time, urllib.parse, urllib.request
+import argparse, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
 from . import config as C
 
-def _env(name):
-    key = f"{name}_{C.ENV_SUFFIX}"
+API = "https://graph.instagram.com/v23.0"
+PROXY_TOKEN = "proxy-injected"   # Platzhalter; der Proxy ersetzt den Authorization-Header
+
+
+def ig():
+    return C.ACCOUNT_CFG.get("instagram") or {}
+
+def _token():
+    if ig().get("token_via_proxy"):
+        return PROXY_TOKEN
+    key = f"IG_ACCESS_TOKEN_{C.ENV_SUFFIX}"
     if not os.environ.get(key):
         raise SystemExit(f"{key} fehlt – Zugangsdaten für Account {C.ACCOUNT} setzen.")
     return os.environ[key]
+
+def _user_id():
+    uid = ig().get("user_id") or os.environ.get(f"IG_USER_ID_{C.ENV_SUFFIX}")
+    if not uid:
+        raise SystemExit(f"Instagram-User-ID für {C.ACCOUNT} fehlt (account.json → instagram.user_id).")
+    return str(uid)
+
+def configured():
+    if not ig().get("user_id") and not os.environ.get(f"IG_USER_ID_{C.ENV_SUFFIX}"):
+        return False
+    return bool(ig().get("token_via_proxy") or os.environ.get(f"IG_ACCESS_TOKEN_{C.ENV_SUFFIX}"))
+
+def storage_configured():
+    return all(os.environ.get(k) for k in ("MEDIA_BASE_URL", "S3_BUCKET"))
 
 def _plan(out):
     p = json.loads((pathlib.Path(out) / "plan.json").read_text(encoding="utf8"))
     C.check_plan(p)
     return p
 
-API = "https://graph.instagram.com/v23.0"
-
 def _call(method, path, **params):
-    params["access_token"] = _env("IG_ACCESS_TOKEN")
     data = urllib.parse.urlencode(params).encode()
-    url = f"{API}/{path}" + ("" if method == "POST" else "?" + data.decode())
-    req = urllib.request.Request(url, data=data if method == "POST" else None, method=method)
-    return json.load(urllib.request.urlopen(req, timeout=120))
+    url = f"{API}/{path}" + ("" if method == "POST" or not params else "?" + data.decode())
+    req = urllib.request.Request(url, data=data if method == "POST" else None, method=method,
+                                 headers={"Authorization": f"Bearer {_token()}"})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=120))
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Instagram-API {e.code} bei {method} {path}: {e.read().decode(errors='replace')[:400]}")
+
+def check():
+    """Prüft, dass Token und User-ID zum Account gehören. Gibt den Benutzernamen zurück."""
+    _user_id(); _token()   # fehlende Konfiguration vor jedem Netzwerkzugriff melden
+    me = _call("GET", "me", fields="user_id,username,account_type")
+    if me.get("username", "").lower() != C.HANDLE.lower():
+        raise SystemExit(f"Token gehört zu @{me.get('username')}, nicht zu @{C.HANDLE}. Abbruch, nichts gepostet.")
+    if str(me.get("user_id")) != _user_id():
+        raise SystemExit(f"User-ID passt nicht: Token {me.get('user_id')}, account.json {_user_id()}. Abbruch.")
+    return me
 
 def upload_public(path, key):
     import boto3
@@ -40,7 +82,7 @@ def upload_public(path, key):
     s3.upload_file(str(path), os.environ["S3_BUCKET"], key, ExtraArgs={"ContentType": "image/jpeg" if str(path).endswith(".jpg") else "image/png"})
     return f"{os.environ['MEDIA_BASE_URL'].rstrip('/')}/{key}"
 
-def _wait(cid, tries=60):
+def _wait(cid, tries=120):
     for _ in range(tries):
         st = _call("GET", cid, fields="status_code")["status_code"]
         if st == "FINISHED": return
@@ -49,7 +91,9 @@ def _wait(cid, tries=60):
     raise SystemExit("Instagram-Verarbeitung dauert zu lange")
 
 def post_carousel(out):
-    out = pathlib.Path(out); _plan(out); uid = _env("IG_USER_ID")
+    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
+    if not storage_configured():
+        raise SystemExit("Kein öffentlicher Speicher (MEDIA_BASE_URL/S3_BUCKET) – Karussell nicht möglich.")
     caption = (out / "caption_karussell.txt").read_text(encoding="utf8")
     slides = sorted((out / "karussell").glob("*.png"))[:20]
     children = []
@@ -62,20 +106,48 @@ def post_carousel(out):
     return _call("POST", f"{uid}/media_publish", creation_id=cid)
 
 def post_reel(out):
-    """Reel per Upload der Datei (resumable), Titelbild = thumb_reel.png."""
-    out = pathlib.Path(out); _plan(out); uid = _env("IG_USER_ID")
+    """Reel per Upload der Datei (resumable). Titelbild = thumb_reel.png, wenn Speicher vorhanden."""
+    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
     caption = (out / "caption_reel.txt").read_text(encoding="utf8")
-    cover = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png")
-    c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, cover_url=cover, share_to_feed="true")
+    extra = {}
+    if storage_configured():
+        extra["cover_url"] = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png")
+    c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
     data = (out / "reel.mp4").read_bytes()
+    tok = _token()
+    auth = f"Bearer {tok}" if tok == PROXY_TOKEN else f"OAuth {tok}"
     req = urllib.request.Request(c["uri"], data=data, method="POST", headers={
-        "Authorization": f"OAuth {_env('IG_ACCESS_TOKEN')}", "offset": "0", "file_size": str(len(data))})
-    urllib.request.urlopen(req, timeout=600).read()
+        "Authorization": auth, "offset": "0", "file_size": str(len(data))})
+    try:
+        urllib.request.urlopen(req, timeout=600).read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Video-Upload {e.code}: {e.read().decode(errors='replace')[:400]}")
     _wait(c["id"])
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 
+def auto(out, posts=None):
+    """Für geplante Läufe: postet, was account.json → instagram.autopost erlaubt. Schreibt posted.json."""
+    out = pathlib.Path(out); p = _plan(out)
+    dst = pathlib.Path(posts) if posts else out
+    log_path = dst / "posted.json"
+    log = json.loads(log_path.read_text()) if log_path.exists() else {}
+    if not configured():
+        print(f"Instagram für {C.ACCOUNT} nicht eingerichtet – Posten übersprungen."); return log
+    for kind in ig().get("autopost", []):
+        if kind in log:
+            print(f"{kind} schon gepostet ({log[kind].get('id')}) – übersprungen."); continue
+        if kind == "carousel" and not storage_configured():
+            print("Karussell übersprungen: kein öffentlicher Speicher."); continue
+        r = post_reel(out) if kind == "reel" else post_carousel(out)
+        log[kind] = dict(id=r.get("id"), at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), account=C.ACCOUNT, start=p["start"])
+        log_path.write_text(json.dumps(log, indent=1)); print(f"{kind} gepostet: {r.get('id')}")
+    return log
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["carousel", "reel"]); ap.add_argument("--out", required=True)
-    ap.add_argument("--account", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "carousel", "reel", "auto"])
+    ap.add_argument("--account", required=True); ap.add_argument("--out"); ap.add_argument("--posts")
     a = ap.parse_args(); C.load(a.account)
-    print(json.dumps(post_carousel(a.out) if a.what == "carousel" else post_reel(a.out)))
+    if a.what != "check" and not a.out: ap.error("--out fehlt")
+    if a.what == "check": print(json.dumps(check()))
+    elif a.what == "auto": auto(a.out, a.posts)
+    else: print(json.dumps(post_carousel(a.out) if a.what == "carousel" else post_reel(a.out)))

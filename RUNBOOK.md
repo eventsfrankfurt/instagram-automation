@@ -31,7 +31,12 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    `git add accounts/$ACCOUNT/posts/$FORMAT/<start> && git commit -m "$ACCOUNT: Posts $FORMAT <start>" && git push origin main`
    (bei Netzwerkfehlern bis zu 4× mit Wartezeit wiederholen; bei Konflikt vorher `git pull --rebase`).
    Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist.
-10. Zusammenfassen: Account, Ordner, Events, offene Punkte. Nichts auf Instagram veröffentlichen.
+10. Automatisch posten (nur was `account.json` → `instagram.autopost` erlaubt; ist Instagram für den Account
+    nicht eingerichtet, wird übersprungen):
+    `python3 -m efa.instagram auto --account $ACCOUNT --out out/$ACCOUNT/$FORMAT --posts accounts/$ACCOUNT/posts/$FORMAT/<start>`
+    Vorher nur posten, wenn alle Prüfungen aus Schritt 6 bestanden sind – sonst nicht posten und den Grund melden.
+    Danach `posted.json` committen und pushen (gleicher Ordner).
+11. Zusammenfassen: Account, Ordner, Events, gepostet ja/nein (Media-IDs), offene Punkte.
 
 ## Mit Freigabe über Slack (optional)
 
@@ -60,8 +65,9 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 6. In Slack (gleicher Thread): Thumbnails, `reel.mp4`, ZIP, beide Captions, Liste der Quellen. Bitte um finale Freigabe 👍.
 7. Nach Freigabe: `archive` und Commit wie oben, Schritte 7–9.
 
-## Phase 2
+## Instagram
 
-Nach finalem 👍: `python3 -m efa.instagram carousel|reel --account $ACCOUNT --out out/$ACCOUNT/<format>`
-(nur wenn `IG_ACCESS_TOKEN_<SUFFIX>` und `IG_USER_ID_<SUFFIX>` des Accounts gesetzt sind).
+Einrichtung je Account in `account.json` → `instagram` (siehe `efa/instagram.py`). Verbindung testen, ohne zu posten:
+`python3 -m efa.instagram check --account $ACCOUNT` – prüft, dass der Token zu genau diesem Handle gehört.
+Manuell posten: `python3 -m efa.instagram reel|carousel --account $ACCOUNT --out out/$ACCOUNT/<format>`.
 CTA auf Louco (`louco.share_url`) erst, wenn Phase 2 „run by Louco“ startet.
