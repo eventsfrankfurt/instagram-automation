@@ -1,0 +1,30 @@
+{
+ "checked_at": "2026-12-03T14:18:41Z",
+ "api_version": "v25.0",
+ "accounts": {
+  "events.frankfurt": {
+   "user_id": "17841456557485017",
+   "token_env": "IG_TOKEN_EVENTSFRANKFURT",
+   "ok": false,
+   "problem": "Secret IG_TOKEN_EVENTSFRANKFURT fehlt oder ist leer"
+  },
+  "frankfurtforgirls": {
+   "user_id": "17841429130844105",
+   "token_env": "IG_TOKEN_FRANKFURTFORGIRLS",
+   "ok": false,
+   "problem": "Secret IG_TOKEN_FRANKFURTFORGIRLS fehlt oder ist leer"
+  },
+  "069studentlife": {
+   "user_id": "17841463637452254",
+   "token_env": "IG_TOKEN_069STUDENTLIFE",
+   "ok": false,
+   "problem": "Secret IG_TOKEN_069STUDENTLIFE fehlt oder ist leer"
+  },
+  "069millenials": {
+   "user_id": "17841451011299166",
+   "token_env": "IG_TOKEN_069MILLENIALS",
+   "ok": false,
+   "problem": "Secret IG_TOKEN_069MILLENIALS fehlt oder ist leer"
+  }
+ }
+}
