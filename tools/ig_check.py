@@ -4,7 +4,7 @@ import datetime, json, os, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import igapi
 
-out = {"checked_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "api_version": igapi.VERSION, "accounts": {}}
+out = {"checked_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "api_version": igapi.VERSION, "accounts": {}}
 for a in igapi.accounts():
     r = {"user_id": a["user_id"], "token_env": a["token_env"]}
     tok = os.environ.get(a["token_env"], "").strip()
