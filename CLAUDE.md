@@ -59,6 +59,9 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
 - `tools/ig_insights.py` + Workflow **„Instagram-Statistiken“** (täglich 04:17 UTC): Account-Werte der letzten 7 Tage und
   Werte je Post (views, reach, saved, shares, likes, comments, total_interactions, bei Reels Watchtime) nach
   `insights/<handle>/<datum>.json` und `latest.json`. Postet nichts.
+- `tools/ig_upload_test.py` + Workflow **„Instagram-Upload-Test“** (manuell, Eingaben Handle + Videopfad): lädt ein Reel als
+  Container hoch, wartet auf FINISHED, ruft **nie** `media_publish` auf. Ergebnis in `status/upload_test.json`.
+  Erfolgreich am 03.12.2026 mit events.frankfurt (Reel Wochenende 11.–13.12., 10,6 MB, Upload 22 s, sofort FINISHED).
 
 ## Regeln (gelten für alle Läufe)
 
