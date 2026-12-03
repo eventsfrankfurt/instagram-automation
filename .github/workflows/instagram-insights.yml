@@ -1,0 +1,30 @@
+name: Instagram-Statistiken
+# Sammelt täglich Statistiken aller Accounts und legt sie unter insights/<handle>/ ab. Postet nichts.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"   # täglich 04:17 UTC
+permissions:
+  contents: write
+concurrency: instagram-status
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Statistiken holen
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+        run: python tools/ig_insights.py
+      - name: Ergebnis ins Repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add insights
+          git diff --cached --quiet || git commit -m "Instagram-Statistiken $(date +%F)"
+          git pull --rebase && git push
