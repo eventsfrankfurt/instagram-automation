@@ -16,6 +16,20 @@ def uri(p):
 
 LOGO_W = uri(C.ACCOUNT_ASSETS / "logo_white.png"); LOGO_D = uri(C.ACCOUNT_ASSETS / "logo_t.png")
 
+def fill(path, aspect, w, h, bg=None):
+    """Foto für eine Fläche w×h. Passt das Seitenverhältnis (±12 %), wird zugeschnitten; sonst wird das ganze Bild
+    gezeigt (Plakate, Logos, Hochformate) – auf einer unscharfen, abgedunkelten Kopie seiner selbst."""
+    import math
+    src = uri(path)
+    if not aspect or abs(math.log(aspect / (w / h))) < 0.12:
+        return f"<img src='{src}'>"
+    if isinstance(bg, dict):   # Füllfarbe der Seite, an der aufgefüllt wird
+        bg = bg.get("lr") if aspect < w / h else bg.get("tb")
+    back = (f"<div style='position:absolute;inset:0;background:{bg}'></div>" if bg else
+            f"<div style='position:absolute;inset:-40px;background:url({src}) center/cover;filter:blur(28px) brightness(.62)'></div>")
+    return (back +
+            f"<img src='{src}' style='position:relative;width:100%;height:100%;object-fit:contain'>")
+
 CSS = f"""
 @font-face{{font-family:'AB';src:url(data:font/woff2;base64,{b64(A/'fonts/archivo-black-latin-400-normal.woff2')}) format('woff2');}}
 @font-face{{font-family:'SG';font-weight:500;src:url(data:font/woff2;base64,{b64(A/'fonts/space-grotesk-latin-500-normal.woff2')}) format('woff2');}}
@@ -89,7 +103,7 @@ def thumb_carousel(t):
       {extra}
       <div class='ph' style='left:{L+26}px;top:{T-22}px;width:{W}px;height:{H}px;background:{stack};opacity:.35;transform:rotate(7deg)'></div>
       <div class='ph' style='left:{L+12}px;top:{T-10}px;width:{W}px;height:{H}px;background:{stack};opacity:.6;transform:rotate(3.5deg)'></div>
-      <div class='ph' style='left:{L}px;top:{T}px;width:{W}px;height:{H}px;border:8px solid {stack}'><img src='{uri(t['photo'])}'><div class='cap'>{t['credit']}</div></div>
+      <div class='ph' style='left:{L}px;top:{T}px;width:{W}px;height:{H}px;border:8px solid {stack}'>{fill(t['photo'], t.get('photo_aspect'), W - 16, H - 16, t.get('photo_bg'))}<div class='cap'>{t['credit']}</div></div>
       <div style='position:absolute;left:60px;bottom:70px;font-size:40px;font-weight:700;color:{fg}'>{t['sub']}</div>
       <div class='pill' style='position:absolute;right:60px;bottom:56px;background:{swipe_bg};color:{swipe_fg};font-size:34px'>Swipe &rarr;</div>
     </div>""")
@@ -103,7 +117,7 @@ def thumb_reel(t):
         <div class='pill' style='background:{lb};color:{lf}'><span style='display:inline-block;width:0;height:0;border-left:22px solid {lf};border-top:14px solid transparent;border-bottom:14px solid transparent'></span>Reel</div></div>
       <div style='position:absolute;left:60px;top:400px'>{headline(t)}</div>
       <div class='ph' style='left:60px;top:{860 if fmt == 'woche' else 820}px;width:960px;height:600px'>
-        <img src='{uri(t['photo'])}'><div style='position:absolute;inset:0;background:rgba(0,0,0,.18)'></div><div class='cap'>{t['credit']}</div>
+        {fill(t['photo'], t.get('photo_aspect'), 960, 600, t.get('photo_bg'))}<div style='position:absolute;inset:0;background:rgba(0,0,0,.18)'></div><div class='cap'>{t['credit']}</div>
         <div style='position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:{pb};display:flex;align-items:center;justify-content:center'>
           <div style='width:0;height:0;margin-left:14px;border-left:62px solid {pf};border-top:38px solid transparent;border-bottom:38px solid transparent'></div></div></div>
       <div style='position:absolute;left:60px;top:{1530 if fmt == 'woche' else 1500}px;font-size:44px;font-weight:700;color:{fg}'>{t['sub']}</div>
@@ -118,7 +132,7 @@ def event_slide(i, n, x):
         <div class='disp' style='color:{RED};font-size:44px;letter-spacing:0'>{i:02d}<span style='color:{INK};opacity:.35'>/{n:02d}</span></div>
         <div class='pill' style='background:{INK};color:{CREAM};font-size:26px;padding:10px 22px'>{x['tag']}</div></div>
       <div class='ph' style='position:relative;margin-top:30px;width:960px;height:740px;border-radius:28px;background:{INK}'>
-        <img src='{uri(x['photo'])}'><div style='position:absolute;right:18px;bottom:14px;font-size:20px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000'>{x['credit']}</div></div>
+        {fill(x['photo'], x.get('photo_aspect'), 960, 740, x.get('photo_bg'))}<div style='position:absolute;right:14px;bottom:12px;font-size:20px;color:#fff;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:8px'>{x['credit']}</div></div>
       <div class='disp' style='color:{INK};font-size:{ts}px;margin-top:34px;line-height:.95'>{title}</div>
       <div style='display:flex;gap:30px;align-items:center;margin-top:26px'>
         <div class='disp' style='background:{RED};color:{WHITE};font-size:46px;padding:20px 24px;border-radius:18px;white-space:nowrap;line-height:1;letter-spacing:-1px'>{x['when']}</div>

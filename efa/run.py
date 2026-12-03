@@ -15,6 +15,19 @@ from . import config as C, louco, select as sel
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
          "Weihnachtsmarkt": "🎄", "Eishockey": "🏒", "Fußball": "⚽", "Basketball": "🏀"}
 
+def edge_color(path):
+    """Einfarbige Ränder (z. B. Logo/Plakat auf Weiß) je Richtung: {"lr": Farbe links/rechts, "tb": oben/unten}.
+    Eine Richtung ist None, wenn der Rand dort nicht einfarbig ist."""
+    import numpy as np
+    from PIL import Image
+    with Image.open(path) as im:
+        a = np.asarray(im.convert("RGB").resize((120, 120))).astype(float)
+    def flat(px):
+        return None if px.std(axis=0).max() > 14 else "#%02x%02x%02x" % tuple(int(v) for v in px.mean(axis=0))
+    lr = flat(np.concatenate([a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)]))
+    tb = flat(np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3)]))
+    return {"lr": lr, "tb": tb} if (lr or tb) else None
+
 def spoken(text):
     for k, v in C.PRONOUNCE.items(): text = text.replace(k, v)
     return text.replace("&", "und").replace(" x ", " mal ")
@@ -30,21 +43,29 @@ def plan(fmt, date, out):
         picks = [p for p in picks if p not in top] + sorted(top, key=lambda x: x["score"])
     items = []
     for x in picks:
-        photo = louco.real_photo(x["raw"], out / "img")
-        if photo:
-            credit = f"Location: {x['venue']}"
+        # Bild: 1. Event-Bild aus Louco, 2. Location-Foto aus Louco, 3. Symbolbild
+        ev = louco.event_photo(x["raw"], out / "img")
+        if ev:
+            photo, aspect = ev; credit, kind = "Bild: Veranstalter", "event"
         else:
-            photo = C.ASSETS / "stock" / C.STOCK.get(x["main"], C.STOCK["default"]); credit = "Symbolbild: Unsplash"
+            photo = louco.real_photo(x["raw"], out / "img"); kind = "venue"
+            if photo:
+                credit = f"Location: {x['venue']}"
+            else:
+                photo = C.ASSETS / "stock" / C.STOCK.get(x["main"], C.STOCK["default"]); credit, kind = "Symbolbild: Unsplash", "stock"
+            from PIL import Image
+            with Image.open(photo) as im: aspect = im.width / im.height
         info = " · ".join(p for p in [(x["time"] + " Uhr") if x["time"] and not (x["multi"] or x.get("ongoing")) else "", x["venue"], x["price"]] if p)
         items.append(dict(id=x["id"], name=x["name"], title=x["title"], tag=x["tag"], when=sel.when_label(x, fmt), info=info,
-                          venue=x["venue"], photo=str(photo), credit=credit, real_photo=credit.startswith("Location"),
+                          venue=x["venue"], photo=str(photo), credit=credit, real_photo=kind != "stock", photo_kind=kind, photo_aspect=round(aspect, 3), photo_bg=edge_color(photo),
                           date=x["date"], multi=x["multi"] or bool(x.get("ongoing")), score=x["score"], share_url=x["share_url"],
                           main=x["main"], spoken=x["spoken"], spoken_when=sel.when_spoken(x, fmt)))
     n = len(items)
     # Titelbild-Daten
-    real = [it for it in items if it["real_photo"]] or items
+    real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
+            or [it for it in items if it["real_photo"]] or items)
     hero = max(real, key=lambda it: it["score"])
-    t = dict(fmt=fmt, photo=hero["photo"], credit=hero["venue"] or hero["title"])
+    t = dict(fmt=fmt, photo=hero["photo"], photo_aspect=hero["photo_aspect"], photo_bg=hero["photo_bg"], credit=hero["venue"] or hero["title"])
     if fmt == "monat":
         t.update(month_name=C.MONTHS[start.month - 1], year=start.year, month=start.month,
                  marks=sorted({dt.date.fromisoformat(it["date"]).day for it in items if not it["multi"]}),
@@ -73,7 +94,7 @@ def plan(fmt, date, out):
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
     write_captions(p, out)
-    print(f"Plan: {C.ACCOUNT} {fmt} {start}–{end}, {n} Events, {sum(it['real_photo'] for it in items)} mit echtem Foto → {out}")
+    print(f"Plan: {C.ACCOUNT} {fmt} {start}–{end}, {n} Events, {sum(it['photo_kind'] == 'event' for it in items)} mit Event-Bild, {sum(it['photo_kind'] == 'venue' for it in items)} mit Location-Foto → {out}")
     return p
 
 def write_captions(p, out):

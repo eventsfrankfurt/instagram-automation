@@ -54,11 +54,12 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 2. `python3 -m efa.run enrich --account $ACCOUNT --format <format>` → holt alle Louco-Details (Beschreibung, Line-up, Ticket-Links, Bilder).
 3. Recherche je Event (WebSearch/WebFetch: Veranstalter-Website, Location-Website, Ticketshop, Pressebereich):
    - Fakten gegen Louco prüfen (Datum, Uhrzeit, Preis, Ort). Abweichungen in `research.notes` notieren und melden.
-   - Bessere Bilder suchen und in `research.image_candidates` eintragen (URL, Quelle, Credit). Erlaubt: Location-/Atmosphäre-Fotos,
-     Plakate/Flyer ohne Personenfotos, Fotos von Märkten/Sport-Arenen, Pressebilder von Veranstaltern mit Nutzungsfreigabe.
-     **Nicht** verwenden: Fotos, auf denen Künstler oder andere bekannte Personen erkennbar sind; KI-Bilder, die wie echte Event-Fotos wirken.
-   - Bestes Bild nach `out/$ACCOUNT/<format>/img/` herunterladen und als `photo` + `credit` („Bild: <Quelle>“) im Event setzen;
-     sonst Louco-Foto der Location behalten.
+   - Bilder: Standard ist das Event-Bild aus Louco (`photo_kind: event`, vom Veranstalter hinterlegt, auch mit Künstlern).
+     Nur ersetzen, wenn es fehlt, zu klein, unscharf oder unpassend ist. Ersatz von außerhalb Louco: Location-/Atmosphäre-Fotos,
+     Plakate/Flyer, Pressebilder von Veranstaltern mit Nutzungsfreigabe – mit URL, Quelle und Credit in `research.image_candidates`.
+     **Nicht** verwenden: Bilder mit unklarer Herkunft, Wasserzeichen, KI-Bilder, die wie echte Event-Fotos wirken.
+   - Ersatzbild nach `out/$ACCOUNT/<format>/img/` herunterladen und im Event `photo`, `credit` („Bild: <Quelle>“),
+     `photo_aspect` (Breite/Höhe) und `photo_bg` (null) setzen.
    - Optional: eine kurze, konkrete Info für die Info-Zeile (z. B. „Ausverkauft-Gefahr“, „Einlass 19 Uhr“), nur wenn belegt.
 4. `lines.txt` und Captions an die geprüften Fakten anpassen.
 5. `python3 -m efa.run render --account $ACCOUNT --format <format>`; `voice/voice_check.txt` und Standbilder prüfen.

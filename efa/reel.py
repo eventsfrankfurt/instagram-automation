@@ -10,10 +10,27 @@ FPS, PAD = 30, 0.3
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).decode())
 
-def pixel_versions(src, dst_dir, key, W=900, H=640):
+def framed(src, W, H, aspect=None, bg=None):
+    """Bild auf W×H bringen: zuschneiden, wenn das Format passt (±12 %), sonst ganz zeigen auf unscharfem Hintergrund."""
+    import math
+    from PIL import ImageFilter, ImageEnhance
     im = Image.open(src).convert("RGB")
-    r = max(W / im.width, H / im.height); im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
-    l, t = (im.width - W) // 2, (im.height - H) // 2; im = im.crop((l, t, l + W, t + H))
+    aspect = aspect or im.width / im.height
+    def cover(img):
+        r = max(W / img.width, H / img.height); img = img.resize((int(img.width * r) + 1, int(img.height * r) + 1), Image.LANCZOS)
+        l, t = (img.width - W) // 2, (img.height - H) // 2
+        return img.crop((l, t, l + W, t + H))
+    if abs(math.log(aspect / (W / H))) < 0.12:
+        return cover(im)
+    if isinstance(bg, dict):   # Füllfarbe der Seite, an der aufgefüllt wird
+        bg = bg.get("lr") if aspect < W / H else bg.get("tb")
+    bg = Image.new("RGB", (W, H), bg) if bg else ImageEnhance.Brightness(cover(im).filter(ImageFilter.GaussianBlur(28))).enhance(0.62)
+    r = min(W / im.width, H / im.height); fg = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+    return bg
+
+def pixel_versions(src, dst_dir, key, W=900, H=640, aspect=None, bg=None):
+    im = framed(src, W, H, aspect, bg)
     out = []
     for lvl, bw in [(0, 0), (1, 10), (2, 22), (3, 45)]:
         p = pathlib.Path(dst_dir) / f"{key}_{lvl}.jpg"
@@ -82,7 +99,7 @@ def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px):
       <div class='pill' style='position:absolute;right:80px;top:290px;background:{tb};color:{tf};transform-origin:right center;{a('pop', .45, s+.15, 'cubic-bezier(.3,1.5,.5,1)')}'>{tag}</div>
       <div style='position:absolute;left:90px;top:540px;width:900px;height:640px;border-radius:36px;overflow:hidden;{'border:8px solid #fff;' if top else ''}{a('cardIn', .6, s+.2)}'>
         <div style='position:absolute;inset:0;{a('kb', d, s, 'linear')}'>{pixel_stack(i, rev)}</div>{flash}
-        <div style='position:absolute;right:20px;bottom:14px;font-size:22px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000'>{e['credit']}</div></div>
+        <div style='position:absolute;right:16px;bottom:12px;font-size:22px;color:#fff;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:8px'>{e['credit']}</div></div>
       <div style='position:absolute;left:90px;right:90px;top:1250px;display:flex;flex-direction:column;gap:36px'>
         <div style='line-height:.95'>{words(e['title'], rev+.1, tsz, fg)}</div>
         <div style='display:flex;align-items:center;gap:28px'>
@@ -130,7 +147,7 @@ def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_p
     for f in fr.glob("*.jpg"): f.unlink()
     D = [dur(v) + PAD for v in voice_files]
     S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.6
-    px = [pixel_versions(e["photo"], work / "px", f"e{i}") for i, e in enumerate(events)]
+    px = [pixel_versions(e["photo"], work / "px", f"e{i}", aspect=e.get("photo_aspect"), bg=e.get("photo_bg")) for i, e in enumerate(events)]
     for i, e in enumerate(events):
         if teaser and i >= len(events) - 2:
             e["reveal_delay"] = min(2.6, max(0.9, D[i + 1] * 0.4)) if i == len(events) - 2 else 0.9
