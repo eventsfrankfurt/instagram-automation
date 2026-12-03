@@ -1,6 +1,10 @@
-"""Festes Design: Thumbnails (Karussell/Reel) und Karussell-Slides als HTML."""
+"""Festes Design: Thumbnails (Karussell/Reel) und Karussell-Slides als HTML.
+Farben, Logo, Handle und Stadt kommen aus dem geladenen Account – erst nach config.load() importieren."""
 import base64, calendar, pathlib
 from . import config as C
+
+if C.ACCOUNT is None:
+    raise ImportError("efa.design erst nach config.load(<account>) importieren")
 
 RED, WHITE, CREAM, INK = C.RED, C.WHITE, C.CREAM, C.INK
 A = C.ASSETS
@@ -10,7 +14,7 @@ def uri(p):
     ext = pathlib.Path(p).suffix.lstrip(".").lower().replace("jpg", "jpeg")
     return f"data:image/{ext};base64,{b64(p)}"
 
-LOGO_W = uri(A / "logo_white.png"); LOGO_D = uri(A / "logo_t.png")
+LOGO_W = uri(C.ACCOUNT_ASSETS / "logo_white.png"); LOGO_D = uri(C.ACCOUNT_ASSETS / "logo_t.png")
 
 CSS = f"""
 @font-face{{font-family:'AB';src:url(data:font/woff2;base64,{b64(A/'fonts/archivo-black-latin-400-normal.woff2')}) format('woff2');}}
@@ -59,10 +63,10 @@ def headline(t, size=.95):
     if fmt == "monat":
         name = t["month_name"]; fs = 158 if len(name) <= 8 else int(158 * 8 / len(name))
         return (f"<div class='disp' style='color:{WHITE};font-size:{int(fs*size)}px;white-space:nowrap'>{name}</div>"
-                f"<div class='disp' style='color:{CREAM};font-size:{int(74*size)}px;letter-spacing:-1px;margin-top:14px;white-space:nowrap'>in Frankfurt {t['year']}</div>")
+                f"<div class='disp' style='color:{CREAM};font-size:{int(74*size)}px;letter-spacing:-1px;margin-top:14px;white-space:nowrap'>in {C.CITY} {t['year']}</div>")
     if fmt == "woche":
         return (f"<div class='disp' style='display:inline-block;background:{RED};color:{WHITE};font-size:{int(120*size)}px;padding:14px 28px 4px;border-radius:30px;letter-spacing:-3px'>KW {t['kw']}</div>"
-                f"<div class='disp' style='color:{INK};font-size:{int(100*size)}px;margin-top:26px;white-space:nowrap'>Diese Woche<br><span style='color:{RED}'>in Frankfurt</span></div>")
+                f"<div class='disp' style='color:{INK};font-size:{int(100*size)}px;margin-top:26px;white-space:nowrap'>Diese Woche<br><span style='color:{RED}'>in {C.CITY}</span></div>")
     return ("<div style='display:flex;gap:26px;align-items:flex-end'>"
             + "".join(f"<div class='disp' style='font-size:{int(190*size)}px;color:{c};letter-spacing:-5px'>{d}</div>" for d, c in [("Fr", CREAM), ("Sa", RED), ("So", CREAM)])
             + f"</div><div class='disp' style='color:{CREAM};font-size:{int(96*size)}px;margin-top:18px'>Was geht?</div>")
@@ -128,7 +132,7 @@ def outro_slide():
       <div class='disp' style='color:{WHITE};font-size:150px;margin-top:130px'>Speichern.</div>
       <div class='disp' style='color:{CREAM};font-size:150px;margin-top:10px'>Teilen.</div>
       <div class='disp' style='color:{WHITE};font-size:150px;margin-top:10px'>Hingehen.</div>
-      <div style='color:{WHITE};font-size:40px;font-weight:500;margin-top:50px;line-height:1.3;max-width:620px'>Jede Woche neue Tipps für Frankfurt. Folg uns, damit du nichts verpasst.</div>
+      <div style='color:{WHITE};font-size:40px;font-weight:500;margin-top:50px;line-height:1.3;max-width:620px'>Jede Woche neue Tipps für {C.CITY}. Folg uns, damit du nichts verpasst.</div>
       <img src='{LOGO_W}' style='position:absolute;right:56px;bottom:56px;height:360px'>
       <div class='pill' style='position:absolute;left:60px;bottom:70px;background:{WHITE};color:{RED};font-size:32px;padding:16px 30px'>@{C.HANDLE}</div>
     </div>""")

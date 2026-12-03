@@ -2,7 +2,7 @@
 import hashlib, json, pathlib, urllib.parse, urllib.request
 from . import config as C
 
-UA = {"Accept": "application/json", "User-Agent": "events-frankfurt-bot/1.0"}
+UA = {"Accept": "application/json", "User-Agent": "louco-events-bot/1.0"}
 
 def _get(url, timeout=40):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout))

@@ -1,18 +1,22 @@
-"""events.frankfurt – Content-Pipeline.
+"""Content-Pipeline, ein Account pro Aufruf.
 
-  python -m efa.run plan   --format woche|wochenende|monat --date YYYY-MM-DD --out DIR
+  python -m efa.run plan    --account HANDLE --format woche|wochenende|monat --date YYYY-MM-DD [--out DIR]
+  python -m efa.run enrich  --account HANDLE [--format F | --out DIR]
   (plan.json / lines.txt / captions prüfen und bei Bedarf anpassen)
-  python -m efa.run render --out DIR [--no-reel]
+  python -m efa.run render  --account HANDLE [--format F | --out DIR] [--no-reel]
+  python -m efa.run archive --account HANDLE [--format F | --out DIR] [--notes NOTES.md]
+                                → accounts/HANDLE/posts/<format>/<start>/
+
+Ohne --out wird out/<HANDLE>/<format> benutzt. Jeder Schritt prüft, dass plan.json zum Account gehört.
 """
 import argparse, asyncio, datetime as dt, json, pathlib, shutil, zipfile
-from . import config as C, louco, select as sel, design
+from . import config as C, louco, select as sel
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
          "Weihnachtsmarkt": "🎄", "Eishockey": "🏒", "Fußball": "⚽", "Basketball": "🏀"}
-PRONOUNCE = {"Jam El Mar": "Dschäm El Mar", "Fancy": "Fänsi", "HGich.T": "Hgich T", "Mousonturm": "Musonturm"}
 
 def spoken(text):
-    for k, v in PRONOUNCE.items(): text = text.replace(k, v)
+    for k, v in C.PRONOUNCE.items(): text = text.replace(k, v)
     return text.replace("&", "und").replace(" x ", " mal ")
 
 def plan(fmt, date, out):
@@ -45,56 +49,55 @@ def plan(fmt, date, out):
         t.update(month_name=C.MONTHS[start.month - 1], year=start.year, month=start.month,
                  marks=sorted({dt.date.fromisoformat(it["date"]).day for it in items if not it["multi"]}),
                  sub=f"{n} Highlights im {C.MONTHS[start.month - 1]}")
-        intro_title, intro_pill = f"{C.MONTHS[start.month - 1]} in Frankfurt", f"{n} Highlights"
-        first = f"{C.MONTHS[start.month - 1]} in Frankfurt! {n} Events, die du nicht verpassen darfst."
+        intro_title, intro_pill = f"{C.MONTHS[start.month - 1]} in {C.CITY}", f"{n} Highlights"
+        first = f"{C.MONTHS[start.month - 1]} in {C.CITY}! {n} Events, die du nicht verpassen darfst."
     elif fmt == "woche":
         days = [start + dt.timedelta(days=k) for k in range(7)]
         hot = sorted({(dt.date.fromisoformat(it["date"]) - start).days for it in items if not it["multi"]})
         t.update(kw=start.isocalendar()[1], days=[f"{C.WEEKDAYS[d.weekday()]} {d.day}" for d in days], hot=hot,
                  sub=f"{start.day}.{start.month}. – {end.day}.{end.month}. · {n} Tipps")
         intro_title, intro_pill = "Was geht diese Woche?", f"KW {t['kw']} · {start.day}.{start.month}. – {end.day}.{end.month}."
-        first = f"Was geht diese Woche in Frankfurt? Hier sind {n} Tipps für deinen Wochenplan!"
+        first = f"Was geht diese Woche in {C.CITY}? Hier sind {n} Tipps für deinen Wochenplan!"
     else:
         t.update(sub=f"{start.day}. – {end.day}. {C.MONTHS[end.month - 1]} · {n} Tipps")
         intro_title, intro_pill = "Was geht dieses Wochenende?", f"Fr {start.day}. – So {end.day}. {C.MONTHS[end.month - 1]}"
-        first = "Was geht dieses Wochenende in Frankfurt? Die letzten beiden solltest du auf keinen Fall verpassen!"
+        first = f"Was geht dieses Wochenende in {C.CITY}? Die letzten beiden solltest du auf keinen Fall verpassen!"
     lines = [first]
     for i, it in enumerate(items):
         pre = "Und jetzt die zwei, die du nicht verpassen darfst. " if teaser and i == n - 2 else ("Und " if teaser and i == n - 1 else "")
         sw = it["spoken_when"]; sw = sw[0].lower() + sw[1:] if pre.startswith("Und ") and pre == "Und " else sw
         lines.append(f"{pre}{sw}: {spoken(it['spoken'])}. {spoken(it['venue'])}.")
-    lines.append("Speicher dir das. Und folg events punkt frankfurt!")
-    p = dict(format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
+    lines.append(f"Speicher dir das. Und folg {C.HANDLE_SPOKEN}!")
+    p = dict(account=C.ACCOUNT, handle=C.HANDLE, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"]) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
     write_captions(p, out)
-    print(f"Plan: {fmt} {start}–{end}, {n} Events, {sum(it['real_photo'] for it in items)} mit echtem Foto → {out}")
+    print(f"Plan: {C.ACCOUNT} {fmt} {start}–{end}, {n} Events, {sum(it['real_photo'] for it in items)} mit echtem Foto → {out}")
     return p
 
 def write_captions(p, out):
     fmt, items = p["format"], p["events"]
     s, e = dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
-    head = {"monat": f"{C.MONTHS[s.month-1]} in Frankfurt 🗓️ {len(items)} Events, die du nicht verpassen solltest 👇",
-            "woche": f"Was geht diese Woche in Frankfurt? 📅 {len(items)} Tipps für {s.day}.{s.month}. – {e.day}.{e.month}. 👇",
-            "wochenende": f"Was geht am Wochenende in Frankfurt? 🍷🎶 Unsere {len(items)} Tipps für Fr {s.day}. bis So {e.day}. {C.MONTHS[e.month-1]} 👇"}[fmt]
+    head = {"monat": f"{C.MONTHS[s.month-1]} in {C.CITY} 🗓️ {len(items)} Events, die du nicht verpassen solltest 👇",
+            "woche": f"Was geht diese Woche in {C.CITY}? 📅 {len(items)} Tipps für {s.day}.{s.month}. – {e.day}.{e.month}. 👇",
+            "wochenende": f"Was geht am Wochenende in {C.CITY}? 🍷🎶 Unsere {len(items)} Tipps für Fr {s.day}. bis So {e.day}. {C.MONTHS[e.month-1]} 👇"}[fmt]
     rows = []
     for i, it in enumerate(items):
         em = EMOJI.get(it["tag"], EMOJI.get(it["main"], "✨"))
         must = "MUST SEE · " if p["teaser"] and i >= len(items) - 2 else ""
         rows.append(f"{em} {must}{it['when']} · {it['title']}, {it['venue']}")
-    tags = "#frankfurt #frankfurtammain #ffm #069 #eventsfrankfurt #ausgehenfrankfurt #frankfurtnightlife #mainhattan " + \
-           {"monat": "#frankfurtevents", "woche": "#wochenplan", "wochenende": "#wochenendefrankfurt"}[fmt]
+    tags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT[fmt]}"
     body = "\n".join(rows)
     karussell = f"{head}\n\n{body}\n\nTickets & Infos direkt bei den Veranstaltern und Locations.\n\nSpeichern & Crew markieren 💬\n\n{tags}"
-    reel_head = head if not p["teaser"] else "Was geht dieses Wochenende in Frankfurt? 👀 Die letzten beiden solltest du auf keinen Fall verpassen 🔥"
+    reel_head = head if not p["teaser"] else f"Was geht dieses Wochenende in {C.CITY}? 👀 Die letzten beiden solltest du auf keinen Fall verpassen 🔥"
     reel = f"{reel_head}\n\n{body}\n\nWelches ist deins? Schreib's in die Kommentare 👇\n\n{tags}"
     (out / "caption_karussell.txt").write_text(karussell, encoding="utf8")
     (out / "caption_reel.txt").write_text(reel, encoding="utf8")
 
 def enrich(out):
     """Stufe 2: nur für bestätigte Events. Holt alle Louco-Details und legt eine Recherche-Liste für Bilder/Infos an."""
-    out = pathlib.Path(out); p = json.loads((out / "plan.json").read_text(encoding="utf8"))
+    out = pathlib.Path(out); p = read_plan(out)
     for it in p["events"]:
         d = louco.details(it["id"])
         media = []
@@ -114,7 +117,8 @@ def enrich(out):
     print(f"Angereichert: {len(p['events'])} Events → {out / 'plan.json'}")
 
 def render(out, with_reel=True, reuse_voice=False):
-    out = pathlib.Path(out); p = json.loads((out / "plan.json").read_text(encoding="utf8"))
+    from . import design
+    out = pathlib.Path(out); p = read_plan(out)
     items, t, n = p["events"], p["thumb"], len(p["events"])
     car = out / "karussell"; car.mkdir(exist_ok=True)
     pages = [(out / "thumb_karussell.png", design.thumb_carousel(t), 1350), (out / "thumb_reel.png", design.thumb_reel(t), 1920),
@@ -133,18 +137,50 @@ def render(out, with_reel=True, reuse_voice=False):
             files, model = voice.synthesize(lines, out / "voice")
         reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"])
         reel_info["voice_model"] = model
-    with zipfile.ZipFile(out / f"events-frankfurt_{p['format']}_{p['start']}.zip", "w") as z:
+    with zipfile.ZipFile(out / zip_name(p), "w") as z:
         for f in sorted(car.glob("*.png")): z.write(f, f"karussell/{f.name}")
         for f in ["thumb_karussell.png", "thumb_reel.png", "reel.mp4", "caption_karussell.txt", "caption_reel.txt"]:
             if (out / f).exists(): z.write(out / f, f)
     print("Fertig:", out, json.dumps(reel_info or {}, default=str)[:200])
 
+def read_plan(out):
+    p = json.loads((pathlib.Path(out) / "plan.json").read_text(encoding="utf8"))
+    C.check_plan(p)
+    return p
+
+def zip_name(p):
+    return f"{p['account']}_{p['format']}_{p['start']}.zip"
+
+def archive(out, notes=None):
+    """Fertiges ZIP + Captions (+ NOTES.md) nach accounts/<account>/posts/<format>/<start>/ kopieren."""
+    out = pathlib.Path(out); p = read_plan(out)
+    z = out / zip_name(p)
+    if not z.exists():
+        raise SystemExit(f"{z} fehlt – zuerst render ausführen.")
+    dst = C.posts_dir(p["format"], p["start"]); dst.mkdir(parents=True, exist_ok=True)
+    files = [z, out / "caption_karussell.txt", out / "caption_reel.txt", out / "plan.json"]
+    notes = pathlib.Path(notes) if notes else out / "NOTES.md"
+    if notes.exists(): files.append(notes)
+    for f in files:
+        shutil.copy2(f, dst / ("NOTES.md" if f == notes else f.name))
+    print("Abgelegt:", dst.relative_to(C.ROOT))
+    return dst
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["plan", "enrich", "render", "all"])
-    ap.add_argument("--format", choices=list(C.FORMATS)); ap.add_argument("--date", default=dt.date.today().isoformat())
-    ap.add_argument("--out", required=True); ap.add_argument("--no-reel", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["plan", "enrich", "render", "archive", "all"])
+    ap.add_argument("--account", required=True, help="Ordnername unter accounts/, z. B. events.frankfurt")
+    ap.add_argument("--format", choices=list(C.FORMAT_N)); ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--out", help="Arbeitsordner (Standard: out/<account>/<format>)"); ap.add_argument("--no-reel", action="store_true")
     ap.add_argument("--reuse-voice", action="store_true", help="vorhandene Sprachaufnahme neu schneiden statt neu erzeugen")
+    ap.add_argument("--notes", help="Notizdatei für archive (Standard: <out>/NOTES.md)")
     a = ap.parse_args()
-    if a.cmd in ("plan", "all"): plan(a.format, a.date, a.out)
+    C.load(a.account)
+    if not a.out:
+        if not a.format: ap.error("--out oder --format angeben")
+        a.out = str(C.ROOT / "out" / a.account / a.format)
+    if a.cmd in ("plan", "all"):
+        if not a.format: ap.error("plan braucht --format")
+        plan(a.format, a.date, a.out)
     if a.cmd in ("enrich", "all"): enrich(a.out)
     if a.cmd in ("render", "all"): render(a.out, not a.no_reel, a.reuse_voice)
+    if a.cmd in ("archive", "all"): archive(a.out, a.notes)

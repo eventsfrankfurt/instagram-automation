@@ -1,32 +1,67 @@
-# Runbook für geplante Läufe (Claude)
+# Runbook für Läufe (Claude)
 
 Zwei Post-Typen (Karussell + Reel) für drei Formate: `monat`, `woche`, `wochenende`.
 Louco ist die Pflichtbasis: Es werden nur Events gepostet, die in der Louco-App sind (später führt der Post dorthin).
 
-## Lauf A – Vorschlag (Stufe 1)
+**Ein Lauf = ein Account.** `ACCOUNT` ist der Ordnername unter `accounts/` (z. B. `events.frankfurt`).
+Jeder Befehl bekommt `--account $ACCOUNT`. Nie Dateien, Captions, Bilder oder Notizen eines anderen Accounts
+lesen, kopieren oder committen. Gearbeitet wird nur in `out/$ACCOUNT/<format>/`, abgelegt nur in
+`accounts/$ACCOUNT/posts/<format>/<start>/`.
 
-1. Code holen: `git clone` von `eventsfrankfurt/instagram-automation`, dann `bash setup.sh`.
-2. `python3 -m efa.run plan --format <format> --date <Posttag> --out out/<format>`
-3. Auswahl prüfen (Zielgruppe 18–40, keine U18/Kinder/Pakete, nur Frankfurt); bei Bedarf gegen `candidates` tauschen.
-4. In Slack posten: nummerierte Liste der Events (Titel, Datum, Ort, Louco-Link) + Hinweis
-   „👍 = so bestätigt, oder Nummern nennen, die raus sollen“. `out/<format>/plan.json` als Datei anhängen.
+## Geplanter Lauf (ohne Slack, ein Durchgang)
 
-## Lauf B – Anreichern und Produzieren (Stufe 2, nach Bestätigung)
+Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM-DD).
+
+1. Repo liegt als Quelle der Sitzung vor (sonst: `add_repo` für `eventsfrankfurt/instagram-automation` mit Push-Rechten
+   und klonen). In das Repo wechseln, `git pull --rebase origin main`.
+2. `bash setup.sh`
+3. `python3 -m efa.run plan --account $ACCOUNT --format $FORMAT --date $DATUM`
+   Bei `monat` prüfen, dass `start` in `plan.json` der 1. des Folgemonats ist.
+4. Auswahl selbst prüfen (Zielgruppe 18–40, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine, nur die Stadt
+   des Accounts); bei Bedarf gegen `candidates` tauschen.
+5. `python3 -m efa.run enrich --account $ACCOUNT --format $FORMAT`, dann Recherche wie unten in „Lauf B“, Schritt 3.
+   `lines.txt` und Captions an die geprüften Fakten anpassen.
+6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY ist in der Umgebung gesetzt).
+   `voice/voice_check.txt` gegen `lines.txt`, die Thumbnails und 3–4 Standbilder aus `reel.mp4` (ffmpeg) prüfen.
+   Bei Fehlern korrigieren und neu rendern (`--reuse-voice`, wenn nur der Schnitt falsch ist).
+7. `out/$ACCOUNT/$FORMAT/NOTES.md` schreiben: Eventliste mit Louco-Links, Abweichungen aus der Recherche,
+   Bildquellen, Ergebnis der Prüfungen.
+8. `python3 -m efa.run archive --account $ACCOUNT --format $FORMAT` → gibt den Ablageordner aus.
+9. Nur diesen Ordner committen:
+   `git add accounts/$ACCOUNT/posts/$FORMAT/<start> && git commit -m "$ACCOUNT: Posts $FORMAT <start>" && git push origin main`
+   (bei Netzwerkfehlern bis zu 4× mit Wartezeit wiederholen; bei Konflikt vorher `git pull --rebase`).
+   Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist.
+10. Zusammenfassen: Account, Ordner, Events, offene Punkte. Nichts auf Instagram veröffentlichen.
+
+## Mit Freigabe über Slack (optional)
+
+### Lauf A – Vorschlag (Stufe 1)
+
+1. Repo holen, `bash setup.sh`.
+2. `python3 -m efa.run plan --account $ACCOUNT --format <format> --date <Posttag>`
+3. Auswahl prüfen (wie oben, Schritt 4).
+4. In Slack posten (Kanal des Accounts): nummerierte Liste der Events (Titel, Datum, Ort, Louco-Link) + Hinweis
+   „👍 = so bestätigt, oder Nummern nennen, die raus sollen“. `out/$ACCOUNT/<format>/plan.json` als Datei anhängen.
+
+### Lauf B – Anreichern und Produzieren (Stufe 2, nach Bestätigung)
 
 1. Slack-Thread lesen; nicht bestätigte Events entfernen bzw. ersetzen.
-2. `python3 -m efa.run enrich --out out/<format>` → holt alle Louco-Details (Beschreibung, Line-up, Ticket-Links, Bilder).
+2. `python3 -m efa.run enrich --account $ACCOUNT --format <format>` → holt alle Louco-Details (Beschreibung, Line-up, Ticket-Links, Bilder).
 3. Recherche je Event (WebSearch/WebFetch: Veranstalter-Website, Location-Website, Ticketshop, Pressebereich):
-   - Fakten gegen Louco prüfen (Datum, Uhrzeit, Preis, Ort). Abweichungen in `research.notes` notieren und im Slack-Post melden.
+   - Fakten gegen Louco prüfen (Datum, Uhrzeit, Preis, Ort). Abweichungen in `research.notes` notieren und melden.
    - Bessere Bilder suchen und in `research.image_candidates` eintragen (URL, Quelle, Credit). Erlaubt: Location-/Atmosphäre-Fotos,
      Plakate/Flyer ohne Personenfotos, Fotos von Märkten/Sport-Arenen, Pressebilder von Veranstaltern mit Nutzungsfreigabe.
      **Nicht** verwenden: Fotos, auf denen Künstler oder andere bekannte Personen erkennbar sind; KI-Bilder, die wie echte Event-Fotos wirken.
-   - Bestes Bild herunterladen und als `photo` + `credit` („Bild: <Quelle>“) im Event setzen; sonst Louco-Foto der Location behalten.
+   - Bestes Bild nach `out/$ACCOUNT/<format>/img/` herunterladen und als `photo` + `credit` („Bild: <Quelle>“) im Event setzen;
+     sonst Louco-Foto der Location behalten.
    - Optional: eine kurze, konkrete Info für die Info-Zeile (z. B. „Ausverkauft-Gefahr“, „Einlass 19 Uhr“), nur wenn belegt.
 4. `lines.txt` und Captions an die geprüften Fakten anpassen.
-5. `GEMINI_API_KEY=$GEMINI_API_KEY python3 -m efa.run render --out out/<format>`; `voice/voice_check.txt` und Standbilder prüfen.
+5. `python3 -m efa.run render --account $ACCOUNT --format <format>`; `voice/voice_check.txt` und Standbilder prüfen.
 6. In Slack (gleicher Thread): Thumbnails, `reel.mp4`, ZIP, beide Captions, Liste der Quellen. Bitte um finale Freigabe 👍.
+7. Nach Freigabe: `archive` und Commit wie oben, Schritte 7–9.
 
 ## Phase 2
 
-Nach finalem 👍: `python3 -m efa.instagram carousel|reel --out out/<format>` (nur wenn IG-Zugangsdaten gesetzt sind).
+Nach finalem 👍: `python3 -m efa.instagram carousel|reel --account $ACCOUNT --out out/$ACCOUNT/<format>`
+(nur wenn `IG_ACCESS_TOKEN_<SUFFIX>` und `IG_USER_ID_<SUFFIX>` des Accounts gesetzt sind).
 CTA auf Louco (`louco.share_url`) erst, wenn Phase 2 „run by Louco“ startet.

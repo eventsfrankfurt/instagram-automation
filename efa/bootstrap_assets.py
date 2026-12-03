@@ -1,4 +1,5 @@
-"""Baut den Ordner efa/assets aus Text-Dateien und Downloads auf (Repo enthält nur Text).
+"""Baut die Assets aus Text-Dateien und Downloads auf (Repo enthält nur Text).
+Gemeinsam (efa/assets): Schriften, Whoosh, Symbolbilder. Pro Account (accounts/<handle>/.assets): Logo.
 Aufruf: python3 -m efa.bootstrap_assets
 """
 import base64, io, pathlib, subprocess, tarfile, tempfile, urllib.request
@@ -6,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 HERE = pathlib.Path(__file__).parent
-A = HERE / "assets"; T = HERE / "assets_text"
+A = HERE / "assets"; T = HERE / "assets_text"; ACCOUNTS = HERE.parent / "accounts"
 STOCK = {  # Unsplash-Fotos (frei nutzbar, im Bild als „Symbolbild: Unsplash“ gekennzeichnet)
     "candles": "photo-1555883451-aeb2991f0a9e", "comedy": "photo-1585699324551-f6c309eedeca",
     "crowd": "photo-1470229722913-7c0e2dbbafd3", "disco": "photo-1559424452-eeb3a13ffe2b",
@@ -19,11 +20,14 @@ FONTS = [("@fontsource/archivo-black", "archivo-black-latin-400-normal.woff2"),
 
 def main():
     (A / "fonts").mkdir(parents=True, exist_ok=True); (A / "stock").mkdir(exist_ok=True)
-    # Logo: dunkle Version + weiße Version
-    logo = Image.open(io.BytesIO(base64.b64decode((T / "logo.png.b64").read_text()))).convert("RGBA")
-    logo.save(A / "logo_t.png")
-    a = np.array(logo); a[a[..., 3] > 0, :3] = 255
-    Image.fromarray(a).save(A / "logo_white.png")
+    # Logo je Account: dunkle Version + weiße Version
+    for acc in sorted(ACCOUNTS.glob("*/logo.png.b64")):
+        out = acc.parent / ".assets"; out.mkdir(exist_ok=True)
+        logo = Image.open(io.BytesIO(base64.b64decode(acc.read_text()))).convert("RGBA")
+        logo.save(out / "logo_t.png")
+        a = np.array(logo); a[a[..., 3] > 0, :3] = 255
+        Image.fromarray(a).save(out / "logo_white.png")
+        print("Logo bereit:", acc.parent.name)
     # Whoosh
     ogg = A / "whoosh.ogg"; ogg.write_bytes(base64.b64decode((T / "whoosh.ogg.b64").read_text()))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ogg), "-ar", "44100", str(A / "whoosh.wav")], check=True)
