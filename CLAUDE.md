@@ -1,0 +1,104 @@
+# CLAUDE.md – Stand der Instagram-Automatisierung (03.12.2026)
+
+Dieses Repo baut und postet Event-Übersichten (Karussell + Reel) für mehrere Instagram-Accounts aus Events der
+Louco-App (Frankfurt). Abläufe für Läufe stehen in `RUNBOOK.md`; diese Datei hält fest, was gilt und was eingerichtet ist.
+
+## Accounts
+
+| Instagram | IG-User-ID | Zielgruppe | Stand |
+|---|---|---|---|
+| events.frankfurt | 17841456557485017 | alle, Hauptaccount | Ordner `accounts/events.frankfurt/`, Pipeline `efa` |
+| frankfurtforgirls | 17841429130844105 | Frauen („nur für frankfurter girls“) | noch kein Ordner/Design |
+| 069studentlife | 17841463637452254 | Studierende | Design steht (Papercut), Generator noch nicht im Repo (s. u.) |
+| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | noch kein Ordner/Design |
+
+Die Accounts sollen unabhängig voneinander wirken: eigene Namen, Profilbilder, Schriften, Farben, Stimmen.
+Nie Inhalte, Captions oder Bilder eines Accounts in einem anderen verwenden.
+
+## Meta-App und Instagram API
+
+- App „Events Frankfurt“, App-ID 1506118301437702, Modus **In Entwicklung** (reicht für eigene Accounts, keine App-Review).
+  Business-Portfolio der App: „Events Frankfurt“ (4439723832959400); einzelne Accounts liegen teils in eigenen Portfolios.
+- **Instagram API with Unified Login** (Instagram Login gibt es für neue Apps nicht mehr). Konfiguration
+  „Instagram API (Unified Login)“, ID 1874865693689322, Systemnutzer-Token, **läuft nie ab**.
+- Host: **`https://graph.facebook.com/v25.0`** (nicht graph.instagram.com), Endpunkte mit der IG-User-ID, nicht `/me`.
+  Reels: resumable Upload über `rupload.facebook.com`, Header `Authorization: OAuth <token>`.
+- Berechtigungen in der Konfiguration (Stand 03.12.): ads_management, ads_read, instagram_basic, instagram_content_publish,
+  instagram_manage_comments, instagram_manage_contents, instagram_manage_engagement, instagram_manage_insights,
+  instagram_manage_messages, instagram_manage_upcoming_events; im Anwendungsfall zusätzlich Instagram Public Content Access
+  (Hashtag-Suche) und Human Agent.
+- Limit: 100 per API veröffentlichte Posts je Account in 24 h (laut `content_publishing_limit`), Karussell = 1.
+
+### Tokens (geheim)
+
+Je Account ein Token, nur als **GitHub-Actions-Secret** (Repo-Secret) bzw. Umgebungsvariable – nie in Dateien, Logs, Commits oder Chat:
+
+| Account | Secret / Variable |
+|---|---|
+| events.frankfurt | `IG_TOKEN_EVENTSFRANKFURT` |
+| frankfurtforgirls | `IG_TOKEN_FRANKFURTFORGIRLS` |
+| 069studentlife | `IG_TOKEN_069STUDENTLIFE` |
+| 069millenials | `IG_TOKEN_069MILLENIALS` |
+
+Zuordnung Handle → User-ID → Secret-Name: `accounts/instagram_accounts.json`.
+Für Claude-Läufe in der Cloud müssen dieselben Namen als Umgebungsvariablen der Claude-Code-Umgebung gesetzt sein
+(GitHub-Secrets sind dort nicht sichtbar). Alternativ `token_via_proxy: true` (Netzwerk-Secret für graph.facebook.com
+und rupload.facebook.com) – geht nur für einen Account pro Umgebung.
+
+**Achtung:** Die Tokens vom 03.12. wurden vor dem Hinzufügen von instagram_manage_insights & Co. erzeugt. Erst nach dem
+Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → Token generieren) gehen Statistiken.
+
+## Werkzeuge
+
+- `efa/instagram.py` – posten pro Account (`check`, `reel`, `carousel`, `auto`). Liest `user_id`/`token_env` aus
+  `account.json` → `instagram` oder aus `accounts/instagram_accounts.json`. Prüft vor jedem Post, dass die User-ID zum Handle gehört.
+- `tools/igapi.py` – kleiner API-Client (Token wird in Fehlermeldungen geschwärzt).
+- `tools/ig_check.py` + Workflow **„Instagram-Verbindung prüfen“** (`.github/workflows/instagram-check.yml`, manuell oder bei
+  Änderungen an den Tools): prüft Token, Handle, Posting-Limit, Statistik-Zugriff, Rechte. Postet nichts.
+  Ergebnis ohne Tokens in `status/instagram_check.json`.
+- `tools/ig_insights.py` + Workflow **„Instagram-Statistiken“** (täglich 04:17 UTC): Account-Werte der letzten 7 Tage und
+  Werte je Post (views, reach, saved, shares, likes, comments, total_interactions, bei Reels Watchtime) nach
+  `insights/<handle>/<datum>.json` und `latest.json`. Postet nichts.
+
+## Regeln (gelten für alle Läufe)
+
+- **Freigabe vor dem Posten.** `autopost` ist für alle Accounts aus (`[]`). Posts werden gebaut und als Entwurf abgelegt
+  (Repo + Content-Zentrale); veröffentlicht wird erst nach Carls OK. Nicht ohne ausdrücklichen Auftrag einschalten.
+- Louco ist die Pflichtbasis: nur Events, die in Louco sind. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
+- Jede Event-Karte mit echtem Foto (Louco-Event-Bild, Location-Foto, Plakat/Pressebild mit Quelle). Sticker/Grafik-Elemente
+  nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
+- Ausschnitte/Sticker sauber (keine Reste, nichts abgeschnitten, nie über Text). Keine fremden Markenartikel als Sticker.
+- Captions ohne Louco-Werbung, bis Phase 2 („run by Louco“) startet.
+
+## Stimmen (Gemini TTS, `GEMINI_API_KEY`)
+
+| Account | Stimme | Tempo |
+|---|---|---|
+| events.frankfurt | Puck | normal |
+| 069studentlife | Leda | +10 % (ffmpeg `atempo=1.1`) |
+
+Ganzer Text in einem Durchgang erzeugen, per Spracherkennung in Szenen schneiden, Schnittstellen prüfen.
+Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Perkussion Kollektiv“).
+
+## 069studentlife
+
+- Formate: **Woche** und **Wochenende** auf Studi-Budget (≈ bis 20 €, gratis bevorzugt); **Monat** nur mit echten
+  Studi-Events (Uni/AStA/Fachschaft/Campus) und **Studipartys der Woche** nur, wenn Louco genug Partys hat – sonst ausfallen lassen.
+- Design „Papercut“: Creme #F7F0E7 mit Korn, Tinte #1C1C1E, Rot #D7261E, Textmarker-Gelb #F4E04D; Unbounded 900/800,
+  Manrope 800/700, Permanent Marker. Polaroid-Fotos mit Klebeband, gelber Preis-Sticker, Erpresserbrief-Titel,
+  Tage-Streifen (MO–SO bzw. FR SA SO). Sticker aus Carls Bögen (ohne Sachsenhausen-Schild, ohne Markenartikel).
+- Der Generator (`studi.py`, `make.py`, Sticker-Bibliothek) liegt noch in einer Claude-Sitzung, nicht im Repo.
+  Erste Posts (Woche 7.–13.12., Wochenende 4.–6.12.) liegen in der Content-Zentrale.
+
+## Content-Zentrale (Freigabe-Seite)
+
+Artefakt https://claude.ai/artifact/4y3sGbiAfpqaQ3HEJJsdqY (slug 201ed571-f6c5-4740-8f7e-964193ffb2cf):
+Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<run-id>` → `{events: {<event-id>: true|false}}`.
+
+## Offen
+
+1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
+2. Öffentlicher Speicher für Karussell-Bilder (z. B. Cloudflare R2: `MEDIA_BASE_URL`, `S3_BUCKET`, `S3_ENDPOINT`, Keys).
+3. Freigabe aus der Content-Zentrale in den Post-Ablauf einbinden; erst dann `autopost` je Account einschalten.
+4. Ordner, Design und Stimme für frankfurtforgirls und 069millenials; 069studentlife-Generator ins Repo holen.
+5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.

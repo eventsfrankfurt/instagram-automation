@@ -68,7 +68,10 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 
 ## Instagram
 
-Einrichtung je Account in `account.json` → `instagram` (siehe `efa/instagram.py`). Verbindung testen, ohne zu posten:
-`python3 -m efa.instagram check --account $ACCOUNT` – prüft, dass der Token zu genau diesem Handle gehört.
+Stand und Zugangsdaten: siehe `CLAUDE.md` (Unified Login, graph.facebook.com, Secret-Namen je Account).
+Einrichtung je Account in `account.json` → `instagram` bzw. `accounts/instagram_accounts.json` (siehe `efa/instagram.py`).
+Verbindung testen, ohne zu posten: `python3 -m efa.instagram check --account $ACCOUNT` – prüft, dass die User-ID zu genau
+diesem Handle gehört. Für alle Accounts auf einmal: Workflow „Instagram-Verbindung prüfen“ (Ergebnis `status/instagram_check.json`).
 Manuell posten: `python3 -m efa.instagram reel|carousel --account $ACCOUNT --out out/$ACCOUNT/<format>`.
+`autopost` ist überall aus – erst nach Freigabe posten.
 CTA auf Louco (`louco.share_url`) erst, wenn Phase 2 „run by Louco“ startet.
