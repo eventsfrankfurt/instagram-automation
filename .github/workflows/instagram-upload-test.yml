@@ -1,0 +1,44 @@
+name: Instagram-Upload-Test
+# Lädt ein Reel als Container hoch und wartet auf die Verarbeitung. Veröffentlicht NICHTS.
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "Instagram-Handle"
+        default: "events.frankfurt"
+      video:
+        description: "Pfad zum Video im Repo"
+        default: "media/upload-test/events.frankfurt_wochenende-2026-12-11.mp4"
+  push:
+    paths:
+      - "tools/ig_upload_test.py"
+      - ".github/workflows/instagram-upload-test.yml"
+permissions:
+  contents: write
+concurrency: instagram-status
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Hochladen ohne Veröffentlichen
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+          ACCOUNT: ${{ inputs.account || 'events.frankfurt' }}
+          VIDEO: ${{ inputs.video || 'media/upload-test/events.frankfurt_wochenende-2026-12-11.mp4' }}
+        run: |
+          CAP="${VIDEO%.mp4}.txt"
+          if [ -f "$CAP" ]; then python tools/ig_upload_test.py "$ACCOUNT" "$VIDEO" "$CAP"; else python tools/ig_upload_test.py "$ACCOUNT" "$VIDEO"; fi
+      - name: Ergebnis ins Repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status/upload_test.json || true
+          git diff --cached --quiet || git commit -m "Instagram-Upload-Test: Ergebnis"
+          git pull --rebase && git push
