@@ -40,6 +40,7 @@ FORMAT_LABEL = {"monat": "Monatsübersicht", "woche": "Wochenplan", "wochenende"
 
 # Account-Werte (von load() gesetzt)
 ACCOUNT = ACCOUNT_DIR = ACCOUNT_ASSETS = None
+ACCOUNT_CFG = {}
 HANDLE = HANDLE_SPOKEN = CITY = CITY_ID = ENV_SUFFIX = None
 CITY_MATCH = ()
 RED = WHITE = CREAM = INK = None
@@ -60,7 +61,7 @@ def load(name):
     a = json.loads((d / "account.json").read_text(encoding="utf8"))
     col = a["colors"]
     g = globals()
-    g.update(ACCOUNT=name, ACCOUNT_DIR=d, ACCOUNT_ASSETS=d / ".assets",
+    g.update(ACCOUNT=name, ACCOUNT_CFG=a, ACCOUNT_DIR=d, ACCOUNT_ASSETS=d / ".assets",
              HANDLE=a["handle"], HANDLE_SPOKEN=a["handle_spoken"], CITY=a["city"], CITY_ID=a["louco_city_id"],
              CITY_MATCH=tuple(x.lower() for x in a.get("city_match") or [a["city"]]),
              ENV_SUFFIX=a.get("env_suffix") or re.sub(r"[^A-Z0-9]", "_", name.upper()),

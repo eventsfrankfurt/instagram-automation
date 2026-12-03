@@ -33,7 +33,9 @@ out/<account>/<format>/        ← Arbeitsordner der Läufe (nicht im Repo)
    `pronounce`, `venue_bonus`, `category_bonus`.
 2. Logo als Base64 ablegen: `base64 -w0 logo.png > accounts/<handle>/logo.png.b64` (PNG mit transparentem Hintergrund).
 3. `bash setup.sh` – erzeugt die Logo-Varianten in `accounts/<handle>/.assets/`.
-4. Für Instagram: `IG_ACCESS_TOKEN_<SUFFIX>` und `IG_USER_ID_<SUFFIX>` setzen.
+4. Für Instagram: in `account.json` den Block `instagram` setzen (`user_id`, `token_via_proxy`, `autopost`) und den Token
+   hinterlegen. Der Proxy-Weg geht nur für einen Account pro Umgebung; weitere Accounts nutzen `IG_ACCESS_TOKEN_<SUFFIX>`
+   oder eine eigene Umgebung. `python3 -m efa.instagram check --account <handle>` prüft, dass der Token zum Handle passt.
 5. Eigene geplante Aufgaben für den Account anlegen (siehe `RUNBOOK.md`).
 
 ## Formate und Rhythmus
@@ -79,6 +81,6 @@ Ergebnis im Arbeitsordner: `karussell/*.png`, `thumb_karussell.png`, `thumb_reel
 | Variable | Wofür |
 |---|---|
 | `GEMINI_API_KEY` | Stimme (Gemini TTS, bezahlter Tarif empfohlen) |
-| `IG_ACCESS_TOKEN_<SUFFIX>`, `IG_USER_ID_<SUFFIX>` | Veröffentlichen auf Instagram, je Account (`env_suffix` in `account.json`) |
+| `IG_ACCESS_TOKEN_<SUFFIX>` | Instagram-Token je Account, nur wenn nicht `instagram.token_via_proxy` (dann Netzwerk-Secret der Umgebung) |
 | `S3_BUCKET`, `S3_ENDPOINT`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `MEDIA_BASE_URL` | öffentlicher Speicher für Karussell-Bilder |
 | `CHROME_PATH` (optional) | Browser für das Rendern |

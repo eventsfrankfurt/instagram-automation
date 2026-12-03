@@ -7,6 +7,7 @@
  "env_suffix": "EVENTS_FRANKFURT",
  "colors": {"primary": "#E1251B", "white": "#FFFFFF", "cream": "#F4F1EA", "ink": "#1C1C1E"},
  "tts_voice": "Puck",
+ "instagram": {"user_id": null, "token_via_proxy": true, "autopost": ["reel"]},
  "hashtags": "#frankfurt #frankfurtammain #ffm #069 #eventsfrankfurt #ausgehenfrankfurt #frankfurtnightlife #mainhattan",
  "hashtags_format": {"monat": "#frankfurtevents", "woche": "#wochenplan", "wochenende": "#wochenendefrankfurt"},
  "pronounce": {"Jam El Mar": "Dschäm El Mar", "Fancy": "Fänsi", "HGich.T": "Hgich T", "Mousonturm": "Musonturm"},
