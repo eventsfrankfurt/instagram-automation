@@ -1,0 +1,757 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "format": "wochenende",
+ "start": "2026-12-04",
+ "end": "2026-12-06",
+ "teaser": true,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_098ebd8855.jpg",
+  "credit": "Nachtleben",
+  "sub": "4. – 6. Dezember · 7 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 4. – So 6. Dezember",
+ "events": [
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Weihnachtsmarkt Römerberg",
+   "title": "Weihnachtsmarkt Römerberg",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr–So",
+   "info": "Römerberg · Eintritt frei",
+   "venue": "Römerberg",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_53dc18d39d.jpg",
+   "credit": "Location: Römerberg",
+   "real_photo": true,
+   "date": "2026-12-04",
+   "multi": true,
+   "score": 29.0,
+   "share_url": "https://louco.app/events/frankfurt-christmas-market-romerberg-evnt_nugn7y9oaa",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Weihnachtsmarkt auf dem Römerberg",
+   "spoken_when": "Das ganze Wochenende",
+   "louco": {
+    "share_url": "https://louco.app/events/frankfurt-christmas-market-romerberg-evnt_nugn7y9oaa",
+    "description": "Der Weihnachtsmarkt am Römerberg zählt zu den schönsten und traditionsreichsten Weihnachtsmärkten Frankfurts. Umgeben von historischen Fachwerkhäusern, einem prachtvoll geschmückten Weihnachtsbaum und funkelnden Lichtern entsteht eine einzigartige Weihnachtsatmosphäre. Zahlreiche Stände laden mit Glühwein, gebrannten Mandeln, regionalen Spezialitäten und handgefertigten Geschenkideen zum gemütlichen Verweilen ein.<br><br>📅 23.11.–22.12.2026<br>🕒 Montag–Samstag: 10–21 Uhr<br>🕒 Sonntag: 11–21 Uhr<br>📍 Römerberg, Frankfurt am Main<br>🎟️ Eintritt frei",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/93e4e392-70c5-4813-9873-cd19fe18b54c.mp4"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/93e4e392-70c5-4813-9873-cd19fe18b54c.mp4"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/93e4e392-70c5-4813-9873-cd19fe18b54c.mp4"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/93e4e392-70c5-4813-9873-cd19fe18b54c.mp4"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/93e4e392-70c5-4813-9873-cd19fe18b54c.mp4"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/93e4e392-70c5-4813-9873-cd19fe18b54c.mp4"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nugn7y9oaa/thumbnails/a03b6b19-b34a-44c7-a2b0-65ab9ae71242.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Louco: Start 26.11. (Beschreibung: 23.11.); laut Presse 23.11.–22.12.2026, Mo–Sa 10–21, So 11–21 Uhr, Eintritt frei. Am Wochenende kein Konflikt."
+   }
+  },
+  {
+   "id": "evnt_b0exp6504w",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "title": "Löwen Frankfurt vs. Kölner Haie",
+   "tag": "Sonstiger Sport",
+   "when": "Fr 4.12.",
+   "info": "19:30 Uhr · Eissporthalle Frankfurt",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_d5e8d47dea.jpg",
+   "credit": "Location: Eissporthalle Frankfurt",
+   "real_photo": true,
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_b0exp6504w",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_when": "Freitag, 19:30 Uhr",
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_b0exp6504w",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-4-12-2026/e2593580",
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-4-12-2026/e2599811"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "DEL, 4.12.2026 19:30 Uhr laut regioactive/Louco; Ort NIX Eissporthalle. Preis in Louco leer."
+   }
+  },
+  {
+   "id": "evnt_ggrsi8c6ef",
+   "name": "Tim Scherer Trio - Jazz",
+   "title": "Tim Scherer Trio",
+   "tag": "Jazz & Blues",
+   "when": "Fr 4.12.",
+   "info": "20:00 Uhr · Romanfabrik · ab 6 €",
+   "venue": "Romanfabrik",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_4d4a22be99.jpg",
+   "credit": "Location: Romanfabrik",
+   "real_photo": true,
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/tim-scherer-trio-jazz-evnt_ggrsi8c6ef",
+   "main": "Konzerte & Festivals",
+   "spoken": "Tim Scherer Trio - Jazz",
+   "spoken_when": "Freitag, 20 Uhr",
+   "louco": {
+    "share_url": "https://louco.app/events/tim-scherer-trio-jazz-evnt_ggrsi8c6ef",
+    "description": "Ein nomadischer Lebenslauf hat den 25jährigen Pianisten Tim Scherer geprägt: Von seiner Kindheit zwischen Japan, Deutschland und den USA führte ihn sein Weg zum Studium in Hamburg bis zu seinem heutigen Zuhause in Berlin. Es waren Platten von Keith Jarrett und Masabumi Kikuchi, die den heute 25-jährigen Berliner Pianisten Tim Scherer früh in ihren Bann zogen. Vor allem in deren Balladen verbirgt sich eine Magie, die ihn bis heute nicht loslässt. \r\nUnd auch als er sich vor einem Jahr vornahm, ein neues Trio auf die Beine zu stellen, musste er dieser Faszination weiter nachgehen. Zum Kernmerkmal des Trios ist nun genau dieses rubatoartige Spiel geworden. Melodiöse Kompositionen und freie Passagen, die fließend ineinander übergehen. Schwebende, fragile Klangsphären, durch die sich die drei Musiker*innen gleichwohl als Einheit bewegen. Mit offenen Ohren und gegenseitigem Vertrauen schaffen sie es so, dem Publikum ganz besondere Momente zu bereiten, wieder und wieder, ein jeder davon einzigartig. \r\nMit: Tim Scherer (Piano), Roz Macdonald (Bass), Lisa Wilhelm (Schlagzeug). \r\nIn Zusammenarbeit mit der Jazz-Initiative Frankfurt.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-tim-scherer-trio-jazz-in-frankfurt-am-main-romanfabrik-am-4-12-2026/e2615047"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2615047_0.jpg"
+   },
+   "research": {
+    "status": "teilweise",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Nur Louco/Reservix-Link; Ticketshop nicht erreichbar (reservix.de im Sitzungsnetz gesperrt). Angaben aus Louco übernommen."
+   }
+  },
+  {
+   "id": "evnt_b1xyz0o3g2",
+   "name": "FSV Frankfurt vs. 1. FSV Mainz 05 II",
+   "title": "FSV Frankfurt vs. 1. FSV Mainz 05 II",
+   "tag": "Fußball",
+   "when": "Sa 5.12.",
+   "info": "14:00 Uhr · BBBank Arena · ab 12 €",
+   "venue": "BBBank Arena",
+   "photo": "/home/user/instagram-automation/efa/assets/stock/crowd.jpg",
+   "credit": "Symbolbild: Unsplash",
+   "real_photo": false,
+   "date": "2026-12-05",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/fsv-frankfurt-1-fsv-mainz-05-ii-evnt_b1xyz0o3g2",
+   "main": "Sport",
+   "spoken": "FSV Frankfurt gegen 1. FSV Mainz 05 II",
+   "spoken_when": "Samstag, 14 Uhr",
+   "louco": {
+    "share_url": "https://louco.app/events/fsv-frankfurt-1-fsv-mainz-05-ii-evnt_b1xyz0o3g2",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-fsv-frankfurt-1-fsv-mainz-05-ii-in-frankfurt-am-main-bbbank-arena-am-5-12-2026/e2592751"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/detailEvent_2592751.jpg"
+   },
+   "research": {
+    "status": "geprüft (Ort korrigiert)",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "ABWEICHUNG: Louco-Ort 'Richard-Herrmann-Platz 1' = Stadion am Bornheimer Hang, seit Saison 2026/27 'BBBank Arena' (Ticket-URL + fsv-frankfurt.de). Anstoß 14 Uhr nur aus Louco, nicht unabhängig bestätigt."
+   }
+  },
+  {
+   "id": "evnt_b5rbmgbhuw",
+   "name": "Malte Anders: Generation Arschgeweih - Früher war mehr Lavalampe",
+   "title": "Malte Anders",
+   "tag": "Comedy-Shows",
+   "when": "Sa 5.12.",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_4b3a83126d.jpg",
+   "credit": "Location: Theater Die Schmiere",
+   "real_photo": true,
+   "date": "2026-12-05",
+   "multi": false,
+   "score": 12.0,
+   "share_url": "https://louco.app/events/malte-anders-generation-arschgeweih-fruher-war-mehr-lavalampe-evnt_b5rbmgbhuw",
+   "main": "Kultur & Shows",
+   "spoken": "Malte Anders",
+   "spoken_when": "Samstag, 20 Uhr",
+   "louco": {
+    "share_url": "https://louco.app/events/malte-anders-generation-arschgeweih-fruher-war-mehr-lavalampe-evnt_b5rbmgbhuw",
+    "description": "Malte Anders - GENERATION ARSCHGEWEIH\r\nFrüher war mehr Lavalampe, die 90er Show\r\n \r\nDie Millennials übernehmen die Weltherrschaft. In Führungsetagen und Bundeskanzler*innenämtern tauchen die ersten „Sebastians\" und „Nadines\" auf. Doch ist die Welt bereit für eine Horde disneyfizierter Knopfhosenträger, die in der Geschichte vor allem durch das Sammeln von Diddlmaus-Papier aufgefallen sind? \r\n \r\nMalte Anders rauscht auf Rollerskates leidenschaftlich durch die späten 80er und 90er Jahre, befördert sein Publikum ungebremst „zurück in die Zukunft“ und stellt sich dabei den existenziellen Fragen der Generation Y: \r\nWann sind die Einhörner ausgestorben? Wie alt werden Tamagotchis? Und: dürfen Vegetarier auf Moorhühner schießen?\r\n \r\n„Generation Arschgeweih“ ist eine Hommage an die fragwürdigen Jahre aus Irrsinn, Impfungen, Sex, Plastik und DJ Bobo. \r\nEine kabarettistische Bestandsaufnahme der Generation, die unsere Welt schon bald verändern könnte, wenn sich das Modem nur endlich einwählen würde!\r\n\r\nVon und mit Timo Schweitzer alias „Malte Anders“ \r\nRegie: Maja Wolff",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-malte-anders-generation-arschgeweih-frueher-war-mehr-lavalampe-in-frankfurt-am-main-die-schmiere-am-5-12-2026/e2598674"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+   },
+   "research": {
+    "status": "teilweise",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Louco: 'Generation Arschgeweih – Früher war mehr Lavalampe', 90er-Show. Angaben aus Louco, Ticketshop nicht erreichbar."
+   }
+  },
+  {
+   "id": "evnt_mkktkmwh3d",
+   "name": "Fancy - One Last Time",
+   "title": "Fancy - One Last Time",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "So 6.12.",
+   "info": "18:00 Uhr · DAS BETT · ab 52,50 €",
+   "venue": "DAS BETT",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_b190c1ffb2.jpg",
+   "credit": "Location: DAS BETT",
+   "real_photo": true,
+   "date": "2026-12-06",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/fancy-one-last-time-evnt_mkktkmwh3d",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Fancy - One Last Time",
+   "spoken_when": "Sonntag, 18 Uhr",
+   "louco": {
+    "share_url": "https://louco.app/events/fancy-one-last-time-evnt_mkktkmwh3d",
+    "description": "FANCY – ONE LAST TIME CLUBTOUR IN GERMANY ONLY\r\nFancy „One Last Time Clubtour in Germany Only“ 2026\r\n\r\nNach mehr als vier Jahrzehnten voller Hits, internationaler Chart-Erfolge und unvergesslicher Live-Shows zeigt sich der gebürtige Münchner ein weiteres Mal vor seinen Fans.\r\n\r\nDie Tour führt durch neun deutsche Städte: Stuttgart, Hamburg, Leipzig, Köln, Berlin, Bochum, Frankfurt, Bremen und München. Fancy präsentiert seine größten Erfolge wie „Slice Me Nice“, „Bolero“, „Lady of Ice“ und „Flames of Love“. Neben der Musik erwartet das Publikum ein Abend voller Nostalgie, Emotionen und Dankbarkeit.\r\n\r\nSeine eingängigen Melodien, die markante Stimme und die glamourösen Auftritte machen Fancy zu einem Star auf den Dancefloors Europas, Asiens und Lateinamerikas. Insgesamt verkaufte er weltweit über 18 Millionen Tonträger und erhielt zahlreiche Gold- und Platinauszeichnungen.\r\n\r\nNeben der Musik prägte Fancy auch als Produzent und Songwriter das Genre und arbeitete mit anderen Künstlern der Euro-Disco-Szene zusammen. Trotz des Wandels in der Musiklandschaft blieb er seiner Linie treu und stand bis heute regelmäßig auf der Bühne – oft vor mehreren Generationen von Fans, die mit seinen Hits aufgewachsen sind.\r\n\r\nMit seiner „One Last Time Clubtour In Germany Only“, blickt Fancy auf über vierzig Jahre Musikgeschichte zurück – eine Karriere, die Disco und Pop verbunden und unzählige Menschen zum Tanzen gebracht hat.\r\n\r\n\r\nLet’s celebrate „One Last Time In Germany“ – mit Fancy!\r\n\r\nCopyrigh",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-fancy-one-last-time-in-frankfurt-am-main-das-bett-am-6-12-2026/e2533069"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "So 6.12.2026, 18 Uhr, Das Bett (Schmidtstr. 12) laut Prinz/regioactive/JamBase; ab 52,50 € (ADticket), Einlass nicht veröffentlicht."
+   }
+  },
+  {
+   "id": "evnt_s83q0jf4co",
+   "name": "Jam El Mar's Birthday Bash",
+   "title": "Jam El Mar's Birthday Bash",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr 4.12.",
+   "info": "23:00 Uhr · Nachtleben · ab 16 €",
+   "venue": "Nachtleben",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/wochenende/img/venue_098ebd8855.jpg",
+   "credit": "Location: Nachtleben",
+   "real_photo": true,
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 19.0,
+   "share_url": "https://louco.app/events/jam-el-mars-birthday-bash-evnt_s83q0jf4co",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Jam El Mar's Birthday Bash",
+   "spoken_when": "Freitag, 23 Uhr",
+   "louco": {
+    "share_url": "https://louco.app/events/jam-el-mars-birthday-bash-evnt_s83q0jf4co",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-jam-el-mars-birthday-bash-in-frankfurt-am-main-nachtleben-am-4-12-2026/e2589258"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+   },
+   "research": {
+    "status": "teilweise",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Fr 4.12.2026 Nachtleben bestätigt (mvp.de, Party). Uhrzeit 23 Uhr/Preis nur aus Louco."
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Weihnachtsmarkt Römerberg",
+   "date": "2026-12-04",
+   "venue": "Römerberg",
+   "score": 0
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-04",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 25.0
+  },
+  {
+   "id": "evnt_s83q0jf4co",
+   "name": "Jam El Mar's Birthday Bash",
+   "date": "2026-12-04",
+   "venue": "Nachtleben",
+   "score": 19.0
+  },
+  {
+   "id": "evnt_ggrsi8c6ef",
+   "name": "Tim Scherer Trio - Jazz",
+   "date": "2026-12-04",
+   "venue": "Romanfabrik",
+   "score": 17.0
+  },
+  {
+   "id": "evnt_mkktkmwh3d",
+   "name": "Fancy - One Last Time",
+   "date": "2026-12-06",
+   "venue": "DAS BETT",
+   "score": 18
+  },
+  {
+   "id": "evnt_jkwfkhfwdc",
+   "name": "Rajkumari - NAYAB MIDHAS RAJKUMARI",
+   "date": "2026-12-04",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 16.0
+  },
+  {
+   "id": "evnt_b0exp6504w",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "date": "2026-12-04",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 16.0
+  },
+  {
+   "id": "evnt_b0hoqbhxg3",
+   "name": "100 Jahre Der Geheime Salon Spezial x ichi ichi - mit Buttmoney, DJ Fart in the Club, Nova Materia, Spike Hellis",
+   "date": "2026-12-04",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 15.0
+  },
+  {
+   "id": "evnt_b1xyz0o3g2",
+   "name": "FSV Frankfurt vs. 1. FSV Mainz 05 II",
+   "date": "2026-12-05",
+   "venue": "Richard-Herrmann-Platz 1",
+   "score": 15.0
+  },
+  {
+   "id": "evnt_mkjk6xd57o",
+   "name": "Rotersand",
+   "date": "2026-12-05",
+   "venue": "DAS BETT",
+   "score": 15.0
+  },
+  {
+   "id": "evnt_zxr58fclln",
+   "name": "CHOKED BY GUM + SKAALLÜREN",
+   "date": "2026-12-04",
+   "venue": "ELFER MUSIC CLUB",
+   "score": 14.0
+  },
+  {
+   "id": "evnt_mkghp57p2a",
+   "name": "GREEN LUNG - Dance To The Grave Tour MMXXVI",
+   "date": "2026-12-04",
+   "venue": "Batschkapp",
+   "score": 14.0
+  },
+  {
+   "id": "evnt_givp811x3o",
+   "name": "Best of Song Slam Frankfurt - Das große Jahresfinale",
+   "date": "2026-12-05",
+   "venue": "Romanfabrik",
+   "score": 14.0
+  },
+  {
+   "id": "evnt_mki2x2m9fo",
+   "name": "PINHEAD - Beauty in Pain Tour 2026",
+   "date": "2026-12-05",
+   "venue": "Nachtleben",
+   "score": 14.0
+  },
+  {
+   "id": "evnt_mkl7duc0gv",
+   "name": "CRASHDIET - ART OF CHAOS TOUR 2026",
+   "date": "2026-12-06",
+   "venue": "Nachtleben",
+   "score": 13.0
+  },
+  {
+   "id": "evnt_mkh5di6dda",
+   "name": "In Extremo - Tranquilo II - Akustik Tour 2026",
+   "date": "2026-12-04",
+   "venue": "Alte Oper",
+   "score": 12.0
+  },
+  {
+   "id": "evnt_b5rbmgbhuw",
+   "name": "Malte Anders: Generation Arschgeweih - Früher war mehr Lavalampe",
+   "date": "2026-12-05",
+   "venue": "Theater Die Schmiere",
+   "score": 12.0
+  },
+  {
+   "id": "evnt_xsczmvgxop",
+   "name": "Carmen à trois",
+   "date": "2026-12-04",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 10.0
+  },
+  {
+   "id": "evnt_j74eg50bz9",
+   "name": "Karimi trifft Samuel Koch",
+   "date": "2026-12-04",
+   "venue": "Haus am Dom",
+   "score": 10.0
+  },
+  {
+   "id": "evnt_mkj6dnk500",
+   "name": "Felix Räuber - Wie klingt Weihnachten 2026",
+   "date": "2026-12-05",
+   "venue": "Dominikanerkloster",
+   "score": 10.0
+  },
+  {
+   "id": "evnt_4dslbsyz5j",
+   "name": "Die Tage, die ich mit Gott verbrachte. Von Axel Hacke",
+   "date": "2026-12-05",
+   "venue": "Stalburg Theater",
+   "score": 10.0
+  },
+  {
+   "id": "evnt_higexcgo9x",
+   "name": "Auf den Flügeln der Musik - Weihnachten in der Volksbühne - Mit Michael Quast und jungen Solistinnen und Solisten der Kronberg Academy",
+   "date": "2026-12-06",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 10.0
+  },
+  {
+   "id": "evnt_mkkrlk1mq8",
+   "name": "Liebling, wer hat mein Navi-Dad™ verstellt? - Unsere neue Weihnachtssatire!",
+   "date": "2026-12-06",
+   "venue": "Theater Alte Brücke",
+   "score": 10.0
+  },
+  {
+   "id": "evnt_8mnoeulu8j",
+   "name": "TheaterGrueneSosse und Tortoise in a Nutshell - Die unsichtbare Stadt",
+   "date": "2026-12-04",
+   "venue": "Bernhard-Grzimek-Allee 1",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_e60ogcaqsn",
+   "name": "A Christmas Carol - by Charles Dickens",
+   "date": "2026-12-04",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_ti85qituia",
+   "name": "Venus im Pelz - (Venus In Furs) von David Ives",
+   "date": "2026-12-04",
+   "venue": "Stalburg Theater",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_mkh1fgg4s8",
+   "name": "Matthias Egersdörfer - Langsam",
+   "date": "2026-12-04",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_b8p7m65hvg",
+   "name": "In Stöckelschuhen durchs Himbeereis",
+   "date": "2026-12-04",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_xscprppj2d",
+   "name": "Frankfort is kaa Lumpenest!",
+   "date": "2026-12-05",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_m5tg6akwtn",
+   "name": "Charles Dickens  Eine Weihnachtsgeschichte- Ein Orchesterhörspiel von Henrik Albrecht Mit Matthias Keller - Matineé",
+   "date": "2026-12-06",
+   "venue": "Stalburg Theater",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_1g7gddxc34",
+   "name": "Holger Paetz: So schön war´s noch selten!",
+   "date": "2026-12-06",
+   "venue": "Stalburg Theater",
+   "score": 9.0
+  },
+  {
+   "id": "evnt_mkkvjlvrx5",
+   "name": "Johannes Scherer - BEST OF (Das Beste aus 20 Jahren)",
+   "date": "2026-12-06",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0
+  }
+ ],
+ "selection_note": "Manuell: CHOKED BY GUM -> Weihnachtsmarkt Römerberg (nur Kategorie-Limit), Rajkumari -> Malte Anders (Samstag statt 5x Freitag); Must See: Fancy + Jam El Mar",
+ "stage": "angereichert",
+ "research_sources": [
+  "https://www.fsv-frankfurt.de/en/professionals/bbbank-arena/",
+  "https://www.regioactive.de/konzert/fancy-frankfurt-das-bett-2026-12-06-tickets-cwF0CTYfry",
+  "https://prinz.de/frankfurt/locations/das-bett-2/",
+  "https://www.regioactive.de/sport/del-saison-2026-2027-loewen-frankfurt-koelner-haie-termine-tickets-93f34cba3b6f",
+  "https://www.mvp.de/frankfurt-am-main/veranstaltungen/?from=1520",
+  "https://www.festivalsindeutschland.de/festival/frankfurter-weihnachtsmarkt"
+ ]
+}
