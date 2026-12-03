@@ -1,0 +1,9 @@
+{
+ "_info": "Instagram-Accounts der Meta-App „Events Frankfurt“ (Unified Login). IDs sind nicht geheim; Tokens nur als GitHub-Secret bzw. Umgebungsvariable (Name in token_env).",
+ "accounts": [
+  {"handle": "events.frankfurt",  "user_id": "17841456557485017", "token_env": "IG_TOKEN_EVENTSFRANKFURT"},
+  {"handle": "frankfurtforgirls", "user_id": "17841429130844105", "token_env": "IG_TOKEN_FRANKFURTFORGIRLS"},
+  {"handle": "069studentlife",    "user_id": "17841463637452254", "token_env": "IG_TOKEN_069STUDENTLIFE"},
+  {"handle": "069millenials",     "user_id": "17841451011299166", "token_env": "IG_TOKEN_069MILLENIALS"}
+ ]
+}

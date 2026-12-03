@@ -1,0 +1,34 @@
+name: Instagram-Verbindung prüfen
+# Prüft Tokens, Zuordnung, Posting-Limit und Statistik-Zugriff aller Accounts. Postet nichts.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/ig_check.py"
+      - "tools/igapi.py"
+      - "accounts/instagram_accounts.json"
+      - ".github/workflows/instagram-check.yml"
+permissions:
+  contents: write
+concurrency: instagram-status
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Prüfen
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+        run: python tools/ig_check.py
+      - name: Ergebnis ins Repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status/instagram_check.json
+          git diff --cached --quiet || git commit -m "Instagram-Prüfung: Ergebnis"
+          git pull --rebase && git push

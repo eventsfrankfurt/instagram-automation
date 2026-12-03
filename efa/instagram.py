@@ -1,14 +1,14 @@
-"""Veröffentlichen über die offizielle Instagram-API (Instagram Login), streng pro Account.
+"""Veröffentlichen über die offizielle Instagram API (Meta-App „Events Frankfurt“, Unified Login), streng pro Account.
 
 Konfiguration in accounts/<handle>/account.json, Block "instagram":
-  "user_id":         Instagram-User-ID des Accounts (nicht geheim)
-  "token_via_proxy": true  → der Token wird vom Proxy der Cloud-Umgebung als „Authorization: Bearer“
-                              eingesetzt (Netzwerk-Secret für graph.instagram.com / rupload.facebook.com).
-                              Das geht nur für EINEN Account pro Umgebung.
-                     false → Token aus der Umgebungsvariable IG_ACCESS_TOKEN_<SUFFIX>.
+  "user_id":         Instagram-User-ID des Accounts (nicht geheim). Fehlt sie, wird accounts/instagram_accounts.json benutzt.
+  "token_env":       Name der Umgebungsvariable mit dem Systemnutzer-Token, z. B. IG_TOKEN_EVENTSFRANKFURT
+                     (GitHub-Secret bzw. Variable der Claude-Umgebung). Standard: Wert aus instagram_accounts.json.
+  "token_via_proxy": true → der Token wird vom Proxy der Cloud-Umgebung als „Authorization: Bearer“ eingesetzt
+                     (Netzwerk-Secret für graph.facebook.com und rupload.facebook.com). Nur EIN Account pro Umgebung.
   "autopost":        welche Typen geplante Läufe automatisch posten, z. B. ["reel"] oder ["reel", "carousel"]
 
-Vor jedem Post wird über /me geprüft, dass der Token zum Handle des Accounts gehört – sonst Abbruch.
+Vor jedem Post wird geprüft, dass der Token zum Handle des Accounts gehört – sonst Abbruch.
 Karussells brauchen öffentlichen Speicher: MEDIA_BASE_URL, S3_BUCKET, S3_ENDPOINT, AWS_ACCESS_KEY_ID,
 AWS_SECRET_ACCESS_KEY (Dateien unter <handle>/<ordner>/…). Ohne Speicher: Reel ohne eigenes Titelbild.
 
@@ -22,31 +22,45 @@ AWS_SECRET_ACCESS_KEY (Dateien unter <handle>/<ordner>/…). Ohne Speicher: Reel
 import argparse, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
 from . import config as C
 
-API = "https://graph.instagram.com/v23.0"
+API = os.environ.get("IG_API_HOST", "https://graph.facebook.com").rstrip("/") + "/" + os.environ.get("IG_API_VERSION", "v25.0")
 PROXY_TOKEN = "proxy-injected"   # Platzhalter; der Proxy ersetzt den Authorization-Header
 
 
 def ig():
     return C.ACCOUNT_CFG.get("instagram") or {}
 
+def _registry():
+    p = C.ACCOUNTS / "instagram_accounts.json"
+    if not p.exists():
+        return {}
+    for a in json.loads(p.read_text(encoding="utf8"))["accounts"]:
+        if a["handle"].lower() == (C.HANDLE or "").lower():
+            return a
+    return {}
+
+def _token_env():
+    return ig().get("token_env") or _registry().get("token_env") or f"IG_ACCESS_TOKEN_{C.ENV_SUFFIX}"
+
 def _token():
     if ig().get("token_via_proxy"):
         return PROXY_TOKEN
-    key = f"IG_ACCESS_TOKEN_{C.ENV_SUFFIX}"
+    key = _token_env()
     if not os.environ.get(key):
-        raise SystemExit(f"{key} fehlt – Zugangsdaten für Account {C.ACCOUNT} setzen.")
-    return os.environ[key]
+        raise SystemExit(f"{key} fehlt – Token für Account {C.ACCOUNT} als Secret/Variable setzen.")
+    return os.environ[key].strip()
 
 def _user_id():
-    uid = ig().get("user_id") or os.environ.get(f"IG_USER_ID_{C.ENV_SUFFIX}")
+    uid = ig().get("user_id") or _registry().get("user_id") or os.environ.get(f"IG_USER_ID_{C.ENV_SUFFIX}")
     if not uid:
         raise SystemExit(f"Instagram-User-ID für {C.ACCOUNT} fehlt (account.json → instagram.user_id).")
     return str(uid)
 
 def configured():
-    if not ig().get("user_id") and not os.environ.get(f"IG_USER_ID_{C.ENV_SUFFIX}"):
+    try:
+        _user_id()
+    except SystemExit:
         return False
-    return bool(ig().get("token_via_proxy") or os.environ.get(f"IG_ACCESS_TOKEN_{C.ENV_SUFFIX}"))
+    return bool(ig().get("token_via_proxy") or os.environ.get(_token_env()))
 
 def storage_configured():
     return all(os.environ.get(k) for k in ("MEDIA_BASE_URL", "S3_BUCKET"))
@@ -59,21 +73,21 @@ def _plan(out):
 def _call(method, path, **params):
     data = urllib.parse.urlencode(params).encode()
     url = f"{API}/{path}" + ("" if method == "POST" or not params else "?" + data.decode())
+    tok = _token()
     req = urllib.request.Request(url, data=data if method == "POST" else None, method=method,
-                                 headers={"Authorization": f"Bearer {_token()}"})
+                                 headers={"Authorization": f"Bearer {tok}"})
     try:
         return json.load(urllib.request.urlopen(req, timeout=120))
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"Instagram-API {e.code} bei {method} {path}: {e.read().decode(errors='replace')[:400]}")
+        body = e.read().decode(errors="replace")[:400].replace(tok, "***")
+        raise SystemExit(f"Instagram-API {e.code} bei {method} {path}: {body}")
 
 def check():
-    """Prüft, dass Token und User-ID zum Account gehören. Gibt den Benutzernamen zurück."""
-    _user_id(); _token()   # fehlende Konfiguration vor jedem Netzwerkzugriff melden
-    me = _call("GET", "me", fields="user_id,username,account_type")
+    """Prüft, dass Token und User-ID zum Account gehören. Gibt das Profil zurück."""
+    uid = _user_id(); _token()   # fehlende Konfiguration vor jedem Netzwerkzugriff melden
+    me = _call("GET", uid, fields="id,username,followers_count,media_count")
     if me.get("username", "").lower() != C.HANDLE.lower():
-        raise SystemExit(f"Token gehört zu @{me.get('username')}, nicht zu @{C.HANDLE}. Abbruch, nichts gepostet.")
-    if str(me.get("user_id")) != _user_id():
-        raise SystemExit(f"User-ID passt nicht: Token {me.get('user_id')}, account.json {_user_id()}. Abbruch.")
+        raise SystemExit(f"User-ID {uid} gehört zu @{me.get('username')}, nicht zu @{C.HANDLE}. Abbruch, nichts gepostet.")
     return me
 
 def upload_public(path, key):
@@ -106,7 +120,7 @@ def post_carousel(out):
     return _call("POST", f"{uid}/media_publish", creation_id=cid)
 
 def post_reel(out):
-    """Reel per Upload der Datei (resumable). Titelbild = thumb_reel.png, wenn Speicher vorhanden."""
+    """Reel per Upload der Datei (resumable, rupload.facebook.com). Titelbild = thumb_reel.png, wenn Speicher vorhanden."""
     out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
     caption = (out / "caption_reel.txt").read_text(encoding="utf8")
     extra = {}
@@ -116,12 +130,13 @@ def post_reel(out):
     data = (out / "reel.mp4").read_bytes()
     tok = _token()
     auth = f"Bearer {tok}" if tok == PROXY_TOKEN else f"OAuth {tok}"
-    req = urllib.request.Request(c["uri"], data=data, method="POST", headers={
+    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{os.environ.get('IG_API_VERSION', 'v25.0')}/{c['id']}"
+    req = urllib.request.Request(uri, data=data, method="POST", headers={
         "Authorization": auth, "offset": "0", "file_size": str(len(data))})
     try:
         urllib.request.urlopen(req, timeout=600).read()
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"Video-Upload {e.code}: {e.read().decode(errors='replace')[:400]}")
+        raise SystemExit(f"Video-Upload {e.code}: {e.read().decode(errors='replace')[:400].replace(tok, '***')}")
     _wait(c["id"])
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 
