@@ -65,6 +65,9 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
 
 ## Regeln (gelten für alle Läufe)
 
+- **Karussells pausiert** (Carl, 04.12.2026): vorerst nur Reels bauen und hochladen. Karussell-Slides nicht weiterentwickeln,
+  bis Carl sie wieder freigibt.
+
 - **Freigabe vor dem Posten.** `autopost` ist für alle Accounts aus (`[]`). Posts werden gebaut und als Entwurf abgelegt
   (Repo + Content-Zentrale); veröffentlicht wird erst nach Carls OK. Nicht ohne ausdrücklichen Auftrag einschalten.
 - Louco ist die Pflichtbasis: nur Events, die in Louco sind. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
