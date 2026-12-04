@@ -22,7 +22,8 @@ def main():
     caption = pathlib.Path(sys.argv[3]).read_text(encoding="utf8") if len(sys.argv) > 3 else ""
     acc = next(a for a in igapi.accounts() if a["handle"] == handle)
     token = os.environ.get(acc["token_env"], "")
-    res = {"account": handle, "file": str(video.relative_to(ROOT)) if video.is_absolute() else str(video),
+    rel = str(video.relative_to(ROOT)) if video.is_absolute() and ROOT in video.parents else str(video)
+    res = {"account": handle, "file": rel,
            "bytes": video.stat().st_size, "started": now(), "published": False, "steps": []}
 
     def step(name, **kw):

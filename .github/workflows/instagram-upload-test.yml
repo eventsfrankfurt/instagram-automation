@@ -7,8 +7,8 @@ on:
         description: "Instagram-Handle"
         default: "events.frankfurt"
       video:
-        description: "Pfad zum Video im Repo"
-        default: "media/upload-test/events.frankfurt_wochenende-2026-12-11.mp4"
+        description: "Pfad zum Video im Repo (leer = frisches Testvideo; Instagram lehnt bereits hochgeladene Dateien ab)"
+        default: ""
   push:
     paths:
       - "tools/ig_upload_test.py"
@@ -23,6 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Frisches Testvideo (falls kein Video angegeben)
+        if: ${{ !inputs.video }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -v error -y -f lavfi -i "testsrc2=size=1080x1920:rate=30:duration=6" -f lavfi -i "sine=frequency=440:duration=6" \
+            -vf "drawtext=text='Upload-Test ${{ github.run_id }}':fontsize=70:fontcolor=white:box=1:boxcolor=black@0.6:x=(w-tw)/2:y=h/2" \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /tmp/testvideo.mp4
       - name: Hochladen ohne Veröffentlichen
         env:
           IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
@@ -30,7 +37,7 @@ jobs:
           IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
           IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
           ACCOUNT: ${{ inputs.account || 'events.frankfurt' }}
-          VIDEO: ${{ inputs.video || 'media/upload-test/events.frankfurt_wochenende-2026-12-11.mp4' }}
+          VIDEO: ${{ inputs.video || '/tmp/testvideo.mp4' }}
         run: |
           CAP="${VIDEO%.mp4}.txt"
           if [ -f "$CAP" ]; then python tools/ig_upload_test.py "$ACCOUNT" "$VIDEO" "$CAP"; else python tools/ig_upload_test.py "$ACCOUNT" "$VIDEO"; fi

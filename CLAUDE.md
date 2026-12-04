@@ -82,7 +82,8 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   `insights/<handle>/<datum>.json` und `latest.json`. Postet nichts.
 - `tools/ig_upload_test.py` + Workflow **„Instagram-Upload-Test“** (manuell, Eingaben Handle + Videopfad): lädt ein Reel als
   Container hoch, wartet auf FINISHED, ruft **nie** `media_publish` auf. Ergebnis in `status/upload_test.json`.
-  Erfolgreich am 03.12.2026 mit events.frankfurt (Reel Wochenende 11.–13.12., 10,6 MB, Upload 22 s, sofort FINISHED).
+  Erfolgreich am 03.12. und 04.12.2026 mit events.frankfurt. Ohne Videoangabe erzeugt der Workflow ein frisches Testvideo –
+  Instagram lehnt eine schon einmal hochgeladene Datei mit „ProcessingFailedError“ ab (für echte Reels egal, die sind neu).
 
 ## Regeln (gelten für alle Läufe)
 
