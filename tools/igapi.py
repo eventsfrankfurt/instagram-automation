@@ -50,11 +50,12 @@ def find_host(token, user_id):
     raise ApiError(0, errors)
 
 
-def rupload(token, uri, data, chunk=4 * 1024 * 1024, auth_prefix="OAuth", log=print):
+def rupload(token, uri, data, chunk=None, auth_prefix="OAuth", log=print):
     """Video an rupload.facebook.com hochladen – in Stücken (offset-Header). Instagram verarbeitet sonst die ganze Datei
     in einem Request und bricht nach ≈30 s mit „ProcessingFailedError“ ab (längere Reels)."""
     import time as _t
     size, off, last = len(data), 0, None
+    chunk = chunk or size   # Standard: ein Stück (Stücke führten bei Instagram zu „Broken pipe“, Test 04.12.)
     while off < size:
         part = data[off:off + chunk]
         for attempt in range(3):
