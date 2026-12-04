@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-04T10:44:38+00:00",
+ "checked_at": "2026-12-04T10:58:42+00:00",
  "env": {
   "GEMINI_API_KEY": false,
   "IG_TOKEN_EVENTSFRANKFURT": false,
@@ -14,17 +14,16 @@
      "posttag": "2026-12-07",
      "zeitraum": "2026-12-07–2026-12-13",
      "louco_events": 52,
-     "gewaehlt": 8,
+     "gewaehlt": 7,
      "faellt_aus": null,
      "events": [
       "2026-12-09 Löwen Frankfurt vs. Augsburger Panther (Eissporthalle Frankfurt)",
       "2026-12-09 Ariana Baborie - Toll die Energie! (Jahrhunderthalle Club)",
-      "2026-12-10 Weihnachtsmarkt (Frankfurt University of Applied Sciences)",
+      "2026-12-10 Simone Dede Ayivi & Kompliz*innen (Künstler*innenhaus Mousonturm)",
       "2026-12-11 CITY OF THE SUN (Brotfabrik)",
       "2026-12-11 Four Imaginary Boys (DAS BETT)",
-      "2026-12-12 Bis dass Dein Tod uns scheidet (Theater Alte Brücke)",
-      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)",
-      "2026-12-13 Figuralchor Frankfurt (Evangelische St. Jakobskirche Frankfurt/Main)"
+      "2026-12-12 Cool Aid - X-mas Konzert (Romanfabrik)",
+      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)"
      ]
     },
     "wochenende": {
@@ -37,10 +36,10 @@
       "2026-12-11 CITY OF THE SUN (Brotfabrik)",
       "2026-12-11 Four Imaginary Boys (DAS BETT)",
       "2026-12-11 Ndanane Percussion Collective &… (Sankt Bonifatius Frankfurt)",
+      "2026-12-12 APRIL ART (Batschkapp)",
       "2026-12-12 Cool Aid - X-mas Konzert (Romanfabrik)",
       "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)",
-      "2026-12-13 Löwen Frankfurt vs. EHC Red Bull München (Eissporthalle Frankfurt)",
-      "2026-12-13 Figuralchor Frankfurt (Evangelische St. Jakobskirche Frankfurt/Main)"
+      "2026-12-13 Löwen Frankfurt vs. EHC Red Bull München (Eissporthalle Frankfurt)"
      ]
     },
     "monat": {
@@ -53,9 +52,9 @@
       "2027-01-03 Löwen Frankfurt vs. ERC Ingolstadt (Eissporthalle Frankfurt)",
       "2027-01-08 Living Theory (Haus Sindlingen)",
       "2027-01-08 BAROCK (Batschkapp)",
+      "2027-01-08 ABBA GOLD (Jahrhunderthalle Frankfurt)",
       "2027-01-15 Sheena McGrandles (Künstler*innenhaus Mousonturm)",
       "2027-01-17 FLAME PARADE (Ponyhof Club)",
-      "2027-01-20 The Zipheads (Dreikönigskeller)",
       "2027-01-29 Dave Hause & The Mermaid (DAS BETT)",
       "2027-01-29 Generation XY (Kabarett Die Käs)"
      ]
@@ -64,13 +63,12 @@
      "posttag": "2026-12-07",
      "zeitraum": "2026-12-07–2026-12-10",
      "louco_events": 23,
-     "gewaehlt": 5,
+     "gewaehlt": 4,
      "faellt_aus": null,
      "events": [
       "2026-12-08 Hildebrandts Irrfahrt (Kulturhaus Frankfurt)",
       "2026-12-09 Löwen Frankfurt vs. Augsburger Panther (Eissporthalle Frankfurt)",
       "2026-12-09 Ariana Baborie - Toll die Energie! (Jahrhunderthalle Club)",
-      "2026-12-10 Claire Waldoff (Volksbühne im Großen Hirschgraben)",
       "2026-12-10 Simone Dede Ayivi & Kompliz*innen (Künstler*innenhaus Mousonturm)"
      ]
     }
@@ -80,8 +78,8 @@
    "logo": false,
    "autopost": [],
    "generator": [
-    "fehlt",
-    "nur statische Entwurfs-Vorlage (design/entwurf.py), kein Reel-Generator"
+    "millenials",
+    "efa/gens/millenials.py (Indie Sleaze)"
    ]
   },
   "069studentlife": {
@@ -106,10 +104,10 @@
      "gewaehlt": 4,
      "faellt_aus": null,
      "events": [
-      "2026-12-11 Frankfurt Christmas Market Römerberg (Römerberg)",
       "2026-12-11 Ndanane Percussion Collective &… (Sankt Bonifatius Frankfurt)",
       "2026-12-12 Cool Aid - X-mas Konzert (Romanfabrik)",
-      "2026-12-13 Löwen Frankfurt vs. EHC Red Bull München (Eissporthalle Frankfurt)"
+      "2026-12-13 Löwen Frankfurt vs. EHC Red Bull München (Eissporthalle Frankfurt)",
+      "2026-12-13 Szenenritter - Impro-Theater (Theater Die Schmiere)"
      ]
     },
     "monat": {
@@ -134,8 +132,8 @@
    "logo": false,
    "autopost": [],
    "generator": [
-    "teilweise",
-    "studi.py im Repo, make.py + Sticker-Bibliothek fehlen; kein Anschluss an efa.run"
+    "studi",
+    "efa/gens/studi (Papercut)"
    ]
   },
   "events.frankfurt": {
@@ -197,7 +195,7 @@
    "autopost": [],
    "generator": [
     "efa",
-    "vollständig: efa.run plan/enrich/render/archive"
+    "efa/reel.py (+ Karussell)"
    ]
   },
   "frankfurtforgirls": {
@@ -245,21 +243,18 @@
    "logo": false,
    "autopost": [],
    "generator": [
-    "fehlt",
-    "nur statische Entwurfs-Vorlage (design/entwurf.py), kein Reel-Generator"
+    "girls",
+    "efa/gens/girls.py (Soft Editorial)"
    ]
   }
  },
  "blocker": [
-  "11 Commits sind nicht auf main – geplante Läufe ziehen main.",
-  "GEMINI_API_KEY fehlt in der Claude-Umgebung – Reels ohne Stimme nicht baubar.",
-  "069millenials: Reel-Generator fehlt – nur statische Entwurfs-Vorlage (design/entwurf.py), kein Reel-Generator",
-  "069studentlife: Reel-Generator teilweise – studi.py im Repo, make.py + Sticker-Bibliothek fehlen; kein Anschluss an efa.run",
-  "frankfurtforgirls: Reel-Generator fehlt – nur statische Entwurfs-Vorlage (design/entwurf.py), kein Reel-Generator"
+  "12 Commits sind nicht auf main – geplante Läufe ziehen main.",
+  "GEMINI_API_KEY fehlt in der Claude-Umgebung – Reels ohne Stimme nicht baubar."
  ],
  "git": {
   "branch": "instagram-unified-login",
-  "commits_not_in_main": 11
+  "commits_not_in_main": 12
  },
  "instagram": {
   "checked_at": "2026-12-03T14:25:54Z",
