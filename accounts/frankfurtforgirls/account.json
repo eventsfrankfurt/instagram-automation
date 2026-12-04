@@ -13,14 +13,14 @@
   "ink": "#3B2A24",
   "rose": "#F2C6CF"
  },
- "tts_voice": "",
+ "tts_voice": "Sulafat",
  "instagram": {
   "user_id": "17841429130844105",
   "token_env": "IG_TOKEN_FRANKFURTFORGIRLS",
   "token_via_proxy": false,
   "autopost": []
  },
- "hashtags": "#frankfurt #frankfurtgirls #girlsnight #frankfurtammain #069 #mädelsabend #frankfurtevents",
+ "hashtags": "#frankfurt #frankfurtammain #069 #mädelsabend #frankfurtevents #ausgehenfrankfurt",
  "hashtags_format": {
   "wochenende": "#wochenendefrankfurt",
   "monat": "#frankfurtevents",
@@ -124,5 +124,20 @@
     ]
    }
   }
+ },
+ "tone": {
+  "_info": "Locker und natürlich, nur leichte Kommentare. Nicht zwanghaft 'Girls'/'Girlsss' in jedem Satz.",
+  "cta": "Markier deine Mädels",
+  "avoid": [
+   "girlsss",
+   "girls, ",
+   "hey girls",
+   "ladies!!"
+  ],
+  "beispiele": [
+   "Freitag wird gemütlich.",
+   "Perfekt für einen Abend mit Wein und Lachen.",
+   "Tickets sind schnell weg."
+  ]
  }
 }

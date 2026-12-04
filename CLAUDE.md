@@ -102,8 +102,12 @@ Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast n
 |---|---|---|
 | events.frankfurt | Puck | normal |
 | 069studentlife | Leda | +10 % (ffmpeg `atempo=1.1`) |
-| frankfurtforgirls | offen – Hörproben Aoede, Sulafat, Despina | |
-| 069millenials | offen – Hörproben Fenrir, Zubenelgenubi, Laomedeia | |
+| frankfurtforgirls | Sulafat | normal |
+| 069millenials | Laomedeia | normal |
+
+Ton (Carl, 04.12.): locker, nur leichte Kommentare, nichts Zwanghaftes. frankfurtforgirls nicht ständig „Girls/Girlsss“,
+CTA „Markier deine Mädels“. 069millenials den Claim „keiner feiert wie millennials“ nicht in Reels/Captions wiederholen (nur Bio),
+CTA „Markier deine Freunde“. Steht je Account in `account.json` → `tone`.
 
 Hörproben: Workflow **„Stimmproben“** (`tools/voice_samples.py`, Secret `GEMINI_API_KEY`) → `status/voice_samples/<handle>/`.
 
@@ -124,7 +128,7 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 
 Übersicht aller Accounts und Formate: Design-Canvas https://claude.ai/artifact/BL9QPUaDsivRDGBJH5jyfu.
 - frankfurtforgirls „Soft Editorial“: Creme #F6EFE6, Mokka #3B2A24, Rosé #F2C6CF, Bordeaux #7A2E3A; Fraunces + DM Sans;
-  Bogen-Fotos, Magazin-Kopfzeile, Rund-Siegel „nur für frankfurter girls“. Vorlage `accounts/frankfurtforgirls/design/entwurf.py`.
+  Bogen-Fotos, Magazin-Kopfzeile, Rund-Siegel „ausgehen in frankfurt“. Vorlage `accounts/frankfurtforgirls/design/entwurf.py`.
 - 069millenials „Indie Sleaze“: Schwarz #0B0B0B, Off-White #EDEDE6, Neon-Orange #FF5A1F; Anton, Space Mono, Rock Salt;
   Blitzlicht-Schnappschuss mit Digicam-Datum, „● REC“, Edding-Kritzeleien. Vorlage `accounts/069millenials/design/entwurf.py`.
 - 069studentlife: Monat (Monatsname, „NUR STUDI-EVENTS“, ohne Tage-Streifen) und Studipartys („PARTYS“, „DER WOCHE“) als

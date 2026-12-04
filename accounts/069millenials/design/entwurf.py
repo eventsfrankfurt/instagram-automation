@@ -53,7 +53,7 @@ def underline(x, y, w, rot=-2):
 
 HOOKS = {
     "woche":      ("DIE WOCHE",  205, "14.–20.12.", "evnt_n1svp7qwkg", "'26 12 20", "5 abende, null ausreden"),
-    "wochenende": ("WOCHENENDE", 190, "18.–20.12.", "evnt_mkycx9rk94", "'26 12 18", "keiner feiert wie millennials"),
+    "wochenende": ("WOCHENENDE", 190, "18.–20.12.", "evnt_mkycx9rk94", "'26 12 18", "freitag ist schon verplant"),
     "monat":      ("JANUAR",     200, "JAN 2027",   "evnt_aum90kbun8", "'27 01 01", "der monat in 8 nächten"),
     "feierabend": ("FEIERABEND", 190, "MO–DO AB 18", "evnt_gqyy6b4md4", "'26 12 18", "nach der arbeit noch raus?"),
 }
@@ -88,7 +88,7 @@ def outro(eids):
 <div class="a rec"><b></b>REC</div><div class="a tr">SEE YOU THERE</div>
 {snaps}
 <div class="a big" style="left:70px;right:110px;top:1130px;font-size:170px;transform:rotate(-2deg)">WER KOMMT<br>MIT?</div>
-<div class="a scr" style="left:90px;top:1430px;font-size:38px;transform:rotate(-3deg)">schick's deiner crew →</div>
+<div class="a scr" style="left:90px;top:1430px;font-size:38px;transform:rotate(-3deg)">markier deine freunde →</div>
 <div class="a mono" style="left:84px;top:1505px;font-size:24px;opacity:.7">@069MILLENIALS · TICKETS: LINK IN BIO</div>"""
     return page(b)
 
