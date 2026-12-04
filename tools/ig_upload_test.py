@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import igapi
 
 ROOT = igapi.ROOT
-OUT = ROOT / "status" / "upload_test.json"
+OUT = ROOT / "status" / "upload_test.json"   # je Account zusätzlich status/upload_test/<handle>.json
 
 
 def now():
@@ -73,6 +73,8 @@ def main():
     res["hinweis"] = "Nicht veröffentlicht. Der Container verfällt nach 24 h von selbst."
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    (OUT.parent / "upload_test").mkdir(exist_ok=True)
+    (OUT.parent / "upload_test" / f"{handle}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print(json.dumps({k: v for k, v in res.items() if k != "steps"}, ensure_ascii=False, indent=2))
     sys.exit(0 if res["ok"] else 1)
 

@@ -1,0 +1,68 @@
+name: Reel bauen
+# Baut ein Reel komplett auf GitHub (Louco-Auswahl → Anreichern → Stimme mit GEMINI_API_KEY → Rendern) und testet
+# optional den Instagram-Upload bis „FINISHED“. Veröffentlicht NIE (kein media_publish). Ergebnis als Download-Artefakt.
+on:
+  workflow_dispatch:
+    inputs:
+      account: {description: "Instagram-Handle", required: true}
+      format: {description: "Format (woche, wochenende, monat, girlsnight, feierabend, studipartys)", required: true}
+      date: {description: "Posttag YYYY-MM-DD (leer = heute)", default: ""}
+      upload_test: {description: "Upload-Test ohne Veröffentlichen", type: boolean, default: true}
+permissions:
+  contents: write
+concurrency:
+  group: reel-${{ inputs.account }}-${{ inputs.format }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Einrichten
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          bash setup.sh
+          echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
+      - name: Planen (nur Louco) und anreichern
+        run: |
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Europe/Berlin date +%F)
+          python -m efa.run plan --account "${{ inputs.account }}" --format "${{ inputs.format }}" --date "$D"
+          python -m efa.run enrich --account "${{ inputs.account }}" --format "${{ inputs.format }}"
+      - name: Stimme und Reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WHISPER_MODEL: small
+        run: python -m efa.run render --account "${{ inputs.account }}" --format "${{ inputs.format }}"
+      - name: Upload-Test (veröffentlicht nicht)
+        if: ${{ inputs.upload_test }}
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+        run: |
+          O="out/${{ inputs.account }}/${{ inputs.format }}"
+          python tools/ig_upload_test.py "${{ inputs.account }}" "$O/reel.mp4" "$O/caption_reel.txt"
+      - name: Ergebnis zum Download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ inputs.account }}-${{ inputs.format }}
+          path: |
+            out/${{ inputs.account }}/${{ inputs.format }}/reel.mp4
+            out/${{ inputs.account }}/${{ inputs.format }}/thumb_reel.png
+            out/${{ inputs.account }}/${{ inputs.format }}/caption_reel.txt
+            out/${{ inputs.account }}/${{ inputs.format }}/lines.txt
+            out/${{ inputs.account }}/${{ inputs.format }}/plan.json
+            out/${{ inputs.account }}/${{ inputs.format }}/voice/voice_check.txt
+          retention-days: 14
+      - name: Upload-Ergebnis ins Repo
+        if: ${{ always() && inputs.upload_test }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status/upload_test status/upload_test.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Reel-Upload-Test: ${{ inputs.account }} ${{ inputs.format }}"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
