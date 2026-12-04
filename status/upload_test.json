@@ -1,24 +1,24 @@
 {
   "account": "069studentlife",
-  "file": "media/upload-test/studi_teil_b.mp4",
-  "bytes": 648721,
-  "started": "2026-12-04T12:19:10+00:00",
+  "file": "media/upload-test/studi_teil_c.mp4",
+  "bytes": 755189,
+  "started": "2026-12-04T12:20:25+00:00",
   "published": false,
   "steps": [
     {
       "step": "token_ok",
-      "at": "2026-12-04T12:19:11+00:00",
+      "at": "2026-12-04T12:20:26+00:00",
       "username": "069studentlife"
     },
     {
       "step": "container_angelegt",
-      "at": "2026-12-04T12:19:12+00:00",
-      "container_id": "17945257338121249"
+      "at": "2026-12-04T12:20:27+00:00",
+      "container_id": "17945257611121249"
     },
     {
       "step": "video_hochgeladen",
-      "at": "2026-12-04T12:19:34+00:00",
-      "sekunden": 22.2,
+      "at": "2026-12-04T12:20:52+00:00",
+      "sekunden": 24.8,
       "antwort": {
         "success": true,
         "message": "Upload Successful."
@@ -26,15 +26,15 @@
     },
     {
       "step": "status",
-      "at": "2026-12-04T12:19:35+00:00",
+      "at": "2026-12-04T12:20:52+00:00",
       "status_code": "FINISHED",
       "status": "Finished: Media has been uploaded and it is ready to be published."
     }
   ],
-  "container_id": "17945257338121249",
+  "container_id": "17945257611121249",
   "status_code": "FINISHED",
   "ok": true,
-  "verarbeitung_sekunden": 1,
-  "finished": "2026-12-04T12:19:35+00:00",
+  "verarbeitung_sekunden": 0,
+  "finished": "2026-12-04T12:20:52+00:00",
   "hinweis": "Nicht veröffentlicht. Der Container verfällt nach 24 h von selbst."
 }
