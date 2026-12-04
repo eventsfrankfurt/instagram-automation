@@ -17,6 +17,12 @@ PLACEHOLDER_URL_PARTS = ("event_default_image",)
 EXCLUDE_WORDS = ("kinder", "kids", "kid ", "familie", "family", "schüler", "schueler", "jugend", "ü14", "ü16", "u16",
                  "u18", "package", "dauerkarte", "saisonkarte", "season ticket", "gutschein", "abonnement", " abo ", "abiparty", "abi-party", "abschlussparty", "teenie", "baby", "krabbel", "for kids", "für kinder")
 
+EXCLUDE_WORDS += ("spieltagsschal", "fanschal", "premium lounge", "vip-paket", "vip paket", "hospitality", "bastelaktion",
+                  "für die ganze familie", "zauberstäbe für hexen")
+EXCLUDE_CATEGORIES = {"Kinder", "Familie"}
+EXCLUDE_DESC_WORDS = ("für kinder", "schulklassen", "grundschul", "klassenstufe")   # auch in der Beschreibung
+EXCLUDE_VENUES = ("bernhard-grzimek-allee 1",)   # Theaterhaus Frankfurt (Kinder- und Jugendtheater)   # Louco-Kategorien, egal ob Haupt- oder Unterkategorie
+
 # Symbolbilder, wenn kein echtes Foto der Location vorhanden ist
 STOCK = {
     "Konzerte & Festivals": "crowd.jpg",
@@ -35,8 +41,9 @@ WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 WEEKDAYS_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 MAX_MULTI_DAYS = 45   # länger laufende „Events“ (Saisonpakete u. ä.) ausschließen
-FORMAT_N = {"monat": 8, "woche": 8, "wochenende": 7}
-FORMAT_LABEL = {"monat": "Monatsübersicht", "woche": "Wochenplan", "wochenende": "Wochenende"}
+FORMAT_N = {"monat": 8, "woche": 8, "wochenende": 7, "girlsnight": 3, "feierabend": 5, "studipartys": 5}
+FORMAT_LABEL = {"monat": "Monatsübersicht", "woche": "Wochenplan", "wochenende": "Wochenende",
+                "girlsnight": "Girls Night der Woche", "feierabend": "Feierabend-Tipps", "studipartys": "Studipartys der Woche"}
 
 # Account-Werte (von load() gesetzt)
 ACCOUNT = ACCOUNT_DIR = ACCOUNT_ASSETS = None
@@ -53,7 +60,7 @@ def accounts():
     return sorted(p.name for p in ACCOUNTS.iterdir() if (p / "account.json").exists()) if ACCOUNTS.exists() else []
 
 
-def load(name):
+def load(name, need_assets=True):
     """Account laden. Bricht ab, wenn es ihn nicht gibt, damit nie still ein falscher Account benutzt wird."""
     d = ACCOUNTS / (name or "")
     if not name or not (d / "account.json").exists():
@@ -73,7 +80,7 @@ def load(name):
         "woche": dict(bg=CREAM, fg=INK, acc=RED, label=FORMAT_LABEL["woche"], n=FORMAT_N["woche"]),
         "wochenende": dict(bg=INK, fg=CREAM, acc=RED, label=FORMAT_LABEL["wochenende"], n=FORMAT_N["wochenende"]),
     }
-    if not (ACCOUNT_ASSETS / "logo_white.png").exists():
+    if need_assets and not (ACCOUNT_ASSETS / "logo_white.png").exists():
         raise SystemExit(f"Logo für {name} fehlt – zuerst `bash setup.sh` ausführen.")
     return a
 

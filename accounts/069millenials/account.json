@@ -1,0 +1,111 @@
+{
+ "handle": "069millenials",
+ "handle_spoken": "null sechs neun millennials",
+ "city": "Frankfurt",
+ "louco_city_id": 8060,
+ "city_match": [
+  "frankfurt"
+ ],
+ "colors": {
+  "primary": "#FF5A1F",
+  "white": "#EDEDE6",
+  "cream": "#EDEDE6",
+  "ink": "#0B0B0B"
+ },
+ "tts_voice": "",
+ "instagram": {
+  "user_id": "17841451011299166",
+  "token_env": "IG_TOKEN_069MILLENIALS",
+  "token_via_proxy": false,
+  "autopost": []
+ },
+ "hashtags": "#frankfurt #millennials #keinerfeiertwiemillennials #069 #frankfurtnightlife #frankfurtevents #ffm",
+ "hashtags_format": {
+  "woche": "#wochenplan",
+  "wochenende": "#wochenendefrankfurt",
+  "monat": "#frankfurtevents",
+  "feierabend": "#feierabend"
+ },
+ "formats": [
+  "woche",
+  "wochenende",
+  "monat",
+  "feierabend"
+ ],
+ "filter": {
+  "_info": "Jahrgänge ~1981–1996: Nostalgie (90er/2000er, Tribute, Jubiläen), Indie, Hip-Hop, Comedy, Clubs. Kein Kinder-/Schulkram, wenig Klassik/Volkstheater.",
+  "exclude_keywords": [
+   "schlager",
+   "volksmusik",
+   "senioren",
+   "ü60",
+   "nussknacker",
+   "schwanensee",
+   "dinner",
+   "zauberflöte"
+  ],
+  "keyword_bonus": {
+   "90er": 10,
+   "90s": 10,
+   "2000er": 10,
+   "00er": 10,
+   "2000s": 10,
+   "2010s": 5,
+   "throwback": 10,
+   "tribute": 6,
+   "jubiläum": 5,
+   "jahre ": 3,
+   "best of": 3,
+   "revival": 6,
+   "karaoke": 6,
+   "ü30": 8,
+   "indie": 6,
+   "emo": 8,
+   "pop-punk": 8,
+   "punk": 4,
+   "party": 4,
+   "aftershow": 5,
+   "podcast": 5,
+   "live": 1
+  },
+  "category_bonus": {
+   "Alternative & Indie Rock": 6,
+   "Rock & Pop": 4,
+   "Hip-Hop & R&B": 5,
+   "House & Electronic": 5,
+   "Comedy-Shows": 4,
+   "Talks, Lesungen & Podcasts": 3,
+   "Klassikkonzerte": -6,
+   "Ballett & Tanz": -4,
+   "Musicals": -2,
+   "Kabarett": -3,
+   "Theater": -2
+  },
+  "formats": {
+   "woche": {
+    "n": 8,
+    "min_n": 5
+   },
+   "wochenende": {
+    "n": 7,
+    "min_n": 4
+   },
+   "monat": {
+    "n": 8,
+    "min_n": 5
+   },
+   "feierabend": {
+    "n": 5,
+    "min_n": 3,
+    "weekdays": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "min_time": "17:00",
+    "max_time": "20:30"
+   }
+  }
+ }
+}
