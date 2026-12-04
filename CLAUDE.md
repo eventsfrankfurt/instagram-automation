@@ -162,7 +162,12 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 ## Geplante Läufe (Claude, Europe/Berlin)
 
 Jeder Lauf: RUNBOOK „Geplanter Lauf“, legt den Post in `accounts/<handle>/posts/<format>/<start>/` ab und pusht auf main.
-Gepostet wird nichts (autopost aus). Läufe ziehen **main** – Änderungen erst nach Merge wirksam.
+Gepostet wird nichts (autopost aus). Läufe ziehen **main**.
+
+**Arbeitsweise (Carl, 04.12.2026): Änderungen direkt auf `main` committen und pushen – keine Pull Requests, kein manuelles
+Mergen.** Absicherung: Workflow **„Selbsttest“** (`.github/workflows/selftest.yml`) läuft bei jeder Code-Änderung auf main
+(kompilieren, Konfigurationen laden, Louco-Auswahl + Hook für jeden Account und jedes Format, ohne Bauen/Posten).
+Schlägt er fehl, vor dem nächsten geplanten Lauf beheben.
 
 | Tag | Uhrzeit | Lauf |
 |---|---|---|
