@@ -1,8 +1,8 @@
 {
   "account": "events.frankfurt",
   "file": "/tmp/testvideo.mp4",
-  "bytes": 5133643,
-  "started": "2026-12-04T14:26:51+00:00",
+  "bytes": 5127938,
+  "started": "2026-12-04T14:43:42+00:00",
   "published": false,
   "steps": [],
   "ok": false,
@@ -13,9 +13,9 @@
       "code": 200,
       "type": "OAuthException",
       "error_subcode": 5258005,
-      "fbtrace_id": "Avbso5MxnzjuIu0j74C0SgT"
+      "fbtrace_id": "AV04dt0Sl6A6NV-Q3XT-9cF"
     }
   },
-  "finished": "2026-12-04T14:26:51+00:00",
+  "finished": "2026-12-04T14:43:42+00:00",
   "hinweis": "Nicht veröffentlicht. Der Container verfällt nach 24 h von selbst."
 }
