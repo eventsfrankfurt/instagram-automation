@@ -150,6 +150,18 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 - Reel-Sicherheitszone: Inhalt zwischen y≈220 und ≈1500, rechts 120 px frei; Titelbild im Profilraster 3:4 (y 240–1680).
 - Fonts per `npm i @fontsource/<name>`; Frames rendern mit `accounts/render_entwurf.py <ordner>`. Noch statisch, Animation/Stimme folgen.
 
+## Geplante Läufe (Claude, Europe/Berlin)
+
+Jeder Lauf: RUNBOOK „Geplanter Lauf“, legt den Post in `accounts/<handle>/posts/<format>/<start>/` ab und pusht auf main.
+Gepostet wird nichts (autopost aus). Läufe ziehen **main** – Änderungen erst nach Merge wirksam.
+
+| Tag | Uhrzeit | Lauf |
+|---|---|---|
+| Mo | 06:17 · 07:13 · 07:37 · 08:07 · 08:31 | events.frankfurt Woche · 069studentlife Woche · 069studentlife Studipartys · 069millenials Woche · 069millenials Feierabend |
+| Mi | 07:19 | frankfurtforgirls Girls Night |
+| Do | 06:23 · 07:11 · 07:41 · 08:13 | events.frankfurt Wochenende · 069studentlife Wochenende · frankfurtforgirls Wochenende · 069millenials Wochenende |
+| 27. | 06:41 · 07:17 · 07:43 · 08:19 | Monat: events.frankfurt · 069studentlife · frankfurtforgirls · 069millenials |
+
 ## Content-Zentrale (Freigabe-Seite)
 
 Artefakt https://claude.ai/artifact/4y3sGbiAfpqaQ3HEJJsdqY (slug 201ed571-f6c5-4740-8f7e-964193ffb2cf):
