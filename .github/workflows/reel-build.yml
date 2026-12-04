@@ -58,6 +58,7 @@ jobs:
           IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
           IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
           THUMB_OFFSET_MS: "1500"
+          UPLOAD_TEST_SHARED: "0"
         run: |
           O="out/${{ inputs.account }}/${{ inputs.format }}"
           python tools/ig_upload_test.py "${{ inputs.account }}" "$O/reel.mp4" "$O/caption_reel.txt"
@@ -79,6 +80,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status/upload_test status/upload_test.json 2>/dev/null || true
+          git add status/upload_test 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Reel-Upload-Test: ${{ inputs.account }} ${{ inputs.format }}"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

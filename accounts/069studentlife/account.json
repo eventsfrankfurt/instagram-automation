@@ -1,181 +1,184 @@
 {
- "handle": "069studentlife",
- "handle_spoken": "null sechs neun student life",
- "city": "Frankfurt",
- "louco_city_id": 8060,
- "city_match": [
-  "frankfurt"
- ],
- "colors": {
-  "primary": "#D7261E",
-  "white": "#FFFFFF",
-  "cream": "#F7F0E7",
-  "ink": "#1C1C1E",
-  "yellow": "#F4E04D"
- },
- "tts_voice": "Leda",
- "instagram": {
-  "user_id": "17841463637452254",
-  "token_env": "IG_TOKEN_069STUDENTLIFE",
-  "token_via_proxy": false,
-  "autopost": []
- },
- "hashtags": "#frankfurt #studentlife #studierende #goetheuni #frankfurtuas #069 #studileben #frankfurtevents",
- "hashtags_format": {
-  "woche": "#wochenplan",
-  "wochenende": "#wochenende",
-  "monat": "#unifrankfurt",
-  "studipartys": "#studiparty"
- },
- "formats": [
-  "woche",
-  "wochenende",
-  "monat",
-  "studipartys"
- ],
- "filter": {
-  "_info": "Studi-Budget: bis 20 €, gratis bevorzugt. Monat nur echte Studi-Events, Partys nur Partys – sonst fällt das Format aus.",
-  "max_price": 20,
-  "allow_unknown_price": false,
-  "free_bonus": 6,
-  "exclude_categories": [
-   "Klassikkonzerte",
-   "Kabarett"
+  "handle": "069studentlife",
+  "handle_spoken": "null sechs neun student life",
+  "city": "Frankfurt",
+  "louco_city_id": 8060,
+  "city_match": [
+    "frankfurt"
   ],
-  "exclude_keywords": [
-   "dinner",
-   "krimidinner",
-   "gala",
-   "premium",
-   "ü30",
-   "ü 30",
-   "ü40",
-   "senioren"
+  "colors": {
+    "primary": "#D7261E",
+    "white": "#FFFFFF",
+    "cream": "#F7F0E7",
+    "ink": "#1C1C1E",
+    "yellow": "#F4E04D"
+  },
+  "tts_voice": "Leda",
+  "instagram": {
+    "user_id": "17841463637452254",
+    "token_env": "IG_TOKEN_069STUDENTLIFE",
+    "token_via_proxy": false,
+    "autopost": []
+  },
+  "hashtags": "#frankfurt #studentlife #studierende #goetheuni #frankfurtuas #069 #studileben #frankfurtevents",
+  "hashtags_format": {
+    "woche": "#wochenplan",
+    "wochenende": "#wochenende",
+    "monat": "#unifrankfurt",
+    "studipartys": "#studiparty"
+  },
+  "formats": [
+    "woche",
+    "wochenende",
+    "monat",
+    "studipartys"
   ],
-  "keyword_bonus": {
-   "uni ": 8,
-   "universität": 8,
-   "goethe-uni": 8,
-   "goethe uni": 8,
-   "hochschule": 8,
-   "frankfurt uas": 8,
-   "university": 8,
-   "campus": 8,
-   "asta": 8,
-   "fachschaft": 8,
-   "studierende": 8,
-   "studenten": 8,
-   "student": 8,
-   "studi": 8,
-   "semester": 8,
-   "erstsemester": 8,
-   "ersti": 8,
-   "mensa": 8,
-   "hörsaal": 8,
-   "party": 5,
-   "slam": 5,
-   "impro": 4,
-   "open mic": 5,
-   "lesung": 2,
-   "jam": 3,
-   "karaoke": 4
+  "filter": {
+    "_info": "Studi-Budget: bis 20 €, gratis bevorzugt. Monat nur echte Studi-Events, Partys nur Partys – sonst fällt das Format aus.",
+    "max_price": 20,
+    "allow_unknown_price": false,
+    "free_bonus": 6,
+    "exclude_categories": [
+      "Klassikkonzerte",
+      "Kabarett"
+    ],
+    "exclude_keywords": [
+      "dinner",
+      "krimidinner",
+      "gala",
+      "premium",
+      "ü30",
+      "ü 30",
+      "ü40",
+      "senioren"
+    ],
+    "keyword_bonus": {
+      "uni ": 8,
+      "universität": 8,
+      "goethe-uni": 8,
+      "goethe uni": 8,
+      "hochschule": 8,
+      "frankfurt uas": 8,
+      "university": 8,
+      "campus": 8,
+      "asta": 8,
+      "fachschaft": 8,
+      "studierende": 8,
+      "studenten": 8,
+      "student": 8,
+      "studi": 8,
+      "semester": 8,
+      "erstsemester": 8,
+      "ersti": 8,
+      "mensa": 8,
+      "hörsaal": 8,
+      "party": 5,
+      "slam": 5,
+      "impro": 4,
+      "open mic": 5,
+      "lesung": 2,
+      "jam": 3,
+      "karaoke": 4
+    },
+    "category_bonus": {
+      "Comedy-Shows": 3,
+      "Alternative & Indie Rock": 3,
+      "Hip-Hop & R&B": 3,
+      "House & Electronic": 4,
+      "Talks, Lesungen & Podcasts": 2,
+      "Sport": 2
+    },
+    "formats": {
+      "woche": {
+        "n": 6,
+        "min_n": 4
+      },
+      "wochenende": {
+        "n": 6,
+        "min_n": 3
+      },
+      "monat": {
+        "n": 8,
+        "min_n": 4,
+        "require_keywords": [
+          "uni ",
+          "universität",
+          "goethe-uni",
+          "goethe uni",
+          "hochschule",
+          "frankfurt uas",
+          "university",
+          "campus",
+          "asta",
+          "fachschaft",
+          "studierende",
+          "studenten",
+          "student",
+          "studi",
+          "semester",
+          "erstsemester",
+          "ersti",
+          "mensa",
+          "hörsaal"
+        ],
+        "max_price": 25
+      },
+      "studipartys": {
+        "n": 5,
+        "min_n": 3,
+        "require_keywords": [
+          "party",
+          "partys",
+          "clubnacht",
+          "club night",
+          "rave",
+          "dj ",
+          "dj-",
+          "djs",
+          "tunes",
+          "ballroom",
+          "aftershow",
+          "bash",
+          "disco",
+          "tanzen",
+          "semesterparty",
+          "ersti",
+          "techno",
+          "house",
+          "hip-hop",
+          "hiphop",
+          "r&b",
+          "dancehall",
+          "afterwork party"
+        ],
+        "require_categories": [
+          "House & Electronic",
+          "Hip-Hop & R&B"
+        ],
+        "weekdays": [
+          "Mi",
+          "Do",
+          "Fr",
+          "Sa"
+        ],
+        "min_time": "20:00"
+      }
+    }
   },
-  "category_bonus": {
-   "Comedy-Shows": 3,
-   "Alternative & Indie Rock": 3,
-   "Hip-Hop & R&B": 3,
-   "House & Electronic": 4,
-   "Talks, Lesungen & Podcasts": 2,
-   "Sport": 2
-  },
-  "formats": {
-   "woche": {
-    "n": 6,
-    "min_n": 4
-   },
-   "wochenende": {
-    "n": 6,
-    "min_n": 3
-   },
-   "monat": {
-    "n": 8,
-    "min_n": 4,
-    "require_keywords": [
-     "uni ",
-     "universität",
-     "goethe-uni",
-     "goethe uni",
-     "hochschule",
-     "frankfurt uas",
-     "university",
-     "campus",
-     "asta",
-     "fachschaft",
-     "studierende",
-     "studenten",
-     "student",
-     "studi",
-     "semester",
-     "erstsemester",
-     "ersti",
-     "mensa",
-     "hörsaal"
-    ],
-    "max_price": 25
-   },
-   "studipartys": {
-    "n": 5,
-    "min_n": 3,
-    "require_keywords": [
-     "party",
-     "partys",
-     "clubnacht",
-     "club night",
-     "rave",
-     "dj ",
-     "dj-",
-     "djs",
-     "tunes",
-     "ballroom",
-     "aftershow",
-     "bash",
-     "disco",
-     "tanzen",
-     "semesterparty",
-     "ersti",
-     "techno",
-     "house",
-     "hip-hop",
-     "hiphop",
-     "r&b",
-     "dancehall",
-     "afterwork party"
-    ],
-    "require_categories": [
-     "House & Electronic",
-     "Hip-Hop & R&B"
-    ],
-    "weekdays": [
-     "Mi",
-     "Do",
-     "Fr",
-     "Sa"
-    ],
-    "min_time": "20:00"
-   }
+  "generator": "studi",
+  "tts_tempo": 1.1,
+  "pronounce": {
+    "Künstler*innenhaus Mousonturm": "Mousonturm",
+    "Frankfurt University of Applied Sciences": "Frankfurt U-A-S",
+    "Collective": "Kollektiv",
+    "Jam El Mar": "Dschäm El Mar",
+    "Fancy": "Fänsi",
+    "HGich.T": "Hgich T",
+    "Mousonturm": "Musonturm",
+    "UAS": "U-A-S",
+    "Percussion": "Perkussion",
+    "SKAALLÜREN": "Skaallüren",
+    "CHOKED BY GUM": "Choked bai Gamm",
+    "Mainz 05 II": "Mainz null fünf Zwei"
   }
- },
- "generator": "studi",
- "tts_tempo": 1.1,
- "pronounce": {
-  "Künstler*innenhaus Mousonturm": "Mousonturm",
-  "Frankfurt University of Applied Sciences": "Frankfurt U-A-S",
-  "Collective": "Kollektiv",
-  "Jam El Mar": "Dschäm El Mar",
-  "Fancy": "Fänsi",
-  "HGich.T": "Hgich T",
-  "Mousonturm": "Musonturm",
-  "UAS": "U-A-S",
-  "Percussion": "Perkussion"
- }
 }
