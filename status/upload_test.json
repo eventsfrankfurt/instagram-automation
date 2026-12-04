@@ -1,24 +1,24 @@
 {
-  "account": "frankfurtforgirls",
+  "account": "events.frankfurt",
   "file": "/tmp/testvideo.mp4",
-  "bytes": 5125564,
-  "started": "2026-12-04T11:51:51+00:00",
+  "bytes": 5127312,
+  "started": "2026-12-04T11:53:05+00:00",
   "published": false,
   "steps": [
     {
       "step": "token_ok",
-      "at": "2026-12-04T11:51:52+00:00",
-      "username": "frankfurtforgirls"
+      "at": "2026-12-04T11:53:08+00:00",
+      "username": "events.frankfurt"
     },
     {
       "step": "container_angelegt",
-      "at": "2026-12-04T11:51:54+00:00",
-      "container_id": "18112366111971029"
+      "at": "2026-12-04T11:53:09+00:00",
+      "container_id": "17995520480885250"
     },
     {
       "step": "video_hochgeladen",
-      "at": "2026-12-04T11:52:16+00:00",
-      "sekunden": 21.9,
+      "at": "2026-12-04T11:53:32+00:00",
+      "sekunden": 22.3,
       "antwort": {
         "success": true,
         "message": "Upload Successful."
@@ -26,15 +26,15 @@
     },
     {
       "step": "status",
-      "at": "2026-12-04T11:52:18+00:00",
+      "at": "2026-12-04T11:53:33+00:00",
       "status_code": "FINISHED",
       "status": "Finished: Media has been uploaded and it is ready to be published."
     }
   ],
-  "container_id": "18112366111971029",
+  "container_id": "17995520480885250",
   "status_code": "FINISHED",
   "ok": true,
   "verarbeitung_sekunden": 1,
-  "finished": "2026-12-04T11:52:18+00:00",
+  "finished": "2026-12-04T11:53:33+00:00",
   "hinweis": "Nicht veröffentlicht. Der Container verfällt nach 24 h von selbst."
 }
