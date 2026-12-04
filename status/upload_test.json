@@ -2,39 +2,23 @@
   "account": "events.frankfurt",
   "file": "media/upload-test/events.frankfurt_wochenende-2026-12-11.mp4",
   "bytes": 10617554,
-  "started": "2026-12-03T14:43:42+00:00",
+  "started": "2026-12-04T11:17:54+00:00",
   "published": false,
   "steps": [
     {
       "step": "token_ok",
-      "at": "2026-12-03T14:43:44+00:00",
+      "at": "2026-12-04T11:17:56+00:00",
       "username": "events.frankfurt"
     },
     {
       "step": "container_angelegt",
-      "at": "2026-12-03T14:43:45+00:00",
-      "container_id": "17995315124885250"
-    },
-    {
-      "step": "video_hochgeladen",
-      "at": "2026-12-03T14:44:07+00:00",
-      "sekunden": 22.1,
-      "antwort": {
-        "success": true,
-        "message": "Upload Successful."
-      }
-    },
-    {
-      "step": "status",
-      "at": "2026-12-03T14:44:08+00:00",
-      "status_code": "FINISHED",
-      "status": "Finished: Media has been uploaded and it is ready to be published."
+      "at": "2026-12-04T11:17:57+00:00",
+      "container_id": "17995514447885250"
     }
   ],
-  "container_id": "17995315124885250",
-  "status_code": "FINISHED",
-  "ok": true,
-  "verarbeitung_sekunden": 1,
-  "finished": "2026-12-03T14:44:08+00:00",
+  "container_id": "17995514447885250",
+  "ok": false,
+  "error": "Video-Upload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+  "finished": "2026-12-04T11:18:30+00:00",
   "hinweis": "Nicht veröffentlicht. Der Container verfällt nach 24 h von selbst."
 }
