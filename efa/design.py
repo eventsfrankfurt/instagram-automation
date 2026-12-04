@@ -109,19 +109,23 @@ def thumb_carousel(t):
     </div>""")
 
 def thumb_reel(t):
+    """Reel-Titelbild. Das Foto nimmt mindestens die Hälfte der Fläche ein (1080 x 970 von 1080 x 1920)."""
     fmt = t["fmt"]; bg, fg, acc = THEME[fmt]; lb, lf = LABEL[fmt]
     pb, pf = (RED, WHITE) if fmt == "wochenende" else (WHITE, RED)
+    PT, PH = 720, 970
     return page(f"""<div class='c' style='height:1920px;background:{bg}'>
-      <div style='position:absolute;left:60px;right:60px;top:290px;display:flex;justify-content:space-between;align-items:center'>
+      <div style='position:absolute;left:60px;right:60px;top:220px;display:flex;justify-content:space-between;align-items:center'>
         <div class='handle' style='color:{fg}'>{C.HANDLE}</div>
         <div class='pill' style='background:{lb};color:{lf}'><span style='display:inline-block;width:0;height:0;border-left:22px solid {lf};border-top:14px solid transparent;border-bottom:14px solid transparent'></span>Reel</div></div>
-      <div style='position:absolute;left:60px;top:400px'>{headline(t)}</div>
-      <div class='ph' style='left:60px;top:{860 if fmt == 'woche' else 820}px;width:960px;height:600px'>
-        {fill(t['photo'], t.get('photo_aspect'), 960, 600, t.get('photo_bg'))}<div style='position:absolute;inset:0;background:rgba(0,0,0,.18)'></div><div class='cap'>{t['credit']}</div>
-        <div style='position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:{pb};display:flex;align-items:center;justify-content:center'>
-          <div style='width:0;height:0;margin-left:14px;border-left:62px solid {pf};border-top:38px solid transparent;border-bottom:38px solid transparent'></div></div></div>
-      <div style='position:absolute;left:60px;top:{1530 if fmt == 'woche' else 1500}px;font-size:44px;font-weight:700;color:{fg}'>{t['sub']}</div>
-      <img src='{LOGO_D if fmt == 'woche' else LOGO_W}' style='position:absolute;right:50px;top:1460px;height:210px'>
+      <div style='position:absolute;left:60px;top:{310 if fmt == 'woche' else 330}px'>{headline(t, .9)}</div>
+      <div class='ph' style='left:0;top:{PT}px;width:1080px;height:{PH}px;border-radius:0'>
+        {fill(t['photo'], t.get('photo_aspect'), 1080, PH, t.get('photo_bg'))}
+        <div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.62) 100%)'></div>
+        <div class='cap' style='top:22px;bottom:auto'>{t['credit']}</div>
+        <div style='position:absolute;left:50%;top:42%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:{pb};display:flex;align-items:center;justify-content:center'>
+          <div style='width:0;height:0;margin-left:14px;border-left:62px solid {pf};border-top:38px solid transparent;border-bottom:38px solid transparent'></div></div>
+        <div style='position:absolute;left:60px;bottom:{PH - 790}px;font-size:46px;font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)'>{t['sub']}</div>
+        <img src='{LOGO_W}' style='position:absolute;right:56px;bottom:{PH - 800}px;height:180px;width:auto;object-fit:contain'></div>
     </div>""")
 
 def event_slide(i, n, x):

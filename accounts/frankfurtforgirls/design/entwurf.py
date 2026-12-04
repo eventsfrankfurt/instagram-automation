@@ -61,13 +61,14 @@ def hook(fmt):
         bg, ink, acc = MOKKA, CREAM, ROSE
         big = '<div class="se" style="font-size:176px;line-height:.92;font-style:italic">Girls Night</div><div class="it" style="font-size:88px;line-height:1.05">der Woche</div>'
         sub, issue, eid, bfill = "Di 15.12. · ein Abend, drei Ideen", "N° 51", "evnt_mg55zktntr", ROSE
+    # Foto (Bogen) ≥ halbe Fläche: 1000 x 1190 minus Bogenecken ≈ 1,08 Mio px² von 2,07 Mio
     b = f"""
-<div class="a mast"><span>frankfurt for girls</span><i></i><span style="letter-spacing:.18em">{issue}</span></div>
-<div class="a frame" style="left:150px;top:316px;width:780px;height:820px;color:{ink}"></div>
-<div class="a arch" style="left:170px;top:336px;width:740px;height:780px"><img src="{ph(eid)}"></div>
-{badge(745, 300, bfill, MOKKA)}
-<div class="a" style="left:80px;right:80px;top:1160px;text-align:center">{big}</div>
-<div class="a cap" style="left:0;right:0;top:1470px;text-align:center;font-size:27px;color:{acc}">{sub}</div>"""
+<div class="a mast" style="top:150px"><span>frankfurt for girls</span><i></i><span style="letter-spacing:.18em">{issue}</span></div>
+<div class="a arch" style="left:40px;top:210px;width:1000px;height:1190px"><img src="{ph(eid)}">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,{bg} 99%)"></div></div>
+{badge(800, 190, bfill, MOKKA)}
+<div class="a" style="left:70px;right:70px;top:1130px;text-align:center">{big}</div>
+<div class="a cap" style="left:0;right:0;top:1475px;text-align:center;font-size:27px;color:{acc}">{sub}</div>"""
     return page(b, bg, ink)
 
 def card(eid, n, total, day, when, title, venue, price, credit="Foto: Louco"):

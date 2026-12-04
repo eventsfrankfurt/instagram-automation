@@ -75,6 +75,9 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
 - Ausschnitte/Sticker sauber (keine Reste, nichts abgeschnitten, nie über Text). Keine fremden Markenartikel als Sticker.
 - Captions ohne Louco-Werbung, bis Phase 2 („run by Louco“) startet.
+- **Titelbilder (Reel-Cover/Hook): das Foto nimmt mindestens die Hälfte der Fläche ein** (≥ 1.036.800 px² von 1080 x 1920; Carl, 04.12.2026).
+  events.frankfurt: Foto 1080 x 970 randlos (`efa/design.thumb_reel`); 069studentlife: Polaroid 1010 x 1180 (`hook_big` in studi.py);
+  frankfurtforgirls: Bogen 1000 x 1190; 069millenials: Schnappschuss 1020 x 1120.
 
 ## Event-Auswahl je Account
 
@@ -99,6 +102,10 @@ Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast n
 |---|---|---|
 | events.frankfurt | Puck | normal |
 | 069studentlife | Leda | +10 % (ffmpeg `atempo=1.1`) |
+| frankfurtforgirls | offen – Hörproben Aoede, Sulafat, Despina | |
+| 069millenials | offen – Hörproben Fenrir, Zubenelgenubi, Laomedeia | |
+
+Hörproben: Workflow **„Stimmproben“** (`tools/voice_samples.py`, Secret `GEMINI_API_KEY`) → `status/voice_samples/<handle>/`.
 
 Ganzer Text in einem Durchgang erzeugen, per Spracherkennung in Szenen schneiden, Schnittstellen prüfen.
 Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Perkussion Kollektiv“).
