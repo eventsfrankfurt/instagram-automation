@@ -77,13 +77,13 @@ INTRO = {
     "frankfurtforgirls": {
         "wochenende": "Dein Wochenende in Frankfurt. {n} Pläne, die sich lohnen.",
         "monat": "Die schönsten Abende im {monat}.",
-        "girlsnight": "Girls Night diese Woche? Hier sind {n} Ideen.",
+        "girlsnight": "Hier sind {n} Ideen für diese Woche.",
     },
     "069millenials": {
-        "woche": "Die Woche in Frankfurt. {n} Abende, null Ausreden.",
-        "wochenende": "Wochenende in Frankfurt. Freitag ist schon verplant.",
+        "woche": "Die Woche in Frankfurt: {n} Abende.",
+        "wochenende": "Das Wochenende in Frankfurt.",
         "monat": "Der {monat} in Frankfurt, in {n} Nächten.",
-        "feierabend": "Feierabend, und dann? {n} Ideen für nach der Arbeit.",
+        "feierabend": "{n} Ideen für nach der Arbeit.",
     },
 }
 OUTRO = {
@@ -117,9 +117,9 @@ FOOT = {
 }
 
 
-def lines(acc, fmt, items, start, end):
+def lines(acc, fmt, items, start, end, hook=None):
     ctx = dict(n=len(items), monat=C.MONTHS[_d(start).month - 1])
-    out = [INTRO[acc][fmt].format(**ctx)]
+    out = [((hook or {}).get("spoken", "") + " " + INTRO[acc][fmt].format(**ctx)).strip()]
     for it in items:
         extra = price_spoken(it.get("price")) + "." if acc == "069studentlife" and it.get("price") else ""
         out.append(card_line(it, extra))
@@ -136,4 +136,5 @@ def caption(acc, p):
         pr = f" · {price_short(it.get('price'))}" if acc == "069studentlife" and it.get("price") else ""
         rows.append(f"{em} {it['when']}{(' ' + it['time']) if it.get('time') and not it['multi'] else ''} · {it['title']} · {it['venue']}{pr}")
     tags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT.get(fmt, '')}".strip()
-    return f"{HEAD[acc][fmt].format(**ctx)}\n\n" + "\n".join(rows) + f"\n\n{FOOT[acc]}\n\n{tags}\n"
+    first = (p.get("hook") or {}).get("spoken")
+    return (f"{first}\n" if first else "") + f"{HEAD[acc][fmt].format(**ctx)}\n\n" + "\n".join(rows) + f"\n\n{FOOT[acc]}\n\n{tags}\n"
