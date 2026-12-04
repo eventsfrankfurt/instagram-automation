@@ -1,0 +1,26 @@
+{
+ "frankfurtforgirls/Aoede": {
+  "ok": true,
+  "model": "gemini-2.5-flash-preview-tts"
+ },
+ "frankfurtforgirls/Sulafat": {
+  "ok": true,
+  "model": "gemini-2.5-flash-preview-tts"
+ },
+ "frankfurtforgirls/Despina": {
+  "ok": true,
+  "model": "gemini-2.5-flash-preview-tts"
+ },
+ "069millenials/Fenrir": {
+  "ok": true,
+  "model": "gemini-2.5-flash-preview-tts"
+ },
+ "069millenials/Zubenelgenubi": {
+  "ok": true,
+  "model": "gemini-2.5-flash-preview-tts"
+ },
+ "069millenials/Laomedeia": {
+  "ok": true,
+  "model": "gemini-2.5-flash-preview-tts"
+ }
+}
