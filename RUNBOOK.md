@@ -1,7 +1,16 @@
 # Runbook für Läufe (Claude)
 
-Zwei Post-Typen (Karussell + Reel) für drei Formate: `monat`, `woche`, `wochenende`.
-Louco ist die Pflichtbasis: Es werden nur Events gepostet, die in der Louco-App sind (später führt der Post dorthin).
+Reels für alle Accounts (Karussells pausiert). Formate je Account in `account.json` → `formats`:
+events.frankfurt monat/woche/wochenende · 069studentlife woche/wochenende/monat/studipartys ·
+frankfurtforgirls wochenende/monat/girlsnight · 069millenials woche/wochenende/monat/feierabend.
+Generator je Account (`account.json` → `generator`): `efa` (events.frankfurt, mit Karussell), `studi`, `girls`, `millenials`
+(efa/gens, nur Reel). Sprechtexte/Captions der drei neuen Accounts kommen aus `efa/texte.py` (Ton laut `tone`).
+**Louco ist die einzige Quelle der Wahrheit für Events.** Ein Event, das nicht in Louco ist, wird nirgends erwähnt –
+nicht im Reel, nicht in der Caption, nicht als „Tipp“ oder Zusatz. Die Recherche (Web) **prüft und ergänzt nur**
+Louco-Events (Fakten, Bilder, Line-up); sie fügt nie Events hinzu. Widerspricht das Web Louco und lässt es sich nicht
+klären, wird das Event weggelassen und in NOTES.md gemeldet – nicht „korrigiert“ gepostet.
+Auswahl je Account: Regeln in `accounts/<handle>/account.json` → `filter` (siehe CLAUDE.md); prüfen mit
+`python3 -m efa.auswahl`. Bereitschaft aller Accounts: `python3 tools/readiness.py` (→ `status/readiness.json`).
 
 **Ein Lauf = ein Account.** `ACCOUNT` ist der Ordnername unter `accounts/` (z. B. `events.frankfurt`).
 Jeder Befehl bekommt `--account $ACCOUNT`. Nie Dateien, Captions, Bilder oder Notizen eines anderen Accounts
@@ -17,11 +26,15 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 2. `bash setup.sh`
 3. `python3 -m efa.run plan --account $ACCOUNT --format $FORMAT --date $DATUM`
    Bei `monat` prüfen, dass `start` in `plan.json` der 1. des Folgemonats ist.
-4. Auswahl selbst prüfen (Zielgruppe 18–40, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine, nur die Stadt
-   des Accounts); bei Bedarf gegen `candidates` tauschen.
+4. Auswahl selbst prüfen (Zielgruppe des Accounts laut `filter`, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine,
+   nur die Stadt des Accounts); bei Bedarf nur gegen `candidates` tauschen (die stammen aus Louco) – nie Events von außerhalb.
+   Bricht `plan` mit „fällt aus“ ab, ist das gewollt: nichts bauen, im Bericht melden.
+   Hook prüfen (plan.json → `hook`, lines.txt Zeile 1, erste Caption-Zeile): stimmt er mit den Events überein
+   (z. B. „ab 6 €“ = günstigstes Event)? Sonst Hook in allen drei Stellen gleich anpassen.
 5. `python3 -m efa.run enrich --account $ACCOUNT --format $FORMAT`, dann Recherche wie unten in „Lauf B“, Schritt 3.
    `lines.txt` und Captions an die geprüften Fakten anpassen.
-6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY ist in der Umgebung gesetzt).
+6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY muss in der Umgebung gesetzt sein;
+   fehlt er: abbrechen und melden – nie mit `--silent` (nur für Tests) ablegen oder posten).
    `voice/voice_check.txt` gegen `lines.txt`, die Thumbnails und 3–4 Standbilder aus `reel.mp4` (ffmpeg) prüfen.
    Bei Fehlern korrigieren und neu rendern (`--reuse-voice`, wenn nur der Schnitt falsch ist).
 7. `out/$ACCOUNT/$FORMAT/NOTES.md` schreiben: Eventliste mit Louco-Links, Abweichungen aus der Recherche,

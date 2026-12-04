@@ -1,4 +1,4 @@
-# CLAUDE.md – Stand der Instagram-Automatisierung (03.12.2026)
+# CLAUDE.md – Stand der Instagram-Automatisierung (04.12.2026)
 
 Dieses Repo baut und postet Event-Übersichten (Karussell + Reel) für mehrere Instagram-Accounts aus Events der
 Louco-App (Frankfurt). Abläufe für Läufe stehen in `RUNBOOK.md`; diese Datei hält fest, was gilt und was eingerichtet ist.
@@ -7,10 +7,10 @@ Louco-App (Frankfurt). Abläufe für Läufe stehen in `RUNBOOK.md`; diese Datei 
 
 | Instagram | IG-User-ID | Zielgruppe | Stand |
 |---|---|---|---|
-| events.frankfurt | 17841456557485017 | alle, Hauptaccount | Ordner `accounts/events.frankfurt/`, Pipeline `efa` |
-| frankfurtforgirls | 17841429130844105 | Frauen („nur für frankfurter girls“) | noch kein Ordner/Design |
-| 069studentlife | 17841463637452254 | Studierende | Design steht (Papercut), Generator noch nicht im Repo (s. u.) |
-| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | noch kein Ordner/Design |
+| events.frankfurt | 17841456557485017 | alle, Hauptaccount | Generator `efa` (Reel + Karussell) |
+| frankfurtforgirls | 17841429130844105 | junge Frauen ≈18–30 (Partys, Ladies Nights, Frauen-Rabatte) | Generator `girls` (efa/gens/girls.py) |
+| 069studentlife | 17841463637452254 | Studierende | Generator `studi` (efa/gens/studi, Papercut) |
+| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | Generator `millenials` (efa/gens/millenials.py) |
 
 Die Accounts sollen unabhängig voneinander wirken: eigene Namen, Profilbilder, Schriften, Farben, Stimmen.
 Nie Inhalte, Captions oder Bilder eines Accounts in einem anderen verwenden.
@@ -48,6 +48,27 @@ und rupload.facebook.com) – geht nur für einen Account pro Umgebung.
 **Achtung:** Die Tokens vom 03.12. wurden vor dem Hinzufügen von instagram_manage_insights & Co. erzeugt. Erst nach dem
 Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → Token generieren) gehen Statistiken.
 
+## Reel-Pipeline (alle Accounts)
+
+`efa.run plan → enrich → (Recherche) → render → archive` für jeden Account. `plan` holt nur Louco-Events und wendet den
+Account-Filter an; `render` nimmt den Generator aus `account.json` → `generator`:
+- `efa` (events.frankfurt): efa/reel.py + Karussell-Slides (Karussell pausiert, wird nur abgelegt).
+- `studi`, `girls`, `millenials`: efa/gens/… – nur Reel + Titelbild + Caption. Sprechtexte/Captions aus `efa/texte.py`.
+  Gemeinsamer Unterbau efa/gens/common.py: Szenenlängen aus den Sprach-Schnipseln, Bilder per `window.seek(t)`,
+  Ton-Mix (Stimme + Effekte aus efa/assets_sfx, geduckt, −14 LUFS).
+- Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
+- Test ohne Stimme: `render --silent` (stumme Schnipsel) – nur zum Prüfen, nie ablegen oder posten.
+- Studi-Sticker (Carls Bögen) liegen in efa/gens/studi/st und lib; Schriften für alle per `python3 -m efa.bootstrap_assets`.
+
+## Hooks (Aufhänger der ersten 1–2 Sekunden)
+
+`efa/hooks.py` wählt je Lauf einen Hook – gesprochen am Anfang von Zeile 1 und sofort (≈0,1 s) groß im Bild:
+events.frankfurt Intro-Titel · 069studentlife roter Streifen · frankfurtforgirls Zeile über dem Titel · 069millenials Kritzelei.
+Datenhooks nur aus Louco-Fakten des Plans (günstigster Preis, Gratis-Events, Partys, Comedy, Tribute/Nostalgie);
+sonst Format-Hooks. Rotation nach Kalenderwoche (gerade Woche: Datenhook, wenn vorhanden). Keine erfundene Knappheit,
+keine Markennamen. Gewählter Hook steht in plan.json → `hook` und in der ersten Caption-Zeile; im Lauf prüfen und bei
+Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
+
 ## Werkzeuge
 
 - `efa/instagram.py` – posten pro Account (`check`, `reel`, `carousel`, `auto`). Liest `user_id`/`token_env` aus
@@ -59,8 +80,14 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
 - `tools/ig_insights.py` + Workflow **„Instagram-Statistiken“** (täglich 04:17 UTC): Account-Werte der letzten 7 Tage und
   Werte je Post (views, reach, saved, shares, likes, comments, total_interactions, bei Reels Watchtime) nach
   `insights/<handle>/<datum>.json` und `latest.json`. Postet nichts.
+- `tools/ig_upload_test.py` + Workflow **„Instagram-Upload-Test“** (manuell, Eingaben Handle + Videopfad): lädt ein Reel als
+  Container hoch, wartet auf FINISHED, ruft **nie** `media_publish` auf. Ergebnis in `status/upload_test.json`.
+  Erfolgreich am 03.12.2026 mit events.frankfurt (Reel Wochenende 11.–13.12., 10,6 MB, Upload 22 s, sofort FINISHED).
 
 ## Regeln (gelten für alle Läufe)
+
+- **Karussells pausiert** (Carl, 04.12.2026): vorerst nur Reels bauen und hochladen. Karussell-Slides nicht weiterentwickeln,
+  bis Carl sie wieder freigibt.
 
 - **Freigabe vor dem Posten.** `autopost` ist für alle Accounts aus (`[]`). Posts werden gebaut und als Entwurf abgelegt
   (Repo + Content-Zentrale); veröffentlicht wird erst nach Carls OK. Nicht ohne ausdrücklichen Auftrag einschalten.
@@ -69,6 +96,28 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
 - Ausschnitte/Sticker sauber (keine Reste, nichts abgeschnitten, nie über Text). Keine fremden Markenartikel als Sticker.
 - Captions ohne Louco-Werbung, bis Phase 2 („run by Louco“) startet.
+- **Titelbilder (Reel-Cover/Hook): das Foto nimmt mindestens die Hälfte der Fläche ein** (≥ 1.036.800 px² von 1080 x 1920; Carl, 04.12.2026).
+  events.frankfurt: Foto 1080 x 970 randlos (`efa/design.thumb_reel`); 069studentlife: Polaroid 1010 x 1180 (`hook_big` in studi.py);
+  frankfurtforgirls: Bogen 1000 x 1190; 069millenials: Schnappschuss 1020 x 1120.
+
+## Event-Auswahl je Account
+
+Regeln stehen in `accounts/<handle>/account.json` → `filter` (allgemein) und `filter.formats.<format>` (überschreibt).
+Prüfen ohne zu bauen: `python3 -m efa.auswahl --account <handle> --format <format> --date <Posttag>` (zeigt Auswahl,
+Ausschlüsse mit Grund, und ob das Format ausfällt). `efa.run plan` bricht bei zu wenig Events mit „fällt aus“ ab.
+Weitere Regel-Schlüssel: `min_account_score` (mindestens ein Zielgruppen-Signal), `title_keyword_bonus` (nur Titel, gegen
+Zufallstreffer in Beschreibungen), `exclude_venues`, `allow_multi: false`.
+
+Für alle (config.py): nur Louco, nur Frankfurt, keine Kinder-/Familien-Events (Kategorien Kinder/Familie, „ab N Jahren“ < 16
+in Titel oder Beschreibung, „für Kinder“, Theaterhaus/Bernhard-Grzimek-Allee 1), keine Pakete/Dauerkarten/Gutscheine/Fanschals/
+Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast nie der Kategorie „Party“ zu → Partys über Stichwörter.
+
+| Account | Formate (Anzahl, Mindestzahl) | Regeln |
+|---|---|---|
+| events.frankfurt | Monat 8, Woche 8, Wochenende 7 | keine Zusatzregeln |
+| 069studentlife | Woche 6 (min 4), Wochenende 6 (min 3), Monat 8 (min 4), Studipartys 5 (min 3) | bis 20 € (Preis muss bekannt sein), gratis +6; Uni/Campus/AStA-Stichwörter +8; keine Klassik/Kabarett/Dinner/Gala/Ü30. Monat: nur mit Studi-Stichwort (bis 25 €). Studipartys: Party-Stichwort oder House/Hip-Hop, Mi–Sa ab 20 Uhr |
+| frankfurtforgirls | Wochenende 6 (min 3), Monat 8 (min 5), Girls Night 3 (min 2) | **junge Frauen (≈18–30)**: Ladies Night/Girls Night/Mädelsabend/freier oder günstiger Eintritt für Frauen +14 (auch in Beschreibung), Party-Wörter nur im Titel +8, Hip-Hop/R&B, Electronic, Pop, Comedy; Mindestpunktzahl 2 (Girls Night 6); raus: Metal, Kampfsport, Klassik, Kabarett, Volkstheater, Chor, Dinner, Ü30+, Mundart, Locations Kabarett/Volksbühne/Saalbau/Kirche/Stalburg. Girls Night: Mi–Sa ab 19 Uhr, eintägig, nur Party/Ladies-Night oder Hip-Hop/Electronic/Comedy |
+| 069millenials | Woche 8 (min 5), Wochenende 7 (min 4), Monat 8 (min 5), Feierabend 5 (min 3) | Bonus 90er/2000er/Throwback/Tribute/Jubiläum/Indie/Emo/Ü30/Karaoke, Indie-Rock, Hip-Hop, Electronic, Comedy; Malus Klassik/Ballett/Kabarett; kein Schlager/Nussknacker/Dinner. Feierabend: Mo–Do, Beginn 17:00–20:30 |
 
 ## Stimmen (Gemini TTS, `GEMINI_API_KEY`)
 
@@ -76,6 +125,14 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
 |---|---|---|
 | events.frankfurt | Puck | normal |
 | 069studentlife | Leda | +10 % (ffmpeg `atempo=1.1`) |
+| frankfurtforgirls | Sulafat | normal |
+| 069millenials | Laomedeia | normal |
+
+Ton (Carl, 04.12.): locker, nur leichte Kommentare, nichts Zwanghaftes. frankfurtforgirls nicht ständig „Girls/Girlsss“,
+CTA „Markier deine Mädels“. 069millenials den Claim „keiner feiert wie millennials“ nicht in Reels/Captions wiederholen (nur Bio),
+CTA „Markier deine Freunde“. Steht je Account in `account.json` → `tone`.
+
+Hörproben: Workflow **„Stimmproben“** (`tools/voice_samples.py`, Secret `GEMINI_API_KEY`) → `status/voice_samples/<handle>/`.
 
 Ganzer Text in einem Durchgang erzeugen, per Spracherkennung in Szenen schneiden, Schnittstellen prüfen.
 Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Perkussion Kollektiv“).
@@ -87,8 +144,37 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 - Design „Papercut“: Creme #F7F0E7 mit Korn, Tinte #1C1C1E, Rot #D7261E, Textmarker-Gelb #F4E04D; Unbounded 900/800,
   Manrope 800/700, Permanent Marker. Polaroid-Fotos mit Klebeband, gelber Preis-Sticker, Erpresserbrief-Titel,
   Tage-Streifen (MO–SO bzw. FR SA SO). Sticker aus Carls Bögen (ohne Sachsenhausen-Schild, ohne Markenartikel).
-- Der Generator (`studi.py`, `make.py`, Sticker-Bibliothek) liegt noch in einer Claude-Sitzung, nicht im Repo.
+- Generator im Repo: efa/gens/studi (engine.py = Szenen, __init__.py = plan.json → Szenen, Sticker je Event-Art).
   Erste Posts (Woche 7.–13.12., Wochenende 4.–6.12.) liegen in der Content-Zentrale.
+
+## Reel-Designs (Entwürfe 04.12.2026)
+
+Übersicht aller Accounts und Formate: Design-Canvas https://claude.ai/artifact/BL9QPUaDsivRDGBJH5jyfu.
+- frankfurtforgirls „Soft Editorial“: Creme #F6EFE6, Mokka #3B2A24, Rosé #F2C6CF, Bordeaux #7A2E3A; Fraunces + DM Sans;
+  Bogen-Fotos, Magazin-Kopfzeile, Rund-Siegel „ausgehen in frankfurt“. Vorlage `accounts/frankfurtforgirls/design/entwurf.py`.
+- 069millenials „Indie Sleaze“: Schwarz #0B0B0B, Off-White #EDEDE6, Neon-Orange #FF5A1F; Anton, Space Mono, Rock Salt;
+  Blitzlicht-Schnappschuss mit Digicam-Datum, „● REC“, Edding-Kritzeleien. Vorlage `accounts/069millenials/design/entwurf.py`.
+- 069studentlife: Monat (Monatsname, „NUR STUDI-EVENTS“, ohne Tage-Streifen) und Studipartys („PARTYS“, „DER WOCHE“) als
+  studi.py-Specs in `accounts/069studentlife/design/`.
+- Reel-Sicherheitszone: Inhalt zwischen y≈220 und ≈1500, rechts 120 px frei; Titelbild im Profilraster 3:4 (y 240–1680).
+- Fonts per `npm i @fontsource/<name>`; Frames rendern mit `accounts/render_entwurf.py <ordner>`. Noch statisch, Animation/Stimme folgen.
+
+## Geplante Läufe (Claude, Europe/Berlin)
+
+Jeder Lauf: RUNBOOK „Geplanter Lauf“, legt den Post in `accounts/<handle>/posts/<format>/<start>/` ab und pusht auf main.
+Gepostet wird nichts (autopost aus). Läufe ziehen **main**.
+
+**Arbeitsweise (Carl, 04.12.2026): Änderungen direkt auf `main` committen und pushen – keine Pull Requests, kein manuelles
+Mergen.** Absicherung: Workflow **„Selbsttest“** (`.github/workflows/selftest.yml`) läuft bei jeder Code-Änderung auf main
+(kompilieren, Konfigurationen laden, Louco-Auswahl + Hook für jeden Account und jedes Format, ohne Bauen/Posten).
+Schlägt er fehl, vor dem nächsten geplanten Lauf beheben.
+
+| Tag | Uhrzeit | Lauf |
+|---|---|---|
+| Mo | 06:17 · 07:13 · 07:37 · 08:07 · 08:31 | events.frankfurt Woche · 069studentlife Woche · 069studentlife Studipartys · 069millenials Woche · 069millenials Feierabend |
+| Mi | 07:19 | frankfurtforgirls Girls Night |
+| Do | 06:23 · 07:11 · 07:41 · 08:13 | events.frankfurt Wochenende · 069studentlife Wochenende · frankfurtforgirls Wochenende · 069millenials Wochenende |
+| 27. | 06:41 · 07:17 · 07:43 · 08:19 | Monat: events.frankfurt · 069studentlife · frankfurtforgirls · 069millenials |
 
 ## Content-Zentrale (Freigabe-Seite)
 
@@ -100,5 +186,5 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
 2. Öffentlicher Speicher für Karussell-Bilder (z. B. Cloudflare R2: `MEDIA_BASE_URL`, `S3_BUCKET`, `S3_ENDPOINT`, Keys).
 3. Freigabe aus der Content-Zentrale in den Post-Ablauf einbinden; erst dann `autopost` je Account einschalten.
-4. Ordner, Design und Stimme für frankfurtforgirls und 069millenials; 069studentlife-Generator ins Repo holen.
+4. `GEMINI_API_KEY` als Umgebungsvariable der Claude-Code-Umgebung setzen (neuer Schlüssel) – sonst keine Stimme in geplanten Läufen.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.

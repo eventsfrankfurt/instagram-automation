@@ -1,0 +1,634 @@
+{
+ "checked_at": "2026-12-04T10:58:42+00:00",
+ "env": {
+  "GEMINI_API_KEY": false,
+  "IG_TOKEN_EVENTSFRANKFURT": false,
+  "IG_TOKEN_FRANKFURTFORGIRLS": false,
+  "IG_TOKEN_069STUDENTLIFE": false,
+  "IG_TOKEN_069MILLENIALS": false
+ },
+ "accounts": {
+  "069millenials": {
+   "formats": {
+    "woche": {
+     "posttag": "2026-12-07",
+     "zeitraum": "2026-12-07–2026-12-13",
+     "louco_events": 52,
+     "gewaehlt": 7,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-09 Löwen Frankfurt vs. Augsburger Panther (Eissporthalle Frankfurt)",
+      "2026-12-09 Ariana Baborie - Toll die Energie! (Jahrhunderthalle Club)",
+      "2026-12-10 Simone Dede Ayivi & Kompliz*innen (Künstler*innenhaus Mousonturm)",
+      "2026-12-11 CITY OF THE SUN (Brotfabrik)",
+      "2026-12-11 Four Imaginary Boys (DAS BETT)",
+      "2026-12-12 Cool Aid - X-mas Konzert (Romanfabrik)",
+      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)"
+     ]
+    },
+    "wochenende": {
+     "posttag": "2026-12-10",
+     "zeitraum": "2026-12-11–2026-12-13",
+     "louco_events": 43,
+     "gewaehlt": 7,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-11 CITY OF THE SUN (Brotfabrik)",
+      "2026-12-11 Four Imaginary Boys (DAS BETT)",
+      "2026-12-11 Ndanane Percussion Collective &… (Sankt Bonifatius Frankfurt)",
+      "2026-12-12 APRIL ART (Batschkapp)",
+      "2026-12-12 Cool Aid - X-mas Konzert (Romanfabrik)",
+      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)",
+      "2026-12-13 Löwen Frankfurt vs. EHC Red Bull München (Eissporthalle Frankfurt)"
+     ]
+    },
+    "monat": {
+     "posttag": "2026-12-27",
+     "zeitraum": "2027-01-01–2027-01-31",
+     "louco_events": 126,
+     "gewaehlt": 8,
+     "faellt_aus": null,
+     "events": [
+      "2027-01-03 Löwen Frankfurt vs. ERC Ingolstadt (Eissporthalle Frankfurt)",
+      "2027-01-08 Living Theory (Haus Sindlingen)",
+      "2027-01-08 BAROCK (Batschkapp)",
+      "2027-01-08 ABBA GOLD (Jahrhunderthalle Frankfurt)",
+      "2027-01-15 Sheena McGrandles (Künstler*innenhaus Mousonturm)",
+      "2027-01-17 FLAME PARADE (Ponyhof Club)",
+      "2027-01-29 Dave Hause & The Mermaid (DAS BETT)",
+      "2027-01-29 Generation XY (Kabarett Die Käs)"
+     ]
+    },
+    "feierabend": {
+     "posttag": "2026-12-07",
+     "zeitraum": "2026-12-07–2026-12-10",
+     "louco_events": 23,
+     "gewaehlt": 4,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-08 Hildebrandts Irrfahrt (Kulturhaus Frankfurt)",
+      "2026-12-09 Löwen Frankfurt vs. Augsburger Panther (Eissporthalle Frankfurt)",
+      "2026-12-09 Ariana Baborie - Toll die Energie! (Jahrhunderthalle Club)",
+      "2026-12-10 Simone Dede Ayivi & Kompliz*innen (Künstler*innenhaus Mousonturm)"
+     ]
+    }
+   },
+   "voice": "Laomedeia",
+   "tone": true,
+   "logo": false,
+   "autopost": [],
+   "generator": [
+    "millenials",
+    "efa/gens/millenials.py (Indie Sleaze)"
+   ]
+  },
+  "069studentlife": {
+   "formats": {
+    "woche": {
+     "posttag": "2026-12-07",
+     "zeitraum": "2026-12-07–2026-12-13",
+     "louco_events": 52,
+     "gewaehlt": 4,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-08 Martina Hefter (Künstler*innenhaus Mousonturm)",
+      "2026-12-09 Löwen Frankfurt vs. Augsburger Panther (Eissporthalle Frankfurt)",
+      "2026-12-10 Weihnachtsmarkt (Frankfurt University of Applied Sciences)",
+      "2026-12-11 Ndanane Percussion Collective &… (Sankt Bonifatius Frankfurt)"
+     ]
+    },
+    "wochenende": {
+     "posttag": "2026-12-10",
+     "zeitraum": "2026-12-11–2026-12-13",
+     "louco_events": 43,
+     "gewaehlt": 4,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-11 Ndanane Percussion Collective &… (Sankt Bonifatius Frankfurt)",
+      "2026-12-12 Cool Aid - X-mas Konzert (Romanfabrik)",
+      "2026-12-13 Löwen Frankfurt vs. EHC Red Bull München (Eissporthalle Frankfurt)",
+      "2026-12-13 Szenenritter - Impro-Theater (Theater Die Schmiere)"
+     ]
+    },
+    "monat": {
+     "posttag": "2026-12-27",
+     "zeitraum": "2027-01-01–2027-01-31",
+     "louco_events": 126,
+     "gewaehlt": 0,
+     "faellt_aus": "nur 3 passende Events, mindestens 4 nötig",
+     "events": []
+    },
+    "studipartys": {
+     "posttag": "2026-12-07",
+     "zeitraum": "2026-12-07–2026-12-13",
+     "louco_events": 52,
+     "gewaehlt": 0,
+     "faellt_aus": "nur 1 passende Events, mindestens 3 nötig",
+     "events": []
+    }
+   },
+   "voice": "Leda",
+   "tone": false,
+   "logo": false,
+   "autopost": [],
+   "generator": [
+    "studi",
+    "efa/gens/studi (Papercut)"
+   ]
+  },
+  "events.frankfurt": {
+   "formats": {
+    "monat": {
+     "posttag": "2026-12-27",
+     "zeitraum": "2027-01-01–2027-01-31",
+     "louco_events": 126,
+     "gewaehlt": 8,
+     "faellt_aus": null,
+     "events": [
+      "2027-01-03 Löwen Frankfurt vs. ERC Ingolstadt (Eissporthalle Frankfurt)",
+      "2027-01-08 BAROCK (Batschkapp)",
+      "2027-01-13 VON WELT - ADRENALIN (Nachtleben)",
+      "2027-01-14 A LIFE DIVIDED + Special Guest (DAS BETT)",
+      "2027-01-15 Tilt! Der Jahresrückblick 2026 (Jahrhunderthalle Frankfurt)",
+      "2027-01-23 The Horst Sessions #90 (Romanfabrik)",
+      "2027-01-24 BENTU (Brotfabrik)",
+      "2027-01-24 STEVE NORMAN (SPANDAU BALLET) & THE SLEEVZ (ZOOM Frankfurt)"
+     ]
+    },
+    "woche": {
+     "posttag": "2026-12-07",
+     "zeitraum": "2026-12-07–2026-12-13",
+     "louco_events": 52,
+     "gewaehlt": 8,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-08 Martina Hefter (Künstler*innenhaus Mousonturm)",
+      "2026-12-09 Löwen Frankfurt vs. Augsburger Panther (Eissporthalle Frankfurt)",
+      "2026-12-09 Ariana Baborie - Toll die Energie! (Jahrhunderthalle Club)",
+      "2026-12-10 Weihnachtsmarkt (Frankfurt University of Applied Sciences)",
+      "2026-12-10 Große Reihe · Mahler 2 (Alte Oper)",
+      "2026-12-11 Four Imaginary Boys (DAS BETT)",
+      "2026-12-11 CITY OF THE SUN (Brotfabrik)",
+      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)"
+     ]
+    },
+    "wochenende": {
+     "posttag": "2026-12-10",
+     "zeitraum": "2026-12-11–2026-12-13",
+     "louco_events": 43,
+     "gewaehlt": 7,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-11 Frankfurt Christmas Market Römerberg (Römerberg)",
+      "2026-12-11 SCHIRENC PLAYS PUNGENT STENCH (ELFER MUSIC CLUB)",
+      "2026-12-11 Four Imaginary Boys (DAS BETT)",
+      "2026-12-11 CITY OF THE SUN (Brotfabrik)",
+      "2026-12-11 Ndanane Percussion Collective &… (Sankt Bonifatius Frankfurt)",
+      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)",
+      "2026-12-13 AVATAR (ZOOM Frankfurt)"
+     ]
+    }
+   },
+   "voice": "Puck",
+   "tone": true,
+   "logo": true,
+   "autopost": [],
+   "generator": [
+    "efa",
+    "efa/reel.py (+ Karussell)"
+   ]
+  },
+  "frankfurtforgirls": {
+   "formats": {
+    "wochenende": {
+     "posttag": "2026-12-10",
+     "zeitraum": "2026-12-11–2026-12-13",
+     "louco_events": 43,
+     "gewaehlt": 3,
+     "faellt_aus": null,
+     "events": [
+      "2026-12-11 CityAlm Rooftop-Weihnachtsmarkt (Carl-Theodor-Reiffenstein-Platz 5)",
+      "2026-12-11 CITY OF THE SUN (Brotfabrik)",
+      "2026-12-12 Live 2026 - EBI (Jahrhunderthalle Frankfurt)"
+     ]
+    },
+    "monat": {
+     "posttag": "2026-12-27",
+     "zeitraum": "2027-01-01–2027-01-31",
+     "louco_events": 126,
+     "gewaehlt": 8,
+     "faellt_aus": null,
+     "events": [
+      "2027-01-10 Section 7 Tour - tAKiDA (Jahrhunderthalle Frankfurt)",
+      "2027-01-14 BUCHPRÄSENTATION (Hugendubel)",
+      "2027-01-17 GUDE, IHR LABBE! (Darmstädter Hof / Restaurant Greta)",
+      "2027-01-17 FLAME PARADE (Ponyhof Club)",
+      "2027-01-21 LEVIN LIAM - PECH (Batschkapp)",
+      "2027-01-21 Weil wir Träumer sind (DAS BETT)",
+      "2027-01-29 2LADE - NEVER 2LADE TOUR (Nachtleben)",
+      "2027-01-29 Mindestens haltbar bis (Kulturhaus Frankfurt)"
+     ]
+    },
+    "girlsnight": {
+     "posttag": "2026-12-07",
+     "zeitraum": "2026-12-07–2026-12-13",
+     "louco_events": 52,
+     "gewaehlt": 0,
+     "faellt_aus": "nur 0 passende Events, mindestens 2 nötig",
+     "events": []
+    }
+   },
+   "voice": "Sulafat",
+   "tone": true,
+   "logo": false,
+   "autopost": [],
+   "generator": [
+    "girls",
+    "efa/gens/girls.py (Soft Editorial)"
+   ]
+  }
+ },
+ "blocker": [
+  "12 Commits sind nicht auf main – geplante Läufe ziehen main.",
+  "GEMINI_API_KEY fehlt in der Claude-Umgebung – Reels ohne Stimme nicht baubar."
+ ],
+ "git": {
+  "branch": "instagram-unified-login",
+  "commits_not_in_main": 12
+ },
+ "instagram": {
+  "checked_at": "2026-12-03T14:25:54Z",
+  "api_version": "v25.0",
+  "accounts": {
+   "events.frankfurt": {
+    "user_id": "17841456557485017",
+    "token_env": "IG_TOKEN_EVENTSFRANKFURT",
+    "token_length": 261,
+    "host": "https://graph.facebook.com",
+    "profile": {
+     "id": "17841456557485017",
+     "followers_count": 4,
+     "media_count": 4,
+     "name": "Events in Frankfurt",
+     "username": "events.frankfurt"
+    },
+    "handle_matches": true,
+    "publishing_limit": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "quota_usage": 0,
+        "config": {
+         "quota_total": 100,
+         "quota_duration": 86400
+        }
+       }
+      ]
+     }
+    },
+    "insights_account": {
+     "ok": false,
+     "code": 400,
+     "error": {
+      "message": "(#10) Application does not have permission for this action",
+      "code": 10,
+      "type": "OAuthException",
+      "fbtrace_id": "A3rSYmAGrT4VYwpFDM47B7k"
+     }
+    },
+    "recent_media": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "id": "18135132826774055",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_type": "VIDEO",
+        "timestamp": "2026-12-01T14:02:00+0000"
+       },
+       {
+        "id": "17919450744509899",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_type": "CAROUSEL_ALBUM",
+        "timestamp": "2026-12-01T13:37:32+0000"
+       },
+       {
+        "id": "18421247854086218",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_type": "VIDEO",
+        "timestamp": "2026-12-01T13:25:40+0000"
+       }
+      ],
+      "paging": {
+       "cursors": {
+        "before": "QVFIVDJrS3dvOXhjSkhCd1RHWHhXUHFRSUxrV2ZA2WFREcjZABZAHBXTnJKZAFZAMbkp1d0hJLUwxZAnA5MEtiell3UlRFOWtmdzRLV1hkVEhPSnpwNlh5LW5MWTZAR",
+        "after": "QVFIVHRxX0o1LW1KNzh6ZAXpmcVU0QzJIbEVGb3pEVDVES1dsVVVod0JidUQtdVozUWl3WWdJZAl96Y1RqV0NWdzZAacUYwSm9TMU8td1VvTWllQ0ZAzbjJleEN3"
+       },
+       "next": "https://graph.facebook.com/v27.0/17841456557485017/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVHRxX0o1LW1KNzh6ZAXpmcVU0QzJIbEVGb3pEVDVES1dsVVVod0JidUQtdVozUWl3WWdJZAl96Y1RqV0NWdzZAacUYwSm9TMU8td1VvTWllQ0ZAzbjJleEN3"
+      }
+     }
+    },
+    "permissions": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "permission": "ads_management",
+        "status": "granted"
+       },
+       {
+        "permission": "ads_read",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_basic",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_comments",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_content_publish",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_messages",
+        "status": "granted"
+       },
+       {
+        "permission": "public_profile",
+        "status": "granted"
+       }
+      ]
+     }
+    },
+    "ok": true,
+    "can_publish": true,
+    "can_read_insights": false
+   },
+   "frankfurtforgirls": {
+    "user_id": "17841429130844105",
+    "token_env": "IG_TOKEN_FRANKFURTFORGIRLS",
+    "token_length": 257,
+    "host": "https://graph.facebook.com",
+    "profile": {
+     "id": "17841429130844105",
+     "followers_count": 0,
+     "media_count": 0,
+     "name": "Events für frankfurter girls 🌇",
+     "username": "frankfurtforgirls"
+    },
+    "handle_matches": true,
+    "publishing_limit": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "quota_usage": 0,
+        "config": {
+         "quota_total": 100,
+         "quota_duration": 86400
+        }
+       }
+      ]
+     }
+    },
+    "insights_account": {
+     "ok": false,
+     "code": 400,
+     "error": {
+      "message": "(#10) Application does not have permission for this action",
+      "code": 10,
+      "type": "OAuthException",
+      "fbtrace_id": "A2usOBP7eXlzBfPKm_EINHx"
+     }
+    },
+    "recent_media": {
+     "ok": true,
+     "data": {
+      "data": []
+     }
+    },
+    "permissions": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "permission": "ads_management",
+        "status": "granted"
+       },
+       {
+        "permission": "ads_read",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_basic",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_comments",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_content_publish",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_messages",
+        "status": "granted"
+       },
+       {
+        "permission": "public_profile",
+        "status": "granted"
+       }
+      ]
+     }
+    },
+    "ok": true,
+    "can_publish": true,
+    "can_read_insights": false
+   },
+   "069studentlife": {
+    "user_id": "17841463637452254",
+    "token_env": "IG_TOKEN_069STUDENTLIFE",
+    "token_length": 256,
+    "host": "https://graph.facebook.com",
+    "profile": {
+     "id": "17841463637452254",
+     "followers_count": 0,
+     "media_count": 1,
+     "username": "069studentlife"
+    },
+    "handle_matches": true,
+    "publishing_limit": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "quota_usage": 0,
+        "config": {
+         "quota_total": 100,
+         "quota_duration": 86400
+        }
+       }
+      ]
+     }
+    },
+    "insights_account": {
+     "ok": false,
+     "code": 400,
+     "error": {
+      "message": "(#10) Application does not have permission for this action",
+      "code": 10,
+      "type": "OAuthException",
+      "fbtrace_id": "AfLVe-SFhz3nNxT4xOxh-WM"
+     }
+    },
+    "recent_media": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "id": "17975372961191788",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_type": "VIDEO",
+        "timestamp": "2026-12-02T13:59:33+0000"
+       }
+      ],
+      "paging": {
+       "cursors": {
+        "before": "QVFIVExKcG1lSGJtV1duSWcwaWZAkWndNSEdnVUpwYmFDQXlMVFZAmSHBFS0NKLWlUQnpFZAVF5X1hKanY4dko5aFFJRm5mV2syZAjRmRm90eTk1ZATdiS01HWHF3",
+        "after": "QVFIVExKcG1lSGJtV1duSWcwaWZAkWndNSEdnVUpwYmFDQXlMVFZAmSHBFS0NKLWlUQnpFZAVF5X1hKanY4dko5aFFJRm5mV2syZAjRmRm90eTk1ZATdiS01HWHF3"
+       }
+      }
+     }
+    },
+    "permissions": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "permission": "ads_management",
+        "status": "granted"
+       },
+       {
+        "permission": "ads_read",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_basic",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_comments",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_content_publish",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_messages",
+        "status": "granted"
+       },
+       {
+        "permission": "public_profile",
+        "status": "granted"
+       }
+      ]
+     }
+    },
+    "ok": true,
+    "can_publish": true,
+    "can_read_insights": false
+   },
+   "069millenials": {
+    "user_id": "17841451011299166",
+    "token_env": "IG_TOKEN_069MILLENIALS",
+    "token_length": 255,
+    "host": "https://graph.facebook.com",
+    "profile": {
+     "id": "17841451011299166",
+     "followers_count": 0,
+     "media_count": 0,
+     "username": "069millenials"
+    },
+    "handle_matches": true,
+    "publishing_limit": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "quota_usage": 0,
+        "config": {
+         "quota_total": 100,
+         "quota_duration": 86400
+        }
+       }
+      ]
+     }
+    },
+    "insights_account": {
+     "ok": false,
+     "code": 400,
+     "error": {
+      "message": "(#10) Application does not have permission for this action",
+      "code": 10,
+      "type": "OAuthException",
+      "fbtrace_id": "AbIYN5C6rXWht3whlIusWns"
+     }
+    },
+    "recent_media": {
+     "ok": true,
+     "data": {
+      "data": []
+     }
+    },
+    "permissions": {
+     "ok": true,
+     "data": {
+      "data": [
+       {
+        "permission": "ads_management",
+        "status": "granted"
+       },
+       {
+        "permission": "ads_read",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_basic",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_comments",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_content_publish",
+        "status": "granted"
+       },
+       {
+        "permission": "instagram_manage_messages",
+        "status": "granted"
+       },
+       {
+        "permission": "public_profile",
+        "status": "granted"
+       }
+      ]
+     }
+    },
+    "ok": true,
+    "can_publish": true,
+    "can_read_insights": false
+   }
+  }
+ }
+}

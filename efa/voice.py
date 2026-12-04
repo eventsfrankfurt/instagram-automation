@@ -27,7 +27,9 @@ def synthesize(lines, work):
     for model in (C.TTS_MODEL, *C.TTS_FALLBACK_MODELS):
         for attempt in range(2):
             try:
-                pcm = _gemini("\n\n".join(lines), model, key); used = model; break
+                text = "\n\n".join(lines)
+                if C.TTS_STYLE: text = f"{C.TTS_STYLE}\n\n{text}"
+                pcm = _gemini(text, model, key); used = model; break
             except urllib.error.HTTPError as e:
                 last = f"{model}: {e.code}"
                 if e.code in (500, 503) and attempt == 0: time.sleep(10); continue
@@ -37,7 +39,8 @@ def synthesize(lines, work):
         raise SystemExit(f"Keine Stimme erzeugt ({last}). Kontingent/Schlüssel prüfen.")
     full = work / "voice_full.wav"
     (work / "voice_full.pcm").write_bytes(pcm)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(work / "voice_full.pcm"), "-ar", "44100", str(full)], check=True)
+    tempo = ["-af", f"atempo={C.TTS_TEMPO}"] if abs(C.TTS_TEMPO - 1) > 1e-3 else []   # z. B. 069studentlife +10 %
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(work / "voice_full.pcm"), *tempo, "-ar", "44100", str(full)], check=True)
     return split(lines, full, work), used
 
 def split(lines, full, work):

@@ -1,0 +1,35 @@
+name: Selbsttest
+# Prüft bei jeder Änderung auf main, dass der Code läuft: Python kompiliert, Account-Konfigurationen laden,
+# Louco-Auswahl + Hook für jeden Account und jedes Format (live, ohne Bauen, ohne Posten).
+on:
+  push:
+    branches: [main]
+    paths: ["efa/**", "accounts/*/account.json", "tools/**", ".github/workflows/selftest.yml"]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pillow
+      - name: Kompilieren
+        run: python -m compileall -q efa tools
+      - name: Auswahl und Hooks aller Accounts
+        run: |
+          python - <<'EOF'
+          import datetime as dt, sys
+          from efa import config as C, louco, select as sel, hooks
+          today = dt.date.today(); bad = 0
+          for acc in C.accounts():
+              cfg = C.load(acc, need_assets=False)
+              for fmt in cfg.get("formats", ["monat", "woche", "wochenende"]):
+                  s, e = sel.period(fmt, today)
+                  ev = louco.search(s.isoformat(), e.isoformat())
+                  picks, _ = sel.pick(ev, fmt, s, e)
+                  items = [dict(name=x["name"], kind="", tag=x["tag"], price=x["price"], price_eur=x["price_eur"]) for x in picks]
+                  h = hooks.pick(acc, fmt, items, s) if picks else {"screen": "–"}
+                  state = f"fällt aus ({sel.pick.skipped})" if sel.pick.skipped else f"{len(picks)} Events"
+                  print(f"{acc:18} {fmt:12} {s}–{e}: {state} · Hook: {h['screen']}")
+          EOF

@@ -1,0 +1,117 @@
+"""Gemeinsamer Unterbau der Reel-Generatoren: Zeitplan aus der Stimme, Bilder per window.seek(t), Ton-Mix.
+
+Eine Seite (1080x1920) enthält je Szene ein <div class="scene" id="..."> und CSS-Animationen mit absoluten
+Startzeiten. window.seek(t) zeigt die aktive Szene und setzt alle Animationen auf t (deterministisch, bildgenau).
+"""
+import asyncio, json, os, pathlib, subprocess
+
+FPS = 30
+VOFF = 0.25                      # Stimme setzt 0,25 s nach Szenenbeginn ein
+EFA = pathlib.Path(__file__).resolve().parent.parent
+FONTS = EFA / "assets" / "fonts"
+SFX = EFA / "assets_sfx"
+
+
+def dur(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).decode())
+
+
+def timeline(voice_files, hook_min=3.2, card_min=3.0, outro_min=3.4, tail=0.35, outro_tail=1.4):
+    """Szenen [name, start, dauer]: hook, e0..eN-1, outro – jede so lang wie ihr Sprachschnipsel plus Luft."""
+    vd = [dur(v) for v in voice_files]
+    names = ["hook"] + [f"e{i}" for i in range(len(vd) - 2)] + ["outro"]
+    mins = [hook_min] + [card_min] * (len(vd) - 2) + [outro_min]
+    tails = [tail] * (len(vd) - 1) + [outro_tail]
+    scenes, t = [], 0.0
+    for n, d, m, tl in zip(names, vd, mins, tails):
+        L = round(max(m, d + VOFF + tl), 3)
+        scenes.append([n, round(t, 3), L]); t += L
+    return scenes, round(t, 3)
+
+
+def seek_script(scenes):
+    return f"""<script>
+const SC={json.dumps(scenes)};
+window.seek=function(t){{
+  for(const [n,s,d] of SC){{const el=document.getElementById(n); if(el) el.style.display=(t>=s&&t<s+d)?'block':'none';}}
+  for(const a of document.getAnimations()){{a.pause();a.currentTime=t*1000;}}
+}};
+window.seek(0);
+</script>"""
+
+
+def anim(name, d, delay, ease="cubic-bezier(.2,.9,.25,1)", static=False):
+    return "" if static else f"animation:{name} {d}s {ease} {delay:.3f}s both"
+
+
+async def _shoot(html, total, out_mp4, thumb_at=None, thumb_png=None):
+    from playwright.async_api import async_playwright
+    chrome = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=chrome, args=["--no-sandbox", "--allow-file-access-from-files"])
+        pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        await pg.goto(pathlib.Path(html).resolve().as_uri())
+        await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(700)
+        if thumb_png:
+            await pg.evaluate(f"seek({thumb_at})"); await pg.screenshot(path=str(thumb_png))
+        if out_mp4:
+            tmp = pathlib.Path(str(out_mp4) + ".tmp.mp4")
+            ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
+                                   "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), str(tmp)],
+                                  stdin=subprocess.PIPE)
+            for k in range(int(round(total * FPS))):
+                await pg.evaluate(f"seek({k / FPS + 1e-4})")
+                ff.stdin.write(await pg.screenshot(type="jpeg", quality=92))
+            ff.stdin.close()
+            if ff.wait() != 0:
+                raise SystemExit("ffmpeg (Bilder) fehlgeschlagen")
+            os.replace(tmp, out_mp4)
+        await b.close()
+
+
+def shoot(html, total, out_mp4=None, thumb_at=None, thumb_png=None):
+    asyncio.run(_shoot(html, total, out_mp4, thumb_at, thumb_png))
+
+
+def mix(voice_files, scenes, sfx, total, out_wav):
+    """Stimme je Szene (ab Szenenbeginn + VOFF) + Effekte; Effekte werden unter der Stimme leiser; −14 LUFS."""
+    ins, f = [], []
+    for i, (v, (n, s, d)) in enumerate(zip(voice_files, scenes)):
+        ms = int((s + VOFF) * 1000); ins += ["-i", str(v)]
+        f.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay={ms}|{ms}[v{i}]")
+    nv = len(voice_files)
+    for j, (t, name, vol) in enumerate(sfx):
+        ms = int(max(t, 0) * 1000); ins += ["-i", str(SFX / f"{name}.wav")]
+        f.append(f"[{nv + j}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol * 0.7:.2f},adelay={ms}|{ms}[s{j}]")
+    f.append("".join(f"[v{i}]" for i in range(nv)) + f"amix=inputs={nv}:normalize=0,apad,atrim=0:{total},asplit=2[voice][vkey]")
+    if sfx:
+        f.append("".join(f"[s{j}]" for j in range(len(sfx))) + f"amix=inputs={len(sfx)}:normalize=0,apad,atrim=0:{total}[fx]")
+        f.append("[fx][vkey]sidechaincompress=threshold=0.03:ratio=4:attack=5:release=250[duck]")
+        f.append(f"[voice][duck]amix=inputs=2:normalize=0,afade=t=out:st={total - 0.5}:d=0.5,loudnorm=I=-14:TP=-1.5[out]")
+    else:
+        f.append(f"[voice]afade=t=out:st={total - 0.5}:d=0.5,loudnorm=I=-14:TP=-1.5[out]"); f.append("[vkey]anullsink")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)], check=True)
+
+
+def finish(html_path, scenes, total, sfx, voice_files, out, thumb_at):
+    """Bilder + Ton → out/reel.mp4, Titelbild → out/thumb_reel.png."""
+    out = pathlib.Path(out); work = out / "work"; work.mkdir(parents=True, exist_ok=True)
+    nos = work / "nosound.mp4"
+    shoot(html_path, total, nos, thumb_at, out / "thumb_reel.png")
+    mix(voice_files, scenes, sfx, total, work / "mix.wav")
+    tmp = out / "reel.tmp.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(nos), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", str(tmp)], check=True)
+    os.replace(tmp, out / "reel.mp4")
+    (work / "timeline.json").write_text(json.dumps({"scenes": scenes, "total": total, "sfx": sfx}, indent=1))
+    return {"total": total, "scenes": scenes}
+
+
+def silent_voice(n, work, secs=(3.2,)):
+    """Nur für Tests ohne GEMINI_API_KEY: stumme Schnipsel."""
+    work = pathlib.Path(work); work.mkdir(parents=True, exist_ok=True); files = []
+    for i in range(n):
+        d = secs[i % len(secs)]; p = work / f"silent{i + 1}.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", str(d), str(p)], check=True)
+        files.append(p)
+    return files

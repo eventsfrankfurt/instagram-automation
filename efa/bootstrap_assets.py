@@ -16,7 +16,15 @@ STOCK = {  # Unsplash-Fotos (frei nutzbar, im Bild als â€žSymbolbild: Unsplashâ€
 }
 FONTS = [("@fontsource/archivo-black", "archivo-black-latin-400-normal.woff2"),
          ("@fontsource/space-grotesk", "space-grotesk-latin-500-normal.woff2"),
-         ("@fontsource/space-grotesk", "space-grotesk-latin-700-normal.woff2")]
+         ("@fontsource/space-grotesk", "space-grotesk-latin-700-normal.woff2"),
+         # frankfurtforgirls (Soft Editorial)
+         ("@fontsource/fraunces", "fraunces-latin-300-italic.woff2"), ("@fontsource/fraunces", "fraunces-latin-400-italic.woff2"),
+         ("@fontsource/fraunces", "fraunces-latin-600-italic.woff2"), ("@fontsource/fraunces", "fraunces-latin-400-normal.woff2"),
+         ("@fontsource/fraunces", "fraunces-latin-600-normal.woff2"),
+         ("@fontsource/dm-sans", "dm-sans-latin-500-normal.woff2"), ("@fontsource/dm-sans", "dm-sans-latin-700-normal.woff2"),
+         # 069millenials (Indie Sleaze)
+         ("@fontsource/anton", "anton-latin-400-normal.woff2"), ("@fontsource/space-mono", "space-mono-latin-400-normal.woff2"),
+         ("@fontsource/space-mono", "space-mono-latin-700-normal.woff2"), ("@fontsource/rock-salt", "rock-salt-latin-400-normal.woff2")]
 
 def main():
     (A / "fonts").mkdir(parents=True, exist_ok=True); (A / "stock").mkdir(exist_ok=True)

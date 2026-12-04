@@ -3,16 +3,86 @@
  "handle_spoken": "events punkt frankfurt",
  "city": "Frankfurt",
  "louco_city_id": 8060,
- "city_match": ["frankfurt"],
+ "city_match": [
+  "frankfurt"
+ ],
  "env_suffix": "EVENTS_FRANKFURT",
- "colors": {"primary": "#E1251B", "white": "#FFFFFF", "cream": "#F4F1EA", "ink": "#1C1C1E"},
+ "colors": {
+  "primary": "#E1251B",
+  "white": "#FFFFFF",
+  "cream": "#F4F1EA",
+  "ink": "#1C1C1E"
+ },
  "tts_voice": "Puck",
- "instagram": {"user_id": "17841456557485017", "token_env": "IG_TOKEN_EVENTSFRANKFURT", "token_via_proxy": false, "autopost": []},
+ "instagram": {
+  "user_id": "17841456557485017",
+  "token_env": "IG_TOKEN_EVENTSFRANKFURT",
+  "token_via_proxy": false,
+  "autopost": []
+ },
  "hashtags": "#frankfurt #frankfurtammain #ffm #069 #eventsfrankfurt #ausgehenfrankfurt #frankfurtnightlife #mainhattan",
- "hashtags_format": {"monat": "#frankfurtevents", "woche": "#wochenplan", "wochenende": "#wochenendefrankfurt"},
- "pronounce": {"Jam El Mar": "Dschäm El Mar", "Fancy": "Fänsi", "HGich.T": "Hgich T", "Mousonturm": "Musonturm"},
- "venue_bonus": {"festhalle": 4, "jahrhunderthalle": 3, "batschkapp": 4, "alte oper": 3, "eissporthalle": 3, "gibson": 4, "zoom": 4,
-                 "das bett": 4, "nachtleben": 4, "mousonturm": 3, "brotfabrik": 3, "romanfabrik": 2, "tanzhaus west": 4,
-                 "robert johnson": 4, "king kamehameha": 4, "römerberg": 3, "cityalm": 3, "dreikönigskeller": 2, "elfer": 2},
- "category_bonus": {"Konzerte & Festivals": 3, "Party": 3, "Comedy": 2, "Comedy-Shows": 2, "Sport": 1}
+ "hashtags_format": {
+  "monat": "#frankfurtevents",
+  "woche": "#wochenplan",
+  "wochenende": "#wochenendefrankfurt"
+ },
+ "pronounce": {
+  "Künstler*innenhaus Mousonturm": "Mousonturm",
+  "Frankfurt University of Applied Sciences": "Frankfurt U-A-S",
+  "Collective": "Kollektiv",
+  "Jam El Mar": "Dschäm El Mar",
+  "Fancy": "Fänsi",
+  "HGich.T": "Hgich T",
+  "Mousonturm": "Musonturm",
+  "UAS": "U-A-S",
+  "Percussion": "Perkussion"
+ },
+ "venue_bonus": {
+  "festhalle": 4,
+  "jahrhunderthalle": 3,
+  "batschkapp": 4,
+  "alte oper": 3,
+  "eissporthalle": 3,
+  "gibson": 4,
+  "zoom": 4,
+  "das bett": 4,
+  "nachtleben": 4,
+  "mousonturm": 3,
+  "brotfabrik": 3,
+  "romanfabrik": 2,
+  "tanzhaus west": 4,
+  "robert johnson": 4,
+  "king kamehameha": 4,
+  "römerberg": 3,
+  "cityalm": 3,
+  "dreikönigskeller": 2,
+  "elfer": 2
+ },
+ "category_bonus": {
+  "Konzerte & Festivals": 3,
+  "Party": 3,
+  "Comedy": 2,
+  "Comedy-Shows": 2,
+  "Sport": 1
+ },
+ "formats": [
+  "monat",
+  "woche",
+  "wochenende"
+ ],
+ "filter": {
+  "_info": "Hauptaccount für alle: keine Zusatz-Einschränkungen, nur die globalen Ausschlüsse (config.py).",
+  "formats": {
+   "monat": {
+    "n": 8
+   },
+   "woche": {
+    "n": 8
+   },
+   "wochenende": {
+    "n": 7
+   }
+  }
+ },
+ "generator": "efa"
 }
