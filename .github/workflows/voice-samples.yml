@@ -1,0 +1,31 @@
+name: Stimmproben
+# Erzeugt Hörproben mehrerer Gemini-Stimmen je Account nach status/voice_samples/. Postet nichts.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/voice_samples.py"
+      - ".github/workflows/voice-samples.yml"
+permissions:
+  contents: write
+concurrency: voice-samples
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Hörproben erzeugen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tools/voice_samples.py
+      - name: Ergebnis ins Repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status/voice_samples || true
+          git diff --cached --quiet || git commit -m "Stimmproben: Ergebnis"
+          git pull --rebase && git push
