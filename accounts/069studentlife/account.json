@@ -164,5 +164,18 @@
     "min_time": "20:00"
    }
   }
+ },
+ "generator": "studi",
+ "tts_tempo": 1.1,
+ "pronounce": {
+  "Künstler*innenhaus Mousonturm": "Mousonturm",
+  "Frankfurt University of Applied Sciences": "Frankfurt U-A-S",
+  "Collective": "Kollektiv",
+  "Jam El Mar": "Dschäm El Mar",
+  "Fancy": "Fänsi",
+  "HGich.T": "Hgich T",
+  "Mousonturm": "Musonturm",
+  "UAS": "U-A-S",
+  "Percussion": "Perkussion"
  }
 }

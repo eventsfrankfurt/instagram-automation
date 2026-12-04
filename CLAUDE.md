@@ -1,4 +1,4 @@
-# CLAUDE.md – Stand der Instagram-Automatisierung (03.12.2026)
+# CLAUDE.md – Stand der Instagram-Automatisierung (04.12.2026)
 
 Dieses Repo baut und postet Event-Übersichten (Karussell + Reel) für mehrere Instagram-Accounts aus Events der
 Louco-App (Frankfurt). Abläufe für Läufe stehen in `RUNBOOK.md`; diese Datei hält fest, was gilt und was eingerichtet ist.
@@ -7,10 +7,10 @@ Louco-App (Frankfurt). Abläufe für Läufe stehen in `RUNBOOK.md`; diese Datei 
 
 | Instagram | IG-User-ID | Zielgruppe | Stand |
 |---|---|---|---|
-| events.frankfurt | 17841456557485017 | alle, Hauptaccount | Ordner `accounts/events.frankfurt/`, Pipeline `efa` |
-| frankfurtforgirls | 17841429130844105 | junge Frauen ≈18–30 (Partys, Ladies Nights, Frauen-Rabatte) | `account.json` mit Filter; Design „Soft Editorial“ entworfen |
-| 069studentlife | 17841463637452254 | Studierende | Design steht (Papercut), Generator noch nicht im Repo (s. u.) |
-| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | `account.json` mit Filter; Design „Indie Sleaze“ entworfen |
+| events.frankfurt | 17841456557485017 | alle, Hauptaccount | Generator `efa` (Reel + Karussell) |
+| frankfurtforgirls | 17841429130844105 | junge Frauen ≈18–30 (Partys, Ladies Nights, Frauen-Rabatte) | Generator `girls` (efa/gens/girls.py) |
+| 069studentlife | 17841463637452254 | Studierende | Generator `studi` (efa/gens/studi, Papercut) |
+| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | Generator `millenials` (efa/gens/millenials.py) |
 
 Die Accounts sollen unabhängig voneinander wirken: eigene Namen, Profilbilder, Schriften, Farben, Stimmen.
 Nie Inhalte, Captions oder Bilder eines Accounts in einem anderen verwenden.
@@ -47,6 +47,18 @@ und rupload.facebook.com) – geht nur für einen Account pro Umgebung.
 
 **Achtung:** Die Tokens vom 03.12. wurden vor dem Hinzufügen von instagram_manage_insights & Co. erzeugt. Erst nach dem
 Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → Token generieren) gehen Statistiken.
+
+## Reel-Pipeline (alle Accounts)
+
+`efa.run plan → enrich → (Recherche) → render → archive` für jeden Account. `plan` holt nur Louco-Events und wendet den
+Account-Filter an; `render` nimmt den Generator aus `account.json` → `generator`:
+- `efa` (events.frankfurt): efa/reel.py + Karussell-Slides (Karussell pausiert, wird nur abgelegt).
+- `studi`, `girls`, `millenials`: efa/gens/… – nur Reel + Titelbild + Caption. Sprechtexte/Captions aus `efa/texte.py`.
+  Gemeinsamer Unterbau efa/gens/common.py: Szenenlängen aus den Sprach-Schnipseln, Bilder per `window.seek(t)`,
+  Ton-Mix (Stimme + Effekte aus efa/assets_sfx, geduckt, −14 LUFS).
+- Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
+- Test ohne Stimme: `render --silent` (stumme Schnipsel) – nur zum Prüfen, nie ablegen oder posten.
+- Studi-Sticker (Carls Bögen) liegen in efa/gens/studi/st und lib; Schriften für alle per `python3 -m efa.bootstrap_assets`.
 
 ## Werkzeuge
 
@@ -123,7 +135,7 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 - Design „Papercut“: Creme #F7F0E7 mit Korn, Tinte #1C1C1E, Rot #D7261E, Textmarker-Gelb #F4E04D; Unbounded 900/800,
   Manrope 800/700, Permanent Marker. Polaroid-Fotos mit Klebeband, gelber Preis-Sticker, Erpresserbrief-Titel,
   Tage-Streifen (MO–SO bzw. FR SA SO). Sticker aus Carls Bögen (ohne Sachsenhausen-Schild, ohne Markenartikel).
-- Der Generator (`studi.py`, `make.py`, Sticker-Bibliothek) liegt noch in einer Claude-Sitzung, nicht im Repo.
+- Generator im Repo: efa/gens/studi (engine.py = Szenen, __init__.py = plan.json → Szenen, Sticker je Event-Art).
   Erste Posts (Woche 7.–13.12., Wochenende 4.–6.12.) liegen in der Content-Zentrale.
 
 ## Reel-Designs (Entwürfe 04.12.2026)
@@ -148,5 +160,5 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
 2. Öffentlicher Speicher für Karussell-Bilder (z. B. Cloudflare R2: `MEDIA_BASE_URL`, `S3_BUCKET`, `S3_ENDPOINT`, Keys).
 3. Freigabe aus der Content-Zentrale in den Post-Ablauf einbinden; erst dann `autopost` je Account einschalten.
-4. Ordner, Design und Stimme für frankfurtforgirls und 069millenials; 069studentlife-Generator ins Repo holen.
+4. `GEMINI_API_KEY` als Umgebungsvariable der Claude-Code-Umgebung setzen (neuer Schlüssel) – sonst keine Stimme in geplanten Läufen.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.

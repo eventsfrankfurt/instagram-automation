@@ -28,24 +28,26 @@ def period(fmt, ref):
         return first, last
     raise ValueError(fmt)
 
-def _price(e):
-    p = e.get("price") or ""
-    m = re.search(r"([\d.,]+)", p)
-    if e.get("is_free_event"):
-        return "Eintritt frei"
-    if m:
-        v = float(m.group(1).replace(",", "."))
-        if v > 0:
-            s = f"{v:.2f}".replace(".", ",").replace(",00", "")
-            return f"ab {s} €"
-    return ""
+def _num(v):
+    m = re.search(r"([\d.,]+)", v or "")
+    return float(m.group(1).replace(",", ".")) if m else None
 
 def price_value(e):
-    """Mindestpreis in Euro; 0 bei Eintritt frei; None, wenn Louco keinen Preis kennt."""
+    """Mindestpreis in Euro aus Louco: price, sonst kleinster Ticketpreis > 0. 0 nur bei is_free_event.
+    „€0.00“ ohne is_free_event heißt bei Louco „unbekannt“, nicht gratis → None."""
     if e.get("is_free_event"):
         return 0.0
-    m = re.search(r"([\d.,]+)", e.get("price") or "")
-    return float(m.group(1).replace(",", ".")) if m else None
+    vals = [v for v in [_num(e.get("price"))] + [_num(t.get("min_price")) for t in (e.get("tickets") or []) if isinstance(t, dict)] if v]
+    return min(vals) if vals else None
+
+def _price(e):
+    if e.get("is_free_event"):
+        return "Eintritt frei"
+    v = price_value(e)
+    if v:
+        s = f"{v:.2f}".replace(".", ",").replace(",00", "")
+        return f"ab {s} €"
+    return ""
 
 def short_title(name, maxlen=34):
     t = re.sub(r"\s+", " ", name).strip().replace(" | ", " · ")

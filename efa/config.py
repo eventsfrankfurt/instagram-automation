@@ -52,6 +52,7 @@ HANDLE = HANDLE_SPOKEN = CITY = CITY_ID = ENV_SUFFIX = None
 CITY_MATCH = ()
 RED = WHITE = CREAM = INK = None
 TTS_VOICE = "Puck"
+TTS_TEMPO, TTS_STYLE = 1.0, ""
 HASHTAGS, HASHTAGS_FORMAT, PRONOUNCE, VENUE_BONUS, CATEGORY_BONUS = "", {}, {}, {}, {}
 FORMATS = {}
 
@@ -73,13 +74,15 @@ def load(name, need_assets=True):
              CITY_MATCH=tuple(x.lower() for x in a.get("city_match") or [a["city"]]),
              ENV_SUFFIX=a.get("env_suffix") or re.sub(r"[^A-Z0-9]", "_", name.upper()),
              RED=col["primary"], WHITE=col["white"], CREAM=col["cream"], INK=col["ink"],
-             TTS_VOICE=a.get("tts_voice", "Puck"), HASHTAGS=a["hashtags"], HASHTAGS_FORMAT=a["hashtags_format"],
+             TTS_VOICE=a.get("tts_voice", "Puck"), TTS_TEMPO=float(a.get("tts_tempo", 1.0)), TTS_STYLE=a.get("tts_style", ""), HASHTAGS=a["hashtags"], HASHTAGS_FORMAT=a["hashtags_format"],
              PRONOUNCE=a.get("pronounce", {}), VENUE_BONUS=a.get("venue_bonus", {}), CATEGORY_BONUS=a.get("category_bonus", {}))
     g["FORMATS"] = {  # Farbe des Formats: Hintergrund, Text, Akzent
         "monat": dict(bg=RED, fg=WHITE, acc=CREAM, label=FORMAT_LABEL["monat"], n=FORMAT_N["monat"]),
         "woche": dict(bg=CREAM, fg=INK, acc=RED, label=FORMAT_LABEL["woche"], n=FORMAT_N["woche"]),
         "wochenende": dict(bg=INK, fg=CREAM, acc=RED, label=FORMAT_LABEL["wochenende"], n=FORMAT_N["wochenende"]),
     }
+    if need_assets is None:                     # Logo-Datei braucht nur der efa-Generator (events.frankfurt)
+        need_assets = a.get("generator", "efa") == "efa"
     if need_assets and not (ACCOUNT_ASSETS / "logo_white.png").exists():
         raise SystemExit(f"Logo für {name} fehlt – zuerst `bash setup.sh` ausführen.")
     return a
