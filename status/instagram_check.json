@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-03T14:31:38Z",
+ "checked_at": "2026-12-04T12:25:26Z",
  "api_version": "v25.0",
  "accounts": {
   "events.frankfurt": {
@@ -9,7 +9,7 @@
    "host": "https://graph.facebook.com",
    "profile": {
     "id": "17841456557485017",
-    "followers_count": 4,
+    "followers_count": 11,
     "media_count": 4,
     "name": "Events in Frankfurt",
     "username": "events.frankfurt"
@@ -36,7 +36,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AV4c34WSubwTyC1IKa1nTGo"
+     "fbtrace_id": "AUshgnC4nRhRj7AFcOx0lCO"
     }
    },
    "recent_media": {
@@ -46,21 +46,21 @@
       {
        "id": "18135132826774055",
        "comments_count": 0,
-       "like_count": 1,
+       "like_count": 6,
        "media_type": "VIDEO",
        "timestamp": "2026-12-01T14:02:00+0000"
       },
       {
        "id": "17919450744509899",
        "comments_count": 0,
-       "like_count": 1,
+       "like_count": 5,
        "media_type": "CAROUSEL_ALBUM",
        "timestamp": "2026-12-01T13:37:32+0000"
       },
       {
        "id": "18421247854086218",
        "comments_count": 0,
-       "like_count": 1,
+       "like_count": 5,
        "media_type": "VIDEO",
        "timestamp": "2026-12-01T13:25:40+0000"
       }
@@ -147,7 +147,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "Aq7vwUpSpwKHXFsgPsKLvCq"
+     "fbtrace_id": "A2wI9ZVnMuqcmC30YFrzkVk"
     }
    },
    "recent_media": {
@@ -228,7 +228,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AcEPkCrTc7_PRjwXoRjhLk7"
+     "fbtrace_id": "Au9xygAdSzq3IgqZCae2_Pg"
     }
    },
    "recent_media": {
@@ -323,7 +323,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AElD5nhnz0imsIKyMgYPM-j"
+     "fbtrace_id": "AUmtxgiFLxdXVl1HGC7b5Ij"
     }
    },
    "recent_media": {
