@@ -113,6 +113,18 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 - Der Generator (`studi.py`, `make.py`, Sticker-Bibliothek) liegt noch in einer Claude-Sitzung, nicht im Repo.
   Erste Posts (Woche 7.–13.12., Wochenende 4.–6.12.) liegen in der Content-Zentrale.
 
+## Reel-Designs (Entwürfe 04.12.2026)
+
+Übersicht aller Accounts und Formate: Design-Canvas https://claude.ai/artifact/BL9QPUaDsivRDGBJH5jyfu.
+- frankfurtforgirls „Soft Editorial“: Creme #F6EFE6, Mokka #3B2A24, Rosé #F2C6CF, Bordeaux #7A2E3A; Fraunces + DM Sans;
+  Bogen-Fotos, Magazin-Kopfzeile, Rund-Siegel „nur für frankfurter girls“. Vorlage `accounts/frankfurtforgirls/design/entwurf.py`.
+- 069millenials „Indie Sleaze“: Schwarz #0B0B0B, Off-White #EDEDE6, Neon-Orange #FF5A1F; Anton, Space Mono, Rock Salt;
+  Blitzlicht-Schnappschuss mit Digicam-Datum, „● REC“, Edding-Kritzeleien. Vorlage `accounts/069millenials/design/entwurf.py`.
+- 069studentlife: Monat (Monatsname, „NUR STUDI-EVENTS“, ohne Tage-Streifen) und Studipartys („PARTYS“, „DER WOCHE“) als
+  studi.py-Specs in `accounts/069studentlife/design/`.
+- Reel-Sicherheitszone: Inhalt zwischen y≈220 und ≈1500, rechts 120 px frei; Titelbild im Profilraster 3:4 (y 240–1680).
+- Fonts per `npm i @fontsource/<name>`; Frames rendern mit `accounts/render_entwurf.py <ordner>`. Noch statisch, Animation/Stimme folgen.
+
 ## Content-Zentrale (Freigabe-Seite)
 
 Artefakt https://claude.ai/artifact/4y3sGbiAfpqaQ3HEJJsdqY (slug 201ed571-f6c5-4740-8f7e-964193ffb2cf):

@@ -1,0 +1,26 @@
+{
+ "out": "out_monat",
+ "word": "JANUAR",
+ "word_size": 104,
+ "strip": "NUR STUDI-EVENTS",
+ "stamp": "UNI · CAMPUS · ASTA",
+ "stamp_x": 265,
+ "days": [],
+ "active": [],
+ "cover_event": 0,
+ "events": [
+  {
+   "day": "JANUAR",
+   "time": "ab 16:00",
+   "title": "Beispiel: Campus-Event",
+   "sub": "Campus · Frankfurt UAS",
+   "price": "gratis",
+   "photo": "img/uas.jpg",
+   "credit": "Foto: Location",
+   "stickers": [
+    "gluehwein",
+    "weihnachtsstern"
+   ]
+  }
+ ]
+}

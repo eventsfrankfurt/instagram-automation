@@ -1,0 +1,38 @@
+{
+ "out": "out_partys",
+ "word": "PARTYS",
+ "word_size": 112,
+ "strip": "DER WOCHE",
+ "stamp": "KW 52 · 21.–27. DEZ",
+ "stamp_x": 280,
+ "days": [
+  "MO",
+  "DI",
+  "MI",
+  "DO",
+  "FR",
+  "SA",
+  "SO"
+ ],
+ "active": [
+  "DO",
+  "FR",
+  "SA"
+ ],
+ "cover_event": 0,
+ "events": [
+  {
+   "day": "DONNERSTAG",
+   "time": "23:00",
+   "title": "Holy Ballroom",
+   "sub": "Party · Batschkapp",
+   "price": "15,50 €",
+   "photo": "img/holyballroom.jpg",
+   "credit": "Bild: Louco",
+   "stickers": [
+    "vinyl2",
+    "partyhut"
+   ]
+  }
+ ]
+}
