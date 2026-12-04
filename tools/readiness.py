@@ -1,7 +1,7 @@
 """Bereitschafts-Check für autonome Läufe. Baut und postet nichts.
 
 Aufruf: python3 tools/readiness.py [--date YYYY-MM-DD]
-Prüft je Account: Konfiguration, Stimme, Generator, Logo, Louco-Auswahl live für die nächsten Läufe; dazu Umgebung
+Prüft je Account: Konfiguration, Stimme, Generator, Louco-Auswahl live für die nächsten Läufe; dazu Umgebung
 (GEMINI_API_KEY, IG-Tokens), Louco-API und Instagram-Status. Ergebnis: status/readiness.json + Tabelle.
 Grundsatz: Louco ist die einzige Quelle für Events – die Auswahl kommt nur aus louco.search.
 """
@@ -12,12 +12,8 @@ sys.path.insert(0, str(ROOT))
 from efa import config as C, louco, select as sel  # noqa: E402
 
 # Welcher Generator baut welches Reel. Nur „efa“ ist im Repo vollständig (plan → enrich → render → archive).
-GENERATOR = {
-    "events.frankfurt": ("efa", "vollständig: efa.run plan/enrich/render/archive"),
-    "069studentlife": ("teilweise", "studi.py im Repo, make.py + Sticker-Bibliothek fehlen; kein Anschluss an efa.run"),
-    "frankfurtforgirls": ("fehlt", "nur statische Entwurfs-Vorlage (design/entwurf.py), kein Reel-Generator"),
-    "069millenials": ("fehlt", "nur statische Entwurfs-Vorlage (design/entwurf.py), kein Reel-Generator"),
-}
+GENERATOR_INFO = {"efa": "efa/reel.py (+ Karussell)", "studi": "efa/gens/studi (Papercut)",
+                  "girls": "efa/gens/girls.py (Soft Editorial)", "millenials": "efa/gens/millenials.py (Indie Sleaze)"}
 NEXT_POST_DAY = {"woche": 0, "girlsnight": 0, "studipartys": 0, "feierabend": 0, "wochenende": 3}  # Mo / Do
 
 
@@ -57,7 +53,7 @@ def main():
         cfg = C.load(acc, need_assets=False)
         r = {"formats": {}, "voice": cfg.get("tts_voice") or None, "tone": bool(cfg.get("tone")) or acc == "events.frankfurt",
              "logo": (C.ACCOUNT_ASSETS / "logo_white.png").exists(), "autopost": cfg.get("instagram", {}).get("autopost"),
-             "generator": GENERATOR.get(acc, ("fehlt", ""))}
+             "generator": (cfg.get("generator", "efa"), GENERATOR_INFO.get(cfg.get("generator", "efa"), "unbekannt"))}
         for fmt in cfg.get("formats", ["monat", "woche", "wochenende"]):
             start, end = sel.period(fmt, nd.get(fmt, today))
             key = (start, end)
@@ -68,8 +64,9 @@ def main():
                                  "gewaehlt": len(picks), "faellt_aus": sel.pick.skipped,
                                  "events": [f"{x['date']} {x['title']} ({x['venue']})" for x in picks]}
         rep["accounts"][acc] = r
-        if r["generator"][0] != "efa":
-            rep["blocker"].append(f"{acc}: Reel-Generator {r['generator'][0]} – {r['generator'][1]}")
+        gen = r["generator"][0]
+        if not (ROOT / "efa" / ("reel.py" if gen == "efa" else f"gens/{gen}.py")).exists() and not (ROOT / "efa/gens" / gen / "__init__.py").exists():
+            rep["blocker"].append(f"{acc}: Reel-Generator {gen} fehlt")
         if not r["voice"]:
             rep["blocker"].append(f"{acc}: keine Stimme gesetzt")
     out = ROOT / "status/readiness.json"

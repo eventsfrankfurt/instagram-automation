@@ -54,7 +54,6 @@
    "throwback": 10,
    "tribute": 6,
    "jubiläum": 5,
-   "jahre ": 3,
    "best of": 3,
    "revival": 6,
    "karaoke": 6,
@@ -65,8 +64,7 @@
    "punk": 4,
    "party": 4,
    "aftershow": 5,
-   "podcast": 5,
-   "live": 1
+   "podcast": 5
   },
   "category_bonus": {
    "Alternative & Indie Rock": 6,
@@ -106,7 +104,14 @@
     "min_time": "17:00",
     "max_time": "20:30"
    }
-  }
+  },
+  "exclude_venues": [
+   "volksbühne",
+   "saalbau",
+   "kirche",
+   "stalburg"
+  ],
+  "min_account_score": 2
  },
  "tone": {
   "_info": "Locker, trocken, leicht ironisch; nur leichte Kommentare. Den Claim 'keiner feiert wie millennials' nicht in Reels/Captions wiederholen (steht in der Bio).",
@@ -120,5 +125,18 @@
    "Die Hits von damals, live.",
    "Montag ist trotzdem Montag."
   ]
+ },
+ "generator": "millenials",
+ "tts_style": "Sprich locker, trocken und ein bisschen ironisch, wie jemand Anfang dreißig, der trotzdem noch gern rausgeht:",
+ "pronounce": {
+  "Künstler*innenhaus Mousonturm": "Mousonturm",
+  "Frankfurt University of Applied Sciences": "Frankfurt U-A-S",
+  "Collective": "Kollektiv",
+  "Jam El Mar": "Dschäm El Mar",
+  "Fancy": "Fänsi",
+  "HGich.T": "Hgich T",
+  "Mousonturm": "Musonturm",
+  "UAS": "U-A-S",
+  "Percussion": "Perkussion"
  }
 }

@@ -10,7 +10,7 @@
 Ohne --out wird out/<HANDLE>/<format> benutzt. Jeder Schritt prüft, dass plan.json zum Account gehört.
 """
 import argparse, asyncio, datetime as dt, json, pathlib, shutil, zipfile
-from . import config as C, louco, select as sel
+from . import config as C, louco, select as sel, texte
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
          "Weihnachtsmarkt": "🎄", "Eishockey": "🏒", "Fußball": "⚽", "Basketball": "🏀"}
@@ -39,7 +39,8 @@ def plan(fmt, date, out):
     picks, cands = sel.pick(events, fmt, start, end)
     if sel.pick.skipped:
         raise SystemExit(f"{C.ACCOUNT} {fmt} {start}–{end} fällt aus: {sel.pick.skipped}")
-    teaser = fmt == "wochenende"
+    gen = C.ACCOUNT_CFG.get("generator", "efa")
+    teaser = fmt == "wochenende" and gen == "efa"
     if teaser and len(picks) >= 4:   # die zwei stärksten ans Ende = „Must See“
         top = sorted(picks, key=lambda x: -x["score"])[:2]
         picks = [p for p in picks if p not in top] + sorted(top, key=lambda x: x["score"])
@@ -61,7 +62,9 @@ def plan(fmt, date, out):
         items.append(dict(id=x["id"], name=x["name"], title=x["title"], tag=x["tag"], when=sel.when_label(x, fmt), info=info,
                           venue=x["venue"], photo=str(photo), credit=credit, real_photo=kind != "stock", photo_kind=kind, photo_aspect=round(aspect, 3), photo_bg=edge_color(photo),
                           date=x["date"], multi=x["multi"] or bool(x.get("ongoing")), score=x["score"], share_url=x["share_url"],
-                          main=x["main"], spoken=x["spoken"], spoken_when=sel.when_spoken(x, fmt)))
+                          main=x["main"], spoken=x["spoken"], spoken_when=sel.when_spoken(x, fmt),
+                          price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
+                          kind=texte.kind(x.get("text"), x["tag"])))
     n = len(items)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
@@ -85,13 +88,14 @@ def plan(fmt, date, out):
         t.update(sub=f"{start.day}. – {end.day}. {C.MONTHS[end.month - 1]} · {n} Tipps")
         intro_title, intro_pill = "Was geht dieses Wochenende?", f"Fr {start.day}. – So {end.day}. {C.MONTHS[end.month - 1]}"
         first = f"Was geht dieses Wochenende in {C.CITY}? Die letzten beiden solltest du auf keinen Fall verpassen!"
-    lines = [first]
-    for i, it in enumerate(items):
+    lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat())
+    for i, it in enumerate(items if gen == "efa" else []):
         pre = "Und jetzt die zwei, die du nicht verpassen darfst. " if teaser and i == n - 2 else ("Und " if teaser and i == n - 1 else "")
         sw = it["spoken_when"]; sw = sw[0].lower() + sw[1:] if pre.startswith("Und ") and pre == "Und " else sw
         lines.append(f"{pre}{sw}: {spoken(it['spoken'])}. {spoken(it['venue'])}.")
-    lines.append(f"Speicher dir das. Und folg {C.HANDLE_SPOKEN}!")
-    p = dict(account=C.ACCOUNT, handle=C.HANDLE, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
+    if gen == "efa":
+        lines.append(f"Speicher dir das. Und folg {C.HANDLE_SPOKEN}!")
+    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"]) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
@@ -100,6 +104,8 @@ def plan(fmt, date, out):
     return p
 
 def write_captions(p, out):
+    if p.get("generator", "efa") != "efa":      # Karussells pausiert: nur Reel-Caption
+        (out / "caption_reel.txt").write_text(texte.caption(C.ACCOUNT, p), encoding="utf8"); return
     fmt, items = p["format"], p["events"]
     s, e = dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
     head = {"monat": f"{C.MONTHS[s.month-1]} in {C.CITY} 🗓️ {len(items)} Events, die du nicht verpassen solltest 👇",
@@ -139,9 +145,12 @@ def enrich(out):
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     print(f"Angereichert: {len(p['events'])} Events → {out / 'plan.json'}")
 
-def render(out, with_reel=True, reuse_voice=False):
-    from . import design
+def render(out, with_reel=True, reuse_voice=False, silent=False):
     out = pathlib.Path(out); p = read_plan(out)
+    gen = p.get("generator", "efa")
+    if gen != "efa":
+        return render_gen(p, out, gen, with_reel, reuse_voice, silent)
+    from . import design
     items, t, n = p["events"], p["thumb"], len(p["events"])
     car = out / "karussell"; car.mkdir(exist_ok=True)
     pages = [(out / "thumb_karussell.png", design.thumb_carousel(t), 1350), (out / "thumb_reel.png", design.thumb_reel(t), 1920),
@@ -165,6 +174,26 @@ def render(out, with_reel=True, reuse_voice=False):
         for f in ["thumb_karussell.png", "thumb_reel.png", "reel.mp4", "caption_karussell.txt", "caption_reel.txt"]:
             if (out / f).exists(): z.write(out / f, f)
     print("Fertig:", out, json.dumps(reel_info or {}, default=str)[:200])
+
+def render_gen(p, out, gen, with_reel, reuse_voice, silent):
+    """Reel mit dem Generator des Accounts (efa/gens). Karussells pausiert. silent=True nur für Tests ohne Stimme."""
+    from . import gens, voice
+    from .gens import common
+    lines = (out / "lines.txt").read_text(encoding="utf8").splitlines()
+    if not with_reel:
+        gens.thumb(gen, p, out); print("Titelbild:", out / "thumb_reel.png"); return
+    if silent:
+        files, model = common.silent_voice(len(lines), out / "voice", (3.0, 2.6, 3.3)), "stumm (Test)"
+    elif reuse_voice and (out / "voice" / "voice_full.wav").exists():
+        files, model = voice.split(lines, out / "voice" / "voice_full.wav", out / "voice"), "wiederverwendet"
+    else:
+        files, model = voice.synthesize(lines, out / "voice")
+    info = gens.render(gen, p, files, out)
+    info["voice_model"] = model
+    with zipfile.ZipFile(out / zip_name(p), "w") as z:
+        for f in ["thumb_reel.png", "reel.mp4", "caption_reel.txt"]:
+            if (out / f).exists(): z.write(out / f, f)
+    print("Fertig:", out, json.dumps(info, default=str)[:200])
 
 def read_plan(out):
     p = json.loads((pathlib.Path(out) / "plan.json").read_text(encoding="utf8"))
@@ -194,10 +223,11 @@ if __name__ == "__main__":
     ap.add_argument("--account", required=True, help="Ordnername unter accounts/, z. B. events.frankfurt")
     ap.add_argument("--format", choices=list(C.FORMAT_N)); ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--out", help="Arbeitsordner (Standard: out/<account>/<format>)"); ap.add_argument("--no-reel", action="store_true")
+    ap.add_argument("--silent", action="store_true", help="Test ohne Stimme (stumme Schnipsel), nie posten")
     ap.add_argument("--reuse-voice", action="store_true", help="vorhandene Sprachaufnahme neu schneiden statt neu erzeugen")
     ap.add_argument("--notes", help="Notizdatei für archive (Standard: <out>/NOTES.md)")
     a = ap.parse_args()
-    C.load(a.account)
+    C.load(a.account, need_assets=None)
     if not a.out:
         if not a.format: ap.error("--out oder --format angeben")
         a.out = str(C.ROOT / "out" / a.account / a.format)
@@ -205,5 +235,5 @@ if __name__ == "__main__":
         if not a.format: ap.error("plan braucht --format")
         plan(a.format, a.date, a.out)
     if a.cmd in ("enrich", "all"): enrich(a.out)
-    if a.cmd in ("render", "all"): render(a.out, not a.no_reel, a.reuse_voice)
+    if a.cmd in ("render", "all"): render(a.out, not a.no_reel, a.reuse_voice, a.silent)
     if a.cmd in ("archive", "all"): archive(a.out, a.notes)

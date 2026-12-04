@@ -1,6 +1,10 @@
 # Runbook für Läufe (Claude)
 
-Zwei Post-Typen (Karussell + Reel) für drei Formate: `monat`, `woche`, `wochenende`.
+Reels für alle Accounts (Karussells pausiert). Formate je Account in `account.json` → `formats`:
+events.frankfurt monat/woche/wochenende · 069studentlife woche/wochenende/monat/studipartys ·
+frankfurtforgirls wochenende/monat/girlsnight · 069millenials woche/wochenende/monat/feierabend.
+Generator je Account (`account.json` → `generator`): `efa` (events.frankfurt, mit Karussell), `studi`, `girls`, `millenials`
+(efa/gens, nur Reel). Sprechtexte/Captions der drei neuen Accounts kommen aus `efa/texte.py` (Ton laut `tone`).
 **Louco ist die einzige Quelle der Wahrheit für Events.** Ein Event, das nicht in Louco ist, wird nirgends erwähnt –
 nicht im Reel, nicht in der Caption, nicht als „Tipp“ oder Zusatz. Die Recherche (Web) **prüft und ergänzt nur**
 Louco-Events (Fakten, Bilder, Line-up); sie fügt nie Events hinzu. Widerspricht das Web Louco und lässt es sich nicht
@@ -27,7 +31,8 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    Bricht `plan` mit „fällt aus“ ab, ist das gewollt: nichts bauen, im Bericht melden.
 5. `python3 -m efa.run enrich --account $ACCOUNT --format $FORMAT`, dann Recherche wie unten in „Lauf B“, Schritt 3.
    `lines.txt` und Captions an die geprüften Fakten anpassen.
-6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY ist in der Umgebung gesetzt).
+6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY muss in der Umgebung gesetzt sein;
+   fehlt er: abbrechen und melden – nie mit `--silent` (nur für Tests) ablegen oder posten).
    `voice/voice_check.txt` gegen `lines.txt`, die Thumbnails und 3–4 Standbilder aus `reel.mp4` (ffmpeg) prüfen.
    Bei Fehlern korrigieren und neu rendern (`--reuse-voice`, wenn nur der Schnitt falsch ist).
 7. `out/$ACCOUNT/$FORMAT/NOTES.md` schreiben: Eventliste mit Louco-Links, Abweichungen aus der Recherche,
