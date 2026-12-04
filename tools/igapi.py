@@ -48,3 +48,25 @@ def find_host(token, user_id):
         except ApiError as e:
             errors[h] = {"code": e.code, "error": e.body}
     raise ApiError(0, errors)
+
+
+def rupload(token, uri, data, chunk=4 * 1024 * 1024, auth_prefix="OAuth", log=print):
+    """Video an rupload.facebook.com hochladen – in Stücken (offset-Header). Instagram verarbeitet sonst die ganze Datei
+    in einem Request und bricht nach ≈30 s mit „ProcessingFailedError“ ab (längere Reels)."""
+    import time as _t
+    size, off, last = len(data), 0, None
+    while off < size:
+        part = data[off:off + chunk]
+        for attempt in range(3):
+            req = urllib.request.Request(uri, data=part, method="POST", headers={
+                "Authorization": f"{auth_prefix} {token}", "offset": str(off), "file_size": str(size)})
+            try:
+                last = json.load(urllib.request.urlopen(req, timeout=300)); break
+            except urllib.error.HTTPError as e:
+                body = _clean(e.read().decode(errors="replace")[:400], token)
+                if attempt == 2:
+                    raise ApiError(e.code, f"Upload bei Byte {off}/{size}: {body}")
+                _t.sleep(5 * (attempt + 1))
+        off += len(part)
+        log(f"  hochgeladen {off}/{size} Bytes")
+    return last

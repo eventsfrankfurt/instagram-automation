@@ -44,13 +44,8 @@ def main():
 
         data = video.read_bytes()
         uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{igapi.VERSION}/{cid}"
-        req = urllib.request.Request(uri, data=data, method="POST", headers={
-            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))})
         t0 = time.time()
-        try:
-            up = json.load(urllib.request.urlopen(req, timeout=600))
-        except urllib.error.HTTPError as e:
-            raise RuntimeError(f"Video-Upload {e.code}: {e.read().decode(errors='replace')[:400].replace(token, '***')}")
+        up = igapi.rupload(token, uri, data)
         step("video_hochgeladen", sekunden=round(time.time() - t0, 1), antwort=up)
 
         t0 = time.time(); last = None

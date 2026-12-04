@@ -19,7 +19,7 @@ AWS_SECRET_ACCESS_KEY (Dateien unter <handle>/<ordner>/…). Ohne Speicher: Reel
         postet, was "autopost" erlaubt, und schreibt posted.json (in --posts, sonst DIR).
         Ist Instagram für den Account nicht eingerichtet, wird übersprungen (Exit 0).
 """
-import argparse, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
+import sys, argparse, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
 from . import config as C
 
 API = os.environ.get("IG_API_HOST", "https://graph.facebook.com").rstrip("/") + "/" + os.environ.get("IG_API_VERSION", "v25.0")
@@ -129,14 +129,12 @@ def post_reel(out):
     c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
     data = (out / "reel.mp4").read_bytes()
     tok = _token()
-    auth = f"Bearer {tok}" if tok == PROXY_TOKEN else f"OAuth {tok}"
     uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{os.environ.get('IG_API_VERSION', 'v25.0')}/{c['id']}"
-    req = urllib.request.Request(uri, data=data, method="POST", headers={
-        "Authorization": auth, "offset": "0", "file_size": str(len(data))})
-    try:
-        urllib.request.urlopen(req, timeout=600).read()
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"Video-Upload {e.code}: {e.read().decode(errors='replace')[:400].replace(tok, '***')}")
+    sys.path.insert(0, str(C.ROOT / "tools")); import igapi
+    try:   # in Stücken: Instagram bricht Ein-Stück-Uploads längerer Reels nach ≈30 s ab
+        igapi.rupload(tok, uri, data, auth_prefix="Bearer" if tok == PROXY_TOKEN else "OAuth")
+    except igapi.ApiError as e:
+        raise SystemExit(f"Video-Upload {e}")
     _wait(c["id"])
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 
