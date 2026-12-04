@@ -52,10 +52,10 @@ def underline(x, y, w, rot=-2):
             f'<path d="M4,22 C80,10 170,12 296,16 M30,32 C110,24 200,24 280,28" fill="none" stroke="{ORG}" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>')
 
 HOOKS = {
-    "woche":      ("DIE WOCHE",  215, "14.–20.12.", "evnt_n1svp7qwkg", "'26 12 20", "5 abende, null ausreden"),
-    "wochenende": ("WOCHEN&shy;ENDE", 190, "18.–20.12.", "evnt_mkycx9rk94", "'26 12 18", "keiner feiert wie millennials"),
-    "monat":      ("JANUAR",     280, "JAN 2027",   "evnt_aum90kbun8", "'27 01 01", "der monat in 8 nächten"),
-    "feierabend": ("FEIER&shy;ABEND", 190, "MO–DO AB 18", "evnt_gqyy6b4md4", "'26 12 18", "nach der arbeit noch raus?"),
+    "woche":      ("DIE WOCHE",  205, "14.–20.12.", "evnt_n1svp7qwkg", "'26 12 20", "5 abende, null ausreden"),
+    "wochenende": ("WOCHENENDE", 190, "18.–20.12.", "evnt_mkycx9rk94", "'26 12 18", "keiner feiert wie millennials"),
+    "monat":      ("JANUAR",     200, "JAN 2027",   "evnt_aum90kbun8", "'27 01 01", "der monat in 8 nächten"),
+    "feierabend": ("FEIERABEND", 190, "MO–DO AB 18", "evnt_gqyy6b4md4", "'26 12 18", "nach der arbeit noch raus?"),
 }
 
 def hook(fmt):
@@ -63,11 +63,11 @@ def hook(fmt):
     # Wörter mit Trennstelle werden zweizeilig gesetzt, sonst einzeilig
     word_html = word.replace("&shy;", "<br>") if "&shy;" in word else word
     b = f"""
-<div class="a rec"><b></b>REC</div><div class="a tr">{rng}</div>
-{snap(eid, 140, 300, 780, 720, -3.5, st)}
-<div class="a big" style="left:70px;right:110px;top:{1085 if '<br>' in word_html else 1110}px;font-size:{size}px;text-shadow:0 10px 30px rgba(0,0,0,.6);transform:rotate(-2deg)">{word_html}</div>
-<div class="a scr" style="left:90px;right:140px;top:1428px;font-size:38px;transform:rotate(-3deg)">{scr}</div>
-{underline(90, 1486, 620)}"""
+<div class="a rec" style="top:160px"><b></b>REC</div><div class="a tr" style="top:160px">{rng}</div>
+{snap(eid, 30, 215, 1020, 1120, -2.5, st)}
+<div class="a big" style="left:70px;right:110px;top:1245px;font-size:{size}px;white-space:nowrap;text-shadow:0 10px 30px rgba(0,0,0,.6);transform:rotate(-2deg)">{word_html}</div>
+<div class="a scr" style="left:90px;right:140px;top:1438px;font-size:36px;transform:rotate(-3deg)">{scr}</div>
+{underline(90, 1492, 620)}"""
     return page(b)
 
 def card(eid, n, total, day, title, meta, price, st, tsize=118):
