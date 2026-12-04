@@ -12,14 +12,14 @@
   "cream": "#EDEDE6",
   "ink": "#0B0B0B"
  },
- "tts_voice": "",
+ "tts_voice": "Laomedeia",
  "instagram": {
   "user_id": "17841451011299166",
   "token_env": "IG_TOKEN_069MILLENIALS",
   "token_via_proxy": false,
   "autopost": []
  },
- "hashtags": "#frankfurt #millennials #keinerfeiertwiemillennials #069 #frankfurtnightlife #frankfurtevents #ffm",
+ "hashtags": "#frankfurt #frankfurtammain #069 #frankfurtnightlife #frankfurtevents #ffm #ausgehenfrankfurt",
  "hashtags_format": {
   "woche": "#wochenplan",
   "wochenende": "#wochenendefrankfurt",
@@ -107,5 +107,18 @@
     "max_time": "20:30"
    }
   }
+ },
+ "tone": {
+  "_info": "Locker, trocken, leicht ironisch; nur leichte Kommentare. Den Claim 'keiner feiert wie millennials' nicht in Reels/Captions wiederholen (steht in der Bio).",
+  "cta": "Markier deine Freunde",
+  "avoid": [
+   "keiner feiert wie millennials",
+   "millennials, aufgepasst"
+  ],
+  "beispiele": [
+   "Freitag ist schon verplant.",
+   "Die Hits von damals, live.",
+   "Montag ist trotzdem Montag."
+  ]
  }
 }

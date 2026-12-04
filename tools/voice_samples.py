@@ -11,14 +11,14 @@ SAMPLES = {
     "frankfurtforgirls": {
         "voices": ["Aoede", "Sulafat", "Despina"],
         "style": "Sprich warm, entspannt und ein bisschen verschwörerisch, wie eine gute Freundin, die Tipps gibt:",
-        "text": "Girls, dieses Wochenende wird schön. Freitag: Die Acht Frauen im Kulturhaus, eine Krimikomödie mit ganz viel Musik. "
-                "Samstag geht's hoch auf die Rooftop-Hütte am CityAlm, mit Glühwein und Skyline. Mit wem gehst du hin? Markier deine Girls!",
+        "text": "Dieses Wochenende wird schön. Freitag: Die Acht Frauen im Kulturhaus, eine Krimikomödie mit ganz viel Musik. "
+                "Samstag geht's hoch auf die Rooftop-Hütte am CityAlm, mit Glühwein und Skyline. Mit wem gehst du hin? Markier deine Mädels!",
     },
     "069millenials": {
         "voices": ["Fenrir", "Zubenelgenubi", "Laomedeia"],
         "style": "Sprich locker, trocken und ein bisschen ironisch, wie jemand Anfang dreißig, der trotzdem noch jedes Wochenende rausgeht:",
-        "text": "Keiner feiert wie Millennials. Freitag: siebzehn Jahre Alex im Westerland in der Batschkapp, alle Hits von damals. "
-                "Danach HGich T im Bett, mit Acid-Aftershow. Und Sonntag Bird's View im Nachtleben. Wer kommt mit? Schick's deiner Crew.",
+        "text": "Freitag ist schon verplant: siebzehn Jahre Alex im Westerland in der Batschkapp, alle Hits von damals. "
+                "Danach HGich T im Bett, mit Acid-Aftershow. Und Sonntag Bird's View im Nachtleben. Wer kommt mit? Markier deine Freunde.",
     },
 }
 

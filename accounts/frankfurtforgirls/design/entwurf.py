@@ -38,7 +38,7 @@ body::after{{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3
 def page(body, bg, ink):
     return f"<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body style='--bg:{bg};--ink:{ink}'>{body}</body></html>"
 
-def badge(x, y, fill, ink, text="nur für frankfurter girls ✦ ", rot=-12):
+def badge(x, y, fill, ink, text="ausgehen in frankfurt ✦ ", rot=-12):
     return f"""<svg class="a badge" style="left:{x}px;top:{y}px;transform:rotate({rot}deg)" viewBox="0 0 230 230">
 <circle cx="115" cy="115" r="113" fill="{fill}"/><defs><path id="c" d="M115,115 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
 <text font-family="S" font-weight="700" font-size="21" fill="{ink}"><textPath href="#c" textLength="505" lengthAdjust="spacing">{text.upper()}</textPath></text>
@@ -91,7 +91,7 @@ def outro(eids):
 <div class="a" style="left:80px;right:80px;top:860px;text-align:center">
   <div class="it" style="font-size:92px;line-height:1.05">Mit wem</div>
   <div class="se" style="font-size:150px;line-height:.95;font-style:italic">gehst du hin?</div>
-  <div style="font-size:40px;margin-top:46px;font-weight:500">Markier deine Girls ♡</div></div>
+  <div style="font-size:40px;margin-top:46px;font-weight:500">Markier deine Mädels ♡</div></div>
 <div class="a" style="left:0;right:0;top:1330px;text-align:center"><span class="pill" style="background:{MOKKA};color:{CREAM}">Tickets · Link in Bio</span></div>
 <div class="a cap" style="left:0;right:0;top:1452px;text-align:center;font-size:26px;color:{BORD}">@frankfurtforgirls</div>"""
     return page(b, ROSE, MOKKA)
