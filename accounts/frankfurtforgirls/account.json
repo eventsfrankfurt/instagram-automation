@@ -1,0 +1,128 @@
+{
+ "handle": "frankfurtforgirls",
+ "handle_spoken": "frankfurt for girls",
+ "city": "Frankfurt",
+ "louco_city_id": 8060,
+ "city_match": [
+  "frankfurt"
+ ],
+ "colors": {
+  "primary": "#7A2E3A",
+  "white": "#FFFFFF",
+  "cream": "#F6EFE6",
+  "ink": "#3B2A24",
+  "rose": "#F2C6CF"
+ },
+ "tts_voice": "",
+ "instagram": {
+  "user_id": "17841429130844105",
+  "token_env": "IG_TOKEN_FRANKFURTFORGIRLS",
+  "token_via_proxy": false,
+  "autopost": []
+ },
+ "hashtags": "#frankfurt #frankfurtgirls #girlsnight #frankfurtammain #069 #mädelsabend #frankfurtevents",
+ "hashtags_format": {
+  "wochenende": "#wochenendefrankfurt",
+  "monat": "#frankfurtevents",
+  "girlsnight": "#girlsnight"
+ },
+ "formats": [
+  "wochenende",
+  "monat",
+  "girlsnight"
+ ],
+ "filter": {
+  "_info": "Für Frauen: Comedy, Musicals, Tanz, Lesungen, Pop/R&B, Märkte, Workshops, schöne Abende. Kein Metal, kein Kampfsport.",
+  "exclude_categories": [
+   "Hard Rock & Metal",
+   "Boxen & Wrestling"
+  ],
+  "exclude_keywords": [
+   "metal",
+   "wrestling",
+   "fightnight",
+   "boxen live",
+   "herrenabend",
+   "männerabend",
+   "ac/dc",
+   "rammstein",
+   "heavy"
+  ],
+  "keyword_bonus": {
+   "girls": 10,
+   "ladies": 10,
+   "frauen": 6,
+   "women": 6,
+   "female": 6,
+   "mädels": 10,
+   "galentine": 10,
+   "wein": 4,
+   "wine": 4,
+   "brunch": 6,
+   "workshop": 5,
+   "rooftop": 5,
+   "weihnachtsmarkt": 3,
+   "flohmarkt": 4,
+   "vintage": 4,
+   "yoga": 4,
+   "keramik": 6,
+   "töpfer": 6,
+   "candle": 4,
+   "kerzen": 4,
+   "karaoke": 4,
+   "drag": 5,
+   "lesung": 3,
+   "tribute": -5,
+   "comedy": 3
+  },
+  "category_bonus": {
+   "Comedy-Shows": 5,
+   "Musicals": 5,
+   "Ballett & Tanz": 5,
+   "Talks, Lesungen & Podcasts": 4,
+   "Theater": 2,
+   "Hip-Hop & R&B": 1,
+   "Rock & Pop": 0,
+   "Sport": -6,
+   "Basketball": -6,
+   "Fußball": -6,
+   "Kabarett": -2
+  },
+  "formats": {
+   "wochenende": {
+    "n": 6,
+    "min_n": 4
+   },
+   "monat": {
+    "n": 8,
+    "min_n": 5
+   },
+   "girlsnight": {
+    "n": 3,
+    "min_n": 2,
+    "min_time": "18:00",
+    "require_categories": [
+     "Comedy-Shows",
+     "Musicals",
+     "Ballett & Tanz",
+     "Talks, Lesungen & Podcasts",
+     "Theater",
+     "Rock & Pop",
+     "Hip-Hop & R&B"
+    ],
+    "require_keywords": [
+     "girls",
+     "ladies",
+     "frauen",
+     "mädels",
+     "galentine",
+     "wein",
+     "karaoke",
+     "drag",
+     "workshop",
+     "party"
+    ]
+   }
+  }
+ }
+}

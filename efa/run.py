@@ -37,6 +37,8 @@ def plan(fmt, date, out):
     start, end = sel.period(fmt, date)
     events = louco.search(start.isoformat(), end.isoformat())
     picks, cands = sel.pick(events, fmt, start, end)
+    if sel.pick.skipped:
+        raise SystemExit(f"{C.ACCOUNT} {fmt} {start}–{end} fällt aus: {sel.pick.skipped}")
     teaser = fmt == "wochenende"
     if teaser and len(picks) >= 4:   # die zwei stärksten ans Ende = „Must See“
         top = sorted(picks, key=lambda x: -x["score"])[:2]

@@ -8,9 +8,9 @@ Louco-App (Frankfurt). Abläufe für Läufe stehen in `RUNBOOK.md`; diese Datei 
 | Instagram | IG-User-ID | Zielgruppe | Stand |
 |---|---|---|---|
 | events.frankfurt | 17841456557485017 | alle, Hauptaccount | Ordner `accounts/events.frankfurt/`, Pipeline `efa` |
-| frankfurtforgirls | 17841429130844105 | Frauen („nur für frankfurter girls“) | noch kein Ordner/Design |
+| frankfurtforgirls | 17841429130844105 | Frauen („nur für frankfurter girls“) | `account.json` mit Filter; Design „Soft Editorial“ entworfen |
 | 069studentlife | 17841463637452254 | Studierende | Design steht (Papercut), Generator noch nicht im Repo (s. u.) |
-| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | noch kein Ordner/Design |
+| 069millenials | 17841451011299166 | Millennials (Claim „keiner feiert wie millennials“) | `account.json` mit Filter; Design „Indie Sleaze“ entworfen |
 
 Die Accounts sollen unabhängig voneinander wirken: eigene Namen, Profilbilder, Schriften, Farben, Stimmen.
 Nie Inhalte, Captions oder Bilder eines Accounts in einem anderen verwenden.
@@ -75,6 +75,23 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
 - Ausschnitte/Sticker sauber (keine Reste, nichts abgeschnitten, nie über Text). Keine fremden Markenartikel als Sticker.
 - Captions ohne Louco-Werbung, bis Phase 2 („run by Louco“) startet.
+
+## Event-Auswahl je Account
+
+Regeln stehen in `accounts/<handle>/account.json` → `filter` (allgemein) und `filter.formats.<format>` (überschreibt).
+Prüfen ohne zu bauen: `python3 -m efa.auswahl --account <handle> --format <format> --date <Posttag>` (zeigt Auswahl,
+Ausschlüsse mit Grund, und ob das Format ausfällt). `efa.run plan` bricht bei zu wenig Events mit „fällt aus“ ab.
+
+Für alle (config.py): nur Louco, nur Frankfurt, keine Kinder-/Familien-Events (Kategorien Kinder/Familie, „ab N Jahren“ < 16
+in Titel oder Beschreibung, „für Kinder“, Theaterhaus/Bernhard-Grzimek-Allee 1), keine Pakete/Dauerkarten/Gutscheine/Fanschals/
+Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast nie der Kategorie „Party“ zu → Partys über Stichwörter.
+
+| Account | Formate (Anzahl, Mindestzahl) | Regeln |
+|---|---|---|
+| events.frankfurt | Monat 8, Woche 8, Wochenende 7 | keine Zusatzregeln |
+| 069studentlife | Woche 6 (min 4), Wochenende 6 (min 3), Monat 8 (min 4), Studipartys 5 (min 3) | bis 20 € (Preis muss bekannt sein), gratis +6; Uni/Campus/AStA-Stichwörter +8; keine Klassik/Kabarett/Dinner/Gala/Ü30. Monat: nur mit Studi-Stichwort (bis 25 €). Studipartys: Party-Stichwort oder House/Hip-Hop, Mi–Sa ab 20 Uhr |
+| frankfurtforgirls | Wochenende 6 (min 4), Monat 8 (min 5), Girls Night 3 (min 2) | Bonus Comedy, Musicals, Tanz, Lesungen, Girls/Mädels/Wein/Brunch/Workshop/Rooftop; Malus Sport, Tribute; kein Metal/Kampfsport. Girls Night: ab 18 Uhr, Comedy/Musical/Tanz/Theater/Pop oder Girls-Stichwort |
+| 069millenials | Woche 8 (min 5), Wochenende 7 (min 4), Monat 8 (min 5), Feierabend 5 (min 3) | Bonus 90er/2000er/Throwback/Tribute/Jubiläum/Indie/Emo/Ü30/Karaoke, Indie-Rock, Hip-Hop, Electronic, Comedy; Malus Klassik/Ballett/Kabarett; kein Schlager/Nussknacker/Dinner. Feierabend: Mo–Do, Beginn 17:00–20:30 |
 
 ## Stimmen (Gemini TTS, `GEMINI_API_KEY`)
 

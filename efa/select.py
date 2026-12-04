@@ -11,9 +11,12 @@ ORD = {1: "ersten", 2: "zweiten", 3: "dritten", 4: "vierten", 5: "fünften", 6: 
 def period(fmt, ref):
     """Zeitraum für ein Format. ref = Tag, an dem gepostet wird."""
     ref = dt.date.fromisoformat(ref) if isinstance(ref, str) else ref
-    if fmt == "woche":      # Mo–So der Woche, die ref enthält (Post am Montag)
+    if fmt in ("woche", "girlsnight", "studipartys"):   # Mo–So der Woche, die ref enthält (Post am Montag)
         start = ref - dt.timedelta(days=ref.weekday())
         return start, start + dt.timedelta(days=6)
+    if fmt == "feierabend":  # Mo–Do der Woche, die ref enthält
+        start = ref - dt.timedelta(days=ref.weekday())
+        return start, start + dt.timedelta(days=3)
     if fmt == "wochenende":  # nächster Fr–So (Post am Donnerstag)
         start = ref + dt.timedelta(days=(4 - ref.weekday()) % 7)
         return start, start + dt.timedelta(days=2)
@@ -36,6 +39,13 @@ def _price(e):
             s = f"{v:.2f}".replace(".", ",").replace(",00", "")
             return f"ab {s} €"
     return ""
+
+def price_value(e):
+    """Mindestpreis in Euro; 0 bei Eintritt frei; None, wenn Louco keinen Preis kennt."""
+    if e.get("is_free_event"):
+        return 0.0
+    m = re.search(r"([\d.,]+)", e.get("price") or "")
+    return float(m.group(1).replace(",", ".")) if m else None
 
 def short_title(name, maxlen=34):
     t = re.sub(r"\s+", " ", name).strip().replace(" | ", " · ")
@@ -66,15 +76,63 @@ def normalize(e):
                 time=(e.get("start_time") or "")[:5], multi=(ed - d).days >= 2, venue=clean_venue(v.get("name")), spoken=spoken_title(e["name"]).replace(" vs. ", " gegen "),
                 city=(e.get("address") or {}).get("city") or "", price=_price(e), main=main, tag=(subs[0] if subs else main),
                 score=(e.get("favorites") or 0) * 5 + (e.get("clicked") or 0) + (e.get("views") or 0) * 0.5,
-                share_url=e.get("share_url"), raw=e)
+                share_url=e.get("share_url"), raw=e, cats=[c["name"] for c in e.get("categories", [])],
+                price_eur=price_value(e),
+                text=" ".join([e["name"], re.sub(r"<[^>]+>", " ", e.get("description") or ""),
+                               " ".join(c["name"] for c in e.get("categories", []))]).lower())
 
 def excluded(n):
+    """Gilt für alle Accounts: keine Kinder-/Familien-Events, keine Pakete/Merch, nur die eigene Stadt."""
     text = (n["name"] + " " + n["tag"] + " " + n["main"]).lower()
-    return any(w in text for w in C.EXCLUDE_WORDS) or not any(c in n["city"].lower() for c in C.CITY_MATCH)
+    if any(w in text for w in C.EXCLUDE_WORDS) or not any(c in n["city"].lower() for c in C.CITY_MATCH):
+        return True
+    if any(c in C.EXCLUDE_CATEGORIES for c in n.get("cats", [])):
+        return True
+    if any(v in n["venue"].lower() for v in C.EXCLUDE_VENUES):
+        return True
+    text = n.get("text") or n["name"].lower()                       # Titel + Beschreibung
+    ages = [int(a) for a in re.findall(r"\bab (\d{1,2}) jahr", text)]  # „ab 7 Jahren“ = Kinderstück
+    return bool(ages and min(ages) < 16) or any(w in text for w in C.EXCLUDE_DESC_WORDS)
+
+def rules(fmt):
+    """Filterregeln des Accounts (account.json → filter), Format-Regeln überschreiben die allgemeinen."""
+    f = C.ACCOUNT_CFG.get("filter") or {}
+    r = {k: v for k, v in f.items() if k != "formats"}
+    for k, v in ((f.get("formats") or {}).get(fmt) or {}).items():
+        r[k] = {**r[k], **v} if isinstance(v, dict) and isinstance(r.get(k), dict) else v
+    return r
+
+def _has(text, words):
+    return any(re.search(r"(?<![a-zäöüß])" + re.escape(w.lower()), text) for w in words or ())
+
+def account_filter(x, r):
+    """None = passt, sonst Grund für den Ausschluss (landet in plan.json → rejected)."""
+    if _has(x["text"], r.get("exclude_keywords")): return "Stichwort ausgeschlossen"
+    if any(c in (r.get("exclude_categories") or ()) for c in x["cats"]): return "Kategorie ausgeschlossen"
+    if r.get("require_keywords") or r.get("require_categories"):
+        if not (_has(x["text"], r.get("require_keywords")) or any(c in (r.get("require_categories") or ()) for c in x["cats"])):
+            return "passt nicht zum Format"
+    mp = r.get("max_price")
+    if mp is not None:
+        if x["price_eur"] is None and not r.get("allow_unknown_price"): return "Preis unbekannt"
+        if x["price_eur"] is not None and x["price_eur"] > mp: return f"teurer als {mp:g} €"
+    if r.get("weekdays") and not x["multi"]:
+        if C.WEEKDAYS[dt.date.fromisoformat(x["date"]).weekday()] not in r["weekdays"]: return "falscher Wochentag"
+    if x["time"] and not x["multi"]:
+        if r.get("min_time") and x["time"] < r["min_time"]: return f"beginnt vor {r['min_time']}"
+        if r.get("max_time") and x["time"] > r["max_time"]: return f"beginnt nach {r['max_time']}"
+    return None
+
+def account_score(x, r):
+    s = sum(b for w, b in (r.get("keyword_bonus") or {}).items() if _has(x["text"], [w]))
+    s += sum(b for c, b in (r.get("category_bonus") or {}).items() if c in x["cats"])
+    if x["price_eur"] == 0: s += r.get("free_bonus", 0)
+    return s
 
 def pick(events, fmt, start, end, n=None):
-    n = n or C.FORMATS[fmt]["n"]
-    seen, cands = set(), []
+    r = rules(fmt)
+    n = n or r.get("n") or C.FORMAT_N.get(fmt, 8)
+    seen, cands, rejected = set(), [], []
     for e in events:
         x = normalize(e)
         key = x["name"].lower()
@@ -83,6 +141,10 @@ def pick(events, fmt, start, end, n=None):
         sd, ed = dt.date.fromisoformat(x["date"]), dt.date.fromisoformat(x["end"])
         if ed < start or sd > end or (ed - sd).days > C.MAX_MULTI_DAYS:
             continue
+        why = account_filter(x, r)
+        if why:
+            rejected.append({"id": x["id"], "name": x["name"], "why": why}); continue
+        x["score"] += account_score(x, r)
         x["score"] += max((b for k, b in C.VENUE_BONUS.items() if k in x["venue"].lower()), default=0)
         x["score"] += C.CATEGORY_BONUS.get(x["tag"], C.CATEGORY_BONUS.get(x["main"], 0))
         if sd < start:  # läuft schon (z. B. Weihnachtsmarkt)
@@ -113,6 +175,11 @@ def pick(events, fmt, start, end, n=None):
         picks.append(x); per_venue[x["venue"]] = 1; per_cat[x["tag"]] = per_cat.get(x["tag"], 0) + 1
         per_day[x["date"]] = per_day.get(x["date"], 0) + 1; multi += 1 if (x["multi"] or x.get("ongoing")) else 0
     picks.sort(key=lambda x: (not (x["multi"] or x.get("ongoing")), x["date"], x["time"]))
+    pick.rejected = rejected
+    if len(picks) < r.get("min_n", 1):   # zu wenig passende Events → Format fällt diese Runde aus
+        pick.skipped = f"nur {len(picks)} passende Events, mindestens {r.get('min_n')} nötig"
+        return [], cands
+    pick.skipped = None
     return picks, cands
 
 def when_label(x, fmt):
