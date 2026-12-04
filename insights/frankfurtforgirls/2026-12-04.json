@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-04",
+ "profile": {
+  "id": "17841429130844105",
+  "followers_count": 0,
+  "media_count": 0,
+  "name": "Events für frankfurter girls 🌇",
+  "username": "frankfurtforgirls"
+ },
+ "account_last_7_days": {
+  "reach": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "views": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "accounts_engaged": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "total_interactions": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "likes": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "comments": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "saves": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "shares": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "follows_and_unfollows": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "profile_links_taps": {
+   "error": "(#10) Application does not have permission for this action"
+  }
+ },
+ "media": []
+}

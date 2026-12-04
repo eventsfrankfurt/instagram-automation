@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-04",
+ "profile": {
+  "id": "17841456557485017",
+  "followers_count": 5,
+  "media_count": 4,
+  "name": "Events in Frankfurt",
+  "username": "events.frankfurt"
+ },
+ "account_last_7_days": {
+  "reach": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "views": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "accounts_engaged": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "total_interactions": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "likes": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "comments": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "saves": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "shares": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "follows_and_unfollows": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "profile_links_taps": {
+   "error": "(#10) Application does not have permission for this action"
+  }
+ },
+ "media": [
+  {
+   "id": "18135132826774055",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-01T14:02:00+0000",
+   "permalink": "https://www.instagram.com/reel/DgaJYYlBjWG/",
+   "like_count": 2,
+   "comments_count": 0,
+   "caption_start": "Was geht am Wochenende in Frankfurt? 🍷🎶 Unsere 8 Tipps für Fr 4. bis So 6. Dezem",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "17919450744509899",
+   "media_type": "CAROUSEL_ALBUM",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-01T13:37:32+0000",
+   "permalink": "https://www.instagram.com/p/DgaGoopjTzv/",
+   "like_count": 2,
+   "comments_count": 0,
+   "caption_start": "Was geht am Wochenende in Frankfurt? 🍷🎶 Unsere 8 Tipps für Fr 4. bis So 6. Dezem",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18421247854086218",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-01T13:25:40+0000",
+   "permalink": "https://www.instagram.com/reel/DgaFOroBukF/",
+   "like_count": 2,
+   "comments_count": 0,
+   "caption_start": "Dezember in Frankfurt 🎄 8 Events in 40 Sekunden – welches ist deins? 👇\n\n🎄 Weihna",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18510068842100641",
+   "media_type": "CAROUSEL_ALBUM",
+   "media_product_type": "FEED",
+   "timestamp": "2026-12-01T12:32:59+0000",
+   "permalink": "https://www.instagram.com/p/DgZ_PyzDWNV/",
+   "like_count": 2,
+   "comments_count": 0,
+   "caption_start": "Dezember in Frankfurt 🎄 8 Events, die du nicht verpassen solltest 👇\n\n🎄 bis 22.12",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  }
+ ]
+}
