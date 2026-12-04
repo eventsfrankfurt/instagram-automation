@@ -93,6 +93,26 @@ def mix(voice_files, scenes, sfx, total, out_wav):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)], check=True)
 
 
+def ig_export(src, dst):
+    """Endkodierung nach Instagram-Empfehlung (Test 04.12.2026: sonst brach der Upload längerer Reels mit
+    „ProcessingFailedError“ ab). H.264 Main 4.0, 3,5 Mbit/s konstant, GOP 2 s, yuv420p TV-Bereich, AAC 128k/44,1 kHz.
+    Die Bilder laufen roh durch ein zweites ffmpeg, damit kein ICC-Farbprofil (aus den Chrome-Screenshots) mitkommt."""
+    src, dst = str(src), str(dst)
+    tmp = dst + ".ig.tmp.mp4"
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", "scale=1080:1920:out_range=tv,format=yuv420p",
+                            "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", "1080x1920", "-r", str(FPS),
+                          "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-profile:v", "main", "-level", "4.0",
+                          "-preset", "medium", "-b:v", "3500k", "-maxrate", "3500k", "-bufsize", "7000k", "-g", "60", "-keyint_min", "60",
+                          "-sc_threshold", "0", "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS),
+                          "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-shortest", "-movflags", "+faststart", tmp],
+                         stdin=dec.stdout)
+    dec.stdout.close(); dec.wait()
+    if enc.returncode != 0 or dec.returncode != 0:
+        raise SystemExit("Instagram-Export fehlgeschlagen")
+    os.replace(tmp, dst)
+
+
 def finish(html_path, scenes, total, sfx, voice_files, out, thumb_at):
     """Bilder + Ton → out/reel.mp4, Titelbild → out/thumb_reel.png."""
     out = pathlib.Path(out); work = out / "work"; work.mkdir(parents=True, exist_ok=True)
@@ -102,7 +122,7 @@ def finish(html_path, scenes, total, sfx, voice_files, out, thumb_at):
     tmp = out / "reel.tmp.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(nos), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", str(tmp)], check=True)
-    os.replace(tmp, out / "reel.mp4")
+    ig_export(tmp, out / "reel.mp4"); os.remove(tmp)
     (work / "timeline.json").write_text(json.dumps({"scenes": scenes, "total": total, "sfx": sfx}, indent=1))
     return {"total": total, "scenes": scenes}
 

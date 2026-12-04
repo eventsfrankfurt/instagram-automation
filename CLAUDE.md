@@ -84,10 +84,10 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   Container hoch, wartet auf FINISHED, ruft **nie** `media_publish` auf. Ergebnis in `status/upload_test.json`.
   Erfolgreich am 03.12. und 04.12.2026 mit events.frankfurt. Ohne Videoangabe erzeugt der Workflow ein frisches Testvideo –
   Instagram lehnt eine schon einmal hochgeladene Datei mit „ProcessingFailedError“ ab (für echte Reels egal, die sind neu).
-- **Bekanntes Limit (Test 04.12.2026):** Beim Datei-Upload (rupload, ein Request) verarbeitet Instagram das Video synchron und
-  bricht nach ≈30 s mit „ProcessingFailedError“ ab. Reels ≤ ~30 s gehen durch (frankfurtforgirls 29,6 s ✓), 38–57 s scheitern
-  (069millenials, 069studentlife) – unabhängig von Größe, Ton, ICC-Profil, Account. Stück-Upload (offset) → „Broken pipe“.
-  Lösung: Upload per `video_url` (Instagram holt asynchron, kein Zeitlimit) – braucht öffentlichen Speicher (siehe Offen 2).
+- **Upload-Fix (Test 04.12.2026):** Reels > ~30 s scheiterten beim Datei-Upload mit „ProcessingFailedError“ – Ursache war die
+  Kodierung, nicht die Länge. Jedes Reel bekommt deshalb zum Schluss `efa/gens/common.ig_export` (Instagram-Empfehlung:
+  H.264 Main 4.0, 3,5 Mbit/s konstant, GOP 2 s, yuv420p TV-Bereich, AAC 128k/44,1 kHz, ohne ICC-Farbprofil). Damit ging das
+  57-s-Studi-Reel in 41 s durch. Alles läuft über GitHub/Instagram, kein externer Speicher nötig.
 - Workflow **„Reel bauen“** (`.github/workflows/reel-build.yml`, manuell: account, format, date, upload_test): baut ein Reel
   komplett auf GitHub (Louco → Stimme mit Secret → Render) und testet den Upload ohne Veröffentlichen; Reel als Download-Artefakt.
 
@@ -191,7 +191,7 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 ## Offen
 
 1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
-2. Öffentlicher Speicher (z. B. Cloudflare R2: `MEDIA_BASE_URL`, `S3_BUCKET`, `S3_ENDPOINT`, Keys) – nötig für Reels > 30 s (`video_url`) und Karussells.
+2. Öffentlicher Speicher für Karussell-Bilder (Karussells pausiert) – für Reels nicht nötig.
 3. Freigabe aus der Content-Zentrale in den Post-Ablauf einbinden; erst dann `autopost` je Account einschalten.
 4. `GEMINI_API_KEY` als Umgebungsvariable der Claude-Code-Umgebung setzen (neuer Schlüssel) – sonst keine Stimme in geplanten Läufen.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.

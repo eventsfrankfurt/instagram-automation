@@ -179,6 +179,8 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
             files, model = voice.synthesize(lines, out / "voice")
         reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"])
         reel_info["voice_model"] = model
+        from .gens.common import ig_export
+        ig_export(out / "reel.mp4", out / "reel.mp4")   # Instagram-taugliche Endkodierung (auch für events.frankfurt)
     with zipfile.ZipFile(out / zip_name(p), "w") as z:
         for f in sorted(car.glob("*.png")): z.write(f, f"karussell/{f.name}")
         for f in ["thumb_karussell.png", "thumb_reel.png", "reel.mp4", "caption_karussell.txt", "caption_reel.txt"]:
