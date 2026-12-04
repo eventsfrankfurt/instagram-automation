@@ -60,6 +60,15 @@ Account-Filter an; `render` nimmt den Generator aus `account.json` → `generato
 - Test ohne Stimme: `render --silent` (stumme Schnipsel) – nur zum Prüfen, nie ablegen oder posten.
 - Studi-Sticker (Carls Bögen) liegen in efa/gens/studi/st und lib; Schriften für alle per `python3 -m efa.bootstrap_assets`.
 
+## Hooks (Aufhänger der ersten 1–2 Sekunden)
+
+`efa/hooks.py` wählt je Lauf einen Hook – gesprochen am Anfang von Zeile 1 und sofort (≈0,1 s) groß im Bild:
+events.frankfurt Intro-Titel · 069studentlife roter Streifen · frankfurtforgirls Zeile über dem Titel · 069millenials Kritzelei.
+Datenhooks nur aus Louco-Fakten des Plans (günstigster Preis, Gratis-Events, Partys, Comedy, Tribute/Nostalgie);
+sonst Format-Hooks. Rotation nach Kalenderwoche (gerade Woche: Datenhook, wenn vorhanden). Keine erfundene Knappheit,
+keine Markennamen. Gewählter Hook steht in plan.json → `hook` und in der ersten Caption-Zeile; im Lauf prüfen und bei
+Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
+
 ## Werkzeuge
 
 - `efa/instagram.py` – posten pro Account (`check`, `reel`, `carousel`, `auto`). Liest `user_id`/`token_env` aus

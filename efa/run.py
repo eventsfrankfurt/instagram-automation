@@ -10,7 +10,7 @@
 Ohne --out wird out/<HANDLE>/<format> benutzt. Jeder Schritt prüft, dass plan.json zum Account gehört.
 """
 import argparse, asyncio, datetime as dt, json, pathlib, shutil, zipfile
-from . import config as C, louco, select as sel, texte
+from . import config as C, louco, select as sel, texte, hooks
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
          "Weihnachtsmarkt": "🎄", "Eishockey": "🏒", "Fußball": "⚽", "Basketball": "🏀"}
@@ -64,7 +64,7 @@ def plan(fmt, date, out):
                           date=x["date"], multi=x["multi"] or bool(x.get("ongoing")), score=x["score"], share_url=x["share_url"],
                           main=x["main"], spoken=x["spoken"], spoken_when=sel.when_spoken(x, fmt),
                           price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
-                          kind=texte.kind(x.get("text"), x["tag"])))
+                          kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur")))
     n = len(items)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
@@ -88,14 +88,20 @@ def plan(fmt, date, out):
         t.update(sub=f"{start.day}. – {end.day}. {C.MONTHS[end.month - 1]} · {n} Tipps")
         intro_title, intro_pill = "Was geht dieses Wochenende?", f"Fr {start.day}. – So {end.day}. {C.MONTHS[end.month - 1]}"
         first = f"Was geht dieses Wochenende in {C.CITY}? Die letzten beiden solltest du auf keinen Fall verpassen!"
-    lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat())
+    hook = hooks.pick(C.ACCOUNT, fmt, items, start)
+    if gen == "efa" and hook["spoken"]:      # events.frankfurt: Hook vorne, Bildtext im Intro
+        tail = ("Die letzten beiden solltest du auf keinen Fall verpassen!" if teaser else
+                f"Hier sind {n} Tipps für {'den ' + C.MONTHS[start.month - 1] if fmt == 'monat' else 'deine Woche'}!")
+        first = f"{hook['spoken']} {tail}"
+        intro_title = hook["screen"]
+    lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat(), hook)
     for i, it in enumerate(items if gen == "efa" else []):
         pre = "Und jetzt die zwei, die du nicht verpassen darfst. " if teaser and i == n - 2 else ("Und " if teaser and i == n - 1 else "")
         sw = it["spoken_when"]; sw = sw[0].lower() + sw[1:] if pre.startswith("Und ") and pre == "Und " else sw
         lines.append(f"{pre}{sw}: {spoken(it['spoken'])}. {spoken(it['venue'])}.")
     if gen == "efa":
         lines.append(f"Speicher dir das. Und folg {C.HANDLE_SPOKEN}!")
-    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
+    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"]) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
@@ -120,6 +126,7 @@ def write_captions(p, out):
     body = "\n".join(rows)
     karussell = f"{head}\n\n{body}\n\nTickets & Infos direkt bei den Veranstaltern und Locations.\n\nSpeichern & Crew markieren 💬\n\n{tags}"
     reel_head = head if not p["teaser"] else f"Was geht dieses Wochenende in {C.CITY}? 👀 Die letzten beiden solltest du auf keinen Fall verpassen 🔥"
+    if p.get("hook", {}).get("spoken"): reel_head = f"{p['hook']['spoken']} {reel_head}"
     reel = f"{reel_head}\n\n{body}\n\nWelches ist deins? Schreib's in die Kommentare 👇\n\n{tags}"
     (out / "caption_karussell.txt").write_text(karussell, encoding="utf8")
     (out / "caption_reel.txt").write_text(reel, encoding="utf8")
@@ -163,7 +170,10 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
     if with_reel:
         from . import voice, reel
         lines = (out / "lines.txt").read_text(encoding="utf8").splitlines()
-        if reuse_voice and (out / "voice" / "voice_full.wav").exists():
+        if silent:
+            from .gens import common
+            files, model = common.silent_voice(len(lines), out / "voice", (3.0, 2.6, 3.3)), "stumm (Test)"
+        elif reuse_voice and (out / "voice" / "voice_full.wav").exists():
             files, model = voice.split(lines, out / "voice" / "voice_full.wav", out / "voice"), "wiederverwendet"
         else:
             files, model = voice.synthesize(lines, out / "voice")

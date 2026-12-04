@@ -29,6 +29,8 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 4. Auswahl selbst prüfen (Zielgruppe des Accounts laut `filter`, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine,
    nur die Stadt des Accounts); bei Bedarf nur gegen `candidates` tauschen (die stammen aus Louco) – nie Events von außerhalb.
    Bricht `plan` mit „fällt aus“ ab, ist das gewollt: nichts bauen, im Bericht melden.
+   Hook prüfen (plan.json → `hook`, lines.txt Zeile 1, erste Caption-Zeile): stimmt er mit den Events überein
+   (z. B. „ab 6 €“ = günstigstes Event)? Sonst Hook in allen drei Stellen gleich anpassen.
 5. `python3 -m efa.run enrich --account $ACCOUNT --format $FORMAT`, dann Recherche wie unten in „Lauf B“, Schritt 3.
    `lines.txt` und Captions an die geprüften Fakten anpassen.
 6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY muss in der Umgebung gesetzt sein;

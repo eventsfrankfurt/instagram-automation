@@ -87,7 +87,10 @@ def hook_big(g, sp, s0, dur, static, Hh):
     p.append(sticker("partyhut", 880, 120, 170, 14, s0 + 1.2, static=static, ymax=Hh))
     big = sp.get("word_size", 80) + (14 if len(sp["word"]) <= 7 else 0)
     p.append(f'<div class="hookt" style="top:1245px">{ransom(g, sp["word"], s0 + .25, big, 1, static)}</div>')
-    p.append(f'<div class="strip red" style="top:1390px;left:150px;--r:-3deg;clip-path:{g.torn()};{A("wipe", .4, s0 + .7, "cubic-bezier(.3,0,.2,1)", static)}">{sp["strip"]}</div>')
+    # Hook: der rote Streifen trägt den Aufhänger und ist nach 0,1 s da (zuerst lesbar), Wort und Foto folgen
+    st_size = 66 if len(sp["strip"]) <= 18 else (54 if len(sp["strip"]) <= 23 else 46)
+    st_t = s0 + (.08 if sp.get("strip_early") else .7)
+    p.append(f'<div class="strip red" style="top:1390px;left:50%;--r:-3deg;transform:translateX(-50%) rotate(-3deg);font-size:{st_size}px;clip-path:{g.torn()};{A("wipe", .35, st_t, "cubic-bezier(.3,0,.2,1)", static)}">{sp["strip"]}</div>')
     if sp["days"]:
         p.append(daystrip(sp["days"], sp["active"], (W - len(sp["days"]) * 112) // 2 + 8, 1525, s0 + .9, static))
     p.append(sticker("cup", 40, 1620, 160, -14, s0 + 1.3, static=static))

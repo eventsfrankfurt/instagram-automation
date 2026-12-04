@@ -93,11 +93,13 @@ def hook(p, s, d):
     rng = f"{C.MONTHS[st.month - 1][:3].upper()} {st.year}" if fmt == "monat" else (
         "MO–DO AB 17" if fmt == "feierabend" else f"{st.day}.–{en.day}.{en.month}.")
     t = p["thumb"]
+    hk = (p.get("hook") or {}).get("screen")
+    scr = hk or SCRAWL[fmt].format(n=n)
     return f"""<div class="scene" id="hook">{top_bar('REC', rng, s)}
 {snap(t['photo'], 30, 215, 1020, 1120, -2.5, stamp(p['start']), s + .05, d, t.get('credit', ''))}
 <div class="a big" style="left:70px;right:110px;top:1245px;font-size:{size}px;white-space:nowrap;text-shadow:0 10px 30px rgba(0,0,0,.6);{A('slam', .35, s + .7, 'cubic-bezier(.2,1.3,.4,1)')}">{word}</div>
-<div class="a scr" style="left:90px;right:140px;top:1438px;font-size:36px;transform:rotate(-3deg);{A('fade', .4, s + 1.1, 'ease')}">{esc(SCRAWL[fmt].format(n=n))}</div>
-{underline(90, 1492, 620, s + 1.3)}
+<div class="a scr" style="left:90px;right:140px;top:1432px;font-size:{52 if len(scr) <= 20 else 44 if len(scr) <= 26 else 36}px;transform:rotate(-3deg);white-space:nowrap;{A('fade', .25, s + (.1 if hk else 1.1), 'ease')}">{esc(scr)}</div>
+{underline(90, 1494, 660, s + (.35 if hk else 1.3))}
 <div class="grain"></div></div>"""
 
 

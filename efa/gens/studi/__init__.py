@@ -55,7 +55,8 @@ def spec(p):
                            photo=it["photo"], credit=it["credit"], stickers=stickers_for(it)))
     active = sorted({DAYS[dt.date.fromisoformat(it["date"]).weekday()] for it in p["events"] if not it["multi"]}, key=DAYS.index)
     hero = next((k for k, it in enumerate(p["events"]) if it["photo"] == p["thumb"]["photo"]), 0)
-    return dict(word=word, word_size=120 if len(word) <= 6 else 96, strip=STRIP[fmt], stamp=stamp, stamp_x=300,
+    hook = (p.get("hook") or {}).get("screen") or STRIP[fmt]
+    return dict(word=word, word_size=120 if len(word) <= 6 else 96, strip=hook.upper(), strip_early=bool(p.get("hook")), stamp=stamp, stamp_x=300,
                 days=days, active=active, cover_event=hero, events=events)
 
 

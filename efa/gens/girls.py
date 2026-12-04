@@ -78,6 +78,11 @@ def hook(p, s, d):
         l1 = '<div class="se" style="font-size:176px;line-height:.92;font-style:italic">Girls Night</div>'
         l2 = '<div class="it" style="font-size:88px;line-height:1.05">der Woche</div>'
         sub, issue = f"KW {st.isocalendar()[1]} · {n} {'Idee' if n == 1 else 'Ideen'}", f"N° {st.isocalendar()[1]}"
+    hk = (p.get("hook") or {}).get("screen")
+    if hk:   # Aufhänger ersetzt die kleine Zeile über dem Titel und ist nach 0,1 s da
+        l1 = f'<div class="it" style="font-size:{86 if len(hk) <= 18 else 70}px;line-height:1.05;white-space:nowrap;font-weight:400">{esc(hk)}</div>'
+        if fmt == "girlsnight": l2 = '<div class="se" style="font-size:176px;line-height:.92;font-style:italic">Girls Night</div>'
+    t1 = .08 if hk else .45
     photo = pathlib.Path(p["thumb"]["photo"]).as_uri()
     return f"""<div class="scene" id="hook" style="background:{bg};color:{ink}">
 <div class="a mast" style="top:150px;{A('fade', .5, s + .1, 'ease')}"><span>frankfurt for girls</span><i></i><span style="letter-spacing:.18em">{issue}</span></div>
@@ -86,7 +91,7 @@ def hook(p, s, d):
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,{bg} 99%)"></div></div>
 {badge(800, 190, bfill, MOKKA, s)}
 <div class="a" style="left:70px;right:70px;top:1130px;text-align:center">
-  <div style="{A('up', .7, s + .45)}">{l1}</div><div style="{A('up', .8, s + .7)}">{l2}</div></div>
+  <div style="{A('up', .5, s + t1)}">{l1}</div><div style="{A('up', .8, s + .7)}">{l2}</div></div>
 <div class="a cap" style="left:0;right:0;top:1475px;text-align:center;font-size:27px;color:{acc};{A('fade', .6, s + 1.1, 'ease')}">{esc(sub)}</div>
 <div class="grain"></div></div>"""
 

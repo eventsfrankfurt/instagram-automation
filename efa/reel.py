@@ -81,7 +81,7 @@ def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px):
     intro_fg = CREAM if fmt != "woche" else INK
     html = [f"""<div class='scene' data-s='{s}' data-e='{s+d}' style='background:{intro_bg}'>
       <div class='pill' style='position:absolute;left:80px;top:170px;background:{RED if fmt != 'monat' else WHITE};color:{WHITE if fmt != 'monat' else RED};{a('pop', .4, s+.05, 'cubic-bezier(.3,1.5,.5,1)')}'>{intro_pill}</div>
-      <div style='position:absolute;left:80px;right:60px;top:270px;line-height:.95'>{words(intro_title, s+.15, 100, intro_fg, .08)}</div>{tiles}</div>"""]
+      <div style='position:absolute;left:80px;right:60px;top:270px;line-height:.95'>{words(intro_title, s+.05, 140 if len(intro_title) <= 18 else 110, intro_fg, .06)}</div>{tiles}</div>"""]
     # Events
     for i, e in enumerate(events):
         s, d = S[i + 1], D[i + 1]
