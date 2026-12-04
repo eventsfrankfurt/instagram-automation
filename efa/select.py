@@ -109,6 +109,7 @@ def account_filter(x, r):
     """None = passt, sonst Grund für den Ausschluss (landet in plan.json → rejected)."""
     if _has(x["text"], r.get("exclude_keywords")): return "Stichwort ausgeschlossen"
     if any(c in (r.get("exclude_categories") or ()) for c in x["cats"]): return "Kategorie ausgeschlossen"
+    if any(v in x["venue"].lower() for v in (r.get("exclude_venues") or ())): return "Location ausgeschlossen"
     if r.get("require_keywords") or r.get("require_categories"):
         if not (_has(x["text"], r.get("require_keywords")) or any(c in (r.get("require_categories") or ()) for c in x["cats"])):
             return "passt nicht zum Format"
@@ -124,7 +125,8 @@ def account_filter(x, r):
     return None
 
 def account_score(x, r):
-    s = sum(b for w, b in (r.get("keyword_bonus") or {}).items() if _has(x["text"], [w]))
+    s = sum(b for w, b in (r.get("keyword_bonus") or {}).items() if _has(x["text"], [w]))          # Titel + Beschreibung
+    s += sum(b for w, b in (r.get("title_keyword_bonus") or {}).items() if _has(x["name"].lower(), [w]))  # nur Titel
     s += sum(b for c, b in (r.get("category_bonus") or {}).items() if c in x["cats"])
     if x["price_eur"] == 0: s += r.get("free_bonus", 0)
     return s
@@ -142,9 +144,14 @@ def pick(events, fmt, start, end, n=None):
         if ed < start or sd > end or (ed - sd).days > C.MAX_MULTI_DAYS:
             continue
         why = account_filter(x, r)
+        acc = account_score(x, r)
+        if not why and r.get("min_account_score") is not None and acc < r["min_account_score"]:
+            why = f"passt nicht zur Zielgruppe ({acc:g} Punkte)"
+        if not why and r.get("allow_multi") is False and x["multi"]:
+            why = "mehrtägig"
         if why:
             rejected.append({"id": x["id"], "name": x["name"], "why": why}); continue
-        x["score"] += account_score(x, r)
+        x["score"] += acc
         x["score"] += max((b for k, b in C.VENUE_BONUS.items() if k in x["venue"].lower()), default=0)
         x["score"] += C.CATEGORY_BONUS.get(x["tag"], C.CATEGORY_BONUS.get(x["main"], 0))
         if sd < start:  # läuft schon (z. B. Weihnachtsmarkt)
