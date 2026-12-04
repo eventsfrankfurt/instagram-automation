@@ -38,7 +38,8 @@ def main():
         step("token_ok", username=prof["username"])
 
         c = igapi.call(token, f"{acc['user_id']}/media", method="POST", media_type="REELS",
-                       upload_type="resumable", caption=caption, share_to_feed="true")
+                       upload_type="resumable", caption=caption, share_to_feed="true",
+                       **({"thumb_offset": os.environ["THUMB_OFFSET_MS"]} if os.environ.get("THUMB_OFFSET_MS") else {}))
         cid = c["id"]; res["container_id"] = cid
         step("container_angelegt", container_id=cid)
 

@@ -20,7 +20,7 @@ EXCLUDE_WORDS = ("kinder", "kids", "kid ", "familie", "family", "schüler", "sch
 EXCLUDE_WORDS += ("spieltagsschal", "fanschal", "premium lounge", "vip-paket", "vip paket", "hospitality", "bastelaktion",
                   "für die ganze familie", "zauberstäbe für hexen")
 EXCLUDE_CATEGORIES = {"Kinder", "Familie"}
-EXCLUDE_DESC_WORDS = ("für kinder", "schulklassen", "grundschul", "klassenstufe")   # auch in der Beschreibung
+EXCLUDE_DESC_WORDS = ("für kinder", "schulklassen", "grundschul", "klassenstufe", "kinderhörbuch", "kinderbuchpreis", "familienvorstellung")   # auch in der Beschreibung
 EXCLUDE_VENUES = ("bernhard-grzimek-allee 1",)   # Theaterhaus Frankfurt (Kinder- und Jugendtheater)   # Louco-Kategorien, egal ob Haupt- oder Unterkategorie
 
 # Symbolbilder, wenn kein echtes Foto der Location vorhanden ist

@@ -8,6 +8,7 @@ on:
       format: {description: "Format (woche, wochenende, monat, girlsnight, feierabend, studipartys)", required: true}
       date: {description: "Posttag YYYY-MM-DD (leer = heute)", default: ""}
       upload_test: {description: "Upload-Test ohne Veröffentlichen", type: boolean, default: true}
+      queued: {description: "Geprüften Plan aus queue/<handle>/<format>/<start> nehmen (Ordner), leer = neu planen", default: ""}
 permissions:
   contents: write
 concurrency:
@@ -25,7 +26,21 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
+      - name: Geprüften Plan übernehmen (von Claude recherchiert)
+        if: ${{ inputs.queued != '' }}
+        run: |
+          O="out/${{ inputs.account }}/${{ inputs.format }}"; mkdir -p "$O"
+          cp -r "${{ inputs.queued }}/." "$O/"
+          sed -i "s|__ROOT__|$GITHUB_WORKSPACE|g" "$O/plan.json"
+          python - <<PY
+          import json, pathlib
+          p = json.loads(pathlib.Path("$O/plan.json").read_text())
+          miss = [it.get("photo") for it in p["events"] if it.get("photo") and not pathlib.Path(it["photo"]).exists()]
+          assert not miss, f"Fotos fehlen: {miss}"
+          print("Plan übernommen:", len(p["events"]), "Events, Hook:", p.get("hook"))
+          PY
       - name: Planen (nur Louco) und anreichern
+        if: ${{ inputs.queued == '' }}
         run: |
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Europe/Berlin date +%F)
           python -m efa.run plan --account "${{ inputs.account }}" --format "${{ inputs.format }}" --date "$D"
@@ -42,6 +57,7 @@ jobs:
           IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
           IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
           IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+          THUMB_OFFSET_MS: "1500"
         run: |
           O="out/${{ inputs.account }}/${{ inputs.format }}"
           python tools/ig_upload_test.py "${{ inputs.account }}" "$O/reel.mp4" "$O/caption_reel.txt"

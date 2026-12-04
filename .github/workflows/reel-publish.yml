@@ -1,0 +1,40 @@
+name: Reel veröffentlichen
+# Veröffentlicht den zuletzt hochgeladenen, FERTIG verarbeiteten Reel-Container eines Accounts (aus „Reel bauen“ /
+# status/upload_test/<handle>.json). Nur nach Carls Freigabe starten. Container verfallen 24 h nach dem Upload.
+on:
+  workflow_dispatch:
+    inputs:
+      account: {description: "Instagram-Handle", required: true}
+      container_id: {description: "Container-ID aus status/upload_test/<handle>.json (zur Kontrolle)", required: true}
+      freigabe: {description: "Zur Bestätigung FREIGEGEBEN eintippen", required: true}
+permissions:
+  contents: write
+concurrency:
+  group: publish-${{ inputs.account }}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Veröffentlichen
+        if: ${{ inputs.freigabe == 'FREIGEGEBEN' }}
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+        run: python tools/ig_publish.py "${{ inputs.account }}" "${{ inputs.container_id }}"
+      - name: Ohne Freigabe abbrechen
+        if: ${{ inputs.freigabe != 'FREIGEGEBEN' }}
+        run: echo "Keine Freigabe – nichts veröffentlicht" && exit 1
+      - name: Ergebnis ins Repo
+        if: ${{ always() && inputs.freigabe == 'FREIGEGEBEN' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status/published 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Reel veröffentlicht: ${{ inputs.account }}"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

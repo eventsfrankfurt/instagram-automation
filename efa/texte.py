@@ -111,7 +111,7 @@ HEAD = {
     },
 }
 FOOT = {
-    "069studentlife": "Welches nimmst du mit? Schreib's in die Kommentare 👇\nTickets: Link in Bio",
+    "069studentlife": "Welches nimmst du mit? Schreib's in die Kommentare 👇",
     "frankfurtforgirls": "Mit wem gehst du hin? Markier deine Mädels 💌",
     "069millenials": "Wer kommt mit? Markier deine Freunde 👇",
 }

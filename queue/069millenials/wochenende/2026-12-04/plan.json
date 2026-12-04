@@ -1,0 +1,589 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "hook": {
+  "spoken": "Couch oder raus? Raus.",
+  "screen": "couch oder raus?",
+  "id": "format:couch oder raus?"
+ },
+ "format": "wochenende",
+ "start": "2026-12-04",
+ "end": "2026-12-06",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "__ROOT__/out/069millenials/wochenende/img/event_561575bc26.jpg",
+  "photo_aspect": 0.666,
+  "photo_bg": null,
+  "credit": "Romanfabrik",
+  "sub": "4. – 6. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 4. – So 6. Dezember",
+ "events": [
+  {
+   "id": "evnt_zxr58fclln",
+   "name": "CHOKED BY GUM + SKAALLÜREN",
+   "title": "CHOKED BY GUM + SKAALLÜREN",
+   "tag": "Rock & Pop",
+   "when": "Fr 4.12.",
+   "info": "19:00 Uhr · ELFER MUSIC CLUB",
+   "venue": "ELFER MUSIC CLUB",
+   "photo": "__ROOT__/out/069millenials/wochenende/img/event_3644aa3893.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 24.0,
+   "share_url": "https://louco.app/events/choked-by-gum-skaalluren-evnt_zxr58fclln",
+   "main": "Konzerte & Festivals",
+   "spoken": "CHOKED BY GUM + SKAALLÜREN",
+   "spoken_when": "Freitag, 19 Uhr",
+   "price": "",
+   "time": "19:00",
+   "spoken_t": "CHOKED BY GUM + SKAALLÜREN",
+   "spoken_v": "ELFER MUSIC CLUB",
+   "kind": "Rock & Pop",
+   "price_eur": null,
+   "louco": {
+    "share_url": "https://louco.app/events/choked-by-gum-skaalluren-evnt_zxr58fclln",
+    "description": "Neun Jahre CHOKED BY SKA und das 22. gemeinsame Konzert von den SkaAllüren und Choked by Gum wird in Frankfurt, im Elferclub gefeiert.\n\nSKAALLÜREN\nAbseits des popkulturellen Mainstreams präsentieren die SkaAllüren seit nunmehr 20 Jahren ihre raue wie gleichsam tanzbare Definition sozialkritischen Ska-Punks.\nInspiriert von Bands wie The Toasters, Vodoo Glow Skulls und Leftöver Crack verbinden die neun Musiker:innen temporeiche Offbeat-Rhythmen mit kraftvollen Shouts und mehrstimmigen Bläsermelodien.\nNach mehr als 240 Konzerten in Deutschland, Polen, Frankreich und der Schweiz – u.a. mit Feine Sahne Fischfilet, Mark Foggo, Toxoplasma und Stagebottles – erschien im Mai 2015 ihre Debut-EP \"Mainstream Regime\".\nSieben Songs zwischen Politik, Party und Gesellschaftskritik hinterlassen dabei eine eindeutige Maxime: Love Skapunk! Hate Fascism!\n\nCHOKED BY GUM\nChoked by Gum aus Freiburg stehen für straightes und schnelles Schlagezeug im Wechsel,\ntreibende Basslinien und nicht bluesige Gitarrenriffs. Getragen von Front bis drei Stimmen;\nrau, kratzig, geschrien und zum Scheitern verurteilte Gesangslinien. Punkrock, Skaeinlagen,\nPop und Hardcore in den Mixer gepackt ergeben Mixed-Punkrock zum lauschen, tanzen und eins aufs Auge",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://ticketmaster.evyy.net/c/4210730/2038753/23890?u=https%3A%2F%2Fwww.universe.com%2Fevents%2Fchoked-by-gum-skaalluren-tickets-TPQD6S%3Fref%3Dticketmaster&utm_medium=affiliate"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     }
+    ],
+    "video_thumbnail": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b0exp6504w",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "title": "Löwen Frankfurt vs. Kölner Haie",
+   "tag": "Sonstiger Sport",
+   "when": "Fr 4.12.",
+   "info": "19:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "__ROOT__/out/069millenials/wochenende/img/event_0b496a1a41.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#ffffff",
+    "tb": "#ffffff"
+   },
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 29.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_b0exp6504w",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_when": "Freitag, 19:30 Uhr",
+   "price": "ab 9 €",
+   "time": "19:30",
+   "spoken_t": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_b0exp6504w",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-4-12-2026/e2593580",
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-4-12-2026/e2599811"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593580_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_jkwfkhfwdc",
+   "name": "Rajkumari - NAYAB MIDHAS RAJKUMARI",
+   "title": "Rajkumari - NAYAB MIDHAS RAJKUMARI",
+   "tag": "Talks, Lesungen & Podcasts",
+   "when": "Fr 4.12.",
+   "info": "20:00 Uhr · Jahrhunderthalle Frankfurt · ab 32,99 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "__ROOT__/out/069millenials/wochenende/img/venue_fc4ad990fd.jpg",
+   "credit": "Location: Jahrhunderthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 2.516,
+   "photo_bg": null,
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 24.0,
+   "share_url": "https://louco.app/events/rajkumari-nayab-midhas-rajkumari-evnt_jkwfkhfwdc",
+   "main": "Kultur & Shows",
+   "spoken": "Rajkumari",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 32,99 €",
+   "time": "20:00",
+   "spoken_t": "Rajkumari",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Talks, Lesungen & Podcasts",
+   "price_eur": 32.99,
+   "louco": {
+    "share_url": "https://louco.app/events/rajkumari-nayab-midhas-rajkumari-evnt_jkwfkhfwdc",
+    "description": "Tickets für NAYAB MIDHAS RAJKUMARI Rajkumari in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10230378417630&table=false&choiceSelectionDone=false&productId=10230378417526&tourId=10230378926158"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d19a95c3-d6e1-4f0d-860e-256d9d13751c.png"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_givp811x3o",
+   "name": "Best of Song Slam Frankfurt - Das große Jahresfinale",
+   "title": "Best of Song Slam Frankfurt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Sa 5.12.",
+   "info": "20:00 Uhr · Romanfabrik · ab 6 €",
+   "venue": "Romanfabrik",
+   "photo": "__ROOT__/out/069millenials/wochenende/img/event_561575bc26.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": null,
+   "date": "2026-12-05",
+   "multi": false,
+   "score": 27.0,
+   "share_url": "https://louco.app/events/best-of-song-slam-frankfurt-das-grosse-jahresfinale-evnt_givp811x3o",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Best of Song Slam Frankfurt",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 6 €",
+   "time": "20:00",
+   "spoken_t": "Best of Song Slam Frankfurt",
+   "spoken_v": "Romanfabrik",
+   "kind": "Slam",
+   "price_eur": 6.0,
+   "louco": {
+    "share_url": "https://louco.app/events/best-of-song-slam-frankfurt-das-grosse-jahresfinale-evnt_givp811x3o",
+    "description": "Wer wird der Frankfurter Song Slam-Champion 2026? Sechs Sieger*innen der vergangenen Song Slam-Saison treffen hier zu einem hochkarätigen Jahresfinale zusammen: Tembeh (Heidelberg), Fabio Guglielmo (Frankfurt/Palermo), PHIA (Hanau), Hakon Zastrow (Tübingen) und Mathis Schuller (Darmstadt) und Monique Latemore (Wiesbaden). Reim trifft auf Groove, Wort auf Klang, Stimme auf Akkord, Beat auf Melodie.\n\nEin Song Slam funktioniert wie ein Poetry Slam, aber mit Musik. Singersongwriter- oder Liedermacher-Acts treten Solo oder im Duo mit eigenen Songs gegeneinander an. Die Stilrichtung ist ebenso offen, wie das Instrumentarium. Das musikalische Spektrum reicht von nachdenklich-gesellschaftskritischem Indie-Folk über romantische Troubadourem, groovigem Pop und fluffigem Chanson bis hin zu akustischem Rock´n Roll und Punk. Auch Rap, Funk, Soul, Jazz oder Musical-Elemente können ihren Platz auf der Bühne finden. Eine Publikumsjury wählt in der Vorrunde die Finalist*innen. Im Finale zählt nur noch der Applaus. \n\nDirk Hülstrunk und Jürgen Klumpe gehören als Veranstalter und Moderatoren zu den Pionieren der Poetry- und Song Slam-Szene in Deutschland. Seit 2013 veranstalten sie in Kooperation mit dem Verein Kulturnetz Frankfurt e.V. Song Slam-Events in wechselnden Locations. \n\nIn Zusammenarbeit mit Kulturnetz Frankfurt e.V., gefördert vom Kulturamt Frankfurt.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-best-of-song-slam-frankfurt-das-grosse-jahresfinale-in-frankfurt-am-main-romanfabrik-am-5-12-2026/e2615051"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2615051_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b5rbmgbhuw",
+   "name": "Malte Anders: Generation Arschgeweih - Früher war mehr Lavalampe",
+   "title": "Malte Anders",
+   "tag": "Comedy-Shows",
+   "when": "Sa 5.12.",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "__ROOT__/out/069millenials/wochenende/img/event_85229382f7.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.349,
+   "photo_bg": null,
+   "date": "2026-12-05",
+   "multi": false,
+   "score": 27.0,
+   "share_url": "https://louco.app/events/malte-anders-generation-arschgeweih-fruher-war-mehr-lavalampe-evnt_b5rbmgbhuw",
+   "main": "Kultur & Shows",
+   "spoken": "Malte Anders",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 19,50 €",
+   "time": "20:00",
+   "spoken_t": "Malte Anders",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Comedy-Shows",
+   "price_eur": 19.5,
+   "louco": {
+    "share_url": "https://louco.app/events/malte-anders-generation-arschgeweih-fruher-war-mehr-lavalampe-evnt_b5rbmgbhuw",
+    "description": "Malte Anders - GENERATION ARSCHGEWEIH\r\nFrüher war mehr Lavalampe, die 90er Show\r\n \r\nDie Millennials übernehmen die Weltherrschaft. In Führungsetagen und Bundeskanzler*innenämtern tauchen die ersten „Sebastians\" und „Nadines\" auf. Doch ist die Welt bereit für eine Horde disneyfizierter Knopfhosenträger, die in der Geschichte vor allem durch das Sammeln von Diddlmaus-Papier aufgefallen sind? \r\n \r\nMalte Anders rauscht auf Rollerskates leidenschaftlich durch die späten 80er und 90er Jahre, befördert sein Publikum ungebremst „zurück in die Zukunft“ und stellt sich dabei den existenziellen Fragen der Generation Y: \r\nWann sind die Einhörner ausgestorben? Wie alt werden Tamagotchis? Und: dürfen Vegetarier auf Moorhühner schießen?\r\n \r\n„Generation Arschgeweih“ ist eine Hommage an die fragwürdigen Jahre aus Irrsinn, Impfungen, Sex, Plastik und DJ Bobo. \r\nEine kabarettistische Bestandsaufnahme der Generation, die unsere Welt schon bald verändern könnte, wenn sich das Modem nur endlich einwählen würde!\r\n\r\nVon und mit Timo Schweitzer alias „Malte Anders“ \r\nRegie: Maja Wolff",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-malte-anders-generation-arschgeweih-frueher-war-mehr-lavalampe-in-frankfurt-am-main-die-schmiere-am-5-12-2026/e2598674"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_485465_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkktkmwh3d",
+   "name": "Fancy - One Last Time",
+   "title": "Fancy - One Last Time",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "So 6.12.",
+   "info": "18:00 Uhr · DAS BETT · ab 52,50 €",
+   "venue": "DAS BETT",
+   "photo": "__ROOT__/out/069millenials/wochenende/img/event_4a8a2be5cc.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.759,
+   "photo_bg": null,
+   "date": "2026-12-06",
+   "multi": false,
+   "score": 24.0,
+   "share_url": "https://louco.app/events/fancy-one-last-time-evnt_mkktkmwh3d",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Fancy - One Last Time",
+   "spoken_when": "Sonntag, 18 Uhr",
+   "price": "ab 52,50 €",
+   "time": "18:00",
+   "spoken_t": "Fänsi - One Last Time",
+   "spoken_v": "DAS BETT",
+   "kind": "Konzert",
+   "price_eur": 52.5,
+   "louco": {
+    "share_url": "https://louco.app/events/fancy-one-last-time-evnt_mkktkmwh3d",
+    "description": "FANCY – ONE LAST TIME CLUBTOUR IN GERMANY ONLY\r\nFancy „One Last Time Clubtour in Germany Only“ 2026\r\n\r\nNach mehr als vier Jahrzehnten voller Hits, internationaler Chart-Erfolge und unvergesslicher Live-Shows zeigt sich der gebürtige Münchner ein weiteres Mal vor seinen Fans.\r\n\r\nDie Tour führt durch neun deutsche Städte: Stuttgart, Hamburg, Leipzig, Köln, Berlin, Bochum, Frankfurt, Bremen und München. Fancy präsentiert seine größten Erfolge wie „Slice Me Nice“, „Bolero“, „Lady of Ice“ und „Flames of Love“. Neben der Musik erwartet das Publikum ein Abend voller Nostalgie, Emotionen und Dankbarkeit.\r\n\r\nSeine eingängigen Melodien, die markante Stimme und die glamourösen Auftritte machen Fancy zu einem Star auf den Dancefloors Europas, Asiens und Lateinamerikas. Insgesamt verkaufte er weltweit über 18 Millionen Tonträger und erhielt zahlreiche Gold- und Platinauszeichnungen.\r\n\r\nNeben der Musik prägte Fancy auch als Produzent und Songwriter das Genre und arbeitete mit anderen Künstlern der Euro-Disco-Szene zusammen. Trotz des Wandels in der Musiklandschaft blieb er seiner Linie treu und stand bis heute regelmäßig auf der Bühne – oft vor mehreren Generationen von Fans, die mit seinen Hits aufgewachsen sind.\r\n\r\nMit seiner „One Last Time Clubtour In Germany Only“, blickt Fancy auf über vierzig Jahre Musikgeschichte zurück – eine Karriere, die Disco und Pop verbunden und unzählige Menschen zum Tanzen gebracht hat.\r\n\r\n\r\nLet’s celebrate „One Last Time In Germany“ – mit Fancy!\r\n\r\nCopyrigh",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-fancy-one-last-time-in-frankfurt-am-main-das-bett-am-6-12-2026/e2533069"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_532529_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "id": "evnt_b0exp6504w",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "date": "2026-12-04",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 29.0
+  },
+  {
+   "id": "evnt_givp811x3o",
+   "name": "Best of Song Slam Frankfurt - Das große Jahresfinale",
+   "date": "2026-12-05",
+   "venue": "Romanfabrik",
+   "score": 27.0
+  },
+  {
+   "id": "evnt_b5rbmgbhuw",
+   "name": "Malte Anders: Generation Arschgeweih - Früher war mehr Lavalampe",
+   "date": "2026-12-05",
+   "venue": "Theater Die Schmiere",
+   "score": 27.0
+  },
+  {
+   "id": "evnt_jkwfkhfwdc",
+   "name": "Rajkumari - NAYAB MIDHAS RAJKUMARI",
+   "date": "2026-12-04",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 24.0
+  },
+  {
+   "id": "evnt_zxr58fclln",
+   "name": "CHOKED BY GUM + SKAALLÜREN",
+   "date": "2026-12-04",
+   "venue": "ELFER MUSIC CLUB",
+   "score": 24.0
+  },
+  {
+   "id": "evnt_mkktkmwh3d",
+   "name": "Fancy - One Last Time",
+   "date": "2026-12-06",
+   "venue": "DAS BETT",
+   "score": 24.0
+  },
+  {
+   "id": "evnt_mkjk6xd57o",
+   "name": "Rotersand",
+   "date": "2026-12-05",
+   "venue": "DAS BETT",
+   "score": 19.0
+  },
+  {
+   "id": "evnt_mkl7duc0gv",
+   "name": "CRASHDIET - ART OF CHAOS TOUR 2026",
+   "date": "2026-12-06",
+   "venue": "Nachtleben",
+   "score": 19.0
+  },
+  {
+   "id": "evnt_b0hoqbhxg3",
+   "name": "100 Jahre Der Geheime Salon Spezial x ichi ichi - mit Buttmoney, DJ Fart in the Club, Nova Materia, Spike Hellis",
+   "date": "2026-12-04",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 17.0
+  }
+ ],
+ "review": {
+  "by": "Claude",
+  "at": "2026-12-04",
+  "notes": [
+   "Fancy: Konzert statt Tanz"
+  ]
+ },
+ "stage": "angereichert"
+}

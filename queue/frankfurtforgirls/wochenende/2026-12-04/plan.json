@@ -1,0 +1,301 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "hook": {
+  "spoken": "Wochenende, und ihr wisst noch nicht wohin?",
+  "screen": "noch nicht wohin?",
+  "id": "format:noch nicht wohin?"
+ },
+ "format": "wochenende",
+ "start": "2026-12-04",
+ "end": "2026-12-06",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "__ROOT__/out/frankfurtforgirls/wochenende/img/event_766373f48c.jpg",
+  "photo_aspect": 1.5,
+  "photo_bg": null,
+  "credit": "Bild: Veranstalter",
+  "sub": "4. – 6. Dezember · 3 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 4. – So 6. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr–So",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Rooftop am Carl-Theodor-Reiffenstein-Platz",
+   "photo": "__ROOT__/out/frankfurtforgirls/wochenende/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-04",
+   "multi": true,
+   "score": 41.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Das ganze Wochenende",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "Über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_zxr58fclln",
+   "name": "CHOKED BY GUM + SKAALLÜREN",
+   "title": "CHOKED BY GUM + SKAALLÜREN",
+   "tag": "Rock & Pop",
+   "when": "Fr 4.12.",
+   "info": "19:00 Uhr · ELFER MUSIC CLUB",
+   "venue": "ELFER MUSIC CLUB",
+   "photo": "__ROOT__/out/frankfurtforgirls/wochenende/img/event_3644aa3893.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/choked-by-gum-skaalluren-evnt_zxr58fclln",
+   "main": "Konzerte & Festivals",
+   "spoken": "CHOKED BY GUM + SKAALLÜREN",
+   "spoken_when": "Freitag, 19 Uhr",
+   "price": "",
+   "time": "19:00",
+   "spoken_t": "CHOKED BY GUM + SKAALLÜREN",
+   "spoken_v": "ELFER MUSIC CLUB",
+   "kind": "Rock & Pop",
+   "price_eur": null,
+   "louco": {
+    "share_url": "https://louco.app/events/choked-by-gum-skaalluren-evnt_zxr58fclln",
+    "description": "Neun Jahre CHOKED BY SKA und das 22. gemeinsame Konzert von den SkaAllüren und Choked by Gum wird in Frankfurt, im Elferclub gefeiert.\n\nSKAALLÜREN\nAbseits des popkulturellen Mainstreams präsentieren die SkaAllüren seit nunmehr 20 Jahren ihre raue wie gleichsam tanzbare Definition sozialkritischen Ska-Punks.\nInspiriert von Bands wie The Toasters, Vodoo Glow Skulls und Leftöver Crack verbinden die neun Musiker:innen temporeiche Offbeat-Rhythmen mit kraftvollen Shouts und mehrstimmigen Bläsermelodien.\nNach mehr als 240 Konzerten in Deutschland, Polen, Frankreich und der Schweiz – u.a. mit Feine Sahne Fischfilet, Mark Foggo, Toxoplasma und Stagebottles – erschien im Mai 2015 ihre Debut-EP \"Mainstream Regime\".\nSieben Songs zwischen Politik, Party und Gesellschaftskritik hinterlassen dabei eine eindeutige Maxime: Love Skapunk! Hate Fascism!\n\nCHOKED BY GUM\nChoked by Gum aus Freiburg stehen für straightes und schnelles Schlagezeug im Wechsel,\ntreibende Basslinien und nicht bluesige Gitarrenriffs. Getragen von Front bis drei Stimmen;\nrau, kratzig, geschrien und zum Scheitern verurteilte Gesangslinien. Punkrock, Skaeinlagen,\nPop und Hardcore in den Mixer gepackt ergeben Mixed-Punkrock zum lauschen, tanzen und eins aufs Auge",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://ticketmaster.evyy.net/c/4210730/2038753/23890?u=https%3A%2F%2Fwww.universe.com%2Fevents%2Fchoked-by-gum-skaalluren-tickets-TPQD6S%3Fref%3Dticketmaster&utm_medium=affiliate"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+     }
+    ],
+    "video_thumbnail": "https://s1.ticketm.net/dam/a/e5e/43c6a20e-eba8-43c0-bf01-072e4055ce5e_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_s83q0jf4co",
+   "name": "Jam El Mar's Birthday Bash",
+   "title": "Jam El Mar's Birthday Bash",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr 4.12.",
+   "info": "23:00 Uhr · Nachtleben · ab 16 €",
+   "venue": "Nachtleben",
+   "photo": "__ROOT__/out/frankfurtforgirls/wochenende/img/event_134a55f62a.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#ffffff",
+    "tb": null
+   },
+   "date": "2026-12-04",
+   "multi": false,
+   "score": 28.0,
+   "share_url": "https://louco.app/events/jam-el-mars-birthday-bash-evnt_s83q0jf4co",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Jam El Mar's Birthday Bash",
+   "spoken_when": "Freitag, 23 Uhr",
+   "price": "ab 16 €",
+   "time": "23:00",
+   "spoken_t": "Dschäm El Mar's Birthday Bash",
+   "spoken_v": "Nachtleben",
+   "kind": "Party",
+   "price_eur": 16.0,
+   "louco": {
+    "share_url": "https://louco.app/events/jam-el-mars-birthday-bash-evnt_s83q0jf4co",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-jam-el-mars-birthday-bash-in-frankfurt-am-main-nachtleben-am-4-12-2026/e2589258"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_547159_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-04",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 41.0
+  },
+  {
+   "id": "evnt_s83q0jf4co",
+   "name": "Jam El Mar's Birthday Bash",
+   "date": "2026-12-04",
+   "venue": "Nachtleben",
+   "score": 28.0
+  },
+  {
+   "id": "evnt_zxr58fclln",
+   "name": "CHOKED BY GUM + SKAALLÜREN",
+   "date": "2026-12-04",
+   "venue": "ELFER MUSIC CLUB",
+   "score": 14.0
+  }
+ ],
+ "review": {
+  "by": "Claude",
+  "at": "2026-12-04",
+  "notes": [
+   "CityAlm: Ort gesprochen 'über den Dächern Frankfurts', Fr 16–23 Uhr"
+  ]
+ },
+ "stage": "angereichert"
+}
