@@ -39,6 +39,7 @@ jobs:
       - name: Planen (Louco) und anreichern
         id: plan
         run: |
+          set -o pipefail
           if python -m efa.run plan --account events.frankfurt --format "$FMT" --date "$DAY" 2>&1 | tee plan.log; then
             python -m efa.run enrich --account events.frankfurt --format "$FMT"; echo "ok=1" >> $GITHUB_OUTPUT
           elif grep -q "fällt aus" plan.log; then echo "::notice::$FMT fällt heute aus (zu wenig Events)"; echo "ok=0" >> $GITHUB_OUTPUT

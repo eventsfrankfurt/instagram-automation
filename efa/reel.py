@@ -1,5 +1,5 @@
 """Motion-Graphics-Reel (1080x1920) aus Event-Liste + Sprachzeilen. Optional Teaser-Modus mit Verpixelung."""
-import asyncio, json, pathlib, subprocess
+import asyncio, json, pathlib, re, subprocess
 from PIL import Image
 from . import config as C
 from .design import b64, uri, LOGO_W
@@ -90,13 +90,14 @@ def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px):
         bg = RED if top else (INK if dark else CREAM); fg = WHITE if top else (CREAM if dark else INK)
         rev = s + (e.get("reveal_delay") or (0.9 if top else 0.55))
         num = f"#{n - i}" if top else f"{i+1:02d}"
-        tag = f"Must See #{n - i}" if top else e["tag"]
+        k = e.get("kind") if e.get("kind") not in (None, "", "Event", "Events") else e["tag"]
+        tag = f"Must See #{n - i}" if top else re.sub(r"\s*\(.*?\)", "", k or "").strip()   # kurz, ohne Klammern
         flash = f"<div style='position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s ease-out {rev:.3f}s forwards'></div>" if top else ""
         tb, tf = (WHITE, RED) if top else (fg, bg)
         tsz = 86 if len(e["title"]) < 22 else 74
         html.append(f"""<div class='scene' data-s='{s}' data-e='{s+d}' style='background:{bg}'>{progress(i, s, d, dark or top)}
       <div style='position:absolute;left:80px;top:200px;overflow:hidden'><div class='disp' style='font-size:230px;color:{WHITE if top else RED};letter-spacing:-4px;{a('slideL', .45, s)}'>{num}</div></div>
-      <div class='pill' style='position:absolute;right:80px;top:290px;background:{tb};color:{tf};transform-origin:right center;{a('pop', .45, s+.15, 'cubic-bezier(.3,1.5,.5,1)')}'>{tag}</div>
+      <div class='pill' style='position:absolute;right:80px;top:290px;max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;background:{tb};color:{tf};transform-origin:right center;{a('pop', .45, s+.15, 'cubic-bezier(.3,1.5,.5,1)')}'>{tag}</div>
       <div style='position:absolute;left:90px;top:540px;width:900px;height:640px;border-radius:36px;overflow:hidden;{'border:8px solid #fff;' if top else ''}{a('cardIn', .6, s+.2)}'>
         <div style='position:absolute;inset:0;{a('kb', d, s, 'linear')}'>{pixel_stack(i, rev)}</div>{flash}
         <div style='position:absolute;right:16px;bottom:12px;font-size:22px;color:#fff;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:8px'>{e['credit']}</div></div>
