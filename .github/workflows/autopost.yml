@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run: {description: "Nur anzeigen, nichts posten", type: boolean, default: true}
+      force: {description: "Auch außerhalb 5–11 Uhr posten (einmalig, von Hand)", type: boolean, default: false}
 permissions:
   contents: write
 concurrency:
@@ -30,6 +31,7 @@ jobs:
           IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
           IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
           IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+          AUTOPOST_FORCE: ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '1' || '0' }}
         run: python tools/autopost.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
       - name: posted.json ins Repo
         if: always()
