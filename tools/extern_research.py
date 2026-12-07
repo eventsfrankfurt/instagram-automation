@@ -28,8 +28,9 @@ Gibt es nichts Passendes: []"""
 
 
 def gemini(prompt, key):
-    last = None
-    for model in MODELS:
+    import time
+    errs = []
+    for model in MODELS * 2:
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
                            "generationConfig": {"temperature": 0.2}}).encode()
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -38,8 +39,8 @@ def gemini(prompt, key):
             r = json.loads(urllib.request.urlopen(req, timeout=180).read())
             return "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"]), model
         except Exception as e:
-            last = f"{model}: {e}"
-    raise RuntimeError(last)
+            errs.append(f"{model}: {e}"); time.sleep(20)       # 429 = Kontingent kurz erschöpft → kurz warten
+    raise RuntimeError(" | ".join(errs))
 
 
 def page_mentions(url, title):
@@ -77,7 +78,8 @@ def main(handle, iso):
             (report.append({"title": x.get("title"), "why": why}) if why else keep.append(x))
         print(f"Gemini ({model}): {len(items)} gefunden, {len(keep)} geprüft ok")
     except Exception as e:
-        print("Recherche fehlgeschlagen:", str(e).replace(key, "***") if key else e)
+        print("Recherche fehlgeschlagen (keine Datei, Reel nur mit Louco):", str(e).replace(key, "***") if key else e)
+        return 0
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(keep, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     for r in report:
