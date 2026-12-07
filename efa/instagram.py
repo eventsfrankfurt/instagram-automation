@@ -6,7 +6,8 @@ Konfiguration in accounts/<handle>/account.json, Block "instagram":
                      (GitHub-Secret bzw. Variable der Claude-Umgebung). Standard: Wert aus instagram_accounts.json.
   "token_via_proxy": true → der Token wird vom Proxy der Cloud-Umgebung als „Authorization: Bearer“ eingesetzt
                      (Netzwerk-Secret für graph.facebook.com und rupload.facebook.com). Nur EIN Account pro Umgebung.
-  "autopost":        welche Typen geplante Läufe automatisch posten, z. B. ["reel"] oder ["reel", "carousel"]
+  "autopost":        welche Typen automatisch gepostet werden: "reel", "story" (Reel-Video als Story), "carousel"
+  "location_id":     Standort (Facebook-Orts-ID, z. B. Frankfurt am Main) für Reels
 
 Vor jedem Post wird geprüft, dass der Token zum Handle des Accounts gehört – sonst Abbruch.
 Karussells brauchen öffentlichen Speicher: MEDIA_BASE_URL, S3_BUCKET, S3_ENDPOINT, AWS_ACCESS_KEY_ID,
@@ -119,23 +120,57 @@ def post_carousel(out):
     _wait(cid)
     return _call("POST", f"{uid}/media_publish", creation_id=cid)
 
-def post_reel(out):
-    """Reel per Upload der Datei (resumable, rupload.facebook.com). Titelbild = thumb_reel.png, wenn Speicher vorhanden."""
-    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
-    caption = (out / "caption_reel.txt").read_text(encoding="utf8")
-    extra = {}
-    if storage_configured():
-        extra["cover_url"] = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png")
-    c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
-    data = (out / "reel.mp4").read_bytes()
+def with_cover(out):
+    """Reel mit Titelbild als allererstem Einzelbild (1/30 s) → Instagram nimmt es als Cover (thumb_offset=0).
+    Nötig, weil cover_url eine öffentliche Bild-URL verlangt und das Repo privat ist. Ergebnis: out/reel_cover.mp4."""
+    import subprocess
+    from .gens import common
+    out = pathlib.Path(out); thumb, reel = out / "thumb_reel.png", out / "reel.mp4"
+    if not thumb.exists():
+        return reel
+    tmp, dst = out / "reel_cover.tmp.mp4", out / "reel_cover.mp4"
+    fps = common.FPS; ms = int(1000 / fps)
+    f = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p,trim=end_frame=1[c];"
+         f"[1:v]scale=1080:1920,setsar=1,fps={fps},format=yuv420p[v];[c][v]concat=n=2:v=1:a=0[vo];[1:a]adelay={ms}|{ms}[ao]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(fps), "-t", "0.2", "-i", str(thumb), "-i", str(reel),
+                    "-filter_complex", f, "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-crf", "16", "-preset", "fast",
+                    "-c:a", "aac", "-b:a", "192k", str(tmp)], check=True)
+    common.ig_export(tmp, dst); tmp.unlink(missing_ok=True)
+    return dst
+
+def _upload(container, video):
     tok = _token()
-    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{os.environ.get('IG_API_VERSION', 'v25.0')}/{c['id']}"
+    uri = container.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{os.environ.get('IG_API_VERSION', 'v25.0')}/{container['id']}"
     sys.path.insert(0, str(C.ROOT / "tools")); import igapi
     try:   # in Stücken: Instagram bricht Ein-Stück-Uploads längerer Reels nach ≈30 s ab
-        igapi.rupload(tok, uri, data, auth_prefix="Bearer" if tok == PROXY_TOKEN else "OAuth")
+        igapi.rupload(tok, uri, pathlib.Path(video).read_bytes(), auth_prefix="Bearer" if tok == PROXY_TOKEN else "OAuth")
     except igapi.ApiError as e:
         raise SystemExit(f"Video-Upload {e}")
-    _wait(c["id"])
+    _wait(container["id"])
+
+def _location():
+    loc = ig().get("location_id")
+    return {"location_id": str(loc)} if loc else {}
+
+def post_reel(out):
+    """Reel per Upload der Datei (resumable, rupload.facebook.com). Cover = thumb_reel.png (über cover_url, wenn Speicher
+    vorhanden, sonst als erstes Einzelbild im Video), Standort aus account.json → instagram.location_id."""
+    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
+    caption = (out / "caption_reel.txt").read_text(encoding="utf8")
+    extra = dict(_location())
+    if storage_configured():
+        extra["cover_url"] = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png"); video = out / "reel.mp4"
+    else:
+        video = with_cover(out); extra["thumb_offset"] = "0"
+    c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
+    _upload(c, video)
+    return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
+
+def post_story(out):
+    """Dasselbe Reel-Video zusätzlich als Story (ohne Caption; die API kann das Reel nicht als Kachel in die Story teilen)."""
+    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
+    c = _call("POST", f"{uid}/media", media_type="STORIES", upload_type="resumable")
+    _upload(c, out / "reel.mp4")
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 
 def auto(out, posts=None):
@@ -151,16 +186,18 @@ def auto(out, posts=None):
             print(f"{kind} schon gepostet ({log[kind].get('id')}) – übersprungen."); continue
         if kind == "carousel" and not storage_configured():
             print("Karussell übersprungen: kein öffentlicher Speicher."); continue
-        r = post_reel(out) if kind == "reel" else post_carousel(out)
+        if kind == "story" and "reel" in ig().get("autopost", []) and "reel" not in log:
+            print("Story übersprungen: Reel noch nicht gepostet."); continue
+        r = {"reel": post_reel, "story": post_story, "carousel": post_carousel}[kind](out)
         log[kind] = dict(id=r.get("id"), at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), account=C.ACCOUNT, start=p["start"])
         log_path.write_text(json.dumps(log, indent=1)); print(f"{kind} gepostet: {r.get('id')}")
     return log
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "carousel", "reel", "auto"])
+    ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["check", "carousel", "reel", "story", "auto"])
     ap.add_argument("--account", required=True); ap.add_argument("--out"); ap.add_argument("--posts")
     a = ap.parse_args(); C.load(a.account)
     if a.what != "check" and not a.out: ap.error("--out fehlt")
     if a.what == "check": print(json.dumps(check()))
     elif a.what == "auto": auto(a.out, a.posts)
-    else: print(json.dumps(post_carousel(a.out) if a.what == "carousel" else post_reel(a.out)))
+    else: print(json.dumps({"carousel": post_carousel, "reel": post_reel, "story": post_story}[a.what](a.out)))

@@ -2,8 +2,8 @@
 
 Sucht in accounts/<handle>/posts/<format>/<start>/ alle Posts, die
   - in den letzten MAX_AGE_H Stunden committet wurden (ältere sind veraltet, z. B. ein Wochen-Reel am Dienstag),
-  - für deren Account account.json → instagram.autopost den Typ "reel" erlaubt,
-  - noch kein Reel in posted.json haben,
+  - für deren Account account.json → instagram.autopost "reel" und/oder "story" erlaubt,
+  - bei denen davon noch etwas in posted.json fehlt (Reel mit Cover + Standort, danach dasselbe Video als Story),
 packt reel.mp4 + caption_reel.txt aus dem ZIP aus und veröffentlicht sie mit efa.instagram (Token aus dem GitHub-Secret).
 Gepostet wird nur zwischen POST_FROM und POST_UNTIL Uhr (Europe/Berlin); später committete Posts gehen am nächsten Morgen raus.
 
@@ -31,13 +31,14 @@ def committed_at(folder):
 def candidates(now):
     for acc in C.accounts():
         cfg = json.loads((C.ACCOUNTS / acc / "account.json").read_text(encoding="utf8"))
-        if "reel" not in (cfg.get("instagram") or {}).get("autopost", []):
+        wanted = [k for k in (cfg.get("instagram") or {}).get("autopost", []) if k in ("reel", "story")]
+        if not wanted:
             continue
         for folder in sorted((C.ACCOUNTS / acc / "posts").glob("*/*")):
             if not folder.is_dir() or not (folder / "plan.json").exists():
                 continue
             log = json.loads((folder / "posted.json").read_text()) if (folder / "posted.json").exists() else {}
-            if "reel" in log:
+            if all(k in log for k in wanted):
                 continue
             t = committed_at(folder)
             if t is None or (now - t).total_seconds() > MAX_AGE_H * 3600:
@@ -75,7 +76,7 @@ def main():
                     raise SystemExit("reel.mp4 oder caption_reel.txt fehlt im ZIP")
                 (pathlib.Path(tmp) / "plan.json").write_bytes((folder / "plan.json").read_bytes())
                 log = instagram.auto(tmp, folder)
-            print(f"OK {folder.relative_to(ROOT)}: {log.get('reel')}")
+            print(f"OK {folder.relative_to(ROOT)}: " + ", ".join(f"{k}={log[k].get('id')}" for k in ("reel", "story") if k in log))
         except SystemExit as e:
             failed += 1
             print(f"FEHLER {folder.relative_to(ROOT)}: {e}")
