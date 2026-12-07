@@ -18,6 +18,8 @@ Eingabe: out/<handle>/<format>/extern.json – Liste von Events, jedes Event:
   description optional kurzer Text (für Filter: Zielgruppe, Altersangaben)
   popularity Pflicht  1–10, wie beliebt das Event ist (nur ≥ 7 wird genommen): bekannte Künstler/Acts, große Locations,
                       (fast) ausverkauft, viel Social-Media-Reichweite, Presse – andere Anbieter nur mit sehr beliebten Events
+  tickets_available Pflicht true, nur wenn es laut offizieller Seite noch Tickets gibt (ausverkaufte Events nie aufnehmen)
+  spoken     optional Aussprache des Titels für die Stimme (z. B. "Raff Kamora und Bounz Emm Zieh")
   popularity_reason Pflicht kurze Begründung mit Beleg (z. B. „ausverkauft laut Eventim“, „1,2 Mio. Spotify-Hörer“)
 
 Aufruf (prüfen ohne Plan): python3 -m efa.extern --account <handle> --format <format>
@@ -25,6 +27,7 @@ Aufruf (prüfen ohne Plan): python3 -m efa.extern --account <handle> --format <f
 import argparse, difflib, hashlib, json, pathlib, re, unicodedata
 
 REQUIRED = ("title", "date", "venue", "city", "url", "source", "photo_url", "credit", "popularity", "popularity_reason")
+SOLD_OUT = ("ausverkauft", "sold out", "soldout", "keine tickets", "abgesagt", "cancelled", "canceled")
 MIN_POPULARITY = 7     # Carl, 07.12.2026: Events anderer Anbieter nur, wenn sie sehr beliebt sind (Engagement)
 
 
@@ -54,6 +57,10 @@ def problems(x):
             why.append(f"nicht beliebt genug ({x['popularity']} < {MIN_POPULARITY})")
     except (TypeError, ValueError):
         why.append("popularity ist keine Zahl")
+    if x.get("tickets_available") is not True:
+        why.append("keine verfügbaren Tickets belegt (tickets_available fehlt/false)")
+    if any(w in (str(x.get("popularity_reason", "")) + " " + str(x.get("title", ""))).lower() for w in ("ausverkauft", "sold out", "abgesagt")):
+        why.append("ausverkauft oder abgesagt")
     if "louco" in str(x.get("url", "")).lower() or "louco" in str(x.get("source", "")).lower():
         why.append("Louco-Events kommen aus Louco, nicht aus extern.json")
     return why
@@ -76,7 +83,7 @@ def to_raw(x):
         "placement_media": {"hero": {"16:9": {"source": x["photo_url"]}}},
         "favorites": int(float(x.get("popularity") or 0) * 20), "clicked": 0, "views": 0,   # Beliebtere zuerst
         "extern": {"source": x["source"], "url": x["url"], "credit": x["credit"], "photo_url": x["photo_url"],
-                   "popularity": x.get("popularity"), "popularity_reason": x.get("popularity_reason")},
+                   "popularity": x.get("popularity"), "popularity_reason": x.get("popularity_reason"), "spoken": x.get("spoken")},
     }
 
 

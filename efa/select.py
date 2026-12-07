@@ -83,7 +83,7 @@ def normalize(e):
                 city=(e.get("address") or {}).get("city") or "", price=_price(e), main=main, tag=(subs[0] if subs else main),
                 score=(e.get("favorites") or 0) * 5 + (e.get("clicked") or 0) + (e.get("views") or 0) * 0.5,
                 share_url=e.get("share_url"), raw=e, cats=[c["name"] for c in e.get("categories", [])],
-                price_eur=price_value(e), extern=bool(e.get("extern")), source=(e.get("extern") or {}).get("source", "Louco"),
+                price_eur=price_value(e), extern=bool(e.get("extern")), **({"spoken": e["extern"]["spoken"]} if (e.get("extern") or {}).get("spoken") else {}), source=(e.get("extern") or {}).get("source", "Louco"),
                 text=" ".join([e["name"], re.sub(r"<[^>]+>", " ", e.get("description") or ""),
                                " ".join(c["name"] for c in e.get("categories", []))]).lower())
 

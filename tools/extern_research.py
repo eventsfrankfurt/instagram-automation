@@ -10,20 +10,22 @@ Aufruf: python tools/extern_research.py events.frankfurt 2026-12-08
 import json, os, pathlib, re, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODELS = ("gemini-2.5-flash", "gemini-3.5-flash")
+MODELS = ("gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite")
 WD = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 
 PROMPT = """Recherchiere mit der Google-Suche Events in Frankfurt am Main am {wd}, {day} (genau dieses Datum, {iso}).
 Nur SEHR beliebte Events: bekannte Künstler/Acts, große Locations (Festhalle, Jahrhunderthalle, Batschkapp, Alte Oper,
 Deutsche Bank Park, Zoom, Gibson …), ausverkauft oder fast ausverkauft, hohe Nachfrage, viel Presse oder Reichweite.
-Keine abgesagten Events, keine Kinder-/Familien-Events, keine Pakete/Gutscheine/Führungen, keine Dauerausstellungen.
+Nur Events, für die es laut offizieller Seite NOCH TICKETS gibt (nicht ausverkauft). Keine abgesagten Events, keine Kinder-/Familien-Events, keine Pakete/Gutscheine/Führungen, keine Dauerausstellungen.
 Höchstens 4 Events. Erfinde nichts: jede Angabe muss auf einer gefundenen Seite stehen.
 
 Antworte NUR mit einer JSON-Liste (ohne Text drumherum), jedes Element mit:
 title, date ("{iso}"), time ("HH:MM"), venue, city ("Frankfurt am Main"), category (z. B. "Konzerte", "Comedy-Shows", "Party"),
 price (z. B. "ab 39 €" oder ""), url (offizielle Event- oder Ticketseite, https), source (Anbieter, z. B. "Eventim"),
 photo_url (https-Link zu einem Pressebild/Plakat des Events, z. B. das og:image der Ticketseite), credit ("Bild: <Quelle>"),
-popularity (1–10), popularity_reason (Beleg, z. B. "ausverkauft laut Eventim").
+popularity (1–10), popularity_reason (Beleg, z. B. "hohe Nachfrage laut Eventim, Restkarten"), tickets_available (true nur,
+wenn noch Tickets erhältlich), spoken (Titel so geschrieben, wie ihn eine deutsche Stimme richtig ausspricht, z. B. Künstlernamen
+lautschriftlich: "Raff Kamora und Bounz Emm Zieh").
 Gibt es nichts Passendes: []"""
 
 
@@ -73,6 +75,7 @@ def main(handle, iso):
             if x.get("date") != iso: why = "falsches Datum"
             elif "frankfurt" not in str(x.get("city", "")).lower(): why = "nicht Frankfurt"
             elif float(x.get("popularity") or 0) < 7 or not x.get("popularity_reason"): why = "nicht beliebt genug / ohne Beleg"
+            elif x.get("tickets_available") is not True: why = "keine Tickets mehr / nicht belegt"
             elif not str(x.get("url", "")).startswith("https://") or not page_mentions(x["url"], x.get("title", "")):
                 why = "offizielle Seite nicht erreichbar oder nennt das Event nicht"
             (report.append({"title": x.get("title"), "why": why}) if why else keep.append(x))
