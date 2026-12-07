@@ -12,6 +12,7 @@ on:
       format: {description: "heute oder morgen", required: true, default: "heute"}
       post: {description: "Ablegen und posten (aus = nur Test, Reel als Download)", type: boolean, default: true}
       force: {description: "Sofort posten, auch außerhalb des Zeitfensters (von Hand)", type: boolean, default: false}
+      date: {description: "Posttag YYYY-MM-DD (leer = heute, nur für Tests)", default: ""}
 permissions:
   contents: write
   actions: write
@@ -30,12 +31,18 @@ jobs:
           F="${{ inputs.format }}"
           [ "${{ github.event.schedule }}" = "41 5 * * *" ] && F=heute
           [ "${{ github.event.schedule }}" = "23 11 * * *" ] && F=morgen
-          echo "FMT=$F" >> $GITHUB_ENV; echo "DAY=$(TZ=Europe/Berlin date +%F)" >> $GITHUB_ENV
+          echo "FMT=$F" >> $GITHUB_ENV; D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Europe/Berlin date +%F); echo "DAY=$D" >> $GITHUB_ENV
       - name: Einrichten
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
+      - name: Beliebte Events anderer Anbieter recherchieren (Gemini + Google-Suche)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          T="$DAY"; [ "$FMT" = morgen ] && T=$(date -d "$DAY + 1 day" +%F)
+          python tools/extern_research.py events.frankfurt "$T" || true
       - name: Planen (Louco) und anreichern
         id: plan
         run: |
@@ -69,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add accounts/events.frankfurt/posts/$FMT
+          git add accounts/events.frankfurt/posts/$FMT extern/events.frankfurt
           git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
           git commit -m "events.frankfurt: Tages-Reel $FMT $DAY"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
