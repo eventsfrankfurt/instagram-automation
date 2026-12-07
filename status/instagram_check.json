@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T10:58:13Z",
+ "checked_at": "2026-12-07T10:59:10Z",
  "api_version": "v25.0",
  "accounts": {
   "events.frankfurt": {
@@ -36,7 +36,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "Aoj1P-rlaf14IQ99aONjKvr"
+     "fbtrace_id": "Aw6QmgkYyHWrUcIfsxwb9gK"
     }
    },
    "recent_media": {
@@ -147,7 +147,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "A-37TY6Caft2Wt7H2zrFjVJ"
+     "fbtrace_id": "AWdG6K5hDCND1FZhp6P469k"
     }
    },
    "recent_media": {
@@ -228,7 +228,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AoAe0gDOHSb-m1noboTlI6N"
+     "fbtrace_id": "AXTVwDzP4LZpF1n5wKGwHo5"
     }
    },
    "recent_media": {
@@ -323,7 +323,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AMbZ6qdoDi3gwiFX5jW2irc"
+     "fbtrace_id": "Ab-NBv7DDaLi7ziiG1R3Q0a"
     }
    },
    "recent_media": {
