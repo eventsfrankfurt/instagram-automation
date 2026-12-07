@@ -162,7 +162,14 @@ def post_reel(out):
         extra["cover_url"] = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png"); video = out / "reel.mp4"
     else:
         video = with_cover(out); extra["thumb_offset"] = "0"
-    c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
+    try:
+        c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
+    except SystemExit as e:
+        if "location_id" not in extra:
+            raise
+        print(f"Standort abgelehnt ({e}) – Reel ohne Standort.")
+        extra.pop("location_id")
+        c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
     _upload(c, video)
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 

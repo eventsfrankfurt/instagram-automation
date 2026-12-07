@@ -96,10 +96,12 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
 - **Karussells pausiert** (Carl, 04.12.2026): vorerst nur Reels bauen und hochladen. Karussell-Slides nicht weiterentwickeln,
   bis Carl sie wieder freigibt.
 
-- **Automatisch posten, morgens** (Carl, 07.12.2026): `autopost: ["reel"]` für alle Accounts. Der Workflow
+- **Automatisch posten, morgens** (Carl, 07.12.2026): `autopost: ["reel", "story"]` für alle Accounts. Der Workflow
   **„Reels automatisch posten“** (`.github/workflows/autopost.yml`, `tools/autopost.py`) veröffentlicht jedes neue Reel aus
   `accounts/<handle>/posts/…` direkt nach dem Push des Laufs (Token aus dem GitHub-Secret), nur 5–11 Uhr Berlin und nur Posts
-  der letzten 24 h; Nachzügler-Lauf täglich 08:47 UTC. Ergebnis in `posted.json` im Post-Ordner. Ein Lauf darf deshalb nur
+  der letzten 24 h; Nachzügler-Lauf täglich 08:47 UTC. Danach dasselbe Video als **Story**. Cover = Titelbild als erstes
+  Einzelbild im Video (`with_cover`, weil cover_url eine öffentliche URL bräuchte); Standort Frankfurt am Main
+  (`instagram.location_id` 336281007247939, bei Ablehnung ohne Standort). Ergebnis in `posted.json` im Post-Ordner. Ein Lauf darf deshalb nur
   committen, wenn alle Prüfungen bestanden sind. Abschalten: `autopost: []` im account.json.
 - Louco ist die Pflichtbasis: nur Events, die in Louco sind. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
 - Jede Event-Karte mit echtem Foto (Louco-Event-Bild, Location-Foto, Plakat/Pressebild mit Quelle). Sticker/Grafik-Elemente
