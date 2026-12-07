@@ -1,375 +1,118 @@
 {
- "checked_at": "2026-12-04T12:26:55Z",
+ "checked_at": "2026-12-07T10:29:24Z",
  "api_version": "v25.0",
  "accounts": {
   "events.frankfurt": {
    "user_id": "17841456557485017",
    "token_env": "IG_TOKEN_EVENTSFRANKFURT",
    "token_length": 261,
-   "host": "https://graph.facebook.com",
-   "profile": {
-    "id": "17841456557485017",
-    "followers_count": 11,
-    "media_count": 4,
-    "name": "Events in Frankfurt",
-    "username": "events.frankfurt"
-   },
-   "handle_matches": true,
-   "publishing_limit": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "quota_usage": 0,
-       "config": {
-        "quota_total": 100,
-        "quota_duration": 86400
-       }
-      }
-     ]
-    }
-   },
-   "insights_account": {
-    "ok": false,
-    "code": 400,
-    "error": {
-     "message": "(#10) Application does not have permission for this action",
-     "code": 10,
-     "type": "OAuthException",
-     "fbtrace_id": "AZpl726tsAom2yojTzyItPL"
-    }
-   },
-   "recent_media": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "id": "18135132826774055",
-       "comments_count": 0,
-       "like_count": 6,
-       "media_type": "VIDEO",
-       "timestamp": "2026-12-01T14:02:00+0000"
-      },
-      {
-       "id": "17919450744509899",
-       "comments_count": 0,
-       "like_count": 5,
-       "media_type": "CAROUSEL_ALBUM",
-       "timestamp": "2026-12-01T13:37:32+0000"
-      },
-      {
-       "id": "18421247854086218",
-       "comments_count": 0,
-       "like_count": 5,
-       "media_type": "VIDEO",
-       "timestamp": "2026-12-01T13:25:40+0000"
-      }
-     ],
-     "paging": {
-      "cursors": {
-       "before": "QVFIVDJrS3dvOXhjSkhCd1RHWHhXUHFRSUxrV2ZA2WFREcjZABZAHBXTnJKZAFZAMbkp1d0hJLUwxZAnA5MEtiell3UlRFOWtmdzRLV1hkVEhPSnpwNlh5LW5MWTZAR",
-       "after": "QVFIVHRxX0o1LW1KNzh6ZAXpmcVU0QzJIbEVGb3pEVDVES1dsVVVod0JidUQtdVozUWl3WWdJZAl96Y1RqV0NWdzZAacUYwSm9TMU8td1VvTWllQ0ZAzbjJleEN3"
-      },
-      "next": "https://graph.facebook.com/v27.0/17841456557485017/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVHRxX0o1LW1KNzh6ZAXpmcVU0QzJIbEVGb3pEVDVES1dsVVVod0JidUQtdVozUWl3WWdJZAl96Y1RqV0NWdzZAacUYwSm9TMU8td1VvTWllQ0ZAzbjJleEN3"
+   "ok": false,
+   "problem": "Token wird von keinem Host akzeptiert",
+   "errors": {
+    "https://graph.facebook.com": {
+     "code": 400,
+     "error": {
+      "message": "API access blocked.",
+      "code": 200,
+      "type": "OAuthException",
+      "error_subcode": 5258005,
+      "fbtrace_id": "Asn3XP8pa1ZDdXIEbTHD_5h"
+     }
+    },
+    "https://graph.instagram.com": {
+     "code": 401,
+     "error": {
+      "message": "Invalid OAuth access token - Cannot parse access token",
+      "type": "OAuthException",
+      "code": 190,
+      "fbtrace_id": "AnZK2CabWldLl6SL3RhTdVq"
      }
     }
-   },
-   "permissions": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "permission": "ads_management",
-       "status": "granted"
-      },
-      {
-       "permission": "ads_read",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_basic",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_comments",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_content_publish",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_messages",
-       "status": "granted"
-      },
-      {
-       "permission": "public_profile",
-       "status": "granted"
-      }
-     ]
-    }
-   },
-   "ok": true,
-   "can_publish": true,
-   "can_read_insights": false
+   }
   },
   "frankfurtforgirls": {
    "user_id": "17841429130844105",
    "token_env": "IG_TOKEN_FRANKFURTFORGIRLS",
    "token_length": 257,
-   "host": "https://graph.facebook.com",
-   "profile": {
-    "id": "17841429130844105",
-    "followers_count": 0,
-    "media_count": 0,
-    "name": "Events für frankfurter girls 🌇",
-    "username": "frankfurtforgirls"
-   },
-   "handle_matches": true,
-   "publishing_limit": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "quota_usage": 0,
-       "config": {
-        "quota_total": 100,
-        "quota_duration": 86400
-       }
-      }
-     ]
+   "ok": false,
+   "problem": "Token wird von keinem Host akzeptiert",
+   "errors": {
+    "https://graph.facebook.com": {
+     "code": 400,
+     "error": {
+      "message": "API access blocked.",
+      "code": 200,
+      "type": "OAuthException",
+      "error_subcode": 5258005,
+      "fbtrace_id": "AxLEVaWM34AydfKYsWBOmn2"
+     }
+    },
+    "https://graph.instagram.com": {
+     "code": 401,
+     "error": {
+      "message": "Invalid OAuth access token - Cannot parse access token",
+      "type": "OAuthException",
+      "code": 190,
+      "fbtrace_id": "AmHdTgKBNNGzfgRivx1UWts"
+     }
     }
-   },
-   "insights_account": {
-    "ok": false,
-    "code": 400,
-    "error": {
-     "message": "(#10) Application does not have permission for this action",
-     "code": 10,
-     "type": "OAuthException",
-     "fbtrace_id": "ALW5l7SPARTzOImKixKZ1aL"
-    }
-   },
-   "recent_media": {
-    "ok": true,
-    "data": {
-     "data": []
-    }
-   },
-   "permissions": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "permission": "ads_management",
-       "status": "granted"
-      },
-      {
-       "permission": "ads_read",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_basic",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_comments",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_content_publish",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_messages",
-       "status": "granted"
-      },
-      {
-       "permission": "public_profile",
-       "status": "granted"
-      }
-     ]
-    }
-   },
-   "ok": true,
-   "can_publish": true,
-   "can_read_insights": false
+   }
   },
   "069studentlife": {
    "user_id": "17841463637452254",
    "token_env": "IG_TOKEN_069STUDENTLIFE",
    "token_length": 256,
-   "host": "https://graph.facebook.com",
-   "profile": {
-    "id": "17841463637452254",
-    "followers_count": 0,
-    "media_count": 1,
-    "username": "069studentlife"
-   },
-   "handle_matches": true,
-   "publishing_limit": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "quota_usage": 0,
-       "config": {
-        "quota_total": 100,
-        "quota_duration": 86400
-       }
-      }
-     ]
-    }
-   },
-   "insights_account": {
-    "ok": false,
-    "code": 400,
-    "error": {
-     "message": "(#10) Application does not have permission for this action",
-     "code": 10,
-     "type": "OAuthException",
-     "fbtrace_id": "AV7VQQUiFGKjPhjGNa5e_dh"
-    }
-   },
-   "recent_media": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "id": "17975372961191788",
-       "comments_count": 0,
-       "like_count": 0,
-       "media_type": "VIDEO",
-       "timestamp": "2026-12-02T13:59:33+0000"
-      }
-     ],
-     "paging": {
-      "cursors": {
-       "before": "QVFIVExKcG1lSGJtV1duSWcwaWZAkWndNSEdnVUpwYmFDQXlMVFZAmSHBFS0NKLWlUQnpFZAVF5X1hKanY4dko5aFFJRm5mV2syZAjRmRm90eTk1ZATdiS01HWHF3",
-       "after": "QVFIVExKcG1lSGJtV1duSWcwaWZAkWndNSEdnVUpwYmFDQXlMVFZAmSHBFS0NKLWlUQnpFZAVF5X1hKanY4dko5aFFJRm5mV2syZAjRmRm90eTk1ZATdiS01HWHF3"
-      }
+   "ok": false,
+   "problem": "Token wird von keinem Host akzeptiert",
+   "errors": {
+    "https://graph.facebook.com": {
+     "code": 400,
+     "error": {
+      "message": "API access blocked.",
+      "code": 200,
+      "type": "OAuthException",
+      "error_subcode": 5258005,
+      "fbtrace_id": "AYbRsGabvW3HnDUtL47PbhK"
+     }
+    },
+    "https://graph.instagram.com": {
+     "code": 401,
+     "error": {
+      "message": "Invalid OAuth access token - Cannot parse access token",
+      "type": "OAuthException",
+      "code": 190,
+      "fbtrace_id": "AQn17XB6uTIGiK9TWnIxyaA"
      }
     }
-   },
-   "permissions": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "permission": "ads_management",
-       "status": "granted"
-      },
-      {
-       "permission": "ads_read",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_basic",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_comments",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_content_publish",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_messages",
-       "status": "granted"
-      },
-      {
-       "permission": "public_profile",
-       "status": "granted"
-      }
-     ]
-    }
-   },
-   "ok": true,
-   "can_publish": true,
-   "can_read_insights": false
+   }
   },
   "069millenials": {
    "user_id": "17841451011299166",
    "token_env": "IG_TOKEN_069MILLENIALS",
    "token_length": 255,
-   "host": "https://graph.facebook.com",
-   "profile": {
-    "id": "17841451011299166",
-    "followers_count": 0,
-    "media_count": 0,
-    "username": "069millenials"
-   },
-   "handle_matches": true,
-   "publishing_limit": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "quota_usage": 0,
-       "config": {
-        "quota_total": 100,
-        "quota_duration": 86400
-       }
-      }
-     ]
+   "ok": false,
+   "problem": "Token wird von keinem Host akzeptiert",
+   "errors": {
+    "https://graph.facebook.com": {
+     "code": 400,
+     "error": {
+      "message": "API access blocked.",
+      "code": 200,
+      "type": "OAuthException",
+      "error_subcode": 5258005,
+      "fbtrace_id": "ATrFFhcx4Jr2v1pqsH5Hh4K"
+     }
+    },
+    "https://graph.instagram.com": {
+     "code": 401,
+     "error": {
+      "message": "Invalid OAuth access token - Cannot parse access token",
+      "type": "OAuthException",
+      "code": 190,
+      "fbtrace_id": "AHo7O-CzySVWHr14zdtbllN"
+     }
     }
-   },
-   "insights_account": {
-    "ok": false,
-    "code": 400,
-    "error": {
-     "message": "(#10) Application does not have permission for this action",
-     "code": 10,
-     "type": "OAuthException",
-     "fbtrace_id": "ACRN2iny3iZnY5R_ra80gJE"
-    }
-   },
-   "recent_media": {
-    "ok": true,
-    "data": {
-     "data": []
-    }
-   },
-   "permissions": {
-    "ok": true,
-    "data": {
-     "data": [
-      {
-       "permission": "ads_management",
-       "status": "granted"
-      },
-      {
-       "permission": "ads_read",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_basic",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_comments",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_content_publish",
-       "status": "granted"
-      },
-      {
-       "permission": "instagram_manage_messages",
-       "status": "granted"
-      },
-      {
-       "permission": "public_profile",
-       "status": "granted"
-      }
-     ]
-    }
-   },
-   "ok": true,
-   "can_publish": true,
-   "can_read_insights": false
+   }
   }
  }
 }
