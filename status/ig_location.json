@@ -5,8 +5,12 @@
    "message": "Authorization Error",
    "code": 100,
    "type": "OAuthException",
-   "fbtrace_id": "AX9cnkBEzfkjl3bvuTItto6"
+   "fbtrace_id": "AAMvkWRP5OzlophZVm8l1AW"
   }
  },
- "ids": {}
+ "ids": {
+  "336281007247939": {
+   "error": "{\"error\":{\"message\":\"(#100) Object does not exist, cannot be loaded due to missing permission or reviewable feature, or does not support this operation. This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages, https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#reference-PAGES_ACCESS and https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#page-public-metadata-access for details.\",\"typ"
+  }
+ }
 }
