@@ -1,0 +1,76 @@
+{
+ "account": "events.frankfurt",
+ "query": "Flower In A Hurricane",
+ "treffer": [
+  {
+   "audio_id": "833018958171774",
+   "title": "Neon Circuit",
+   "display_artist": "Adam Griffith",
+   "duration_in_ms": 173688,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "534836465627737",
+   "title": "Midnight Dreamer",
+   "display_artist": "Giulio Cercato",
+   "duration_in_ms": 135460,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "1278124710189739",
+   "title": "Gangsta (feat. Plum Soul)",
+   "display_artist": "Jumbo",
+   "duration_in_ms": 61390,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "263212660001549",
+   "title": "It's All Good (Instrumental)",
+   "display_artist": "Global Genius",
+   "duration_in_ms": 166224,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "1039098790480932",
+   "title": "Drift Skunk",
+   "display_artist": "Company Money",
+   "duration_in_ms": 184630,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "1377485917727304",
+   "title": "Fighter",
+   "display_artist": "LAVLO",
+   "duration_in_ms": 58745,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "3846481242297548",
+   "title": "Power Drift",
+   "display_artist": "Adam Griffith",
+   "duration_in_ms": 162120,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "1000789872008870",
+   "title": "Games",
+   "display_artist": "Tony Dark Eyes",
+   "duration_in_ms": 129840,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "762434402313350",
+   "title": "Vice City (feat. My City Glory)",
+   "display_artist": "Ross Lara",
+   "duration_in_ms": 140450,
+   "audio_type": "music"
+  },
+  {
+   "audio_id": "233969949577804",
+   "title": "G Funk",
+   "display_artist": "half.cool",
+   "duration_in_ms": 155201,
+   "audio_type": "music"
+  }
+ ]
+}
