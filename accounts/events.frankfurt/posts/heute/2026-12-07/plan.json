@@ -1,0 +1,289 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "hook": {
+  "spoken": "Heute Abend noch nichts vor?",
+  "screen": "Heute noch nichts vor?",
+  "id": "format:Heute noch nichts vor?"
+ },
+ "format": "heute",
+ "start": "2026-12-07",
+ "end": "2026-12-07",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_766373f48c.jpg",
+  "photo_aspect": 1.5,
+  "photo_bg": null,
+  "credit": "Carl-Theodor-Reiffenstein-Platz 5",
+  "day": "Montag, 7. Dezember",
+  "word": "Heute",
+  "sub": "Mo 7. Dezember · 3 Tipps"
+ },
+ "intro_title": "Heute noch nichts vor?",
+ "intro_pill": "Montag, 7. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-07",
+   "multi": true,
+   "score": 39.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_fb2ca1aac3",
+   "name": "Bonez MC & RAF Camora – 10 Jahre Palmen aus Plastik",
+   "title": "Bonez MC & RAF Camora",
+   "tag": "Konzerte",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Festhalle Frankfurt · ab 74,90 €",
+   "venue": "Festhalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_4a18aad2bb.jpg",
+   "credit": "Bild: Eventim / Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.583,
+   "photo_bg": {
+    "lr": "#151412",
+    "tb": "#151512"
+   },
+   "date": "2026-12-07",
+   "multi": false,
+   "score": 1007.0,
+   "share_url": "https://www.eventim.de/event/bonez-mc-raf-camora-10-jahre-palmen-aus-plastik-arena-tour-2026-festhalle-frankfurt-21935622/",
+   "main": "Konzerte",
+   "spoken": "Bonez MC & RAF Camora",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 74,90 €",
+   "time": "19:00",
+   "spoken_t": "Bonez MC und RAF Camora",
+   "spoken_v": "Festhalle Frankfurt",
+   "kind": "Konzerte",
+   "price_eur": 74.9,
+   "source": "Eventim",
+   "extern": true,
+   "url": "https://www.eventim.de/event/bonez-mc-raf-camora-10-jahre-palmen-aus-plastik-arena-tour-2026-festhalle-frankfurt-21935622/",
+   "photo_url": "https://www.eventim.de/obj/media/DE-eventim/teaser/artworks/2026/bonez-mc-raf-camora-10-jahre-pap-tickets-header.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_s82tfklc6b",
+   "name": "STALBURG EXPERIMENTAL • Caroline Creutzburg und Judith Altmeyer - Ein Abend zwischen Konzert und Theater",
+   "title": "STALBURG EXPERIMENTAL",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Stalburg Theater · ab 26 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_f90cf4505f.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.504,
+   "photo_bg": null,
+   "date": "2026-12-07",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/stalburg-experimental-caroline-creutzburg-und-judith-altmeyer-ein-abend-zwischen-konzert-und-theater-evnt_s82tfklc6b",
+   "main": "Freizeitaktivitäten",
+   "spoken": "STALBURG EXPERIMENTAL",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 26 €",
+   "time": "20:00",
+   "spoken_t": "STALBURG EXPERIMENTAL",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 26.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/stalburg-experimental-caroline-creutzburg-und-judith-altmeyer-ein-abend-zwischen-konzert-und-theater-evnt_s82tfklc6b",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/stalburg-experimental-caroline-creutzburg-und-judith-altmeyer-ein-abend-zwischen-konzert-und-theater-evnt_s82tfklc6b",
+    "description": "Ein Abend zwischen Konzert und Theater\r\n\r\nDie Frankfurter Performancekünstlerinnen Caroline Creutzburg und Judith Altmeyer tun sich für einen Doppelabend in der Stalburg zusammen. Im Soloformat mit Begleitung widmen sie sich der Showbühne auf ihre je eigene Weise. Verbindend ist dabei die Rolle von Musik und die Fragen weiblicher Identität.\r\n\r\n\r\nHertz Blood – Ich find’ Dich zum Anschreien\r\nJudith Altmeyer\r\nDie performative Datingshow über (Selbst-)Liebe, Elternschaft und gesellschaftliche Erwartungen.\r\nHerzblut wird überall abverlangt: Mit Herzblut arbeiten, mit Herzblut lieben, mit Herzblut Kinder erziehen, mit Herzblut das Land verteidigen… aber wer stoppt eigentlich die Blutung? Wenn Gesundheit und Erschöpfung zur reinen Privatsache erklärt werden und Resilienz das neue Wort für Selbstausbeutung wird, clashen romantische Versprechen hart mit der Realität. Schluss mit Durchhalten um jeden Preis: Wem die Hutschnur reißt, holt tief Luft und schreit die Wut heraus. Begleitet von einer unterbesetzten Showband, die Liebeslieder in brachialem Metal-Screaming ertränkt.\r\n\r\nPAUSE\r\n\r\nDolly96\r\nCaroline Creutzburg\r\nCaro Creutzburg aka the confusing side of Dolly Parton macht aus der Not eine Tugend, covert eine Auswahl an für sie bedeutenden Songs am Computer, packt alles in einen Koffer, tritt mit Roadie Artemiy die große Tournee an und strandet erstmal in der Stalburg. Mit im Gepäck: Marianne Faithful, AnNa R. von Rosenstolz, Mireille Mathieu u.a. Entlang trocken-charmanter Ansprache",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-stalburg-experimental--caroline-creutzburg-und-judith-altmeyer-ein-abend-zwischen-konzert-und-theater-in-frankfurt-am-main-stalburg-theater-am-7-12-2026/e2639704"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2639704_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 2,
+  "ext": 1,
+  "louco_ziel": 3,
+  "andere_max": 3
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_fb2ca1aac3",
+   "name": "Bonez MC & RAF Camora – 10 Jahre Palmen aus Plastik",
+   "date": "2026-12-07",
+   "venue": "Festhalle Frankfurt",
+   "score": 1007.0,
+   "source": "Eventim"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-07",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 39.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-07",
+   "venue": "Römerberg",
+   "score": 34.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s82tfklc6b",
+   "name": "STALBURG EXPERIMENTAL • Caroline Creutzburg und Judith Altmeyer - Ein Abend zwischen Konzert und Theater",
+   "date": "2026-12-07",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert"
+}
