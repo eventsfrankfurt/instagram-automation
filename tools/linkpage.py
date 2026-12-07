@@ -269,6 +269,8 @@ def build(handle, out, today, download):
         "categories": {k: {"range": [v["range"][0].isoformat(), v["range"][1].isoformat()], "items": v["items"]} for k, v in cats.items()}},
         ensure_ascii=False, indent=1), encoding="utf8")
     (out / ".nojekyll").write_text("")
+    (out / "404.html").write_text('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/">'
+                                  '<title>events.frankfurt</title><a href="/">Zur Startseite</a>', encoding="utf8")
     print(f"{handle}: {', '.join(f'{k} {len(v['items'])}' for k, v in cats.items()) or 'keine Events'} → {out}")
 
 
