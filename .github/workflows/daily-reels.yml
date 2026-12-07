@@ -1,16 +1,17 @@
 name: Tages-Reels events.frankfurt
-# „Was geht heute in Frankfurt?“ (morgens) und „Was geht morgen in Frankfurt?“ (nachmittags) – täglich, komplett auf GitHub:
+# „Was geht heute in Frankfurt?“ (morgens) und „Was geht morgen in Frankfurt?“ (mittags) – täglich, komplett auf GitHub:
 # Louco-Auswahl → Stimme (GEMINI_API_KEY) → Reel → Ablage in accounts/events.frankfurt/posts/<format>/<datum>/ →
-# danach „Reels automatisch posten“ (heute 5–11 Uhr, morgen 15–21 Uhr) und „Link-Seite aktualisieren“.
+# danach „Reels automatisch posten“ (heute 5–11 Uhr, morgen 11–21 Uhr) und „Link-Seite aktualisieren“.
 # Zu wenig passende Events → fällt aus (kein Post).
 on:
   schedule:
     - cron: "41 5 * * *"     # heute:  06:41 Winterzeit / 07:41 Sommerzeit
-    - cron: "23 15 * * *"    # morgen: 16:23 Winterzeit / 17:23 Sommerzeit
+    - cron: "23 11 * * *"    # morgen: 12:23 Winterzeit / 13:23 Sommerzeit
   workflow_dispatch:
     inputs:
       format: {description: "heute oder morgen", required: true, default: "heute"}
       post: {description: "Ablegen und posten (aus = nur Test, Reel als Download)", type: boolean, default: true}
+      force: {description: "Sofort posten, auch außerhalb des Zeitfensters (von Hand)", type: boolean, default: false}
 permissions:
   contents: write
   actions: write
@@ -28,7 +29,7 @@ jobs:
         run: |
           F="${{ inputs.format }}"
           [ "${{ github.event.schedule }}" = "41 5 * * *" ] && F=heute
-          [ "${{ github.event.schedule }}" = "23 15 * * *" ] && F=morgen
+          [ "${{ github.event.schedule }}" = "23 11 * * *" ] && F=morgen
           echo "FMT=$F" >> $GITHUB_ENV; echo "DAY=$(TZ=Europe/Berlin date +%F)" >> $GITHUB_ENV
       - name: Einrichten
         run: |
@@ -66,7 +67,7 @@ jobs:
           git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
           git commit -m "events.frankfurt: Tages-Reel $FMT $DAY"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
-          gh workflow run autopost.yml -f dry_run=false -f force=false
+          gh workflow run autopost.yml -f dry_run=false -f force=${{ inputs.force && 'true' || 'false' }}
           gh workflow run linkpage.yml
       - name: Reel zum Download
         if: always() && steps.plan.outputs.ok == '1'

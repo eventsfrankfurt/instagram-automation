@@ -16,12 +16,16 @@ Eingabe: out/<handle>/<format>/extern.json – Liste von Events, jedes Event:
   price      optional "ab 25 €" oder "Eintritt frei"
   category   optional z. B. "Konzerte", "Party", "Comedy-Shows" (wie die Louco-Kategorien)
   description optional kurzer Text (für Filter: Zielgruppe, Altersangaben)
+  popularity Pflicht  1–10, wie beliebt das Event ist (nur ≥ 7 wird genommen): bekannte Künstler/Acts, große Locations,
+                      (fast) ausverkauft, viel Social-Media-Reichweite, Presse – andere Anbieter nur mit sehr beliebten Events
+  popularity_reason Pflicht kurze Begründung mit Beleg (z. B. „ausverkauft laut Eventim“, „1,2 Mio. Spotify-Hörer“)
 
 Aufruf (prüfen ohne Plan): python3 -m efa.extern --account <handle> --format <format>
 """
 import argparse, difflib, hashlib, json, pathlib, re, unicodedata
 
-REQUIRED = ("title", "date", "venue", "city", "url", "source", "photo_url", "credit")
+REQUIRED = ("title", "date", "venue", "city", "url", "source", "photo_url", "credit", "popularity", "popularity_reason")
+MIN_POPULARITY = 7     # Carl, 07.12.2026: Events anderer Anbieter nur, wenn sie sehr beliebt sind (Engagement)
 
 
 def _norm(s):
@@ -45,6 +49,11 @@ def problems(x):
         why.append("date nicht im Format YYYY-MM-DD")
     if x.get("time") and not re.fullmatch(r"\d{1,2}:\d{2}", str(x["time"])):
         why.append("time nicht im Format HH:MM")
+    try:
+        if x.get("popularity") is not None and float(x["popularity"]) < MIN_POPULARITY:
+            why.append(f"nicht beliebt genug ({x['popularity']} < {MIN_POPULARITY})")
+    except (TypeError, ValueError):
+        why.append("popularity ist keine Zahl")
     if "louco" in str(x.get("url", "")).lower() or "louco" in str(x.get("source", "")).lower():
         why.append("Louco-Events kommen aus Louco, nicht aus extern.json")
     return why
@@ -65,8 +74,9 @@ def to_raw(x):
         "is_free_event": "frei" in price.lower() or "gratis" in price.lower() or "kostenlos" in price.lower(),
         "price": price if "€" in price else None,
         "placement_media": {"hero": {"16:9": {"source": x["photo_url"]}}},
-        "favorites": 0, "clicked": 0, "views": 0,
-        "extern": {"source": x["source"], "url": x["url"], "credit": x["credit"], "photo_url": x["photo_url"]},
+        "favorites": int(float(x.get("popularity") or 0) * 20), "clicked": 0, "views": 0,   # Beliebtere zuerst
+        "extern": {"source": x["source"], "url": x["url"], "credit": x["credit"], "photo_url": x["photo_url"],
+                   "popularity": x.get("popularity"), "popularity_reason": x.get("popularity_reason")},
     }
 
 

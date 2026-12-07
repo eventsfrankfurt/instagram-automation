@@ -8,7 +8,7 @@ on:
     paths: ["accounts/*/posts/**"]
   schedule:
     - cron: "47 8 * * *"    # 09:47 Winterzeit / 10:47 Sommerzeit (Berlin), nach dem letzten Lauf um 08:31
-    - cron: "17 17 * * *"   # Nachzügler für „morgen“-Tages-Reels (15–21 Uhr Berlin)
+    - cron: "17 13 * * *"   # Nachzügler für „morgen“-Tages-Reels (11–21 Uhr Berlin)
   workflow_dispatch:
     inputs:
       dry_run: {description: "Nur anzeigen, nichts posten", type: boolean, default: true}

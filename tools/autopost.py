@@ -20,7 +20,7 @@ from efa import config as C
 TZ = ZoneInfo("Europe/Berlin")
 MAX_AGE_H = float(os.environ.get("AUTOPOST_MAX_AGE_H", "24"))
 POST_FROM, POST_UNTIL = int(os.environ.get("AUTOPOST_FROM", "5")), int(os.environ.get("AUTOPOST_UNTIL", "11"))
-WINDOWS = {"morgen": (15, 21)}   # „Was geht morgen“ geht am Nachmittag/Abend raus, alles andere morgens
+WINDOWS = {"morgen": (11, 21)}   # „Was geht morgen“ geht ab Mittag raus, alles andere morgens
 
 
 def committed_at(folder):
