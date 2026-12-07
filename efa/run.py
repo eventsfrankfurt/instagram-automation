@@ -80,6 +80,12 @@ def plan(fmt, date, out):
                  sub=f"{n} Highlights im {C.MONTHS[start.month - 1]}")
         intro_title, intro_pill = f"{C.MONTHS[start.month - 1]} in {C.CITY}", f"{n} Highlights"
         first = f"{C.MONTHS[start.month - 1]} in {C.CITY}! {n} Events, die du nicht verpassen darfst."
+    elif fmt in ("heute", "morgen"):
+        word = "Heute" if fmt == "heute" else "Morgen"
+        t.update(day=f"{C.WEEKDAYS_LONG[start.weekday()]}, {start.day}. {C.MONTHS[start.month - 1]}", word=word,
+                 sub=f"{C.WEEKDAYS[start.weekday()]} {start.day}. {C.MONTHS[start.month - 1]} · {n} Tipps")
+        intro_title, intro_pill = f"Was geht {word.lower()}?", f"{C.WEEKDAYS_LONG[start.weekday()]}, {start.day}. {C.MONTHS[start.month - 1]}"
+        first = f"Was geht {word.lower()} in {C.CITY}? Hier sind {n} Tipps für {word.lower()}!"
     elif fmt == "woche":
         days = [start + dt.timedelta(days=k) for k in range(7)]
         hot = sorted({(dt.date.fromisoformat(it["date"]) - start).days for it in items if not it["multi"]})
@@ -94,7 +100,7 @@ def plan(fmt, date, out):
     hook = hooks.pick(C.ACCOUNT, fmt, items, start)
     if gen == "efa" and hook["spoken"]:      # events.frankfurt: Hook vorne, Bildtext im Intro
         tail = ("Die letzten beiden solltest du auf keinen Fall verpassen!" if teaser else
-                f"Hier sind {n} Tipps für {'den ' + C.MONTHS[start.month - 1] if fmt == 'monat' else 'deine Woche'}!")
+                f"Hier sind {n} Tipps für {'den ' + C.MONTHS[start.month - 1] if fmt == 'monat' else (fmt if fmt in ('heute', 'morgen') else 'deine Woche')}!")
         first = f"{hook['spoken']} {tail}"
         intro_title = hook["screen"]
     lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat(), hook)
@@ -119,13 +125,15 @@ def write_captions(p, out):
     s, e = dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
     head = {"monat": f"{C.MONTHS[s.month-1]} in {C.CITY} 🗓️ {len(items)} Events, die du nicht verpassen solltest 👇",
             "woche": f"Was geht diese Woche in {C.CITY}? 📅 {len(items)} Tipps für {s.day}.{s.month}. – {e.day}.{e.month}. 👇",
-            "wochenende": f"Was geht am Wochenende in {C.CITY}? 🍷🎶 Unsere {len(items)} Tipps für Fr {s.day}. bis So {e.day}. {C.MONTHS[e.month-1]} 👇"}[fmt]
+            "wochenende": f"Was geht am Wochenende in {C.CITY}? 🍷🎶 Unsere {len(items)} Tipps für Fr {s.day}. bis So {e.day}. {C.MONTHS[e.month-1]} 👇",
+            "heute": f"Was geht heute in {C.CITY}? ⚡ {len(items)} Tipps für {C.WEEKDAYS_LONG[s.weekday()]}, {s.day}. {C.MONTHS[s.month-1]} 👇",
+            "morgen": f"Was geht morgen in {C.CITY}? 🗓️ {len(items)} Tipps für {C.WEEKDAYS_LONG[s.weekday()]}, {s.day}. {C.MONTHS[s.month-1]} 👇"}[fmt]
     rows = []
     for i, it in enumerate(items):
         em = EMOJI.get(it["tag"], EMOJI.get(it["main"], "✨"))
         must = "MUST SEE · " if p["teaser"] and i >= len(items) - 2 else ""
         rows.append(f"{em} {must}{it['when']} · {it['title']}, {it['venue']}")
-    tags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT[fmt]}"
+    tags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT.get(fmt, '')}".strip()
     body = "\n".join(rows)
     karussell = f"{head}\n\n{body}\n\nTickets & Infos direkt bei den Veranstaltern und Locations.\n\nSpeichern & Crew markieren 💬\n\n{tags}"
     reel_head = head if not p["teaser"] else f"Was geht dieses Wochenende in {C.CITY}? 👀 Die letzten beiden solltest du auf keinen Fall verpassen 🔥"

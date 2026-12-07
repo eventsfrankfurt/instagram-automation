@@ -77,10 +77,10 @@ def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px):
                       + (f"<div class='pill' style='position:absolute;left:16px;top:16px;background:{RED};color:{WHITE};font-size:24px;padding:8px 18px'>Must See</div>" if top else "") + "</div>")
     else:
         tiles = f"<img src='{LOGO_W}' style='position:absolute;right:70px;top:1150px;height:440px;{a('pop', .6, s + 1.0, 'cubic-bezier(.3,1.5,.5,1)')}'>"
-    intro_bg = INK if fmt == "wochenende" else (RED if fmt == "monat" else CREAM)
-    intro_fg = CREAM if fmt != "woche" else INK
+    intro_bg = {"wochenende": INK, "morgen": INK, "monat": RED, "heute": RED}.get(fmt, CREAM)
+    intro_fg = INK if intro_bg == CREAM else CREAM
     html = [f"""<div class='scene' data-s='{s}' data-e='{s+d}' style='background:{intro_bg}'>
-      <div class='pill' style='position:absolute;left:80px;top:170px;background:{RED if fmt != 'monat' else WHITE};color:{WHITE if fmt != 'monat' else RED};{a('pop', .4, s+.05, 'cubic-bezier(.3,1.5,.5,1)')}'>{intro_pill}</div>
+      <div class='pill' style='position:absolute;left:80px;top:170px;background:{RED if intro_bg != RED else WHITE};color:{WHITE if intro_bg != RED else RED};{a('pop', .4, s+.05, 'cubic-bezier(.3,1.5,.5,1)')}'>{intro_pill}</div>
       <div style='position:absolute;left:80px;right:60px;top:270px;line-height:.95'>{words(intro_title, s+.05, 140 if len(intro_title) <= 18 else 110, intro_fg, .06)}</div>{tiles}</div>"""]
     # Events
     for i, e in enumerate(events):

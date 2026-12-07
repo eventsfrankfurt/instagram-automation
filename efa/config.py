@@ -41,8 +41,8 @@ WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 WEEKDAYS_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 MAX_MULTI_DAYS = 45   # länger laufende „Events“ (Saisonpakete u. ä.) ausschließen
-FORMAT_N = {"monat": 8, "woche": 8, "wochenende": 7, "girlsnight": 3, "feierabend": 5, "studipartys": 5}
-FORMAT_LABEL = {"monat": "Monatsübersicht", "woche": "Wochenplan", "wochenende": "Wochenende",
+FORMAT_N = {"monat": 8, "woche": 8, "wochenende": 7, "heute": 6, "morgen": 6, "girlsnight": 3, "feierabend": 5, "studipartys": 5}
+FORMAT_LABEL = {"monat": "Monatsübersicht", "woche": "Wochenplan", "wochenende": "Wochenende", "heute": "Heute in Frankfurt", "morgen": "Morgen in Frankfurt",
                 "girlsnight": "Girls Night der Woche", "feierabend": "Feierabend-Tipps", "studipartys": "Studipartys der Woche"}
 
 # Account-Werte (von load() gesetzt)
@@ -80,6 +80,8 @@ def load(name, need_assets=True):
         "monat": dict(bg=RED, fg=WHITE, acc=CREAM, label=FORMAT_LABEL["monat"], n=FORMAT_N["monat"]),
         "woche": dict(bg=CREAM, fg=INK, acc=RED, label=FORMAT_LABEL["woche"], n=FORMAT_N["woche"]),
         "wochenende": dict(bg=INK, fg=CREAM, acc=RED, label=FORMAT_LABEL["wochenende"], n=FORMAT_N["wochenende"]),
+        "heute": dict(bg=RED, fg=WHITE, acc=CREAM, label=FORMAT_LABEL["heute"], n=FORMAT_N["heute"]),
+        "morgen": dict(bg=INK, fg=CREAM, acc=RED, label=FORMAT_LABEL["morgen"], n=FORMAT_N["morgen"]),
     }
     if need_assets is None:                     # Logo-Datei braucht nur der efa-Generator (events.frankfurt)
         need_assets = a.get("generator", "efa") == "efa"

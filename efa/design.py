@@ -48,8 +48,8 @@ body{{overflow:hidden;font-family:'SG'}}
 def page(body):
     return f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{body}</body></html>"
 
-THEME = {"monat": (RED, WHITE, CREAM), "woche": (CREAM, INK, RED), "wochenende": (INK, CREAM, RED)}
-LABEL = {"monat": (WHITE, RED), "woche": (INK, CREAM), "wochenende": (RED, WHITE)}
+THEME = {"monat": (RED, WHITE, CREAM), "woche": (CREAM, INK, RED), "wochenende": (INK, CREAM, RED), "heute": (RED, WHITE, CREAM), "morgen": (INK, CREAM, RED)}
+LABEL = {"monat": (WHITE, RED), "woche": (INK, CREAM), "wochenende": (RED, WHITE), "heute": (WHITE, RED), "morgen": (RED, WHITE)}
 
 def cal_grid(year, mon, marks, size=22, cell=46):
     cal = calendar.Calendar(0).monthdayscalendar(year, mon)
@@ -81,6 +81,11 @@ def headline(t, size=.95):
     if fmt == "woche":
         return (f"<div class='disp' style='display:inline-block;background:{RED};color:{WHITE};font-size:{int(120*size)}px;padding:14px 28px 4px;border-radius:30px;letter-spacing:-3px'>KW {t['kw']}</div>"
                 f"<div class='disp' style='color:{INK};font-size:{int(100*size)}px;margin-top:26px;white-space:nowrap'>Diese Woche<br><span style='color:{RED}'>in {C.CITY}</span></div>")
+    if fmt in ("heute", "morgen"):
+        fg = WHITE if fmt == "heute" else CREAM; acc = CREAM if fmt == "heute" else RED
+        return (f"<div class='disp' style='color:{fg};font-size:{int(200*size)}px;letter-spacing:-6px'>{t['word']}</div>"
+                f"<div class='disp' style='color:{acc};font-size:{int(84*size)}px;letter-spacing:-1px;margin-top:10px;white-space:nowrap'>in {C.CITY}</div>"
+                f"<div style='color:{fg};font-size:{int(42*size)}px;font-weight:700;margin-top:18px'>{t['day']}</div>")
     return ("<div style='display:flex;gap:26px;align-items:flex-end'>"
             + "".join(f"<div class='disp' style='font-size:{int(190*size)}px;color:{c};letter-spacing:-5px'>{d}</div>" for d, c in [("Fr", CREAM), ("Sa", RED), ("So", CREAM)])
             + f"</div><div class='disp' style='color:{CREAM};font-size:{int(96*size)}px;margin-top:18px'>Was geht?</div>")
@@ -93,7 +98,7 @@ def thumb_carousel(t):
     if fmt == "woche": extra = f"<div style='position:absolute;left:60px;right:60px;top:1100px'>{day_strip(t['days'], t['hot'])}</div>"
     if fmt == "wochenende": extra = (f"<div style='position:absolute;left:60px;top:560px;width:430px;color:{CREAM};font-size:44px;font-weight:500;line-height:1.25'>Party, Konzerte und Geheimtipps fürs Wochenende</div>"
                                      f"<img src='{LOGO_W}' style='position:absolute;left:50px;top:820px;height:330px'>")
-    L, W, H = {"monat": (530, 470, 560), "woche": (560, 440, 520), "wochenende": (540, 460, 600)}[fmt]; T = 520
+    L, W, H = {"monat": (530, 470, 560), "woche": (560, 440, 520), "wochenende": (540, 460, 600), "heute": (540, 460, 600), "morgen": (540, 460, 600)}[fmt]; T = 520
     swipe_bg, swipe_fg = (WHITE, RED) if fmt == "monat" else (acc, WHITE)
     return page(f"""<div class='c' style='height:1350px;background:{bg}'>
       <div style='position:absolute;left:60px;right:60px;top:60px;display:flex;justify-content:space-between;align-items:center'>
@@ -111,7 +116,7 @@ def thumb_carousel(t):
 def thumb_reel(t):
     """Reel-Titelbild. Das Foto nimmt mindestens die Hälfte der Fläche ein (1080 x 970 von 1080 x 1920)."""
     fmt = t["fmt"]; bg, fg, acc = THEME[fmt]; lb, lf = LABEL[fmt]
-    pb, pf = (RED, WHITE) if fmt == "wochenende" else (WHITE, RED)
+    pb, pf = (RED, WHITE) if fmt in ("wochenende", "morgen") else (WHITE, RED)
     PT, PH = 720, 970
     return page(f"""<div class='c' style='height:1920px;background:{bg}'>
       <div style='position:absolute;left:60px;right:60px;top:220px;display:flex;justify-content:space-between;align-items:center'>

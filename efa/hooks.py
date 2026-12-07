@@ -40,6 +40,8 @@ LIB = {
         "woche": [("Diese Woche noch nichts vor?", "Noch nichts vor?"), ("Was geht diese Woche in Frankfurt?", "Was geht diese Woche?")],
         "wochenende": [("Noch keine Pläne fürs Wochenende?", "Noch keine Pläne?"), ("Was geht dieses Wochenende in Frankfurt?", "Was geht am Wochenende?")],
         "monat": [("Kalender auf, der {monat} wird gut.", "Kalender auf!"), ("Das ist los im {monat}.", "Das ist los im {monat}")],
+        "heute": [("Heute Abend noch nichts vor?", "Heute noch nichts vor?"), ("Was geht heute in Frankfurt?", "Was geht heute?")],
+        "morgen": [("Morgen schon was vor?", "Morgen schon was vor?"), ("Was geht morgen in Frankfurt?", "Was geht morgen?")],
     },
     "069studentlife": {
         "data": [

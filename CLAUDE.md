@@ -128,7 +128,7 @@ Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast n
 
 | Account | Formate (Anzahl, Mindestzahl) | Regeln |
 |---|---|---|
-| events.frankfurt | Monat 8, Woche 8, Wochenende 7 | keine Zusatzregeln |
+| events.frankfurt | Monat 8, Woche 8, Wochenende 7, **Heute 6, Morgen 6** (je min 3) | keine Zusatzregeln |
 | 069studentlife | Woche 6 (min 4), Wochenende 6 (min 3), Monat 8 (min 4), Studipartys 5 (min 3) | bis 20 € (Preis muss bekannt sein), gratis +6; Uni/Campus/AStA-Stichwörter +8; keine Klassik/Kabarett/Dinner/Gala/Ü30. Monat: nur mit Studi-Stichwort (bis 25 €). Studipartys: Party-Stichwort oder House/Hip-Hop, Mi–Sa ab 20 Uhr |
 | frankfurtforgirls | Wochenende 6 (min 3), Monat 8 (min 5), Girls Night 3 (min 2) | **junge Frauen (≈18–30)**: Ladies Night/Girls Night/Mädelsabend/freier oder günstiger Eintritt für Frauen +14 (auch in Beschreibung), Party-Wörter nur im Titel +8, Hip-Hop/R&B, Electronic, Pop, Comedy; Mindestpunktzahl 2 (Girls Night 6); raus: Metal, Kampfsport, Klassik, Kabarett, Volkstheater, Chor, Dinner, Ü30+, Mundart, Locations Kabarett/Volksbühne/Saalbau/Kirche/Stalburg. Girls Night: Mi–Sa ab 19 Uhr, eintägig, nur Party/Ladies-Night oder Hip-Hop/Electronic/Comedy |
 | 069millenials | Woche 8 (min 5), Wochenende 7 (min 4), Monat 8 (min 5), Feierabend 5 (min 3) | Bonus 90er/2000er/Throwback/Tribute/Jubiläum/Indie/Emo/Ü30/Karaoke, Indie-Rock, Hip-Hop, Electronic, Comedy; Malus Klassik/Ballett/Kabarett; kein Schlager/Nussknacker/Dinner. Feierabend: Mo–Do, Beginn 17:00–20:30 |
@@ -189,6 +189,7 @@ Schlägt er fehl, vor dem nächsten geplanten Lauf beheben.
 | Mi | 07:19 | frankfurtforgirls Girls Night |
 | Do | 06:23 · 07:11 · 07:41 · 08:13 | events.frankfurt Wochenende · 069studentlife Wochenende · frankfurtforgirls Wochenende · 069millenials Wochenende |
 | 27. | 06:41 · 07:17 · 07:43 · 08:19 | Monat: events.frankfurt · 069studentlife · frankfurtforgirls · 069millenials |
+| täglich | 06:41 · 16:23 (Winterzeit, UTC 05:41/15:23) | events.frankfurt **Heute** · **Morgen** – als GitHub-Workflow „Tages-Reels events.frankfurt“ (`.github/workflows/daily-reels.yml`), nicht als Claude-Lauf: nur Louco, ohne Recherche; gepostet wird Heute 5–11 Uhr, Morgen 15–21 Uhr (`tools/autopost.py` → `WINDOWS`) |
 
 ## Content-Zentrale (Freigabe-Seite)
 

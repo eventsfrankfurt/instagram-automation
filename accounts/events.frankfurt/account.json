@@ -18,13 +18,19 @@
     "user_id": "17841456557485017",
     "token_env": "IG_TOKEN_EVENTSFRANKFURT",
     "token_via_proxy": false,
-    "autopost": ["reel", "story"], "location_id": "336281007247939"
+    "autopost": [
+      "reel",
+      "story"
+    ],
+    "location_id": "336281007247939"
   },
   "hashtags": "#frankfurt #frankfurtammain #ffm #069 #eventsfrankfurt #ausgehenfrankfurt #frankfurtnightlife #mainhattan",
   "hashtags_format": {
     "monat": "#frankfurtevents",
     "woche": "#wochenplan",
-    "wochenende": "#wochenendefrankfurt"
+    "wochenende": "#wochenendefrankfurt",
+    "heute": "#heuteinfrankfurt",
+    "morgen": "#morgeninfrankfurt"
   },
   "pronounce": {
     "Künstler*innenhaus Mousonturm": "Mousonturm",
@@ -71,7 +77,9 @@
   "formats": [
     "monat",
     "woche",
-    "wochenende"
+    "wochenende",
+    "heute",
+    "morgen"
   ],
   "filter": {
     "_info": "Hauptaccount für alle: keine Zusatz-Einschränkungen, nur die globalen Ausschlüsse (config.py).",
@@ -84,6 +92,12 @@
       },
       "wochenende": {
         "n": 7
+      },
+      "heute": {
+        "min_n": 3
+      },
+      "morgen": {
+        "min_n": 3
       }
     }
   },

@@ -14,6 +14,10 @@ def period(fmt, ref):
     if fmt in ("woche", "girlsnight", "studipartys"):   # Mo–So der Woche, die ref enthält (Post am Montag)
         start = ref - dt.timedelta(days=ref.weekday())
         return start, start + dt.timedelta(days=6)
+    if fmt == "heute":       # Tages-Reel (Post morgens)
+        return ref, ref
+    if fmt == "morgen":      # Tages-Reel für den nächsten Tag (Post nachmittags)
+        return ref + dt.timedelta(days=1), ref + dt.timedelta(days=1)
     if fmt == "feierabend":  # Mo–Do der Woche, die ref enthält
         start = ref - dt.timedelta(days=ref.weekday())
         return start, start + dt.timedelta(days=3)
@@ -206,6 +210,8 @@ def pick(events, fmt, start, end, n=None):
 
 def when_label(x, fmt):
     d = dt.date.fromisoformat(x["date"])
+    if fmt in ("heute", "morgen"):
+        return "ganztags" if (x["multi"] or x.get("ongoing") or not x["time"]) else f"{x['time']} Uhr"
     if x["multi"] or x.get("ongoing"):
         e = dt.date.fromisoformat(x["end"])
         return f"bis {e.day}.{e.month}." if fmt != "wochenende" else "Fr–So"
@@ -213,6 +219,12 @@ def when_label(x, fmt):
 
 def when_spoken(x, fmt):
     d = dt.date.fromisoformat(x["date"])
+    if fmt in ("heute", "morgen"):
+        t = x["time"]
+        if x["multi"] or x.get("ongoing") or not t:
+            return "Den ganzen Tag"
+        h, m = t.split(":")[:2]
+        return f"Um {int(h)} Uhr" + (f" {int(m)}" if m != "00" else "")
     if x["multi"] or x.get("ongoing"):
         e = dt.date.fromisoformat(x["end"])
         return "Das ganze Wochenende" if fmt == "wochenende" else f"Bis zum {ORD[e.day]}"

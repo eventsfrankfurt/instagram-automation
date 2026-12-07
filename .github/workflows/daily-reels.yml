@@ -1,0 +1,75 @@
+name: Tages-Reels events.frankfurt
+# „Was geht heute in Frankfurt?“ (morgens) und „Was geht morgen in Frankfurt?“ (nachmittags) – täglich, komplett auf GitHub:
+# Louco-Auswahl → Stimme (GEMINI_API_KEY) → Reel → Ablage in accounts/events.frankfurt/posts/<format>/<datum>/ →
+# danach „Reels automatisch posten“ (heute 5–11 Uhr, morgen 15–21 Uhr) und „Link-Seite aktualisieren“.
+# Zu wenig passende Events → fällt aus (kein Post).
+on:
+  schedule:
+    - cron: "41 5 * * *"     # heute:  06:41 Winterzeit / 07:41 Sommerzeit
+    - cron: "23 15 * * *"    # morgen: 16:23 Winterzeit / 17:23 Sommerzeit
+  workflow_dispatch:
+    inputs:
+      format: {description: "heute oder morgen", required: true, default: "heute"}
+      post: {description: "Ablegen und posten (aus = nur Test, Reel als Download)", type: boolean, default: true}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: daily-${{ github.event.schedule || inputs.format }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Format bestimmen
+        run: |
+          F="${{ inputs.format }}"
+          [ "${{ github.event.schedule }}" = "41 5 * * *" ] && F=heute
+          [ "${{ github.event.schedule }}" = "23 15 * * *" ] && F=morgen
+          echo "FMT=$F" >> $GITHUB_ENV; echo "DAY=$(TZ=Europe/Berlin date +%F)" >> $GITHUB_ENV
+      - name: Einrichten
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          bash setup.sh
+          echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
+      - name: Planen (Louco) und anreichern
+        id: plan
+        run: |
+          if python -m efa.run plan --account events.frankfurt --format "$FMT" --date "$DAY" 2>&1 | tee plan.log; then
+            python -m efa.run enrich --account events.frankfurt --format "$FMT"; echo "ok=1" >> $GITHUB_OUTPUT
+          elif grep -q "fällt aus" plan.log; then echo "::notice::$FMT fällt heute aus (zu wenig Events)"; echo "ok=0" >> $GITHUB_OUTPUT
+          else exit 1; fi
+      - name: Stimme und Reel
+        if: steps.plan.outputs.ok == '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WHISPER_MODEL: small
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "GEMINI_API_KEY fehlt"; exit 1; }
+          python -m efa.run render --account events.frankfurt --format "$FMT"
+          python -m efa.run archive --account events.frankfurt --format "$FMT"
+      - name: Ablegen und Posten anstoßen
+        if: steps.plan.outputs.ok == '1' && (github.event_name == 'schedule' || inputs.post)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add accounts/events.frankfurt/posts/$FMT
+          git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
+          git commit -m "events.frankfurt: Tages-Reel $FMT $DAY"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          gh workflow run autopost.yml -f dry_run=false -f force=false
+          gh workflow run linkpage.yml
+      - name: Reel zum Download
+        if: steps.plan.outputs.ok == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tages-reel-${{ env.FMT }}
+          path: |
+            out/events.frankfurt/${{ env.FMT }}/reel.mp4
+            out/events.frankfurt/${{ env.FMT }}/caption_reel.txt
+            out/events.frankfurt/${{ env.FMT }}/voice/voice_check.txt
+          retention-days: 7

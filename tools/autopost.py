@@ -20,6 +20,7 @@ from efa import config as C
 TZ = ZoneInfo("Europe/Berlin")
 MAX_AGE_H = float(os.environ.get("AUTOPOST_MAX_AGE_H", "24"))
 POST_FROM, POST_UNTIL = int(os.environ.get("AUTOPOST_FROM", "5")), int(os.environ.get("AUTOPOST_UNTIL", "11"))
+WINDOWS = {"morgen": (15, 21)}   # „Was geht morgen“ geht am Nachmittag/Abend raus, alles andere morgens
 
 
 def committed_at(folder):
@@ -54,9 +55,16 @@ def main():
     print(f"{local:%Y-%m-%d %H:%M} Berlin – zu posten: {[str(f.relative_to(ROOT)) for _, f in todo] or 'nichts'}")
     if not todo:
         return 0
-    if not (POST_FROM <= local.hour < POST_UNTIL) and os.environ.get("AUTOPOST_FORCE") != "1":
-        print(f"Außerhalb {POST_FROM}–{POST_UNTIL} Uhr – Posten am nächsten Morgen.")
-        return 0
+    if os.environ.get("AUTOPOST_FORCE") != "1":     # Zeitfenster je Format (Tages-Reel „morgen“ nachmittags/abends)
+        def ok(folder):
+            a, b = WINDOWS.get(folder.parent.name, (POST_FROM, POST_UNTIL))
+            return a <= local.hour < b
+        later = [f for _, f in todo if not ok(f)]
+        todo = [(acc, f) for acc, f in todo if ok(f)]
+        if later:
+            print("Noch nicht im Zeitfenster:", [str(f.relative_to(ROOT)) for f in later])
+        if not todo:
+            return 0
     if dry:
         return 0
     from efa import instagram
