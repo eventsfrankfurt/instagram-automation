@@ -14,8 +14,9 @@ BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 # Reihenfolge und Namen der Kategorien
-CATS = [("heute", "Heute"), ("woche", "Diese Woche"), ("wochenende", "Wochenende"), ("monat", "Diesen Monat"),
-        ("girlsnight", "Girls Night"), ("studipartys", "Studipartys"), ("feierabend", "Feierabend")]
+# Kategorien (immer sichtbar), berechnet nach Datum aus allen Events der aktuellen Reels
+CATS = [("heute", "Heute"), ("morgen", "Morgen"), ("wochenende", "Dieses Wochenende"), ("woche", "Diese Woche"),
+        ("monat", "Diesen Monat")]
 # Louco-Seite nur als Ersatz, wenn es keinen Ticket-Link gibt (Captions/Bio ohne Louco-Werbung bis Phase 2)
 LOUCO_FALLBACK = True
 
@@ -24,16 +25,22 @@ D = lambda s: datetime.date.fromisoformat(s[:10])
 
 
 def runs(handle, today):
-    """Aktueller Lauf je Format: der neueste mit start <= heute+7 und end >= heute."""
-    out = {}
+    """Alle Läufe, deren Zeitraum noch nicht vorbei ist (jedes Format)."""
+    out = []
     for p in sorted((ROOT / "accounts" / handle / "posts").glob("*/*/plan.json")):
         plan = json.loads(p.read_text(encoding="utf8"))
-        fmt, start, end = plan.get("format") or p.parent.parent.name, D(plan["start"]), D(plan["end"])
-        if end < today or start > today + datetime.timedelta(days=7):
-            continue
-        if fmt not in out or D(out[fmt]["start"]) < start:
-            out[fmt] = plan
+        if D(plan["end"]) >= today:
+            out.append(plan)
     return out
+
+
+def ranges(today):
+    """Zeitraum je Kategorie, jeweils ab heute."""
+    fri = today + datetime.timedelta(days=(4 - today.weekday()) % 7) if today.weekday() < 4 else today
+    sun = today + datetime.timedelta(days=6 - today.weekday())
+    last = (today.replace(day=1) + datetime.timedelta(days=32)).replace(day=1) - datetime.timedelta(days=1)
+    return {"heute": (today, today), "morgen": (today + datetime.timedelta(days=1),) * 2,
+            "wochenende": (fri, sun), "woche": (today, sun), "monat": (today, last)}
 
 
 def link_of(e):
@@ -105,27 +112,28 @@ def venue_price(e):
 
 
 def collect(handle, today, img_dir, download):
-    rs = runs(handle, today)
-    cats, seen_today = {}, {}
-    for fmt, plan in rs.items():
-        items = []
+    pool = {}                                   # Event-ID → Eintrag (aus allen aktuellen Reels, ohne Doppelte)
+    for plan in runs(handle, today):
+        ps, pe = D(plan["start"]), D(plan["end"])
         for e in plan["events"]:
-            if not e.get("multi") and D(e["date"]) < today:
+            d = D(e["date"])
+            multi = bool(e.get("multi"))
+            span = (max(ps, d), pe) if multi else (d, d)
+            if span[1] < today or e["id"] in pool:
                 continue
-            w, d, t = when_text(e, plan)
+            w, _, t = when_text(e, plan)
             venue, price = venue_price(e)
             url, label = link_of(e)
-            it = {"id": e["id"], "title": e.get("title") or e.get("name"), "when": w, "time": t, "date": d.isoformat(),
-                  "venue": venue, "price": price, "kind": "" if (e.get("kind") or e.get("tag") or "") in ("Event", "Events") else (e.get("kind") or e.get("tag") or ""), "url": url, "label": label,
-                  "img": fetch_img(image_url(e), img_dir, download), "multi": bool(e.get("multi"))}
-            items.append(it)
-            if (it["multi"] and D(plan["start"]) <= today <= D(plan["end"])) or d == today:
-                seen_today.setdefault(it["id"], it)
+            kind = e.get("kind") or e.get("tag") or ""
+            pool[e["id"]] = {"id": e["id"], "title": e.get("title") or e.get("name"), "when": w, "time": t, "date": d.isoformat(),
+                             "span": [span[0].isoformat(), span[1].isoformat()], "venue": venue, "price": price,
+                             "kind": "" if kind in ("Event", "Events") else kind, "url": url, "label": label,
+                             "img": fetch_img(image_url(e), img_dir, download), "multi": multi}
+    cats = {}
+    for key, (a, b) in ranges(today).items():
+        items = [it for it in pool.values() if D(it["span"][0]) <= b and D(it["span"][1]) >= a]
         items.sort(key=lambda x: (x["multi"], x["date"], x["time"] or "99"))
-        if items:
-            cats[fmt] = {"range": (D(plan["start"]), D(plan["end"])), "items": items}
-    if seen_today:
-        cats["heute"] = {"range": (today, today), "items": sorted(seen_today.values(), key=lambda x: (x["multi"], x["time"] or "99"))}
+        cats[key] = {"range": (a, b), "items": items}
     return cats
 
 
@@ -157,6 +165,7 @@ a{color:inherit;text-decoration:none}
 .cat b{display:block;font:400 22px/1.05 AB,Impact,sans-serif;text-transform:uppercase}
 .cat small{color:var(--mute);font-size:14px}
 .cat .n{flex:none;min-width:44px;height:44px;border-radius:999px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.cat.zero{opacity:.55}.cat.zero .n{background:var(--line);color:var(--mute)}
 .cat.hot{background:var(--ink);color:#fff;border-color:var(--ink)}.cat.hot small{color:#CFCAC0}.cat.hot .n{background:#fff;color:var(--red)}
 .list{display:grid;gap:14px;margin-top:20px}
 .ev{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
@@ -186,7 +195,7 @@ def page(title, body, r, desc):
 
 def build(handle, out, today, download):
     out = pathlib.Path(out)
-    for sub in ["heute", "woche", "wochenende", "monat", "girlsnight", "studipartys", "feierabend", "img"]:
+    for sub in ["heute", "morgen", "woche", "wochenende", "monat", "girlsnight", "studipartys", "feierabend", "img"]:
         shutil.rmtree(out / sub, ignore_errors=True)
     (out / "assets").mkdir(parents=True, exist_ok=True)
     A = ROOT / "tools" / "linkpage_assets"     # Schriften + Logo liegen im Repo (efa/assets und .assets sind nicht eingecheckt)
@@ -203,18 +212,15 @@ def build(handle, out, today, download):
 
     tiles = ""
     for key, name in CATS:
-        if key not in cats:
-            continue
         c = cats[key]
-        tiles += (f'<a class="cat{" hot" if key == "heute" else ""}" href="{key}/"><span><b>{esc(name)}</b>'
+        cls = " zero" if not c["items"] else (" hot" if key == "heute" else "")
+        tiles += (f'<a class="cat{cls}" href="{key}/"><span><b>{esc(name)}</b>'
                   f'<small>{esc(rng(*c["range"]))}</small></span><span class="n">{len(c["items"])}</span></a>')
     body = head("", ("events.frankfurt", "Was geht in Frankfurt? Alle Events aus unseren Reels.")) + \
         f'<main class="wrap"><nav class="cats">{tiles or "<p class=empty>Gerade keine Events – schau bald wieder rein.</p>"}</nav>{foot}</main>'
     (out / "index.html").write_text(page("events.frankfurt – Events in Frankfurt", body, "", "Alle Events aus den Reels von events.frankfurt: heute, diese Woche, am Wochenende."), encoding="utf8")
 
     for key, name in CATS:
-        if key not in cats:
-            continue
         c, cards = cats[key], ""
         for it in c["items"]:
             ph = f'style="background-image:url(../img/{esc(it["img"])})"' if it["img"] else ""
@@ -225,6 +231,8 @@ def build(handle, out, today, download):
                       f'{"<span>" + esc(it["kind"]) + "</span>" if it["kind"] else ""}</div>'
                       f'<div class="bd"><div class="wh">{esc(wh)}</div><h2>{esc(it["title"])}</h2>'
                       f'<div class="mt">{esc(meta)}</div>{btn}</div></article>')
+        if not cards:
+            cards = '<p class="empty">Hierfür gibt es gerade noch keine Events in unseren Reels.<br>Schau bald wieder rein.</p>'
         body = head("../", (name, rng(*c["range"])), back=True) + f'<main class="wrap"><section class="list">{cards}</section>{foot}</main>'
         (out / key).mkdir(exist_ok=True)
         (out / key / "index.html").write_text(page(f"{name} · events.frankfurt", body, "../", f"{name} in Frankfurt: {len(c['items'])} Events."), encoding="utf8")

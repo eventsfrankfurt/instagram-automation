@@ -211,7 +211,7 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 ## Link in Bio (GitHub Pages)
 
 https://eventsfrankfurt.github.io/ (Repo `eventsfrankfurt/eventsfrankfurt.github.io`, öffentlich): Startseite mit Kategorien
-(Heute, Diese Woche, Wochenende, Monat) und Event-Listen mit Ticket-/Info-Links, gebaut von `tools/linkpage.py` aus
+(Heute, Morgen, Dieses Wochenende, Diese Woche, Diesen Monat – immer sichtbar, nach Datum aus allen aktuellen Reels) und Event-Listen mit Ticket-/Info-Links, gebaut von `tools/linkpage.py` aus
 `accounts/events.frankfurt/posts/…`. Workflow **„Link-Seite aktualisieren“** (`.github/workflows/linkpage.yml`) nach jedem
 neuen Post und täglich 03:11 UTC; veröffentlicht nur mit Secret `PAGES_DEPLOY_KEY` (Deploy-Key mit Schreibrecht auf das
 Pages-Repo, von Carl anzulegen). Vorerst nur events.frankfurt. Louco-Link nur als Ersatz, wenn es keinen Ticket-Link gibt.
