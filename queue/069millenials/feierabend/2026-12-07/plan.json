@@ -1,0 +1,393 @@
+{
+  "account": "069millenials",
+  "handle": "069millenials",
+  "generator": "millenials",
+  "hook": {
+    "spoken": "Nach der Arbeit noch raus?",
+    "screen": "nach der arbeit noch raus?",
+    "id": "fmt:nach der arbeit noch raus?"
+  },
+  "format": "feierabend",
+  "start": "2026-12-07",
+  "end": "2026-12-10",
+  "teaser": false,
+  "thumb": {
+    "fmt": "feierabend",
+    "photo": "__ROOT__/out/069millenials/feierabend/img/event_dd48c9bd72.jpg",
+    "photo_aspect": 1.778,
+    "photo_bg": null,
+    "credit": "Jahrhunderthalle Club",
+    "sub": "7. – 10. Dezember · 4 Tipps"
+  },
+  "intro_title": "Was geht dieses Wochenende?",
+  "intro_pill": "Fr 7. – So 10. Dezember",
+  "events": [
+    {
+      "id": "evnt_vl0zumcw9t",
+      "name": "Hildebrandts Irrfahrt - von Bert Bresgen – Szenische Lesung",
+      "title": "Hildebrandts Irrfahrt",
+      "tag": "Aktivitäten (Indoor & Outdoor)",
+      "when": "Di 8.12.",
+      "info": "20:00 Uhr · Kulturhaus Frankfurt · ab 21 €",
+      "venue": "Kulturhaus Frankfurt",
+      "photo": "__ROOT__/out/069millenials/feierabend/img/event_a09a0e0a98.jpg",
+      "credit": "Bild: Veranstalter",
+      "real_photo": true,
+      "photo_kind": "event",
+      "photo_aspect": 0.816,
+      "photo_bg": null,
+      "date": "2026-12-08",
+      "multi": false,
+      "score": 14.0,
+      "share_url": "https://louco.app/events/hildebrandts-irrfahrt-von-bert-bresgen-szenische-lesung-evnt_vl0zumcw9t",
+      "main": "Freizeitaktivitäten",
+      "spoken": "Hildebrandts Irrfahrt",
+      "spoken_when": "Dienstag, 20 Uhr",
+      "price": "ab 21 €",
+      "time": "20:00",
+      "spoken_t": "Hildebrandts Irrfahrt",
+      "spoken_v": "Kulturhaus Frankfurt",
+      "kind": "Lesung",
+      "price_eur": 21.0,
+      "louco": {
+        "share_url": "https://louco.app/events/hildebrandts-irrfahrt-von-bert-bresgen-szenische-lesung-evnt_vl0zumcw9t",
+        "description": "Wie der Hanauer Jäger Hildebrandt auszog, die amerikanischen Rebellen zu bekämpfen, und dabei den Ozean kennenlernte\r\n\r\nSzenische Lesung\r\n\r\n250 Jahre ist es dieses Jahr her, dass sich die amerikanischen Kolonien von der britischen Krone lossagten. Gegen sie brachen tausende hessische Söldner auf – in einen Krieg, der nicht ihrer war, aber auch in eine Welt, die für die meisten von ihnen zuvor kaum vorstellbar gewesen wäre. Im Jubiläumsjahr, in dem das Verhältnis USA-Deutschland von einer Art „Seekrankheit auf festem Land\" (Kafka) befallen scheint, blicken wir auf dieses Kapitel hessischer Geschichte zurück, das zwischen Handel und Aufbruch, zwischen Schönheit und Schrecken changierte.\r\n\r\nIm Zentrum steht der real existierende Hanauer Jäger Hildebrandt, der mit seinem fiktiven Burschen Caspar 1776 die stürmische Atlantiküberquerung antritt. Für einen Mann aus der hessischen Provinz, der nie zuvor das Meer gesehen hat, wird die Überfahrt zur Erschütterung aller Gewissheiten: Stürme, ungewohnte, bedenkliche Sitten, ein Ozean, der größer ist als alles Vorstellbare – und mittendrin ein Tagebuch, das er unbeirrt weiterführt, um das Ungeheuerliche in Worte zu fassen. Historische Dokumente, Friedrich Schiller am Hanauer Hof, surreale Szenerien und schwarzer Humor verweben sich zu einem Abend, der komisch und bewegend zugleich davon erzählt, was diese Reise für Menschen bedeutete, die man als Söldner verkaufte – und die aufgrund dieses Verkaufs zugleich zum ersten Mal in ihrem Leben d",
+        "information": "",
+        "line_up": [],
+        "ticket_links": [
+          "https://www.reservix.de/tickets-hildebrandts-irrfahrt-von-bert-bresgen--szenische-lesung-in-frankfurt-am-main-kulturhaus-frankfurt-am-8-12-2026/e2616717"
+        ],
+        "venue_website": null,
+        "media": [
+          {
+            "slot": "hero",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+          },
+          {
+            "slot": "hero",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+          },
+          {
+            "slot": "card",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+          },
+          {
+            "slot": "card",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+          },
+          {
+            "slot": "details",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+          },
+          {
+            "slot": "details",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+          }
+        ],
+        "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552857_0.jpg"
+      },
+      "research": {
+        "status": "offen",
+        "check": [
+          "Datum/Uhrzeit",
+          "Preis",
+          "Einlass/Ort"
+        ],
+        "image_candidates": [],
+        "notes": "Reservix: Di 8.12.2026 20:00, Kulturhaus Frankfurt (Pfingstweidstr. 2), ab 21 € (ermäßigt verfügbar) – stimmt."
+      }
+    },
+    {
+      "id": "evnt_apjkca9ajp",
+      "name": "Löwen Frankfurt vs. Augsburger Panther",
+      "title": "Löwen Frankfurt vs. Augsburger Panther",
+      "tag": "Sonstiger Sport",
+      "when": "Mi 9.12.",
+      "info": "19:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+      "venue": "Eissporthalle Frankfurt",
+      "photo": "__ROOT__/out/069millenials/feierabend/img/event_9ffb1f13f6.jpg",
+      "credit": "Bild: Veranstalter",
+      "real_photo": true,
+      "photo_kind": "event",
+      "photo_aspect": 1.0,
+      "photo_bg": {
+        "lr": "#ffffff",
+        "tb": "#ffffff"
+      },
+      "date": "2026-12-09",
+      "multi": false,
+      "score": 22.0,
+      "share_url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+      "main": "Sport",
+      "spoken": "Löwen Frankfurt gegen Augsburger Panther",
+      "spoken_when": "Mittwoch, 19:30 Uhr",
+      "price": "ab 9 €",
+      "time": "19:30",
+      "spoken_t": "Löwen Frankfurt gegen Augsburger Panther",
+      "spoken_v": "Eissporthalle Frankfurt",
+      "kind": "Eishockey",
+      "price_eur": 9.0,
+      "louco": {
+        "share_url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+        "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+        "information": "",
+        "line_up": [],
+        "ticket_links": [
+          "https://www.reservix.de/tickets-loewen-frankfurt-augsburger-panther-in-frankfurt-am-main-nix-eissporthalle-am-9-12-2026/e2593581",
+          "https://www.reservix.de/tickets-loewen-frankfurt-augsburger-panther-in-frankfurt-am-main-nix-eissporthalle-am-9-12-2026/e2599812"
+        ],
+        "venue_website": null,
+        "media": [
+          {
+            "slot": "hero",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+          },
+          {
+            "slot": "hero",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+          },
+          {
+            "slot": "card",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+          },
+          {
+            "slot": "card",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+          },
+          {
+            "slot": "details",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+          },
+          {
+            "slot": "details",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+          }
+        ],
+        "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+      },
+      "research": {
+        "status": "offen",
+        "check": [
+          "Datum/Uhrzeit",
+          "Preis",
+          "Einlass/Ort"
+        ],
+        "image_candidates": [],
+        "notes": "DEL-Heimspiel 9.12.2026 (regioactive, Reservix-Link mit Datum); Uhrzeit 19:30 laut Louco – stimmt."
+      }
+    },
+    {
+      "id": "evnt_mg4gc6jb3l",
+      "name": "Ariana Baborie - Toll die Energie!",
+      "title": "Ariana Baborie - Toll die Energie!",
+      "tag": "Comedy-Shows",
+      "when": "Mi 9.12.",
+      "info": "20:00 Uhr · Jahrhunderthalle Club · ab 32,95 €",
+      "venue": "Jahrhunderthalle Club",
+      "photo": "__ROOT__/out/069millenials/feierabend/img/event_dd48c9bd72.jpg",
+      "credit": "Bild: Veranstalter",
+      "real_photo": true,
+      "photo_kind": "event",
+      "photo_aspect": 1.778,
+      "photo_bg": null,
+      "date": "2026-12-09",
+      "multi": false,
+      "score": 21.0,
+      "share_url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+      "main": "Kultur & Shows",
+      "spoken": "Ariana Baborie",
+      "spoken_when": "Mittwoch, 20 Uhr",
+      "price": "ab 32,95 €",
+      "time": "20:00",
+      "spoken_t": "Ariana Baborie",
+      "spoken_v": "Jahrhunderthalle Club",
+      "kind": "Comedy-Shows",
+      "price_eur": 32.95,
+      "louco": {
+        "share_url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+        "description": "Ariana Baborie ist zurück - drei Jahre nach ihrer letzten Tour! Wie ein 5€-Schein, den man erst sehr viel später in einer Jackentasche wiederfindet und sich dann unverhältnismäßig drüber freut. \nIn der Zwischenzeit ist viel passiert und darüber muss gesprochen werden! \nAriana liebt es, Menschen und ihre merkwürdigen Eigenarten zu beobachten. Sie sammelt all das und bringt es mit auf die Bühne - wie ein Fundbüro, nur dass niemand die Sachen zurückhaben will.\nFreundschaften, die inzwischen aus Sprachnachrichten bestehen, die man sich wie Podcasts einteilt aber auf 1,5-facher Geschwindigkeit hören muss weil wir doch alle keine Zeit mehr haben. Pläne, die mit „Lass uns spontan sein“ anfangen und in drei Kalender-Apps enden. Abende, die um 19 Uhr beginnen und bei denen man stolz ist, wenn man um 21 Uhr noch nicht eingeschlafen ist. \nEltern werden und plötzlich verstehen, warum die eigenen Eltern so waren. Und sich gleichzeitig schwören, es ganz anders zu machen – bis man sich selbst sagen hört: „Ich zähle jetzt bis drei….“. \nEin Abend über das, was wir alle sagen.\nUnd das, was wir eigentlich meinen.\nIn „Toll die Energie!“ geht Ariana Baborie genau da rein. Sie schaut sich die Dinge an, die wir alle kennen – und macht sie so lange unbequem, bis sie wieder lustig sind.\n\nAriana Baborie ist Comedienne, Moderatorin und Teil des Ensembles von extra 3. Sie wurde mit dem Deutschen Comedypreis ausgezeichnet und besitzt drei Teilnehmerurkunden bei den Bundesjugendspielen, was sie als insges",
+        "information": "",
+        "line_up": [],
+        "ticket_links": [
+          "https://ticketmaster.evyy.net/c/4210730/2038753/23890?u=https%3A%2F%2Fwww.universe.com%2Fevents%2Fariana-baborie-toll-die-energie-tickets-LD30HS%3Fref%3Dticketmaster&utm_medium=affiliate",
+          "https://shop.myticket.de/selection/event/seat?perfId=10229784285754&table=false&choiceSelectionDone=false&productId=10229784193334&tourId=10229785285529"
+        ],
+        "venue_website": null,
+        "media": [
+          {
+            "slot": "hero",
+            "ratio": "16:9",
+            "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+          },
+          {
+            "slot": "hero",
+            "ratio": "9:16",
+            "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+          },
+          {
+            "slot": "card",
+            "ratio": "16:9",
+            "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+          },
+          {
+            "slot": "card",
+            "ratio": "9:16",
+            "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+          },
+          {
+            "slot": "details",
+            "ratio": "16:9",
+            "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+          },
+          {
+            "slot": "details",
+            "ratio": "9:16",
+            "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+          }
+        ],
+        "video_thumbnail": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+      },
+      "research": {
+        "status": "offen",
+        "check": [
+          "Datum/Uhrzeit",
+          "Preis",
+          "Einlass/Ort"
+        ],
+        "image_candidates": [],
+        "notes": "myticket Jahrhunderthalle: 09.12.2026 20:00, Jahrhunderthalle Club – stimmt."
+      }
+    },
+    {
+      "id": "evnt_c82ul1bfwx",
+      "name": "Simone Dede Ayivi & Kompliz*innen - Schwarze Leute - Reclaiming Memories",
+      "title": "Simone Dede Ayivi & Kompliz*innen",
+      "tag": "Aktivitäten (Indoor & Outdoor)",
+      "when": "Do 10.12.",
+      "info": "20:00 Uhr · Künstler*innenhaus Mousonturm · ab 8 €",
+      "venue": "Künstler*innenhaus Mousonturm",
+      "photo": "__ROOT__/out/069millenials/feierabend/img/event_715383a0d6.jpg",
+      "credit": "Bild: Veranstalter",
+      "real_photo": true,
+      "photo_kind": "event",
+      "photo_aspect": 1.401,
+      "photo_bg": null,
+      "date": "2026-12-10",
+      "multi": false,
+      "score": 19.0,
+      "share_url": "https://louco.app/events/simone-dede-ayivi-komplizinnen-schwarze-leute-reclaiming-memories-evnt_c82ul1bfwx",
+      "main": "Freizeitaktivitäten",
+      "spoken": "Simone Dede Ayivi & Kompliz*innen",
+      "spoken_when": "Donnerstag, 20 Uhr",
+      "price": "ab 8 €",
+      "time": "20:00",
+      "spoken_t": "Simone Dede Ayivi und Kompliz*innen",
+      "spoken_v": "Musonturm",
+      "kind": "Event",
+      "price_eur": 8.0,
+      "louco": {
+        "share_url": "https://louco.app/events/simone-dede-ayivi-komplizinnen-schwarze-leute-reclaiming-memories-evnt_c82ul1bfwx",
+        "description": "„Schwarze Leute – Reclaiming Memories“ ist eine späte Akteneinsicht. Schon bald nach dem Zweiten Weltkrieg kamen im Nachkriegsdeutschland afrodeutsche Kinder zur Welt: Kinder von weißen deutschen Frauen und Schwarzen Soldaten der US-Armee. Politiker*innen und Behörden erklärten diese Kinder zum „Problem“ und sorgten dafür, dass viele von ihnen nicht in ihren Familien aufwuchsen, sondern in Heimen untergebracht oder ins Ausland geschickt wurden.\n\nViele dieser Lebensgeschichten begannen in West-Berlin, aber auch in Frankfurt am Main, Mannheim, Stuttgart – überall im amerikanischen Einflussgebiet. Erforscht ist dieser Teil der deutschen Nachkriegsgeschichte bis heute kaum. Was mit einer biografischen Recherche begann, weiten Simone Dede Ayivi & Kompliz*innen jetzt zu einer Untersuchung von institutionellem Rassismus in der jungen Bundesrepublik aus. Wie war so etwas nach dem Ende des Nationalsozialismus möglich – und wie finden wir eine Sprache, die Betroffene schont, aber mit einer weitgehend gleichgültigen Gesellschaft schonungslos ins Gericht geht?\n\n„Schwarze Leute“ fragt nach dem gegenwärtigen Umgang mit der Geschichte bürokratischer Gewalt: nach fehlender Transparenz, institutioneller Trägheit und emotionaler Belastung derer, denen auch nach Jahrzehnten keine Akteneinsicht gewährt wird.",
+        "information": "",
+        "line_up": [],
+        "ticket_links": [
+          "https://www.reservix.de/tickets-simone-dede-ayivi--komplizinnen-schwarze-leute-reclaiming-memories-in-frankfurt-am-main-mousonturm-saal-am-10-12-2026/e2631854"
+        ],
+        "venue_website": null,
+        "media": [
+          {
+            "slot": "hero",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+          },
+          {
+            "slot": "hero",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+          },
+          {
+            "slot": "card",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+          },
+          {
+            "slot": "card",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+          },
+          {
+            "slot": "details",
+            "ratio": "16:9",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+          },
+          {
+            "slot": "details",
+            "ratio": "9:16",
+            "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+          }
+        ],
+        "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+      },
+      "research": {
+        "status": "offen",
+        "check": [
+          "Datum/Uhrzeit",
+          "Preis",
+          "Einlass/Ort"
+        ],
+        "image_candidates": [],
+        "notes": "Reservix: Do 10.12.2026 20:00, Mousonturm Saal, ab 8 € – stimmt. Ernstes Theaterstück (Afrodeutsche Nachkriegskinder) – Ton neutral halten."
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "evnt_apjkca9ajp",
+      "name": "Löwen Frankfurt vs. Augsburger Panther",
+      "date": "2026-12-09",
+      "venue": "Eissporthalle Frankfurt",
+      "score": 22.0
+    },
+    {
+      "id": "evnt_mg4gc6jb3l",
+      "name": "Ariana Baborie - Toll die Energie!",
+      "date": "2026-12-09",
+      "venue": "Jahrhunderthalle Club",
+      "score": 21.0
+    },
+    {
+      "id": "evnt_c82ul1bfwx",
+      "name": "Simone Dede Ayivi & Kompliz*innen - Schwarze Leute - Reclaiming Memories",
+      "date": "2026-12-10",
+      "venue": "Künstler*innenhaus Mousonturm",
+      "score": 19.0
+    },
+    {
+      "id": "evnt_vl0zumcw9t",
+      "name": "Hildebrandts Irrfahrt - von Bert Bresgen – Szenische Lesung",
+      "date": "2026-12-08",
+      "venue": "Kulturhaus Frankfurt",
+      "score": 14.0
+    },
+    {
+      "id": "evnt_mkmmoluwjj",
+      "name": "Verurteilt! Der Gerichtspodcast – LIVE",
+      "date": "2026-12-09",
+      "venue": "Kabarett Die Käs",
+      "score": 14.0
+    }
+  ],
+  "stage": "angereichert"
+}
