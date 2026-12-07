@@ -1,0 +1,45 @@
+name: Link-Seite aktualisieren
+# Baut die Link-in-Bio-Seite (tools/linkpage.py) aus den Reels und veröffentlicht sie im öffentlichen Repo
+# eventsfrankfurt/eventsfrankfurt.github.io → https://eventsfrankfurt.github.io/
+# Läuft nach jedem neuen Post und täglich früh (für „Heute“). Braucht das Secret PAGES_DEPLOY_KEY
+# (privater Teil eines Deploy-Keys mit Schreibrecht auf eventsfrankfurt.github.io); ohne Secret wird nur gebaut.
+on:
+  push:
+    branches: [main]
+    paths: ["accounts/*/posts/**", "tools/linkpage.py", ".github/workflows/linkpage.yml"]
+  schedule:
+    - cron: "11 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: linkpage
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Ziel-Repo holen
+        env: {KEY: "${{ secrets.PAGES_DEPLOY_KEY }}"}
+        run: |
+          if [ -z "$KEY" ]; then echo "::warning::Secret PAGES_DEPLOY_KEY fehlt – Seite wird nur gebaut, nicht veröffentlicht"; mkdir site; exit 0; fi
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/pages && chmod 600 ~/.ssh/pages
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/pages" git clone --depth 1 git@github.com:eventsfrankfurt/eventsfrankfurt.github.io.git site
+      - name: Seite bauen
+        run: python tools/linkpage.py events.frankfurt site
+      - name: Veröffentlichen
+        env: {KEY: "${{ secrets.PAGES_DEPLOY_KEY }}"}
+        if: ${{ env.KEY != '' }}
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Keine Änderung"; exit 0; }
+          git commit -m "Link-Seite: Stand $(TZ=Europe/Berlin date +%F)"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/pages" git push origin HEAD
