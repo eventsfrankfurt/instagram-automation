@@ -1,0 +1,719 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "hook": {
+  "spoken": "Lachen statt Couch.",
+  "screen": "lachen statt couch",
+  "id": "data:lachen statt couch"
+ },
+ "format": "woche",
+ "start": "2026-12-07",
+ "end": "2026-12-13",
+ "teaser": false,
+ "thumb": {
+  "fmt": "woche",
+  "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_dd48c9bd72.jpg",
+  "photo_aspect": 1.778,
+  "photo_bg": null,
+  "credit": "Jahrhunderthalle Club",
+  "kw": 50,
+  "days": [
+   "Mo 7",
+   "Di 8",
+   "Mi 9",
+   "Do 10",
+   "Fr 11",
+   "Sa 12",
+   "So 13"
+  ],
+  "hot": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "sub": "7.12. – 13.12. · 7 Tipps"
+ },
+ "intro_title": "Was geht diese Woche?",
+ "intro_pill": "KW 50 · 7.12. – 13.12.",
+ "events": [
+  {
+   "id": "evnt_apjkca9ajp",
+   "name": "Löwen Frankfurt vs. Augsburger Panther",
+   "title": "Löwen Frankfurt vs. Augsburger Panther",
+   "tag": "Sonstiger Sport",
+   "when": "Mi 9.12.",
+   "info": "19:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/venue_d5e8d47dea.jpg",
+   "credit": "Location: Eissporthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 1.329,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 24.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Augsburger Panther",
+   "spoken_when": "Mittwoch, 19:30 Uhr",
+   "price": "ab 9 €",
+   "time": "19:30",
+   "spoken_t": "Löwen Frankfurt gegen Augsburger Panther",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-augsburger-panther-in-frankfurt-am-main-nix-eissporthalle-am-9-12-2026/e2593581",
+     "https://www.reservix.de/tickets-loewen-frankfurt-augsburger-panther-in-frankfurt-am-main-nix-eissporthalle-am-9-12-2026/e2599812"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Reservix: Mi 9.12.2026 19:30, NIX Eissporthalle, ab 9 € – stimmt. Louco-Eventbild nur Vereinslogos → Location-Foto aus Louco (Eissporthalle)."
+   }
+  },
+  {
+   "id": "evnt_mg4gc6jb3l",
+   "name": "Ariana Baborie - Toll die Energie!",
+   "title": "Ariana Baborie - Toll die Energie!",
+   "tag": "Comedy-Shows",
+   "when": "Mi 9.12.",
+   "info": "20:00 Uhr · Jahrhunderthalle Club · ab 32,95 €",
+   "venue": "Jahrhunderthalle Club",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_dd48c9bd72.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 23.0,
+   "share_url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+   "main": "Kultur & Shows",
+   "spoken": "Ariana Baborie",
+   "spoken_when": "Mittwoch, 20 Uhr",
+   "price": "ab 32,95 €",
+   "time": "20:00",
+   "spoken_t": "Ariana Baborie",
+   "spoken_v": "Jahrhunderthalle Club",
+   "kind": "Comedy-Shows",
+   "price_eur": 32.95,
+   "louco": {
+    "share_url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+    "description": "Ariana Baborie ist zurück - drei Jahre nach ihrer letzten Tour! Wie ein 5€-Schein, den man erst sehr viel später in einer Jackentasche wiederfindet und sich dann unverhältnismäßig drüber freut. \nIn der Zwischenzeit ist viel passiert und darüber muss gesprochen werden! \nAriana liebt es, Menschen und ihre merkwürdigen Eigenarten zu beobachten. Sie sammelt all das und bringt es mit auf die Bühne - wie ein Fundbüro, nur dass niemand die Sachen zurückhaben will.\nFreundschaften, die inzwischen aus Sprachnachrichten bestehen, die man sich wie Podcasts einteilt aber auf 1,5-facher Geschwindigkeit hören muss weil wir doch alle keine Zeit mehr haben. Pläne, die mit „Lass uns spontan sein“ anfangen und in drei Kalender-Apps enden. Abende, die um 19 Uhr beginnen und bei denen man stolz ist, wenn man um 21 Uhr noch nicht eingeschlafen ist. \nEltern werden und plötzlich verstehen, warum die eigenen Eltern so waren. Und sich gleichzeitig schwören, es ganz anders zu machen – bis man sich selbst sagen hört: „Ich zähle jetzt bis drei….“. \nEin Abend über das, was wir alle sagen.\nUnd das, was wir eigentlich meinen.\nIn „Toll die Energie!“ geht Ariana Baborie genau da rein. Sie schaut sich die Dinge an, die wir alle kennen – und macht sie so lange unbequem, bis sie wieder lustig sind.\n\nAriana Baborie ist Comedienne, Moderatorin und Teil des Ensembles von extra 3. Sie wurde mit dem Deutschen Comedypreis ausgezeichnet und besitzt drei Teilnehmerurkunden bei den Bundesjugendspielen, was sie als insges",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://ticketmaster.evyy.net/c/4210730/2038753/23890?u=https%3A%2F%2Fwww.universe.com%2Fevents%2Fariana-baborie-toll-die-energie-tickets-LD30HS%3Fref%3Dticketmaster&utm_medium=affiliate",
+     "https://shop.myticket.de/selection/event/seat?perfId=10229784285754&table=false&choiceSelectionDone=false&productId=10229784193334&tourId=10229785285529"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     }
+    ],
+    "video_thumbnail": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Termin online nicht unabhängig gefunden (Tour u. a. Berlin Tempodrom, Hamburg Markthalle); Louco + myticket-Link gelten."
+   }
+  },
+  {
+   "id": "evnt_c82ul1bfwx",
+   "name": "Simone Dede Ayivi & Kompliz*innen - Schwarze Leute - Reclaiming Memories",
+   "title": "Simone Dede Ayivi & Kompliz*innen",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 10.12.",
+   "info": "20:00 Uhr · Künstler*innenhaus Mousonturm · ab 8 €",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_715383a0d6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.401,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 21.0,
+   "share_url": "https://louco.app/events/simone-dede-ayivi-komplizinnen-schwarze-leute-reclaiming-memories-evnt_c82ul1bfwx",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Simone Dede Ayivi & Kompliz*innen",
+   "spoken_when": "Donnerstag, 20 Uhr",
+   "price": "ab 8 €",
+   "time": "20:00",
+   "spoken_t": "Simone Dede Ayivi und Kompliz*innen",
+   "spoken_v": "Musonturm",
+   "kind": "Event",
+   "price_eur": 8.0,
+   "louco": {
+    "share_url": "https://louco.app/events/simone-dede-ayivi-komplizinnen-schwarze-leute-reclaiming-memories-evnt_c82ul1bfwx",
+    "description": "„Schwarze Leute – Reclaiming Memories“ ist eine späte Akteneinsicht. Schon bald nach dem Zweiten Weltkrieg kamen im Nachkriegsdeutschland afrodeutsche Kinder zur Welt: Kinder von weißen deutschen Frauen und Schwarzen Soldaten der US-Armee. Politiker*innen und Behörden erklärten diese Kinder zum „Problem“ und sorgten dafür, dass viele von ihnen nicht in ihren Familien aufwuchsen, sondern in Heimen untergebracht oder ins Ausland geschickt wurden.\n\nViele dieser Lebensgeschichten begannen in West-Berlin, aber auch in Frankfurt am Main, Mannheim, Stuttgart – überall im amerikanischen Einflussgebiet. Erforscht ist dieser Teil der deutschen Nachkriegsgeschichte bis heute kaum. Was mit einer biografischen Recherche begann, weiten Simone Dede Ayivi & Kompliz*innen jetzt zu einer Untersuchung von institutionellem Rassismus in der jungen Bundesrepublik aus. Wie war so etwas nach dem Ende des Nationalsozialismus möglich – und wie finden wir eine Sprache, die Betroffene schont, aber mit einer weitgehend gleichgültigen Gesellschaft schonungslos ins Gericht geht?\n\n„Schwarze Leute“ fragt nach dem gegenwärtigen Umgang mit der Geschichte bürokratischer Gewalt: nach fehlender Transparenz, institutioneller Trägheit und emotionaler Belastung derer, denen auch nach Jahrzehnten keine Akteneinsicht gewährt wird.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-simone-dede-ayivi--komplizinnen-schwarze-leute-reclaiming-memories-in-frankfurt-am-main-mousonturm-saal-am-10-12-2026/e2631854"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556529_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Reservix: Do 10.12.2026 20:00, Mousonturm Saal, ab 8 € – stimmt."
+   }
+  },
+  {
+   "id": "evnt_s8b2eoi4le",
+   "name": "CITY OF THE SUN",
+   "title": "CITY OF THE SUN",
+   "tag": "Alternative & Indie Rock",
+   "when": "Fr 11.12.",
+   "info": "20:00 Uhr · Brotfabrik · ab 28,50 €",
+   "venue": "Brotfabrik",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_1efa48ae8d.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 24.0,
+   "share_url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+   "main": "Konzerte & Festivals",
+   "spoken": "CITY OF THE SUN",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 28,50 €",
+   "time": "20:00",
+   "spoken_t": "CITY OF THE SUN",
+   "spoken_v": "Brotfabrik",
+   "kind": "Alternative & Indie Rock",
+   "price_eur": 28.5,
+   "louco": {
+    "share_url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-city-of-the-sun-in-frankfurt-am-main-brotfabrik-am-11-12-2026/e2582595"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Reservix: Fr 11.12.2026 20:00, Brotfabrik, ab 28,50 € – stimmt."
+   }
+  },
+  {
+   "id": "evnt_mkpha7i9b6",
+   "name": "Four Imaginary Boys - The Cure Tribute",
+   "title": "Four Imaginary Boys",
+   "tag": "Rock & Pop",
+   "when": "Fr 11.12.",
+   "info": "20:00 Uhr · DAS BETT · ab 26,30 €",
+   "venue": "DAS BETT",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_9a42d24eb3.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 22.0,
+   "share_url": "https://louco.app/events/four-imaginary-boys-the-cure-tribute-evnt_mkpha7i9b6",
+   "main": "Konzerte & Festivals",
+   "spoken": "Four Imaginary Boys",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 26,30 €",
+   "time": "20:00",
+   "spoken_t": "Four Imaginary Boys",
+   "spoken_v": "DAS BETT",
+   "kind": "Rock & Pop",
+   "price_eur": 26.3,
+   "louco": {
+    "share_url": "https://louco.app/events/four-imaginary-boys-the-cure-tribute-evnt_mkpha7i9b6",
+    "description": "Four Imaginary Boys – Deutschlands gefragteste sowie Europas meistgebuchte The Cure Tribute\r\nBand - besteht aus vier Herzblutmusikern, die sich seit 2006 leidenschaftlich dem Gesamtwerk von\r\nThe Cure widmen und dem Geist der legendären Wave-Götter huldigen.\r\nSpricht man von The Cure, denkt man an die unverwechselbare und unnachahmliche Stimme von\r\nRobert Smith. Imitation oder gar Parodie verbieten sich, nur gut, dass es sich beim Frontmann der\r\nFour Imaginary Boys um einen vokalen Seelenverwandten zu handeln scheint. Dabei geht es den\r\nFour Imaginary Boys nicht darum, reine Klone ihrer Helden zu sein. Viel wichtiger ist ihnen, mit\r\nsphärischen Klängen und Soundflächen, die einzigartige Atmosphäre der Cure-Songs zu erzeugen\r\nund auf das Publikum zu übertragen. Somit sind die eigentlichen Stars des Abends die\r\nunvergänglichen Songs von The Cure, die Generationen von Gothic/Alternative/Pop-Bands bis\r\nheute geprägt haben.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-four-imaginary-boys-the-cure-tribute-in-frankfurt-am-main-das-bett-am-11-12-2026/e2413523"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Reservix: Fr 11.12.2026 20:00, DAS BETT, ab 26,30 € – stimmt. The-Cure-Tribute."
+   }
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "title": "Cool Aid - X-mas Konzert",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Sa 12.12.",
+   "info": "20:00 Uhr · Romanfabrik · ab 6 €",
+   "venue": "Romanfabrik",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_021a28f02e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.8,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Cool Aid - X-mas Konzert",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 6 €",
+   "time": "20:00",
+   "spoken_t": "Cool Aid - X-mas Konzert",
+   "spoken_v": "Romanfabrik",
+   "kind": "Tanz",
+   "price_eur": 6.0,
+   "louco": {
+    "share_url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+    "description": "In keine Schublade? Dann eben Newtro! Seit 2019 mischen Cool Aid aus Frankfurt Indiepop, Funk, Disco, Synthpop und New Wave zu einem Sound, der gleichzeitig vintage und ziemlich gegenwärtig klingt. Mit ihrem Debütalbum „Fragments“ schlagen die fünf Musiker*innen ein neues Kapitel auf und bringen pulsierende Beats, lässige Grooves und jede Menge musikalische Überraschungen auf die Bühne. Mal entspannt, mal tanzbar, mal irgendwo zwischen Retro und Zukunft – Cool Aid machen Musik für alle, die sich nicht gern festlegen. \r\n\r\nWer Cool Aid schon vor zwei Jahren beim „Lokal Listener“ in der ROMANFABRIK erlebt hat, weiß: Diese Band funktioniert nicht nur auf Platte, sondern ganz besonders live. Zeit also für ein Wiedersehen – und für alle anderen wird es höchste Zeit, Cool Aid kennenzulernen. Also: Winterjacke aus, Discokugel an und Cool Aid rein! \r\n\r\nMit: Aubrey Sabayle (Gesang), Dawid Galicki (Bass), Jeremy Adam (Gitarre), Malte Blumrich (Drums) und Max Noske (Keys, Gesang).",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-cool-aid-x-mas-konzert-in-frankfurt-am-main-romanfabrik-am-12-12-2026/e2615104"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Reservix: Sa 12.12.2026 20:00, Romanfabrik, ab 6 € – stimmt. Frankfurter Newtro-Band (Indiepop/Synthpop/New Wave). Bild = Plakat des Veranstalters."
+   }
+  },
+  {
+   "id": "evnt_1qfrfbxzrk",
+   "name": "Live 2026 - EBI",
+   "title": "Live 2026 - EBI",
+   "tag": "Rock & Pop",
+   "when": "Sa 12.12.",
+   "info": "21:00 Uhr · Jahrhunderthalle Frankfurt · ab 80,15 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_2c4952dff3.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/live-2026-ebi-evnt_1qfrfbxzrk",
+   "main": "Konzerte & Festivals",
+   "spoken": "Live 2026 - EBI",
+   "spoken_when": "Samstag, 21 Uhr",
+   "price": "ab 80,15 €",
+   "time": "21:00",
+   "spoken_t": "Live 2026 - EBI",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 80.15,
+   "louco": {
+    "share_url": "https://louco.app/events/live-2026-ebi-evnt_1qfrfbxzrk",
+    "description": "Tickets für EBI Live 2026 in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229896586121&table=false&choiceSelectionDone=false&productId=10229896560567&tourId=10229897121617"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+   },
+   "research": {
+    "status": "geprüft",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": "Songkick: Sa 12.12.2026 Jahrhunderthalle, Einlass 21:00, ab 77,15 € (Louco ab 80,15 € inkl. Gebühren) – Datum/Ort stimmen."
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "id": "evnt_apjkca9ajp",
+   "name": "Löwen Frankfurt vs. Augsburger Panther",
+   "date": "2026-12-09",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 24.0
+  },
+  {
+   "id": "evnt_s8b2eoi4le",
+   "name": "CITY OF THE SUN",
+   "date": "2026-12-11",
+   "venue": "Brotfabrik",
+   "score": 24.0
+  },
+  {
+   "id": "evnt_mg4gc6jb3l",
+   "name": "Ariana Baborie - Toll die Energie!",
+   "date": "2026-12-09",
+   "venue": "Jahrhunderthalle Club",
+   "score": 23.0
+  },
+  {
+   "id": "evnt_mkpha7i9b6",
+   "name": "Four Imaginary Boys - The Cure Tribute",
+   "date": "2026-12-11",
+   "venue": "DAS BETT",
+   "score": 22.0
+  },
+  {
+   "id": "evnt_c82ul1bfwx",
+   "name": "Simone Dede Ayivi & Kompliz*innen - Schwarze Leute - Reclaiming Memories",
+   "date": "2026-12-10",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 21.0
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "date": "2026-12-12",
+   "venue": "Romanfabrik",
+   "score": 17.0
+  },
+  {
+   "id": "evnt_mkr4h67hnm",
+   "name": "APRIL ART - Tour 2026",
+   "date": "2026-12-12",
+   "venue": "Batschkapp",
+   "score": 17.0
+  },
+  {
+   "id": "evnt_vl0zumcw9t",
+   "name": "Hildebrandts Irrfahrt - von Bert Bresgen – Szenische Lesung",
+   "date": "2026-12-08",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 16.0
+  },
+  {
+   "id": "evnt_1qfrfbxzrk",
+   "name": "Live 2026 - EBI",
+   "date": "2026-12-12",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 16.0
+  },
+  {
+   "id": "evnt_4aen43340n",
+   "name": "Ndanane Percussion Collective & Percussion Workshop - Tradition trifft Moderne",
+   "date": "2026-12-11",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 15.0
+  },
+  {
+   "id": "evnt_mkmmoluwjj",
+   "name": "Verurteilt! Der Gerichtspodcast – LIVE",
+   "date": "2026-12-09",
+   "venue": "Kabarett Die Käs",
+   "score": 14.0
+  },
+  {
+   "id": "evnt_1qfpgb360r",
+   "name": "Fantazyor - NIKITA SHEVCHUK",
+   "date": "2026-12-11",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 13.0
+  },
+  {
+   "id": "evnt_mkopnsnvmx",
+   "name": "MANDOWAR - The Joe Must Go On",
+   "date": "2026-12-11",
+   "venue": "Nachtleben",
+   "score": 13.0
+  },
+  {
+   "id": "evnt_qx8k8urc8j",
+   "name": "DepecheBoot - Das WeihnachtsDepecheBoot 2026 ab Frankfurt am Main",
+   "date": "2026-12-12",
+   "venue": "Primus-Linie / Frankfurter Personenschiffahrt Anton Nauheimer GmbH",
+   "score": 13.0
+  },
+  {
+   "id": "evnt_mkro7gd1xt",
+   "name": "Bis dass Dein Tod uns scheidet - Eine rabenschwarze Komödie von Lars Lienen",
+   "date": "2026-12-12",
+   "venue": "Theater Alte Brücke",
+   "score": 12.0
+  }
+ ],
+ "stage": "angereichert"
+}
