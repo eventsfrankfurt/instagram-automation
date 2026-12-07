@@ -189,7 +189,10 @@ def build(handle, out, today, download):
     for src, dst in [("archivo-black-latin-400-normal.woff2", "archivo-black.woff2"),
                      ("space-grotesk-latin-500-normal.woff2", "space-grotesk-500.woff2"),
                      ("space-grotesk-latin-700-normal.woff2", "space-grotesk-700.woff2")]:
-        shutil.copy(F / src, out / "assets" / dst)
+        if (F / src).exists():          # Schriften liegen nicht im Repo (bootstrap_assets); im Pages-Repo schon vorhanden
+            shutil.copy(F / src, out / "assets" / dst)
+        elif not (out / "assets" / dst).exists():
+            print("Schrift fehlt:", dst, file=sys.stderr)
     shutil.copy(ROOT / "accounts" / handle / ".assets" / "logo_white.png", out / "assets" / "logo.png")
 
     cats = collect(handle, today, out / "img", download)
