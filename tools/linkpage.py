@@ -17,8 +17,6 @@ MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "
 # Kategorien (immer sichtbar), berechnet nach Datum aus allen Events der aktuellen Reels
 CATS = [("heute", "Heute"), ("morgen", "Morgen"), ("wochenende", "Dieses Wochenende"), ("woche", "Diese Woche"),
         ("monat", "Diesen Monat")]
-# Louco-Seite nur als Ersatz, wenn es keinen Ticket-Link gibt (Captions/Bio ohne Louco-Werbung bis Phase 2)
-LOUCO_FALLBACK = True
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
 D = lambda s: datetime.date.fromisoformat(s[:10])
@@ -44,18 +42,18 @@ def ranges(today):
 
 
 def link_of(e):
-    if e.get("extern") and (e.get("url") or "").startswith("https://"):   # andere Anbieter: offizielle Seite aus der Recherche
-        return e["url"], "Tickets & Infos"
+    """Louco hat immer Vorrang (Carl, 07.12.2026): Louco-Events verlinken auf die Louco-Seite – auch wenn Louco selbst
+    weiter zu einem Ticketshop führt (Affiliate). Nur Events anderer Anbieter bekommen deren offizielle Seite."""
+    if e.get("extern"):
+        return ((e["url"], "Tickets & Infos") if (e.get("url") or "").startswith("https://") else (None, None))
     L = e.get("louco") or {}
+    u = e.get("share_url") or L.get("share_url")
+    if u and u.startswith("https://"):
+        return u, "Tickets & Infos"
     for t in L.get("ticket_links") or []:
         u = t if isinstance(t, str) else (t or {}).get("url")
         if u and u.startswith("https://"):
             return u, "Tickets"
-    if (L.get("venue_website") or "").startswith("https://"):
-        return L["venue_website"], "Infos"
-    u = e.get("share_url") or L.get("share_url")
-    if LOUCO_FALLBACK and u and u.startswith("https://"):
-        return u, "Infos"
     return None, None
 
 
