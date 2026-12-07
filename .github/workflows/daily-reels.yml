@@ -50,7 +50,12 @@ jobs:
         run: |
           [ -n "$GEMINI_API_KEY" ] || { echo "GEMINI_API_KEY fehlt"; exit 1; }
           python -m efa.run render --account events.frankfurt --format "$FMT"
-          python -m efa.run archive --account events.frankfurt --format "$FMT"
+      - name: Automatische Prüfung (sonst nicht posten)
+        if: steps.plan.outputs.ok == '1'
+        run: python tools/qa_check.py "out/events.frankfurt/$FMT"
+      - name: Ablegen
+        if: steps.plan.outputs.ok == '1'
+        run: python -m efa.run archive --account events.frankfurt --format "$FMT"
       - name: Ablegen und Posten anstoßen
         if: steps.plan.outputs.ok == '1' && (github.event_name == 'schedule' || inputs.post)
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -64,7 +69,7 @@ jobs:
           gh workflow run autopost.yml -f dry_run=false -f force=false
           gh workflow run linkpage.yml
       - name: Reel zum Download
-        if: steps.plan.outputs.ok == '1'
+        if: always() && steps.plan.outputs.ok == '1'
         uses: actions/upload-artifact@v4
         with:
           name: tages-reel-${{ env.FMT }}
@@ -72,4 +77,5 @@ jobs:
             out/events.frankfurt/${{ env.FMT }}/reel.mp4
             out/events.frankfurt/${{ env.FMT }}/caption_reel.txt
             out/events.frankfurt/${{ env.FMT }}/voice/voice_check.txt
+            out/events.frankfurt/${{ env.FMT }}/qa.json
           retention-days: 7
