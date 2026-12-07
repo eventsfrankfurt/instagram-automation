@@ -134,6 +134,7 @@ def collect(handle, today, img_dir, download):
         items = [it for it in pool.values() if D(it["span"][0]) <= b and D(it["span"][1]) >= a]
         items.sort(key=lambda x: (x["multi"], x["date"], x["time"] or "99"))
         cats[key] = {"range": (a, b), "items": items}
+    collect.pool = sorted(pool.values(), key=lambda x: (x["multi"], x["date"], x["time"] or "99"))
     return cats
 
 
@@ -184,13 +185,36 @@ a{color:inherit;text-decoration:none}
 """
 
 
+JS = r"""<script>(function(){
+var D=window.LP;if(!D)return;var WD=["So","Mo","Di","Mi","Do","Fr","Sa"],MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+var NAMES={heute:"Heute",morgen:"Morgen",wochenende:"Dieses Wochenende",woche:"Diese Woche",monat:"Diesen Monat"},ORDER=["heute","morgen","wochenende","woche","monat"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var iso=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date());if(iso<D.built)return;
+function dt(s){var a=s.split("-");return new Date(Date.UTC(+a[0],a[1]-1,+a[2]))}function fm(d){return d.toISOString().slice(0,10)}
+function add(d,n){return new Date(d.getTime()+n*864e5)}var t=dt(iso),wd=t.getUTCDay(),mo=(wd+6)%7;
+var sun=add(t,6-mo),fri=mo<4?add(t,4-mo):t,last=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0));
+var R={heute:[t,t],morgen:[add(t,1),add(t,1)],wochenende:[fri,sun],woche:[t,sun],monat:[t,last]};
+function rng(a,b){if(fm(a)==fm(b))return WD[a.getUTCDay()]+", "+a.getUTCDate()+". "+MON[a.getUTCMonth()];
+ return a.getUTCMonth()==b.getUTCMonth()?a.getUTCDate()+".–"+b.getUTCDate()+". "+MON[a.getUTCMonth()]:a.getUTCDate()+". "+MON[a.getUTCMonth()]+" – "+b.getUTCDate()+". "+MON[b.getUTCMonth()]}
+function items(k){var a=fm(R[k][0]),b=fm(R[k][1]);return D.pool.filter(function(x){return x.span[0]<=b&&x.span[1]>=a&&x.span[1]>=iso})}
+var nav=document.querySelector(".cats");if(nav){nav.innerHTML=ORDER.map(function(k){var n=items(k).length;
+ return '<a class="cat'+(n?(k=="heute"?" hot":""):" zero")+'" href="'+k+'/"><span><b>'+NAMES[k]+'</b><small>'+rng(R[k][0],R[k][1])+'</small></span><span class="n">'+n+'</span></a>'}).join("")}
+var list=document.querySelector(".list");if(list&&D.cat){var L=items(D.cat);var h=document.querySelector(".top p");if(h)h.textContent=rng(R[D.cat][0],R[D.cat][1]);
+ list.innerHTML=L.length?L.map(function(it){var wh=it.when+(it.time&&!it.multi?" · "+it.time+" Uhr":""),meta=[it.venue,it.price].filter(Boolean).join(" · ");
+ return '<article class="ev"><div class="ph'+(it.img?"":" none")+'"'+(it.img?' style="background-image:url(../img/'+esc(it.img)+')"':"")+'>'+(it.kind?"<span>"+esc(it.kind)+"</span>":"")+
+ '</div><div class="bd"><div class="wh">'+esc(wh)+'</div><h2>'+esc(it.title)+'</h2><div class="mt">'+esc(meta)+'</div>'+
+ (it.url?'<a class="btn" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.label)+' →</a>':"")+'</div></article>'}).join(""):
+ '<p class="empty">Hierfür gibt es gerade noch keine Events in unseren Reels.<br>Schau bald wieder rein.</p>'}
+})();</script>"""
+
+
 def page(title, body, r, desc):
     return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}"><meta name="theme-color" content="#E1251B">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{r}assets/logo.png"><link rel="icon" href="{r}assets/logo.png">
-<style>{CSS % {"r": r}}</style></head><body>{body}</body></html>"""
+<style>{CSS % {"r": r}}</style></head><body>{body}{page.data}{JS}</body></html>"""
 
 
 def build(handle, out, today, download):
@@ -204,6 +228,9 @@ def build(handle, out, today, download):
     shutil.copy(A / f"logo_{handle}.png", out / "assets" / "logo.png")
 
     cats = collect(handle, today, out / "img", download)
+    data = lambda cat=None: "<script>window.LP=" + json.dumps({"built": today.isoformat(), "cat": cat, "pool": collect.pool},
+                                                               ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    page.data = data()
     head = lambda r, sub, back=False: (f'<header class="top">{"<a class=back href=" + chr(34) + r + chr(34) + ">← Alle Kategorien</a><br>" if back else ""}'
                                        f'<img src="{r}assets/logo.png" alt="events.frankfurt" width="88" height="88">'
                                        f'<h1>{esc(sub[0])}</h1><p>{esc(sub[1])}</p></header>')
@@ -234,6 +261,7 @@ def build(handle, out, today, download):
         if not cards:
             cards = '<p class="empty">Hierfür gibt es gerade noch keine Events in unseren Reels.<br>Schau bald wieder rein.</p>'
         body = head("../", (name, rng(*c["range"])), back=True) + f'<main class="wrap"><section class="list">{cards}</section>{foot}</main>'
+        page.data = data(key)
         (out / key).mkdir(exist_ok=True)
         (out / key / "index.html").write_text(page(f"{name} · events.frankfurt", body, "../", f"{name} in Frankfurt: {len(c['items'])} Events."), encoding="utf8")
 
