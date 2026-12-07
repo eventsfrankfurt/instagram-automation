@@ -199,4 +199,7 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 4. Erledigt 07.12.: Alle geplanten Läufe laufen in der Claude-Umgebung „GEMINI_API_KEY“ (env_012KeZdCcFU3NsVrWozptkhT), dort ist der
    Schlüssel gesetzt. GitHub-Secrets sind in Claude-Sitzungen nicht sichtbar; neue geplante Aufgaben immer in dieser Umgebung anlegen
    (nicht in der Cowork-Umgebung – dort fehlt der Schlüssel, Läufe brechen ab).
+   Geplante Aufgaben feuern in feste Sitzungen mit Repo als Quelle (Aufgaben mit „neuer Sitzung je Lauf“ bekommen kein Repo):
+   events.frankfurt → session_01KNQumzgqfox7MMQCs2gwjJ, 069studentlife/069millenials/frankfurtforgirls →
+   session_01KNQumwTpkpeg7xGCvw7fNs („Instagram – geplante Läufe“). Läufe zur selben Zeit laufen dort nacheinander.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.
