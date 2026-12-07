@@ -18,7 +18,11 @@
     "user_id": "17841463637452254",
     "token_env": "IG_TOKEN_069STUDENTLIFE",
     "token_via_proxy": false,
-    "autopost": ["reel", "story"], "location_id": "336281007247939"
+    "autopost": [
+      "reel",
+      "story"
+    ],
+    "location_id": "336281007247939"
   },
   "hashtags": "#frankfurt #studentlife #studierende #goetheuni #frankfurtuas #069 #studileben #frankfurtevents",
   "hashtags_format": {
@@ -179,6 +183,7 @@
     "Percussion": "Perkussion",
     "SKAALLÜREN": "Skaallüren",
     "CHOKED BY GUM": "Choked bai Gamm",
-    "Mainz 05 II": "Mainz null fünf Zwei"
+    "Mainz 05 II": "Mainz null fünf Zwei",
+    "Carl-Theodor-Reiffenstein-Platz 5": "über den Dächern Frankfurts"
   }
 }

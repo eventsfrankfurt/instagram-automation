@@ -17,7 +17,11 @@
     "user_id": "17841451011299166",
     "token_env": "IG_TOKEN_069MILLENIALS",
     "token_via_proxy": false,
-    "autopost": ["reel", "story"], "location_id": "336281007247939"
+    "autopost": [
+      "reel",
+      "story"
+    ],
+    "location_id": "336281007247939"
   },
   "hashtags": "#frankfurt #frankfurtammain #069 #frankfurtnightlife #frankfurtevents #ffm #ausgehenfrankfurt",
   "hashtags_format": {
@@ -140,6 +144,7 @@
     "Percussion": "Perkussion",
     "SKAALLÜREN": "Skaallüren",
     "CHOKED BY GUM": "Choked bai Gamm",
-    "Mainz 05 II": "Mainz null fünf Zwei"
+    "Mainz 05 II": "Mainz null fünf Zwei",
+    "Carl-Theodor-Reiffenstein-Platz 5": "über den Dächern Frankfurts"
   }
 }
