@@ -5,10 +5,14 @@ events.frankfurt monat/woche/wochenende · 069studentlife woche/wochenende/monat
 frankfurtforgirls wochenende/monat/girlsnight · 069millenials woche/wochenende/monat/feierabend.
 Generator je Account (`account.json` → `generator`): `efa` (events.frankfurt, mit Karussell), `studi`, `girls`, `millenials`
 (efa/gens, nur Reel). Sprechtexte/Captions der drei neuen Accounts kommen aus `efa/texte.py` (Ton laut `tone`).
-**Louco ist die einzige Quelle der Wahrheit für Events.** Ein Event, das nicht in Louco ist, wird nirgends erwähnt –
-nicht im Reel, nicht in der Caption, nicht als „Tipp“ oder Zusatz. Die Recherche (Web) **prüft und ergänzt nur**
-Louco-Events (Fakten, Bilder, Line-up); sie fügt nie Events hinzu. Widerspricht das Web Louco und lässt es sich nicht
-klären, wird das Event weggelassen und in NOTES.md gemeldet – nicht „korrigiert“ gepostet.
+**Quellen-Mix (Carl, 07.12.2026): etwa die Hälfte der gezeigten Events aus Louco, der Rest darf von anderen Anbietern
+kommen** (Veranstalter, Locations, Ticketshops wie Eventim/Reservix, frankfurt.de). **Ist ein Event in Louco und woanders,
+gilt immer die Louco-Version** – `efa/extern.py` verwirft solche Dubletten automatisch. Andere Anbieter kommen nur über
+`out/$ACCOUNT/<format>/extern.json` in den Plan (Felder siehe Kopf von `efa/extern.py`): nur echte, auf der offiziellen Seite
+geprüfte Events in der Stadt des Accounts, mit https-Link zur Event-/Ticketseite, echtem Foto (Pressebild, Plakat, Location)
+und Bildquelle. Gleiche Regeln wie für Louco: Zielgruppe des Accounts, keine U18-/Kinder-/Familien-Events, keine
+Pakete/Gutscheine, nichts erfinden. Widerspricht das Web Louco und lässt es sich nicht klären, wird das Event weggelassen
+und in NOTES.md gemeldet. Ohne extern.json läuft alles wie bisher nur mit Louco.
 Auswahl je Account: Regeln in `accounts/<handle>/account.json` → `filter` (siehe CLAUDE.md); prüfen mit
 `python3 -m efa.auswahl`. Bereitschaft aller Accounts: `python3 tools/readiness.py` (→ `status/readiness.json`).
 
@@ -24,10 +28,15 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 1. Repo liegt als Quelle der Sitzung vor (sonst: `add_repo` für `eventsfrankfurt/instagram-automation` mit Push-Rechten
    und klonen). In das Repo wechseln, `git pull --rebase origin main`.
 2. `bash setup.sh`
-3. `python3 -m efa.run plan --account $ACCOUNT --format $FORMAT --date $DATUM`
-   Bei `monat` prüfen, dass `start` in `plan.json` der 1. des Folgemonats ist.
+3. `python3 -m efa.run plan --account $ACCOUNT --format $FORMAT --date $DATUM` (erst nur Louco: zeigt, welche Louco-Events
+   es gibt). Bei `monat` prüfen, dass `start` in `plan.json` der 1. des Folgemonats ist.
+3a. **Andere Anbieter recherchieren** (Web): passende Events im Zeitraum, die nicht in Louco sind – etwa so viele, wie der
+   Plan Events hat (die Auswahl nimmt höchstens die Hälfte). Jedes auf der offiziellen Seite prüfen (Datum, Uhrzeit, Ort, Preis)
+   und mit Foto-URL und Bildquelle nach `out/$ACCOUNT/$FORMAT/extern.json` schreiben. Prüfen mit
+   `python3 -m efa.extern --account $ACCOUNT --format $FORMAT --date $DATUM` (zeigt verwendbare und verworfene, z. B.
+   „in Louco vorhanden“). Dann Schritt 3 wiederholen: `plan` mischt jetzt (plan.json → `mix`, `extern_report`).
 4. Auswahl selbst prüfen (Zielgruppe des Accounts laut `filter`, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine,
-   nur die Stadt des Accounts); bei Bedarf nur gegen `candidates` tauschen (die stammen aus Louco) – nie Events von außerhalb.
+   nur die Stadt des Accounts); bei Bedarf nur gegen `candidates` tauschen oder extern.json anpassen und neu planen.
    Bricht `plan` mit „fällt aus“ ab, ist das gewollt: nichts bauen, im Bericht melden.
    Hook prüfen (plan.json → `hook`, lines.txt Zeile 1, erste Caption-Zeile): stimmt er mit den Events überein
    (z. B. „ab 6 €“ = günstigstes Event)? Sonst Hook in allen drei Stellen gleich anpassen.
@@ -37,7 +46,7 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    fehlt er: abbrechen und melden – nie mit `--silent` (nur für Tests) ablegen oder posten).
    `voice/voice_check.txt` gegen `lines.txt`, die Thumbnails und 3–4 Standbilder aus `reel.mp4` (ffmpeg) prüfen.
    Bei Fehlern korrigieren und neu rendern (`--reuse-voice`, wenn nur der Schnitt falsch ist).
-7. `out/$ACCOUNT/$FORMAT/NOTES.md` schreiben: Eventliste mit Louco-Links, Abweichungen aus der Recherche,
+7. `out/$ACCOUNT/$FORMAT/NOTES.md` schreiben: Eventliste mit Quelle und Link (Louco bzw. Anbieter), Abweichungen aus der Recherche,
    Bildquellen, Ergebnis der Prüfungen.
 8. `python3 -m efa.run archive --account $ACCOUNT --format $FORMAT` → gibt den Ablageordner aus.
 9. Nur diesen Ordner committen:
@@ -65,7 +74,7 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 1. Slack-Thread lesen; nicht bestätigte Events entfernen bzw. ersetzen.
 2. `python3 -m efa.run enrich --account $ACCOUNT --format <format>` → holt alle Louco-Details (Beschreibung, Line-up, Ticket-Links, Bilder).
 3. Recherche je Event (WebSearch/WebFetch: Veranstalter-Website, Location-Website, Ticketshop, Pressebereich):
-   - Fakten gegen Louco prüfen (Datum, Uhrzeit, Preis, Ort). Abweichungen in `research.notes` notieren und melden.
+   - Fakten gegen Louco prüfen (Datum, Uhrzeit, Preis, Ort; bei anderen Anbietern gegen deren offizielle Seite). Abweichungen in `research.notes` notieren und melden.
    - Bilder: Standard ist das Event-Bild aus Louco (`photo_kind: event`, vom Veranstalter hinterlegt, auch mit Künstlern).
      Nur ersetzen, wenn es fehlt, zu klein, unscharf oder unpassend ist. Ersatz von außerhalb Louco: Location-/Atmosphäre-Fotos,
      Plakate/Flyer, Pressebilder von Veranstaltern mit Nutzungsfreigabe – mit URL, Quelle und Credit in `research.image_candidates`.

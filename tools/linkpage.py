@@ -37,6 +37,8 @@ def runs(handle, today):
 
 
 def link_of(e):
+    if e.get("extern") and (e.get("url") or "").startswith("https://"):   # andere Anbieter: offizielle Seite aus der Recherche
+        return e["url"], "Tickets & Infos"
     L = e.get("louco") or {}
     for t in L.get("ticket_links") or []:
         u = t if isinstance(t, str) else (t or {}).get("url")
@@ -51,6 +53,8 @@ def link_of(e):
 
 
 def image_url(e):
+    if e.get("extern"):
+        return e.get("photo_url")
     L = e.get("louco") or {}
     media = [m for m in L.get("media") or [] if not m.get("url", "").lower().split("?")[0].endswith((".mp4", ".mov", ".webm"))]
     for slot in ("card", "hero", "details"):

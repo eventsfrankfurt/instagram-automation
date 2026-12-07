@@ -64,7 +64,7 @@ Account-Filter an; `render` nimmt den Generator aus `account.json` → `generato
 
 `efa/hooks.py` wählt je Lauf einen Hook – gesprochen am Anfang von Zeile 1 und sofort (≈0,1 s) groß im Bild:
 events.frankfurt Intro-Titel · 069studentlife roter Streifen · frankfurtforgirls Zeile über dem Titel · 069millenials Kritzelei.
-Datenhooks nur aus Louco-Fakten des Plans (günstigster Preis, Gratis-Events, Partys, Comedy, Tribute/Nostalgie);
+Datenhooks nur aus Fakten des Plans (günstigster Preis, Gratis-Events, Partys, Comedy, Tribute/Nostalgie);
 sonst Format-Hooks. Rotation nach Kalenderwoche (gerade Woche: Datenhook, wenn vorhanden). Keine erfundene Knappheit,
 keine Markennamen. Gewählter Hook steht in plan.json → `hook` und in der ersten Caption-Zeile; im Lauf prüfen und bei
 Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
@@ -103,7 +103,9 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   Einzelbild im Video (`with_cover`, weil cover_url eine öffentliche URL bräuchte); Standort Frankfurt am Main
   (`instagram.location_id` 336281007247939, bei Ablehnung ohne Standort). Ergebnis in `posted.json` im Post-Ordner. Ein Lauf darf deshalb nur
   committen, wenn alle Prüfungen bestanden sind. Abschalten: `autopost: []` im account.json.
-- Louco ist die Pflichtbasis: nur Events, die in Louco sind. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
+- **Quellen-Mix (Carl, 07.12.2026):** etwa 50 % der gezeigten Events aus Louco, der Rest darf von anderen Anbietern kommen
+  (Recherche im Lauf → `extern.json`, `efa/extern.py`; Quote `filter.louco_share`, Standard 0,5). **Louco hat immer Vorrang:**
+  steht ein Event in Louco und woanders, wird die Louco-Version gezeigt. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
 - Jede Event-Karte mit echtem Foto (Louco-Event-Bild, Location-Foto, Plakat/Pressebild mit Quelle). Sticker/Grafik-Elemente
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
 - Ausschnitte/Sticker sauber (keine Reste, nichts abgeschnitten, nie über Text). Keine fremden Markenartikel als Sticker.
@@ -205,3 +207,11 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
    events.frankfurt → session_01KNQumzgqfox7MMQCs2gwjJ, 069studentlife/069millenials/frankfurtforgirls →
    session_01KNQumwTpkpeg7xGCvw7fNs („Instagram – geplante Läufe“). Läufe zur selben Zeit laufen dort nacheinander.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.
+
+## Link in Bio (GitHub Pages)
+
+https://eventsfrankfurt.github.io/ (Repo `eventsfrankfurt/eventsfrankfurt.github.io`, öffentlich): Startseite mit Kategorien
+(Heute, Diese Woche, Wochenende, Monat) und Event-Listen mit Ticket-/Info-Links, gebaut von `tools/linkpage.py` aus
+`accounts/events.frankfurt/posts/…`. Workflow **„Link-Seite aktualisieren“** (`.github/workflows/linkpage.yml`) nach jedem
+neuen Post und täglich 03:11 UTC; veröffentlicht nur mit Secret `PAGES_DEPLOY_KEY` (Deploy-Key mit Schreibrecht auf das
+Pages-Repo, von Carl anzulegen). Vorerst nur events.frankfurt. Louco-Link nur als Ersatz, wenn es keinen Ticket-Link gibt.

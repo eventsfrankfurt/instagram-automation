@@ -79,7 +79,7 @@ def normalize(e):
                 city=(e.get("address") or {}).get("city") or "", price=_price(e), main=main, tag=(subs[0] if subs else main),
                 score=(e.get("favorites") or 0) * 5 + (e.get("clicked") or 0) + (e.get("views") or 0) * 0.5,
                 share_url=e.get("share_url"), raw=e, cats=[c["name"] for c in e.get("categories", [])],
-                price_eur=price_value(e),
+                price_eur=price_value(e), extern=bool(e.get("extern")), source=(e.get("extern") or {}).get("source", "Louco"),
                 text=" ".join([e["name"], re.sub(r"<[^>]+>", " ", e.get("description") or ""),
                                " ".join(c["name"] for c in e.get("categories", []))]).lower())
 
@@ -174,15 +174,28 @@ def pick(events, fmt, start, end, n=None):
         if used.get(b, 0) < cap and not x["multi"]:
             order.append(x); used[b] = used.get(b, 0) + 1
     order += [x for x in cands if x not in order]   # 2. Durchgang: Rest nach Punkten
-    for x in order:
-        if len(picks) >= n: break
-        if per_venue.get(x["venue"], 0) >= 1: continue
-        if per_cat.get(x["tag"], 0) >= 2: continue
-        if x["multi"] or x.get("ongoing"):
-            if multi >= 1: continue
-        if fmt == "woche" and per_day.get(x["date"], 0) >= 2 and not x["multi"]: continue
-        picks.append(x); per_venue[x["venue"]] = 1; per_cat[x["tag"]] = per_cat.get(x["tag"], 0) + 1
-        per_day[x["date"]] = per_day.get(x["date"], 0) + 1; multi += 1 if (x["multi"] or x.get("ongoing")) else 0
+    # Mischung (Carl, 07.12.2026): etwa die Hälfte aus Louco, der Rest darf von anderen Anbietern sein.
+    # 1. Runde mit Quoten (Louco mindestens share·n, andere höchstens den Rest), 2. Runde füllt freie Plätze auf.
+    has_ext = any(x.get("extern") for x in order)
+    share = r.get("louco_share", 0.5)
+    louco_cap = n if not has_ext else -(-int(n * share * 100) // 100)        # aufrunden: 7 → 4 Louco
+    ext_cap = 0 if not has_ext else n - louco_cap
+    cnt = {"louco": 0, "ext": 0}
+    for quota in (True, False):
+        for x in order:
+            if len(picks) >= n: break
+            if x in picks: continue
+            side = "ext" if x.get("extern") else "louco"
+            if quota and cnt[side] >= (ext_cap if side == "ext" else louco_cap): continue
+            if per_venue.get(x["venue"], 0) >= 1: continue
+            if per_cat.get(x["tag"], 0) >= 2: continue
+            if x["multi"] or x.get("ongoing"):
+                if multi >= 1: continue
+            if fmt == "woche" and per_day.get(x["date"], 0) >= 2 and not x["multi"]: continue
+            picks.append(x); per_venue[x["venue"]] = 1; per_cat[x["tag"]] = per_cat.get(x["tag"], 0) + 1
+            per_day[x["date"]] = per_day.get(x["date"], 0) + 1; multi += 1 if (x["multi"] or x.get("ongoing")) else 0
+            cnt[side] += 1
+    pick.mix = dict(cnt, louco_ziel=louco_cap, andere_max=ext_cap)
     picks.sort(key=lambda x: (not (x["multi"] or x.get("ongoing")), x["date"], x["time"]))
     pick.rejected = rejected
     if len(picks) < r.get("min_n", 1):   # zu wenig passende Events → Format fällt diese Runde aus

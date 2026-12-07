@@ -10,7 +10,7 @@
 Ohne --out wird out/<HANDLE>/<format> benutzt. Jeder Schritt prüft, dass plan.json zum Account gehört.
 """
 import argparse, asyncio, datetime as dt, json, pathlib, shutil, zipfile
-from . import config as C, louco, select as sel, texte, hooks
+from . import config as C, louco, select as sel, texte, hooks, extern
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
          "Weihnachtsmarkt": "🎄", "Eishockey": "🏒", "Fußball": "⚽", "Basketball": "🏀"}
@@ -36,7 +36,8 @@ def plan(fmt, date, out):
     out = pathlib.Path(out); (out / "img").mkdir(parents=True, exist_ok=True)
     start, end = sel.period(fmt, date)
     events = louco.search(start.isoformat(), end.isoformat())
-    picks, cands = sel.pick(events, fmt, start, end)
+    ext, ext_report = extern.load(out, events)          # andere Anbieter (von Claude recherchiert), Louco hat Vorrang
+    picks, cands = sel.pick(events + ext, fmt, start, end)
     if sel.pick.skipped:
         raise SystemExit(f"{C.ACCOUNT} {fmt} {start}–{end} fällt aus: {sel.pick.skipped}")
     gen = C.ACCOUNT_CFG.get("generator", "efa")
@@ -49,7 +50,7 @@ def plan(fmt, date, out):
         # Bild: 1. Event-Bild aus Louco, 2. Location-Foto aus Louco, 3. Symbolbild
         ev = louco.event_photo(x["raw"], out / "img")
         if ev:
-            photo, aspect = ev; credit, kind = "Bild: Veranstalter", "event"
+            photo, aspect = ev; credit, kind = (x["raw"]["extern"]["credit"] if x.get("extern") else "Bild: Veranstalter"), "event"
         else:
             photo = louco.real_photo(x["raw"], out / "img"); kind = "venue"
             if photo:
@@ -64,7 +65,9 @@ def plan(fmt, date, out):
                           date=x["date"], multi=x["multi"] or bool(x.get("ongoing")), score=x["score"], share_url=x["share_url"],
                           main=x["main"], spoken=x["spoken"], spoken_when=sel.when_spoken(x, fmt),
                           price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
-                          kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur")))
+                          kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
+                          source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
+                          photo_url=(x["raw"].get("extern") or {}).get("photo_url")))
     n = len(items)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
@@ -102,11 +105,11 @@ def plan(fmt, date, out):
     if gen == "efa":
         lines.append(f"Speicher dir das. Und folg {C.HANDLE_SPOKEN}!")
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
-             intro_pill=intro_pill, events=items, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"]) for c in cands[:40]])
+             intro_pill=intro_pill, events=items, mix=getattr(sel.pick, "mix", None), extern_report=ext_report, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"], source=c.get("source", "Louco")) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
     write_captions(p, out)
-    print(f"Plan: {C.ACCOUNT} {fmt} {start}–{end}, {n} Events, {sum(it['photo_kind'] == 'event' for it in items)} mit Event-Bild, {sum(it['photo_kind'] == 'venue' for it in items)} mit Location-Foto → {out}")
+    print(f"Plan: {C.ACCOUNT} {fmt} {start}–{end}, {n} Events ({sum(not it['extern'] for it in items)} Louco, {sum(it['extern'] for it in items)} andere), {sum(it['photo_kind'] == 'event' for it in items)} mit Event-Bild, {sum(it['photo_kind'] == 'venue' for it in items)} mit Location-Foto → {out}")
     return p
 
 def write_captions(p, out):
@@ -135,6 +138,10 @@ def enrich(out):
     """Stufe 2: nur für bestätigte Events. Holt alle Louco-Details und legt eine Recherche-Liste für Bilder/Infos an."""
     out = pathlib.Path(out); p = read_plan(out)
     for it in p["events"]:
+        if it.get("extern"):            # andere Anbieter: keine Louco-Details, Link und Quelle stehen schon im Plan
+            it["louco"] = None
+            it["research"] = dict(status="offen", check=["Datum/Uhrzeit", "Preis", "Ort", "nicht in Louco"], image_candidates=[], notes="")
+            continue
         d = louco.details(it["id"])
         media = []
         for slot, v in (d.get("placement_media") or {}).items():
