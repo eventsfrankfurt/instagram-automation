@@ -50,7 +50,7 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
 
 ## Reel-Pipeline (alle Accounts)
 
-`efa.run plan → enrich → (Recherche) → render → archive` für jeden Account. `plan` holt nur Louco-Events und wendet den
+`efa.run plan → enrich → (Recherche) → render → archive` für jeden Account. `plan` holt Louco-Events (+ geprüfte andere aus `extern.json`) und wendet den
 Account-Filter an; `render` nimmt den Generator aus `account.json` → `generator`:
 - `efa` (events.frankfurt): efa/reel.py + Karussell-Slides (Karussell pausiert, wird nur abgelegt).
 - `studi`, `girls`, `millenials`: efa/gens/… – nur Reel + Titelbild + Caption. Sprechtexte/Captions aus `efa/texte.py`.
@@ -122,7 +122,7 @@ Ausschlüsse mit Grund, und ob das Format ausfällt). `efa.run plan` bricht bei 
 Weitere Regel-Schlüssel: `min_account_score` (mindestens ein Zielgruppen-Signal), `title_keyword_bonus` (nur Titel, gegen
 Zufallstreffer in Beschreibungen), `exclude_venues`, `allow_multi: false`.
 
-Für alle (config.py): nur Louco, nur Frankfurt, keine Kinder-/Familien-Events (Kategorien Kinder/Familie, „ab N Jahren“ < 16
+Für alle (config.py, gilt auch für andere Anbieter): nur Frankfurt, keine Kinder-/Familien-Events (Kategorien Kinder/Familie, „ab N Jahren“ < 16
 in Titel oder Beschreibung, „für Kinder“, Theaterhaus/Bernhard-Grzimek-Allee 1), keine Pakete/Dauerkarten/Gutscheine/Fanschals/
 Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast nie der Kategorie „Party“ zu → Partys über Stichwörter.
 
