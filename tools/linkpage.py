@@ -185,15 +185,10 @@ def build(handle, out, today, download):
     for sub in ["heute", "woche", "wochenende", "monat", "girlsnight", "studipartys", "feierabend", "img"]:
         shutil.rmtree(out / sub, ignore_errors=True)
     (out / "assets").mkdir(parents=True, exist_ok=True)
-    F = ROOT / "efa" / "assets" / "fonts"
-    for src, dst in [("archivo-black-latin-400-normal.woff2", "archivo-black.woff2"),
-                     ("space-grotesk-latin-500-normal.woff2", "space-grotesk-500.woff2"),
-                     ("space-grotesk-latin-700-normal.woff2", "space-grotesk-700.woff2")]:
-        if (F / src).exists():          # Schriften liegen nicht im Repo (bootstrap_assets); im Pages-Repo schon vorhanden
-            shutil.copy(F / src, out / "assets" / dst)
-        elif not (out / "assets" / dst).exists():
-            print("Schrift fehlt:", dst, file=sys.stderr)
-    shutil.copy(ROOT / "accounts" / handle / ".assets" / "logo_white.png", out / "assets" / "logo.png")
+    A = ROOT / "tools" / "linkpage_assets"     # Schriften + Logo liegen im Repo (efa/assets und .assets sind nicht eingecheckt)
+    for f in ["archivo-black.woff2", "space-grotesk-500.woff2", "space-grotesk-700.woff2"]:
+        shutil.copy(A / f, out / "assets" / f)
+    shutil.copy(A / f"logo_{handle}.png", out / "assets" / "logo.png")
 
     cats = collect(handle, today, out / "img", download)
     head = lambda r, sub, back=False: (f'<header class="top">{"<a class=back href=" + chr(34) + r + chr(34) + ">← Alle Kategorien</a><br>" if back else ""}'
