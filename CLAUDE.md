@@ -57,6 +57,9 @@ Account-Filter an; `render` nimmt den Generator aus `account.json` → `generato
   Gemeinsamer Unterbau efa/gens/common.py: Szenenlängen aus den Sprach-Schnipseln, Bilder per `window.seek(t)`,
   Ton-Mix (Stimme + Effekte aus efa/assets_sfx, geduckt, −14 LUFS).
 - Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
+- **Musik** (Carl, 07.12.2026, Lizenz liegt bei Carl): `account.json` → `music` {file, volume, drop}. events.frankfurt:
+  Justice „Flower In A Hurricane“ (`assets_music/`), Lautstärke 0,5 = 6 dB unter der Stimme, der Drop (1:04) liegt genau auf
+  dem ersten Event (`efa/gens/common.add_music`, nach dem Rendern, vor `ig_export`). Bisher nur im efa-Generator eingebunden.
 - Test ohne Stimme: `render --silent` (stumme Schnipsel) – nur zum Prüfen, nie ablegen oder posten.
 - Studi-Sticker (Carls Bögen) liegen in efa/gens/studi/st und lib; Schriften für alle per `python3 -m efa.bootstrap_assets`.
 

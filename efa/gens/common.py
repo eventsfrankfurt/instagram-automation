@@ -93,6 +93,34 @@ def mix(voice_files, scenes, sfx, total, out_wav):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)], check=True)
 
 
+def add_music(reel, events_start):
+    """Musik aus account.json → music unter das Reel legen (Carl, 07.12.2026, Lizenz liegt vor).
+    music = {"file": "assets_music/….mp3", "volume": 0.5, "drop": 64.0}: der Drop (Sekunde im Song) fällt genau auf das
+    erste Event; volume = Lautstärke relativ zur Stimme (0,5 = 6 dB leiser). Ohne music-Eintrag passiert nichts."""
+    import math, json as _json, subprocess as sp
+    from .. import config as C
+    m = (C.ACCOUNT_CFG or {}).get("music")
+    if not m:
+        return False
+    src = C.ROOT / m["file"]
+    if not src.exists():
+        raise SystemExit(f"Musikdatei fehlt: {src}")
+    reel = pathlib.Path(reel)
+    dur = float(sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(reel)],
+                       capture_output=True, text=True).stdout)
+    start = max(0.0, float(m.get("drop", 0)) - float(events_start))     # Song-Position bei Sekunde 0 des Reels
+    lufs = -14 + 20 * math.log10(max(0.05, float(m.get("volume", 0.5))))
+    tmp = reel.with_name("music_tmp.mp4")
+    fil = (f"[1:a]atrim=start={start:.3f}:duration={dur:.3f},asetpts=PTS-STARTPTS,aresample=48000,"
+           f"loudnorm=I={lufs:.1f}:TP=-3:LRA=11,afade=t=in:d=0.4,afade=t=out:st={max(0, dur - 1.5):.3f}:d=1.5[m];"
+           f"[0:a]aresample=48000[v];[v][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    sp.run(["ffmpeg", "-y", "-v", "error", "-i", str(reel), "-i", str(src), "-filter_complex", fil,
+            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(tmp)], check=True)
+    os.replace(tmp, reel)
+    print(f"Musik: {src.name} ab {start:.1f} s (Drop {m.get('drop')} s auf erstem Event bei {events_start:.1f} s), {lufs:.0f} LUFS")
+    return True
+
+
 def ig_export(src, dst):
     """Endkodierung nach Instagram-Empfehlung (Test 04.12.2026: sonst brach der Upload längerer Reels mit
     „ProcessingFailedError“ ab). H.264 Main 4.0, 3,5 Mbit/s konstant, GOP 2 s, yuv420p TV-Bereich, AAC 128k/44,1 kHz.
