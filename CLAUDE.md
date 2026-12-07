@@ -196,5 +196,7 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
 2. Öffentlicher Speicher für Karussell-Bilder (Karussells pausiert) – für Reels nicht nötig.
 3. Optional: Freigabe aus der Content-Zentrale vor das automatische Posten schalten (seit 07.12. postet der Workflow ohne Freigabe).
-4. `GEMINI_API_KEY` als Umgebungsvariable der Claude-Code-Umgebung setzen (neuer Schlüssel) – sonst keine Stimme in geplanten Läufen.
+4. Erledigt 07.12.: Alle geplanten Läufe laufen in der Claude-Umgebung „GEMINI_API_KEY“ (env_012KeZdCcFU3NsVrWozptkhT), dort ist der
+   Schlüssel gesetzt. GitHub-Secrets sind in Claude-Sitzungen nicht sichtbar; neue geplante Aufgaben immer in dieser Umgebung anlegen
+   (nicht in der Cowork-Umgebung – dort fehlt der Schlüssel, Läufe brechen ab).
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.
