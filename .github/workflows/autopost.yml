@@ -1,0 +1,41 @@
+name: Reels automatisch posten
+# Veröffentlicht morgens die Reels, die die geplanten Claude-Läufe in accounts/<handle>/posts/… ablegen
+# (nur Accounts mit account.json → instagram.autopost = ["reel"], nur Posts der letzten 24 h, nur 5–11 Uhr Berlin).
+# Läuft direkt nach jedem neuen Post (push) und zusätzlich morgens als Nachzügler. Ergebnis: posted.json im Post-Ordner.
+on:
+  push:
+    branches: [main]
+    paths: ["accounts/*/posts/**"]
+  schedule:
+    - cron: "47 8 * * *"    # 09:47 Winterzeit / 10:47 Sommerzeit (Berlin), nach dem letzten Lauf um 08:31
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Nur anzeigen, nichts posten", type: boolean, default: true}
+permissions:
+  contents: write
+concurrency:
+  group: autopost
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 50}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Posten
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+        run: python tools/autopost.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: posted.json ins Repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add accounts/*/posts/*/*/posted.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Reels gepostet: posted.json"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

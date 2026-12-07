@@ -96,8 +96,11 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
 - **Karussells pausiert** (Carl, 04.12.2026): vorerst nur Reels bauen und hochladen. Karussell-Slides nicht weiterentwickeln,
   bis Carl sie wieder freigibt.
 
-- **Freigabe vor dem Posten.** `autopost` ist für alle Accounts aus (`[]`). Posts werden gebaut und als Entwurf abgelegt
-  (Repo + Content-Zentrale); veröffentlicht wird erst nach Carls OK. Nicht ohne ausdrücklichen Auftrag einschalten.
+- **Automatisch posten, morgens** (Carl, 07.12.2026): `autopost: ["reel"]` für alle Accounts. Der Workflow
+  **„Reels automatisch posten“** (`.github/workflows/autopost.yml`, `tools/autopost.py`) veröffentlicht jedes neue Reel aus
+  `accounts/<handle>/posts/…` direkt nach dem Push des Laufs (Token aus dem GitHub-Secret), nur 5–11 Uhr Berlin und nur Posts
+  der letzten 24 h; Nachzügler-Lauf täglich 08:47 UTC. Ergebnis in `posted.json` im Post-Ordner. Ein Lauf darf deshalb nur
+  committen, wenn alle Prüfungen bestanden sind. Abschalten: `autopost: []` im account.json.
 - Louco ist die Pflichtbasis: nur Events, die in Louco sind. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
 - Jede Event-Karte mit echtem Foto (Louco-Event-Bild, Location-Foto, Plakat/Pressebild mit Quelle). Sticker/Grafik-Elemente
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
@@ -169,7 +172,7 @@ Schwierige Namen in Lautschrift ins Skript („Frankfurt U-A-S“, „Ndanane Pe
 ## Geplante Läufe (Claude, Europe/Berlin)
 
 Jeder Lauf: RUNBOOK „Geplanter Lauf“, legt den Post in `accounts/<handle>/posts/<format>/<start>/` ab und pusht auf main.
-Gepostet wird nichts (autopost aus). Läufe ziehen **main**.
+Gepostet wird danach automatisch per Workflow „Reels automatisch posten“. Läufe ziehen **main**.
 
 **Arbeitsweise (Carl, 04.12.2026): Änderungen direkt auf `main` committen und pushen – keine Pull Requests, kein manuelles
 Mergen.** Absicherung: Workflow **„Selbsttest“** (`.github/workflows/selftest.yml`) läuft bei jeder Code-Änderung auf main
@@ -192,6 +195,6 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 
 1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
 2. Öffentlicher Speicher für Karussell-Bilder (Karussells pausiert) – für Reels nicht nötig.
-3. Freigabe aus der Content-Zentrale in den Post-Ablauf einbinden; erst dann `autopost` je Account einschalten.
+3. Optional: Freigabe aus der Content-Zentrale vor das automatische Posten schalten (seit 07.12. postet der Workflow ohne Freigabe).
 4. `GEMINI_API_KEY` als Umgebungsvariable der Claude-Code-Umgebung setzen (neuer Schlüssel) – sonst keine Stimme in geplanten Läufen.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.

@@ -44,11 +44,10 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    `git add accounts/$ACCOUNT/posts/$FORMAT/<start> && git commit -m "$ACCOUNT: Posts $FORMAT <start>" && git push origin main`
    (bei Netzwerkfehlern bis zu 4× mit Wartezeit wiederholen; bei Konflikt vorher `git pull --rebase`).
    Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist.
-10. Automatisch posten (nur was `account.json` → `instagram.autopost` erlaubt; ist Instagram für den Account
-    nicht eingerichtet, wird übersprungen):
-    `python3 -m efa.instagram auto --account $ACCOUNT --out out/$ACCOUNT/$FORMAT --posts accounts/$ACCOUNT/posts/$FORMAT/<start>`
-    Vorher nur posten, wenn alle Prüfungen aus Schritt 6 bestanden sind – sonst nicht posten und den Grund melden.
-    Danach `posted.json` committen und pushen (gleicher Ordner).
+10. Posten übernimmt GitHub: Der Push aus Schritt 9 startet den Workflow „Reels automatisch posten“, der das Reel mit dem
+    Token aus dem GitHub-Secret veröffentlicht (nur wenn `account.json` → `instagram.autopost` "reel" enthält, 5–11 Uhr Berlin)
+    und `posted.json` in den Post-Ordner schreibt. Deshalb **nur committen, wenn alle Prüfungen aus Schritt 6 bestanden sind**;
+    sonst nichts committen und den Grund melden. Selbst nicht posten.
 11. Zusammenfassen: Account, Ordner, Events, gepostet ja/nein (Media-IDs), offene Punkte.
 
 ## Mit Freigabe über Slack (optional)
