@@ -193,7 +193,7 @@ Schlägt er fehl, vor dem nächsten geplanten Lauf beheben.
 | Mi | 07:19 | frankfurtforgirls Girls Night |
 | Do | 06:23 · 07:11 · 07:41 · 08:13 | events.frankfurt Wochenende · 069studentlife Wochenende · frankfurtforgirls Wochenende · 069millenials Wochenende |
 | 27. | 06:41 · 07:17 · 07:43 · 08:19 | Monat: events.frankfurt · 069studentlife · frankfurtforgirls · 069millenials |
-| täglich | 06:41 · 12:23 (Winterzeit, UTC 05:41/11:23) | events.frankfurt **Heute** · **Morgen** – als GitHub-Workflow „Tages-Reels events.frankfurt“ (`.github/workflows/daily-reels.yml`), nicht als Claude-Lauf: nur Louco, ohne Recherche, mit automatischer Prüfung `tools/qa_check.py` (Länge, ≥ 3 Events, keine Symbolbilder, Stimme = Skript; sonst kein Post); gepostet wird Heute 5–11 Uhr, Morgen 11–21 Uhr (`tools/autopost.py` → `WINDOWS`) |
+| täglich | 06:41 · 12:23 (Winterzeit, UTC 05:41/11:23) | events.frankfurt **Heute** · **Morgen** – als GitHub-Workflow „Tages-Reels events.frankfurt“ (`.github/workflows/daily-reels.yml`), nicht als Claude-Lauf; Louco + beliebte Events anderer Anbieter aus `extern/events.frankfurt/<datum>.json` (legt die tägliche Claude-Recherche „events.frankfurt – Tages-Recherche“ um 05:07 an; fehlt die Datei, nur Louco), mit automatischer Prüfung `tools/qa_check.py` (Länge, ≥ 3 Events, keine Symbolbilder, Stimme = Skript; sonst kein Post); gepostet wird Heute 5–11 Uhr, Morgen 11–21 Uhr (`tools/autopost.py` → `WINDOWS`) |
 
 ## Content-Zentrale (Freigabe-Seite)
 
