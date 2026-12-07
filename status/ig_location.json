@@ -1,0 +1,12 @@
+{
+ "query": "Frankfurt am Main",
+ "search": {
+  "error": {
+   "message": "Authorization Error",
+   "code": 100,
+   "type": "OAuthException",
+   "fbtrace_id": "AX9cnkBEzfkjl3bvuTItto6"
+  }
+ },
+ "ids": {}
+}
