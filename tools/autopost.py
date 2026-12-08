@@ -95,7 +95,13 @@ def main():
                 if "reel.mp4" not in names or "caption_reel.txt" not in names:
                     raise SystemExit("reel.mp4 oder caption_reel.txt fehlt im ZIP")
                 (pathlib.Path(tmp) / "plan.json").write_bytes((folder / "plan.json").read_bytes())
-                log = instagram.auto(tmp, folder)
+                for attempt in range(3):   # Instagram meldet zeitweise „container is not in the status to upload“ – neu versuchen
+                    try:
+                        log = instagram.auto(tmp, folder); break
+                    except SystemExit as e:
+                        if attempt == 2 or "not in the status to upload" not in str(e):
+                            raise
+                        print(f"Upload-Fehler, neuer Versuch in 30 s ({attempt + 1}/3): {folder.relative_to(ROOT)}"); import time; time.sleep(30)
             print(f"OK {folder.relative_to(ROOT)}: " + ", ".join(f"{k}={log[k].get('id')}" for k in ("reel", "story") if k in log))
         except SystemExit as e:
             failed += 1
