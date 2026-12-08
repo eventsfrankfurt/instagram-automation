@@ -79,11 +79,11 @@ def normalize(e):
     main = (e.get("main_category") or {}).get("name", "")
     v = e.get("venue") or {}
     return dict(id=e["id"], name=e["name"], title=short_title(e["name"], 40 if " vs. " in e["name"] else 34), date=d.isoformat(), end=ed.isoformat(),
-                time=(e.get("start_time") or "")[:5], multi=(ed - d).days >= 2, venue=clean_venue(v.get("name")), spoken=spoken_title(e["name"]).replace(" vs. ", " gegen "),
+                time=(e.get("start_time") or "")[:5], multi=(ed - d).days >= 2, venue=clean_venue(v.get("name")), spoken=(e.get("extern") or {}).get("spoken") or spoken_title(e["name"]).replace(" vs. ", " gegen "),
                 city=(e.get("address") or {}).get("city") or "", price=_price(e), main=main, tag=(subs[0] if subs else main),
                 score=(e.get("favorites") or 0) * 5 + (e.get("clicked") or 0) + (e.get("views") or 0) * 0.5,
                 share_url=e.get("share_url"), raw=e, cats=[c["name"] for c in e.get("categories", [])],
-                price_eur=price_value(e), extern=bool(e.get("extern")), **({"spoken": e["extern"]["spoken"]} if (e.get("extern") or {}).get("spoken") else {}), source=(e.get("extern") or {}).get("source", "Louco"),
+                price_eur=price_value(e), extern=bool(e.get("extern")), source=(e.get("extern") or {}).get("source", "Louco"),
                 text=" ".join([e["name"], re.sub(r"<[^>]+>", " ", e.get("description") or ""),
                                " ".join(c["name"] for c in e.get("categories", []))]).lower())
 
