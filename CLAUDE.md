@@ -106,8 +106,10 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   Einzelbild im Video (`with_cover`, weil cover_url eine öffentliche URL bräuchte); Standort Frankfurt am Main
   (`instagram.location_id` 336281007247939, bei Ablehnung ohne Standort). Ergebnis in `posted.json` im Post-Ordner. Ein Lauf darf deshalb nur
   committen, wenn alle Prüfungen bestanden sind. Abschalten: `autopost: []` im account.json.
-- **Quellen-Mix (Carl, 07.12.2026):** etwa 50 % der gezeigten Events aus Louco, der Rest darf von anderen Anbietern kommen
-  (Recherche im Lauf → `extern.json`, `efa/extern.py`; Quote `filter.louco_share`, Standard 0,5). Andere Anbieter **nur mit sehr
+- **Quellen-Mix (Carl, 08.12.2026): IMMER 30–50 % Louco, den Rest mit den beliebtesten Events anderer Anbieter auffüllen**
+  (Recherche im Lauf → `extern.json`, `efa/extern.py`; `select.pick`: erst ≥ 30 % Louco, dann Louco ≤ 50 %, andere den Rest;
+  nur wenn andere fehlen, füllt Louco auf; `filter.louco_min_share` 0,3 / `filter.louco_share` 0,5). Formate dürfen nicht an
+  zu wenig Louco-Events scheitern – dann mehr beliebte Events recherchieren. Andere Anbieter **nur mit sehr
   beliebten Events** (`popularity` ≥ 7 mit Beleg), damit sie Engagement bringen. **Louco hat immer Vorrang:**
   steht ein Event in Louco und woanders, wird die Louco-Version gezeigt. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
 - Jede Event-Karte mit echtem Foto (Louco-Event-Bild, Location-Foto, Plakat/Pressebild mit Quelle). Sticker/Grafik-Elemente

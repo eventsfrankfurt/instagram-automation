@@ -31,7 +31,8 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 3. `python3 -m efa.run plan --account $ACCOUNT --format $FORMAT --date $DATUM` (erst nur Louco: zeigt, welche Louco-Events
    es gibt). Bei `monat` prüfen, dass `start` in `plan.json` der 1. des Folgemonats ist.
 3a. **Andere Anbieter recherchieren** (Web): passende Events im Zeitraum, die nicht in Louco sind – etwa so viele, wie der
-   Plan Events hat (die Auswahl nimmt höchstens die Hälfte). **Nur sehr beliebte Events** (Carl, 07.12.2026, fürs Engagement):
+   Plan Events hat (Carl, 08.12.2026: IMMER 30–50 % Louco, der Rest wird mit den beliebtesten anderen Events aufgefüllt –
+   also genug recherchieren, dass die Liste voll wird). **Nur sehr beliebte Events** (Carl, 07.12.2026, fürs Engagement):
    bekannte Künstler/Acts, große Locations, (fast) ausverkauft, viel Reichweite oder Presse – mit `popularity` (1–10, nur ≥ 7
    wird genommen) und `popularity_reason` (Beleg). **Nur Events mit noch verfügbaren Tickets** (`tickets_available: true`, auf der
    offiziellen Seite geprüft; ausverkaufte nie). Schwierige Namen mit Aussprache in `spoken` (z. B. „Raff Kamora“). Jedes auf der offiziellen Seite prüfen (Datum, Uhrzeit, Ort, Preis)
