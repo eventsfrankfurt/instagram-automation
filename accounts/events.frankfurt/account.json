@@ -104,11 +104,5 @@
       }
     }
   },
-  "generator": "efa",
-  "music": {
-    "file": "assets_music/flower_in_a_hurricane.mp3",
-    "title": "Justice – Flower In A Hurricane (Lizenz: Carl, 07.12.2026)",
-    "volume": 0.38,
-    "drop": 64.0
-  }
+  "generator": "efa"
 }
