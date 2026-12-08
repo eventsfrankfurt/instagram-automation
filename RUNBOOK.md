@@ -35,7 +35,12 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    also genug recherchieren, dass die Liste voll wird). **Nur sehr beliebte Events** (Carl, 07.12.2026, fürs Engagement):
    bekannte Künstler/Acts, große Locations, (fast) ausverkauft, viel Reichweite oder Presse – mit `popularity` (1–10, nur ≥ 7
    wird genommen) und `popularity_reason` (Beleg). **Nur Events mit noch verfügbaren Tickets** (`tickets_available: true`, auf der
-   offiziellen Seite geprüft; ausverkaufte nie). Schwierige Namen mit Aussprache in `spoken` (z. B. „Raff Kamora“). Jedes auf der offiziellen Seite prüfen (Datum, Uhrzeit, Ort, Preis)
+   offiziellen Seite geprüft; ausverkaufte nie). **Mengen (Carl, 08.12.2026):** Tages-Reels (heute/morgen) 6 Events,
+   Wochenende 8; davon **immer 30–50 % Louco**, der Rest die Top-Events anderer Anbieter – also je Tag mindestens 4,
+   fürs Wochenende mindestens 5 geprüfte andere Events liefern (lieber 1–2 mehr als Reserve). **Quellen, die IMMER
+   durchgesehen werden:** frankfurt-tipp.de (Veranstaltungskalender), „Frankfurt Lieblingsort“ und „Leben wie Gott in
+   Frankfurt“ (Instagram/Website, per Websuche; Instagram nur, soweit ohne Login lesbar), dazu Eventim, Ticketshops, Locations.
+   Tipps von dort immer auf der offiziellen Event-/Ticketseite prüfen; `url` = offizielle Seite, nicht der Tipp-Account. Schwierige Namen mit Aussprache in `spoken` (z. B. „Raff Kamora“). Jedes auf der offiziellen Seite prüfen (Datum, Uhrzeit, Ort, Preis)
    und mit Foto-URL und Bildquelle nach `out/$ACCOUNT/$FORMAT/extern.json` schreiben. Prüfen mit
    `python3 -m efa.extern --account $ACCOUNT --format $FORMAT --date $DATUM` (zeigt verwendbare und verworfene, z. B.
    „in Louco vorhanden“). Dann Schritt 3 wiederholen: `plan` mischt jetzt (plan.json → `mix`, `extern_report`).

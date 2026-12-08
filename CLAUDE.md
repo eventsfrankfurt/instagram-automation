@@ -110,7 +110,8 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   (Recherche im Lauf → `extern.json`, `efa/extern.py`; `select.pick`: erst ≥ 30 % Louco, dann Louco ≤ 50 %, andere den Rest;
   nur wenn andere fehlen, füllt Louco auf; `filter.louco_min_share` 0,3 / `filter.louco_share` 0,5). Formate dürfen nicht an
   zu wenig Louco-Events scheitern – dann mehr beliebte Events recherchieren. Andere Anbieter **nur mit sehr
-  beliebten Events** (`popularity` ≥ 7 mit Beleg), damit sie Engagement bringen. **Louco hat immer Vorrang:**
+  beliebten Events** (`popularity` ≥ 7 mit Beleg), damit sie Engagement bringen. Recherche schaut **immer** auch bei frankfurt-tipp.de,
+  „Frankfurt Lieblingsort“ und „Leben wie Gott in Frankfurt“ (Carl, 08.12.2026); Fakten immer auf der offiziellen Seite prüfen. **Louco hat immer Vorrang:**
   steht ein Event in Louco und woanders, wird die Louco-Version gezeigt. Keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine.
 - Jede Event-Karte mit echtem Foto (Louco-Event-Bild, Location-Foto, Plakat/Pressebild mit Quelle). Sticker/Grafik-Elemente
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
@@ -134,7 +135,7 @@ Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast n
 
 | Account | Formate (Anzahl, Mindestzahl) | Regeln |
 |---|---|---|
-| events.frankfurt | Monat 8, Woche 8, Wochenende 7, **Heute 6, Morgen 6** (je min 3) | keine Zusatzregeln |
+| events.frankfurt | Monat 8, Woche 8, **Wochenende 8**, **Heute 6, Morgen 6** (je min 3) | keine Zusatzregeln; je Reel 30–50 % Louco, Rest Top-Events anderer Anbieter |
 | 069studentlife | Woche 6 (min 4), Wochenende 6 (min 3), Monat 8 (min 4), Studipartys 5 (min 3) | bis 20 € (Preis muss bekannt sein), gratis +6; Uni/Campus/AStA-Stichwörter +8; keine Klassik/Kabarett/Dinner/Gala/Ü30. Monat: nur mit Studi-Stichwort (bis 25 €). Studipartys: Party-Stichwort oder House/Hip-Hop, Mi–Sa ab 20 Uhr |
 | frankfurtforgirls | Wochenende 6 (min 3), Monat 8 (min 5), Girls Night 3 (min 2) | **junge Frauen (≈18–30)**: Ladies Night/Girls Night/Mädelsabend/freier oder günstiger Eintritt für Frauen +14 (auch in Beschreibung), Party-Wörter nur im Titel +8, Hip-Hop/R&B, Electronic, Pop, Comedy; Mindestpunktzahl 2 (Girls Night 6); raus: Metal, Kampfsport, Klassik, Kabarett, Volkstheater, Chor, Dinner, Ü30+, Mundart, Locations Kabarett/Volksbühne/Saalbau/Kirche/Stalburg. Girls Night: Mi–Sa ab 19 Uhr, eintägig, nur Party/Ladies-Night oder Hip-Hop/Electronic/Comedy |
 | 069millenials | Woche 8 (min 5), Wochenende 7 (min 4), Monat 8 (min 5), Feierabend 5 (min 3) | Bonus 90er/2000er/Throwback/Tribute/Jubiläum/Indie/Emo/Ü30/Karaoke, Indie-Rock, Hip-Hop, Electronic, Comedy; Malus Klassik/Ballett/Kabarett; kein Schlager/Nussknacker/Dinner. Feierabend: Mo–Do, Beginn 17:00–20:30 |
