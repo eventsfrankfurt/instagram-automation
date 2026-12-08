@@ -1,6 +1,6 @@
 name: Link-Seite aktualisieren
 # Baut die Link-in-Bio-Seite (tools/linkpage.py) aus den Reels und veröffentlicht sie im öffentlichen Repo
-# eventsfrankfurt/eventsfrankfurt.github.io → https://eventsfrankfurt.github.io/
+# eventsfrankfurt/eventsfrankfurt.github.io → https://eventsfrankfurt.github.io/ (events.frankfurt) und /frankfurtforgirls/, /069studentlife/, /069millenials/
 # Läuft nach jedem neuen Post und täglich früh (für „Heute“). Braucht das Secret PAGES_DEPLOY_KEY
 # (privater Teil eines Deploy-Keys mit Schreibrecht auf eventsfrankfurt.github.io); ohne Secret wird nur gebaut.
 on:
@@ -33,7 +33,7 @@ jobs:
           ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
           GIT_SSH_COMMAND="ssh -i ~/.ssh/pages" git clone --depth 1 git@github.com:eventsfrankfurt/eventsfrankfurt.github.io.git site
       - name: Seite bauen
-        run: python tools/linkpage.py events.frankfurt site
+        run: for h in events.frankfurt frankfurtforgirls 069studentlife 069millenials; do python tools/linkpage.py $h site; done
       - name: Veröffentlichen
         if: ${{ env.HAS_KEY == 'true' }}
         run: |
