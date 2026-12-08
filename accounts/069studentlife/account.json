@@ -38,14 +38,10 @@
     "studipartys"
   ],
   "filter": {
-    "_info": "Studi-Budget: bis 20 €, gratis bevorzugt. Monat nur echte Studi-Events, Partys nur Partys – sonst fällt das Format aus.",
+    "_info": "Studierende. Budget: Ø 61–65 €/Monat für Freizeit, Kultur, Sport (Sozialerhebung DSW) → bis 20 € je Event, gratis bevorzugt. Punkte für Uni-Bezug, Mitmach-Formate, Partys. Alle Genres, keine Uhrzeitgrenzen (wie events.frankfurt). Monat nur echte Studi-Events, Studipartys nur Partys.",
     "max_price": 20,
     "allow_unknown_price": false,
     "free_bonus": 6,
-    "exclude_categories": [
-      "Klassikkonzerte",
-      "Kabarett"
-    ],
     "exclude_keywords": [
       "dinner",
       "krimidinner",
@@ -53,7 +49,10 @@
       "premium",
       "ü30",
       "ü 30",
+      "ü35",
       "ü40",
+      "ü 40",
+      "ü50",
       "senioren"
     ],
     "keyword_bonus": {
@@ -76,21 +75,35 @@
       "ersti": 8,
       "mensa": 8,
       "hörsaal": 8,
+      "ermäßigt": 4,
+      "studentenrabatt": 6,
       "party": 5,
       "slam": 5,
       "impro": 4,
       "open mic": 5,
-      "lesung": 2,
       "jam": 3,
+      "workshop": 3,
+      "töpfer": 3,
+      "keramik": 3,
+      "schmuck": 3,
+      "häkel": 3,
+      "crochet": 3,
+      "malkurs": 3,
+      "paint": 3,
+      "run club": 3,
+      "lauftreff": 3,
+      "quiz": 3,
+      "pub quiz": 3,
+      "silent disco": 4,
+      "day party": 4,
+      "daydance": 4,
+      "flohmarkt": 3,
+      "vintage": 3,
+      "kleidertausch": 3,
+      "swap": 2,
+      "supper club": 3,
+      "street food": 3,
       "karaoke": 4
-    },
-    "category_bonus": {
-      "Comedy-Shows": 3,
-      "Alternative & Indie Rock": 3,
-      "Hip-Hop & R&B": 3,
-      "House & Electronic": 4,
-      "Talks, Lesungen & Podcasts": 2,
-      "Sport": 2
     },
     "formats": {
       "woche": {
@@ -104,6 +117,7 @@
       "monat": {
         "n": 8,
         "min_n": 4,
+        "max_price": 25,
         "require_keywords": [
           "uni ",
           "universität",
@@ -124,12 +138,17 @@
           "ersti",
           "mensa",
           "hörsaal"
-        ],
-        "max_price": 25
+        ]
       },
       "studipartys": {
         "n": 6,
         "min_n": 3,
+        "weekdays": [
+          "Mi",
+          "Do",
+          "Fr",
+          "Sa"
+        ],
         "require_keywords": [
           "party",
           "partys",
@@ -139,33 +158,20 @@
           "dj ",
           "dj-",
           "djs",
-          "tunes",
-          "ballroom",
-          "aftershow",
-          "bash",
           "disco",
           "tanzen",
+          "aftershow",
+          "ballroom",
+          "silent disco",
+          "day party",
+          "daydance",
+          "tagesrave",
+          "afterwork party",
           "semesterparty",
-          "ersti",
-          "techno",
-          "house",
-          "hip-hop",
-          "hiphop",
-          "r&b",
-          "dancehall",
-          "afterwork party"
-        ],
-        "require_categories": [
-          "House & Electronic",
-          "Hip-Hop & R&B"
-        ],
-        "weekdays": [
-          "Mi",
-          "Do",
-          "Fr",
-          "Sa"
-        ],
-        "min_time": "20:00"
+          "ersti-party",
+          "tunes",
+          "bash"
+        ]
       }
     }
   },

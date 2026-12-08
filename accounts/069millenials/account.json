@@ -37,16 +37,13 @@
     "feierabend"
   ],
   "filter": {
-    "_info": "Jahrgänge ~1981–1996: Nostalgie (90er/2000er, Tribute, Jubiläen), Indie, Hip-Hop, Comedy, Clubs. Kein Kinder-/Schulkram, wenig Klassik/Volkstheater.",
+    "_info": "Millennials (≈1981–1996). Recherche: Nostalgie-Partys +19 % (90er/2000er/Throwback), Konzerte/Festivals vor Clubs, Early-Bird-Angebote, Quiz/Karaoke/Food-Erlebnisse, Afterwork. Alle Genres, keine Preisgrenze, keine Uhrzeitgrenzen (wie events.frankfurt).",
     "exclude_keywords": [
-      "schlager",
-      "volksmusik",
       "senioren",
-      "ü60",
-      "nussknacker",
-      "schwanensee",
-      "dinner",
-      "zauberflöte"
+      "ü60"
+    ],
+    "exclude_venues": [
+      "saalbau"
     ],
     "keyword_bonus": {
       "90er": 10,
@@ -60,29 +57,40 @@
       "jubiläum": 5,
       "best of": 3,
       "revival": 6,
-      "karaoke": 6,
+      "reunion": 6,
       "ü30": 8,
-      "indie": 6,
-      "emo": 8,
-      "pop-punk": 8,
-      "punk": 4,
       "party": 4,
       "aftershow": 5,
-      "podcast": 5
+      "podcast": 5,
+      "afterwork": 4,
+      "feierabend": 4,
+      "early bird": 3,
+      "tasting": 3,
+      "weinprobe": 3,
+      "workshop": 3,
+      "töpfer": 3,
+      "keramik": 3,
+      "schmuck": 3,
+      "häkel": 3,
+      "crochet": 3,
+      "malkurs": 3,
+      "paint": 3,
+      "run club": 3,
+      "lauftreff": 3,
+      "quiz": 5,
+      "pub quiz": 3,
+      "silent disco": 4,
+      "day party": 4,
+      "daydance": 4,
+      "flohmarkt": 3,
+      "vintage": 3,
+      "kleidertausch": 3,
+      "swap": 2,
+      "supper club": 3,
+      "street food": 3,
+      "karaoke": 6
     },
-    "category_bonus": {
-      "Alternative & Indie Rock": 6,
-      "Rock & Pop": 4,
-      "Hip-Hop & R&B": 5,
-      "House & Electronic": 5,
-      "Comedy-Shows": 4,
-      "Talks, Lesungen & Podcasts": 3,
-      "Klassikkonzerte": -6,
-      "Ballett & Tanz": -4,
-      "Musicals": -2,
-      "Kabarett": -3,
-      "Theater": -2
-    },
+    "min_account_score": 0,
     "formats": {
       "woche": {
         "n": 8,
@@ -104,18 +112,9 @@
           "Di",
           "Mi",
           "Do"
-        ],
-        "min_time": "17:00",
-        "max_time": "20:30"
+        ]
       }
-    },
-    "exclude_venues": [
-      "volksbühne",
-      "saalbau",
-      "kirche",
-      "stalburg"
-    ],
-    "min_account_score": 2
+    }
   },
   "tone": {
     "_info": "Locker, trocken, leicht ironisch; nur leichte Kommentare. Den Claim 'keiner feiert wie millennials' nicht in Reels/Captions wiederholen (steht in der Bio).",
