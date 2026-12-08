@@ -24,9 +24,17 @@ WINDOWS = {"morgen": (11, 21)}   # „Was geht morgen“ geht ab Mittag raus, al
 
 
 def committed_at(folder):
-    """Zeitpunkt des Commits, der den Ordner angelegt/zuletzt geändert hat (None = nicht in der geladenen Historie)."""
-    r = subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(folder)], cwd=ROOT, capture_output=True, text=True)
-    return dt.datetime.fromtimestamp(int(r.stdout.strip()), dt.timezone.utc) if r.stdout.strip() else None
+    """Zeitpunkt des Commits, der den Ordner angelegt/zuletzt geändert hat (None = nicht in der geladenen Historie).
+    Bei flachem Checkout (fetch-depth) enthält der unterste Commit scheinbar ALLE Dateien – der zählt nicht
+    (Fehler 08.12.2026: altes Wochenend-Reel vom 03.12. wurde dadurch als „neu“ gepostet)."""
+    r = subprocess.run(["git", "log", "-1", "--format=%H %ct", "--", str(folder)], cwd=ROOT, capture_output=True, text=True)
+    if not r.stdout.strip():
+        return None
+    sha, ts = r.stdout.split()
+    shallow = ROOT / ".git" / "shallow"
+    if shallow.exists() and sha in shallow.read_text().split():
+        return None
+    return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc)
 
 
 def candidates(now):
@@ -40,6 +48,10 @@ def candidates(now):
                 continue
             log = json.loads((folder / "posted.json").read_text()) if (folder / "posted.json").exists() else {}
             if all(k in log for k in wanted):
+                continue
+            plan = json.loads((folder / "plan.json").read_text(encoding="utf8"))
+            today = now.astimezone(TZ).date().isoformat()
+            if plan.get("end", "9999") < today:          # Zeitraum schon vorbei → nie posten
                 continue
             t = committed_at(folder)
             if t is None or (now - t).total_seconds() > MAX_AGE_H * 3600:

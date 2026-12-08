@@ -59,7 +59,7 @@ def problems(x):
         why.append("popularity ist keine Zahl")
     if x.get("tickets_available") is not True:
         why.append("keine verfügbaren Tickets belegt (tickets_available fehlt/false)")
-    if any(w in (str(x.get("popularity_reason", "")) + " " + str(x.get("title", ""))).lower() for w in ("ausverkauft", "sold out", "abgesagt")):
+    if any(w in str(x.get("title", "")).lower() for w in ("ausverkauft", "sold out", "abgesagt")):   # nur der Titel – die Begründung darf „ausverkaufte Tour“ erwähnen
         why.append("ausverkauft oder abgesagt")
     if "louco" in str(x.get("url", "")).lower() or "louco" in str(x.get("source", "")).lower():
         why.append("Louco-Events kommen aus Louco, nicht aus extern.json")
