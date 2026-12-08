@@ -128,7 +128,7 @@
         "max_price": 25
       },
       "studipartys": {
-        "n": 5,
+        "n": 6,
         "min_n": 3,
         "require_keywords": [
           "party",

@@ -97,7 +97,7 @@
         "min_n": 5
       },
       "feierabend": {
-        "n": 5,
+        "n": 6,
         "min_n": 3,
         "weekdays": [
           "Mo",

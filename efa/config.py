@@ -41,7 +41,7 @@ WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 WEEKDAYS_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 MAX_MULTI_DAYS = 45   # länger laufende „Events“ (Saisonpakete u. ä.) ausschließen
-FORMAT_N = {"monat": 8, "woche": 8, "wochenende": 7, "heute": 6, "morgen": 6, "girlsnight": 3, "feierabend": 5, "studipartys": 5}
+FORMAT_N = {"monat": 8, "woche": 8, "wochenende": 7, "heute": 6, "morgen": 6, "girlsnight": 6, "feierabend": 6, "studipartys": 6}
 FORMAT_LABEL = {"monat": "Monatsübersicht", "woche": "Wochenplan", "wochenende": "Wochenende", "heute": "Heute in Frankfurt", "morgen": "Morgen in Frankfurt",
                 "girlsnight": "Girls Night der Woche", "feierabend": "Feierabend-Tipps", "studipartys": "Studipartys der Woche"}
 
