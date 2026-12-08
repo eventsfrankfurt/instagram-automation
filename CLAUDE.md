@@ -115,6 +115,7 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   nie als Foto-Ersatz. Symbolbild nur als letzte Option und gekennzeichnet.
 - Ausschnitte/Sticker sauber (keine Reste, nichts abgeschnitten, nie über Text). Keine fremden Markenartikel als Sticker.
 - Captions ohne Louco-Werbung, bis Phase 2 („run by Louco“) startet.
+- **Reel-Cover neu (Carl, 08.12.2026), alle Accounts:** farbiger Rahmen (44 px, Account-Farbe), Foto großflächig (≈ 88 % der Fläche), nur ein Schild mittig unten mit Format-Wort + Datum (`efa/cover.py`, überschreibt `thumb_reel.png` nach dem Rendern; Rahmen/Schild: events.frankfurt Rot/Rot, frankfurtforgirls Rosé/Creme Fraunces, 069studentlife Rot/Gelb Unbounded, 069millenials Orange/Schwarz Anton). Der Hook im Video bleibt wie bisher.
 - **Titelbilder (Reel-Cover/Hook): das Foto nimmt mindestens die Hälfte der Fläche ein** (≥ 1.036.800 px² von 1080 x 1920; Carl, 04.12.2026).
   events.frankfurt: Foto 1080 x 970 randlos (`efa/design.thumb_reel`); 069studentlife: Polaroid 1010 x 1180 (`hook_big` in studi.py);
   frankfurtforgirls: Bogen 1000 x 1190; 069millenials: Schnappschuss 1020 x 1120.

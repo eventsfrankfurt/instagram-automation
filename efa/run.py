@@ -181,6 +181,8 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
         pages.append((car / f"{i+1:02d}_event.png", design.event_slide(i, n, it), 1350))
     pages.append((car / f"{n+2:02d}_outro.png", design.outro_slide(), 1350))
     asyncio.run(design.render_pages(pages))
+    from . import cover
+    cover.make(C.ACCOUNT, p, out)      # Reel-Cover neu (Carl, 08.12.2026): farbiger Rahmen, großes Foto, wenig Text mittig unten
     reel_info = None
     if with_reel:
         from . import voice, reel
@@ -210,7 +212,9 @@ def render_gen(p, out, gen, with_reel, reuse_voice, silent):
     from .gens import common
     lines = (out / "lines.txt").read_text(encoding="utf8").splitlines()
     if not with_reel:
-        gens.thumb(gen, p, out); print("Titelbild:", out / "thumb_reel.png"); return
+        gens.thumb(gen, p, out)
+        from . import cover
+        cover.make(C.ACCOUNT, p, out); print("Titelbild:", out / "thumb_reel.png"); return
     if silent:
         files, model = common.silent_voice(len(lines), out / "voice", (3.0, 2.6, 3.3)), "stumm (Test)"
     elif reuse_voice and (out / "voice" / "voice_full.wav").exists():
@@ -219,6 +223,8 @@ def render_gen(p, out, gen, with_reel, reuse_voice, silent):
         files, model = voice.synthesize(lines, out / "voice")
     info = gens.render(gen, p, files, out)
     info["voice_model"] = model
+    from . import cover
+    cover.make(C.ACCOUNT, p, out)      # Reel-Cover neu (Carl, 08.12.2026), ersetzt das Standbild aus dem Hook
     with zipfile.ZipFile(out / zip_name(p), "w") as z:
         for f in ["thumb_reel.png", "reel.mp4", "caption_reel.txt"]:
             if (out / f).exists(): z.write(out / f, f)
@@ -239,7 +245,7 @@ def archive(out, notes=None):
     if not z.exists():
         raise SystemExit(f"{z} fehlt – zuerst render ausführen.")
     dst = C.posts_dir(p["format"], p["start"]); dst.mkdir(parents=True, exist_ok=True)
-    files = [z, out / "caption_karussell.txt", out / "caption_reel.txt", out / "plan.json"]
+    files = [f for f in (z, out / "caption_karussell.txt", out / "caption_reel.txt", out / "plan.json") if f.exists()]   # Generator-Accounts haben kein Karussell
     notes = pathlib.Path(notes) if notes else out / "NOTES.md"
     if notes.exists(): files.append(notes)
     for f in files:
