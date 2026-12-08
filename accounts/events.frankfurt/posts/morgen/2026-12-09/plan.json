@@ -1,0 +1,571 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "hook": {
+  "spoken": "Morgen schon was vor?",
+  "screen": "Morgen schon was vor?",
+  "id": "format:Morgen schon was vor?"
+ },
+ "format": "morgen",
+ "start": "2026-12-09",
+ "end": "2026-12-09",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_0b581b5e8b.jpg",
+  "photo_aspect": 1.778,
+  "photo_bg": null,
+  "credit": "Alte Oper Frankfurt",
+  "day": "Mittwoch, 9. Dezember",
+  "word": "Morgen",
+  "sub": "Mi 9. Dezember · 6 Tipps"
+ },
+ "intro_title": "Morgen schon was vor?",
+ "intro_pill": "Mittwoch, 9. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": true,
+   "score": 60.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apjkca9ajp",
+   "name": "Löwen Frankfurt vs. Augsburger Panther",
+   "title": "Löwen Frankfurt vs. Augsburger Panther",
+   "tag": "Sonstiger Sport",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_9ffb1f13f6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#ffffff",
+    "tb": "#ffffff"
+   },
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 42.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Augsburger Panther",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 9 €",
+   "time": "19:30",
+   "spoken_t": "Löwen Frankfurt gegen Augsburger Panther",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-augsburger-panther-evnt_apjkca9ajp",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-augsburger-panther-in-frankfurt-am-main-nix-eissporthalle-am-9-12-2026/e2593581",
+     "https://www.reservix.de/tickets-loewen-frankfurt-augsburger-panther-in-frankfurt-am-main-nix-eissporthalle-am-9-12-2026/e2599812"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593581_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mgadfj2jqy",
+   "name": "2026 - STORIES",
+   "title": "2026 - STORIES",
+   "tag": "Kultur & Shows",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Jahrhunderthalle Frankfurt · ab 34,30 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/venue_fc4ad990fd.jpg",
+   "credit": "Location: Jahrhunderthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 2.516,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 21.0,
+   "share_url": "https://louco.app/events/2026-stories-evnt_mgadfj2jqy",
+   "main": "Kultur & Shows",
+   "spoken": "2026 - STORIES",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 34,30 €",
+   "time": "19:30",
+   "spoken_t": "2026 - STORIES",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Event",
+   "price_eur": 34.3,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/2026-stories-evnt_mgadfj2jqy",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/2026-stories-evnt_mgadfj2jqy",
+    "description": "Show",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229652642584&table=false&choiceSelectionDone=false&productId=10229652642455&tourId=10229653129148&utm_medium=Event_Link_DE&utm_campaign=Event_Link_DE"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_b9134cb5e9",
+   "name": "London Philharmonic Orchestra mit Alice Sara Ott – Edward Gardner",
+   "title": "London Philharmonic Orchestra mit…",
+   "tag": "Klassikkonzerte",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Alte Oper Frankfurt · ab 43,80 €",
+   "venue": "Alte Oper Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_0b581b5e8b.jpg",
+   "credit": "Bild: Alte Oper Frankfurt / Yvonne Schmedemann",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 706.0,
+   "share_url": "https://www.alteoper.de/de/programm/london-philharmonic-orchestra/19000",
+   "main": "Klassikkonzerte",
+   "spoken": "London Philharmonic Orchestra mit Alis Sara Ott",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 43,80 €",
+   "time": "20:00",
+   "spoken_t": "London Philharmonic Orchestra mit Alis Sara Ott",
+   "spoken_v": "Alte Oper Frankfurt",
+   "kind": "Klassikkonzerte",
+   "price_eur": 43.8,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/london-philharmonic-orchestra/19000",
+   "photo_url": "https://www.alteoper.de/media/filer_public/7a/41/7a410a94-d1da-4abc-b202-e99e999fb41b/alicesaraott-c-yvonne-schmedemann.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mg4gc6jb3l",
+   "name": "Ariana Baborie - Toll die Energie!",
+   "title": "Ariana Baborie - Toll die Energie!",
+   "tag": "Comedy-Shows",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Jahrhunderthalle Club · ab 32,95 €",
+   "venue": "Jahrhunderthalle Club",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_dd48c9bd72.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 38.0,
+   "share_url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+   "main": "Kultur & Shows",
+   "spoken": "Ariana Baborie",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 32,95 €",
+   "time": "20:00",
+   "spoken_t": "Ariana Baborie",
+   "spoken_v": "Jahrhunderthalle Club",
+   "kind": "Comedy-Shows",
+   "price_eur": 32.95,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/ariana-baborie-toll-die-energie-evnt_mg4gc6jb3l",
+    "description": "Ariana Baborie ist zurück - drei Jahre nach ihrer letzten Tour! Wie ein 5€-Schein, den man erst sehr viel später in einer Jackentasche wiederfindet und sich dann unverhältnismäßig drüber freut. \nIn der Zwischenzeit ist viel passiert und darüber muss gesprochen werden! \nAriana liebt es, Menschen und ihre merkwürdigen Eigenarten zu beobachten. Sie sammelt all das und bringt es mit auf die Bühne - wie ein Fundbüro, nur dass niemand die Sachen zurückhaben will.\nFreundschaften, die inzwischen aus Sprachnachrichten bestehen, die man sich wie Podcasts einteilt aber auf 1,5-facher Geschwindigkeit hören muss weil wir doch alle keine Zeit mehr haben. Pläne, die mit „Lass uns spontan sein“ anfangen und in drei Kalender-Apps enden. Abende, die um 19 Uhr beginnen und bei denen man stolz ist, wenn man um 21 Uhr noch nicht eingeschlafen ist. \nEltern werden und plötzlich verstehen, warum die eigenen Eltern so waren. Und sich gleichzeitig schwören, es ganz anders zu machen – bis man sich selbst sagen hört: „Ich zähle jetzt bis drei….“. \nEin Abend über das, was wir alle sagen.\nUnd das, was wir eigentlich meinen.\nIn „Toll die Energie!“ geht Ariana Baborie genau da rein. Sie schaut sich die Dinge an, die wir alle kennen – und macht sie so lange unbequem, bis sie wieder lustig sind.\n\nAriana Baborie ist Comedienne, Moderatorin und Teil des Ensembles von extra 3. Sie wurde mit dem Deutschen Comedypreis ausgezeichnet und besitzt drei Teilnehmerurkunden bei den Bundesjugendspielen, was sie als insges",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://ticketmaster.evyy.net/c/4210730/2038753/23890?u=https%3A%2F%2Fwww.universe.com%2Fevents%2Fariana-baborie-toll-die-energie-tickets-LD30HS%3Fref%3Dticketmaster&utm_medium=affiliate",
+     "https://shop.myticket.de/selection/event/seat?perfId=10229784285754&table=false&choiceSelectionDone=false&productId=10229784193334&tourId=10229785285529"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+     }
+    ],
+    "video_thumbnail": "https://s1.ticketm.net/dam/a/f15/1c07ade4-23ff-4be4-a193-231a1e0acf15_SOURCE"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkmmoluwjj",
+   "name": "Verurteilt! Der Gerichtspodcast – LIVE",
+   "title": "Verurteilt! Der Gerichtspodcast",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Kabarett Die Käs · ab 34 €",
+   "venue": "Kabarett Die Käs",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_819859b931.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-09",
+   "multi": false,
+   "score": 18.0,
+   "share_url": "https://louco.app/events/verurteilt-der-gerichtspodcast-live-evnt_mkmmoluwjj",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Verurteilt! Der Gerichtspodcast",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 34 €",
+   "time": "20:00",
+   "spoken_t": "Verurteilt! Der Gerichtspodcast",
+   "spoken_v": "Kabarett Die Käs",
+   "kind": "Podcast live",
+   "price_eur": 34.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/verurteilt-der-gerichtspodcast-live-evnt_mkmmoluwjj",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/verurteilt-der-gerichtspodcast-live-evnt_mkmmoluwjj",
+    "description": "Wie funktioniert unser Rechtssystem? Warum ist es notwendig, dass im Gerichtssaal dem gefühlten Recht eindeutige Paragrafen gegenüberstehen? Die Gerichtsreporterin des Hessischen Rundfunks, Heike Borufka, und der Frankfurter Podcaster Basti Red reden darüber. Die Macher des Gerichtspodcasts Verurteilt erzählen alles, was wir schon immer über das deutsche Rechtssystem wissen wollten und einiges, was uns bislang noch nicht interessiert hat! Sie kommen live auf die Bühne und bringen jedes Mal neue Kriminalfälle mit, echte Urteile, das echte Leben und viel Spannendes über die deutsche Justiz.\r\n\r\nVideos: https://www.hessenschau.de/panorama/thementag-verurteilt-100.html\r\nPodcast: https://www.hr-inforadio.de/podcast/verurteilt/index.html\r\n\r\nFotocredit: HR",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-verurteilt-der-gerichtspodcast--live-in-frankfurt-die-kaes-am-9-12-2026/e2467284"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_363337_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 5,
+  "ext": 1,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_b9134cb5e9",
+   "name": "London Philharmonic Orchestra mit Alice Sara Ott – Edward Gardner",
+   "date": "2026-12-09",
+   "venue": "Alte Oper Frankfurt",
+   "score": 706.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-09",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 60.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjkca9ajp",
+   "name": "Löwen Frankfurt vs. Augsburger Panther",
+   "date": "2026-12-09",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 42.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg4gc6jb3l",
+   "name": "Ariana Baborie - Toll die Energie!",
+   "date": "2026-12-09",
+   "venue": "Jahrhunderthalle Club",
+   "score": 38.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-09",
+   "venue": "Römerberg",
+   "score": 34.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfj2jqy",
+   "name": "2026 - STORIES",
+   "date": "2026-12-09",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 21.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkmmoluwjj",
+   "name": "Verurteilt! Der Gerichtspodcast – LIVE",
+   "date": "2026-12-09",
+   "venue": "Kabarett Die Käs",
+   "score": 18.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert"
+}
