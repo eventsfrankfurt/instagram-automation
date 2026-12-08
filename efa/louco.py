@@ -5,7 +5,15 @@ from . import config as C
 UA = {"Accept": "application/json", "User-Agent": "louco-events-bot/1.0"}
 
 def _get(url, timeout=40):
-    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout))
+    """Bei 429/5xx (viele Läufe gleichzeitig) mit Pause bis zu 5× wiederholen."""
+    import time, urllib.error
+    for i in range(5):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout))
+        except urllib.error.HTTPError as e:
+            if i == 4 or not (e.code == 429 or e.code >= 500):
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or 0) or 5 * (i + 1))
 
 def search(start, end, max_pages=40):
     events, page = [], 1
