@@ -16,5 +16,23 @@
   "popularity_reason": "Internationales Spitzenorchester (London Philharmonic) mit Star-Pianistin Alice Sara Ott (Deutsche Grammophon) im Großen Saal der Alten Oper; Reihe „Internationale Orchesterkonzerte“ (alteoper.de, 08.12.)",
   "tickets_available": true,
   "spoken": "London Philharmonic Orchestra mit Alis Sara Ott"
+ },
+ {
+  "title": "Ralph Ruthe – Shit Happens! Die (neue) Show",
+  "date": "2026-12-09",
+  "time": "20:00",
+  "venue": "Batschkapp",
+  "city": "Frankfurt am Main",
+  "category": "Comedy-Shows",
+  "price": "ab 35,50 €",
+  "url": "https://www.batschkapp.net/events/ralph-ruthe-frankfurt-batschkapp-2026-12-09-200000",
+  "source": "Batschkapp",
+  "photo_url": "https://api-directus.batschkapp.net/assets/30e108c9-78c7-45ba-a347-8e92de4f75eb",
+  "credit": "Bild: Batschkapp / Veranstalter",
+  "description": "Live-Show des Cartoonisten („Shit happens!“, ruthe.de) mit Cartoons, Filmen und Musik. Einlass 19 Uhr, bestuhlt.",
+  "popularity": 8,
+  "popularity_reason": "Einer der bekanntesten Cartoonisten Deutschlands („Shit happens!“, seit den 2000ern Kult im Netz, Millionen Social-Media-Fans); Tickets laut batschkapp.net „InStock“, Abendkasse; Preis ab 35,50 € laut mvp.de/Eventim (08.12.)",
+  "tickets_available": true,
+  "spoken": "Ralf Ruute"
  }
 ]
