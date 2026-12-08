@@ -52,6 +52,8 @@ LIB = {
         "wochenende": [("Wochenende, aber das Konto ist leer?", "KONTO LEER?"), ("Wochenende ohne Pleite?", "OHNE PLEITE")],
         "monat": [("Mehr als nur Vorlesungen.", "MEHR ALS VORLESUNGEN"), ("Campus kann auch Spaß.", "CAMPUS KANN SPASS")],
         "studipartys": [("Lernen kann warten.", "LERNEN KANN WARTEN"), ("Die Bib hat zu, die Clubs nicht.", "BIB ZU, CLUBS OFFEN")],
+        "heute": [("Heute noch nichts vor? Und das Konto ist leer?", "HEUTE NOCH NIX VOR?"), ("Heute raus, morgen Vorlesung.", "HEUTE RAUS")],
+        "morgen": [("Morgen schon was vor?", "MORGEN SCHON WAS VOR?"), ("Plan für morgen, ohne Pleite.", "PLAN FÜR MORGEN")],
     },
     "frankfurtforgirls": {
         "data": [
@@ -62,6 +64,9 @@ LIB = {
         "wochenende": [("Noch keine Pläne fürs Wochenende?", "noch keine Pläne?"), ("Wochenende, und ihr wisst noch nicht wohin?", "noch nicht wohin?")],
         "monat": [("Kalender auf, das wird ein schöner {monat}.", "Kalender auf."), ("Noch nichts im Kalender?", "noch nichts geplant?")],
         "girlsnight": [("Mädelsabend, aber kein Plan?", "kein Plan?"), ("Diese Woche ist Girls Night.", "Girls Night?")],
+        "woche": [("Diese Woche schon was mit den Mädels geplant?", "schon was geplant?"), ("Eure Woche in Frankfurt.", "eure Woche")],
+        "heute": [("Heute Abend noch nichts vor?", "heute noch nichts vor?"), ("Was machen wir heute?", "was machen wir heute?")],
+        "morgen": [("Morgen schon was vor?", "morgen schon was vor?"), ("Was machen wir morgen?", "was machen wir morgen?")],
     },
     "069millenials": {
         "data": [
@@ -72,6 +77,8 @@ LIB = {
         "wochenende": [("Freitag ist schon verplant.", "freitag ist schon verplant"), ("Couch oder raus? Raus.", "couch oder raus?")],
         "monat": [("Der {monat} kann was.", "der {monat} kann was"), ("Noch nichts im Kalender?", "noch nichts im kalender?")],
         "feierabend": [("Nach der Arbeit noch raus?", "nach der arbeit noch raus?"), ("Feierabend heißt nicht Sofa.", "feierabend ≠ sofa")],
+        "heute": [("Heute nach der Arbeit noch raus?", "heute noch raus?"), ("Heute nicht auf die Couch.", "heute nicht couch")],
+        "morgen": [("Morgen schon was vor?", "morgen schon was vor?"), ("Für morgen schon mal planen.", "morgen schon verplant")],
     },
 }
 

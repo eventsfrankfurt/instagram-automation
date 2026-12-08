@@ -53,7 +53,7 @@ Neu-Erzeugen (Dashboard → Anwendungsfall → API setup with Unified login → 
 `efa.run plan → enrich → (Recherche) → render → archive` für jeden Account. `plan` holt Louco-Events (+ geprüfte andere aus `extern.json`) und wendet den
 Account-Filter an; `render` nimmt den Generator aus `account.json` → `generator`:
 - `efa` (events.frankfurt): efa/reel.py + Karussell-Slides (Karussell pausiert, wird nur abgelegt).
-- `studi`, `girls`, `millenials`: efa/gens/… – nur Reel + Titelbild + Caption. Sprechtexte/Captions aus `efa/texte.py`.
+- `studi`, `girls`, `millenials`: efa/gens/… – nur Reel + Titelbild + Caption (alle Formate inkl. Heute/Morgen/Woche). Sprechtexte/Captions aus `efa/texte.py`.
   Gemeinsamer Unterbau efa/gens/common.py: Szenenlängen aus den Sprach-Schnipseln, Bilder per `window.seek(t)`,
   Ton-Mix (Stimme + Effekte aus efa/assets_sfx, geduckt, −14 LUFS).
 - Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
@@ -124,6 +124,7 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
 Regeln stehen in `accounts/<handle>/account.json` → `filter` (allgemein) und `filter.formats.<format>` (überschreibt).
 Prüfen ohne zu bauen: `python3 -m efa.auswahl --account <handle> --format <format> --date <Posttag>` (zeigt Auswahl,
 Ausschlüsse mit Grund, und ob das Format ausfällt). `efa.run plan` bricht bei zu wenig Events mit „fällt aus“ ab.
+Recherche-Auftrag je Zielgruppe: `account.json` → `research` {audience, focus, avoid, sources_extra}, ausgegeben von `python3 -m efa.extern --brief --account <handle> --format <format> --date <tag>`; `python3 -m efa.extern …` (ohne --brief) zeigt auch, welche anderen Events der Account-Filter verwirft.
 Weitere Regel-Schlüssel: `min_account_score` (mindestens ein Zielgruppen-Signal), `title_keyword_bonus` (nur Titel, gegen
 Zufallstreffer in Beschreibungen), `exclude_venues`, `allow_multi: false`.
 
@@ -137,9 +138,9 @@ Premium-Lounges, keine Saison-„Events“ > 45 Tage. Louco ordnet Partys fast n
 
 **Zielgruppen-Regeln (Carl, 08.12.2026):** Punkte nach Demografie-Recherche (Sozialerhebung DSW; Eventbrite TRNDS 2025, Fourth Spaces, Social Study 2026, Soft Clubbing), **keine Genre-Trennung** zwischen Accounts (keine Genre-Ausschlüsse/-Boni), **keine Uhrzeitgrenzen** wie bei events.frankfurt (nur Wochentage als Zeitraum der Formate), 069millenials ohne Preisgrenze. Punkte sortieren nur noch; Pflicht-Stichwörter nur bei Studi-Monat, Studipartys und Girls Night.
 
-| 069studentlife | Woche 6 (min 4), Wochenende 6 (min 3), Monat 8 (min 4), Studipartys 6 (min 3) | bis 20 € (Preis muss bekannt sein; Ø 61–65 €/Monat Freizeitbudget laut Sozialerhebung), gratis +6; Uni/Campus/AStA-Stichwörter +8; Mitmach-Formate (Workshop, Quiz, Run Club, Silent Disco, Flohmarkt, Karaoke) +3–4; raus: Dinner/Gala/Ü30+. Monat: nur mit Studi-Stichwort (bis 25 €). Studipartys: Party-Stichwort, Mi–Sa |
-| frankfurtforgirls | Wochenende 6 (min 3), Monat 8 (min 5), Girls Night 6 (min 2) | **junge Frauen (≈18–30)**: Ladies Night/Mädelsabend/Frauen-Rabatt +14, Mitmach-Formate (Workshops, Food, Run Club, Vintage/Kleidertausch, Day Party, Silent Disco) +4–6, Brunch/Rooftop/Drag +4, Party-Wörter im Titel +8; raus: Ü30+, Herrenabend, Dinner/Gala, Saalbau. Girls Night: Mi–Sa, eintägig, nur Party/Ladies Night/Karaoke/Rooftop |
-| 069millenials | Woche 8 (min 5), Wochenende 7 (min 4), Monat 8 (min 5), Feierabend 6 (min 3) | keine Preisgrenze; Bonus 90er/2000er/Throwback/Tribute/Revival/Ü30 (Nostalgie-Partys +19 %), Karaoke/Quiz, Afterwork, Early Bird, Tasting, Mitmach-Formate; raus nur Senioren/Ü60 und Saalbau. Feierabend: Mo–Do |
+| 069studentlife | Woche 6 (min 4), Wochenende 6 (min 3), **Heute 6, Morgen 6** (min 3), Monat 8 (min 4), Studipartys 6 (min 3) | bis 20 € (Preis muss bekannt sein; Ø 61–65 €/Monat Freizeitbudget laut Sozialerhebung), gratis +6; Uni/Campus/AStA-Stichwörter +8; Mitmach-Formate (Workshop, Quiz, Run Club, Silent Disco, Flohmarkt, Karaoke) +3–4; raus: Dinner/Gala/Ü30+. Monat: nur mit Studi-Stichwort (bis 25 €). Studipartys: Party-Stichwort, Mi–Sa |
+| frankfurtforgirls | Woche 6, Wochenende 6, **Heute 6, Morgen 6** (je min 3), Monat 8 (min 5), Girls Night 6 (min 2) | **junge Frauen (≈18–30)**: Ladies Night/Mädelsabend/Frauen-Rabatt +14, Mitmach-Formate (Workshops, Food, Run Club, Vintage/Kleidertausch, Day Party, Silent Disco) +4–6, Brunch/Rooftop/Drag +4, Party-Wörter im Titel +8; raus: Ü30+, Herrenabend, Dinner/Gala, Saalbau. Girls Night: Mi–Sa, eintägig, nur Party/Ladies Night/Karaoke/Rooftop |
+| 069millenials | Woche 8 (min 5), Wochenende 7 (min 4), **Heute 6, Morgen 6** (min 3), Monat 8 (min 5), Feierabend 6 (min 3) | keine Preisgrenze; Bonus 90er/2000er/Throwback/Tribute/Revival/Ü30 (Nostalgie-Partys +19 %), Karaoke/Quiz, Afterwork, Early Bird, Tasting, Mitmach-Formate; raus nur Senioren/Ü60 und Saalbau. Feierabend: Mo–Do |
 
 ## Stimmen (Gemini TTS, `GEMINI_API_KEY`)
 
@@ -193,11 +194,11 @@ Schlägt er fehl, vor dem nächsten geplanten Lauf beheben.
 
 | Tag | Uhrzeit | Lauf |
 |---|---|---|
-| Mo | 06:17 · 07:13 · 07:37 · 08:07 · 08:31 | events.frankfurt Woche · 069studentlife Woche · 069studentlife Studipartys · 069millenials Woche · 069millenials Feierabend |
+| Mo | 06:17 · 07:13 · 07:37 · 07:53 · 08:07 · 08:31 | events.frankfurt Woche · 069studentlife Woche · 069studentlife Studipartys · frankfurtforgirls Woche (Aufgabe noch anzulegen) · 069millenials Woche · 069millenials Feierabend |
 | Mi | 07:19 | frankfurtforgirls Girls Night |
 | Do | 06:23 · 07:11 · 07:41 · 08:13 | events.frankfurt Wochenende · 069studentlife Wochenende · frankfurtforgirls Wochenende · 069millenials Wochenende |
 | 27. | 06:41 · 07:17 · 07:43 · 08:19 | Monat: events.frankfurt · 069studentlife · frankfurtforgirls · 069millenials |
-| täglich | 06:41 · 12:23 (Winterzeit, UTC 05:41/11:23) | events.frankfurt **Heute** · **Morgen** – als GitHub-Workflow „Tages-Reels events.frankfurt“ (`.github/workflows/daily-reels.yml`), nicht als Claude-Lauf; Louco + beliebte Events anderer Anbieter aus `extern/events.frankfurt/<datum>.json` (schreibt die geplante Claude-Aufgabe „Tägliche Recherche für die Tages-Reels von events.frankfurt“ täglich 05:21, von Carl am 07.12. angelegt; Fallback im Workflow: Gemini + Google-Suche `tools/extern_research.py` – geht mit dem Gratis-Schlüssel nicht (429); fehlt die Datei → nur Louco), mit automatischer Prüfung `tools/qa_check.py` (Länge, ≥ 3 Events, keine Symbolbilder, Stimme = Skript; sonst kein Post); gepostet wird Heute 5–11 Uhr, Morgen 11–21 Uhr (`tools/autopost.py` → `WINDOWS`) |
+| täglich | 06:41 · 12:23 (Winterzeit, UTC 05:41/11:23) | **Heute** · **Morgen** für **alle vier Accounts** (Carl, 08.12.2026) – als GitHub-Workflow „Tages-Reels (alle Accounts)“ (`.github/workflows/daily-reels.yml`, Matrix, je 2 parallel), nicht als Claude-Lauf; Louco + beliebte Events anderer Anbieter aus `extern/<handle>/<datum>.json` (schreibt die geplante Claude-Aufgabe „Tägliche Recherche“ täglich 05:21 nach RUNBOOK „Tägliche Recherche (alle Accounts)“, Auftrag je Zielgruppe per `python3 -m efa.extern --brief`; Fallback im Workflow: Gemini + Google-Suche `tools/extern_research.py` – geht mit dem Gratis-Schlüssel nicht (429); fehlt die Datei → nur Louco), mit automatischer Prüfung `tools/qa_check.py` (Länge, ≥ 3 Events, keine Symbolbilder, Stimme = Skript; sonst kein Post); gepostet wird Heute 5–11 Uhr, Morgen 11–21 Uhr (`tools/autopost.py` → `WINDOWS`) |
 
 ## Content-Zentrale (Freigabe-Seite)
 

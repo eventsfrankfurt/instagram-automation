@@ -73,6 +73,15 @@ def hook(p, s, d):
         l1 = '<div class="it" style="font-size:80px;line-height:1;white-space:nowrap">die schönsten Abende im</div>'
         l2 = f'<div class="se" style="font-size:{190 if len(mon) <= 7 else 150}px;line-height:.95;font-style:italic">{mon}</div>'
         sub, issue = f"{n} Tipps für den ganzen Monat", f"Ausgabe {mon}"
+    elif fmt == "woche":
+        bg, ink, acc, bfill = CREAM, MOKKA, BORD, ROSE
+        l1, l2 = ('<div class="it" style="font-size:96px;line-height:1">deine</div>', '<div class="se" style="font-size:176px;line-height:.95">Woche</div>')
+        sub, issue = f"{texte.rng(p['start'], p['end'])} · {n} Tipps", f"N° {st.isocalendar()[1]}"
+    elif fmt in ("heute", "morgen"):
+        bg, ink, acc, bfill = (ROSE, MOKKA, BORD, CREAM) if fmt == "heute" else (MOKKA, CREAM, ROSE, ROSE)
+        word = "heute" if fmt == "heute" else "morgen"
+        l1, l2 = ('<div class="it" style="font-size:96px;line-height:1">was geht</div>', f'<div class="se" style="font-size:180px;line-height:.95;font-style:italic">{word}</div>')
+        sub, issue = f"{C.WEEKDAYS_LONG[st.weekday()]}, {st.day}. {mon} · {n} {'Idee' if n == 1 else 'Ideen'}", f"{st.day}.{st.month}."
     else:
         bg, ink, acc, bfill = MOKKA, CREAM, ROSE, ROSE
         l1 = '<div class="se" style="font-size:176px;line-height:.92;font-style:italic">Girls Night</div>'

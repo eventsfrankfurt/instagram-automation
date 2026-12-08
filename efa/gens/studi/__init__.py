@@ -8,8 +8,8 @@ from .. import common
 from . import engine as E
 from ... import config as C, texte
 
-WORD = {"woche": "WOCHE", "wochenende": "WOCHENENDE", "studipartys": "PARTYS"}
-STRIP = {"woche": "MIT STUDI-BUDGET", "wochenende": "MIT STUDI-BUDGET", "monat": "NUR STUDI-EVENTS", "studipartys": "DER WOCHE"}
+WORD = {"woche": "WOCHE", "wochenende": "WOCHENENDE", "studipartys": "PARTYS", "heute": "HEUTE", "morgen": "MORGEN"}
+STRIP = {"woche": "MIT STUDI-BUDGET", "wochenende": "MIT STUDI-BUDGET", "monat": "NUR STUDI-EVENTS", "studipartys": "DER WOCHE", "heute": "MIT STUDI-BUDGET", "morgen": "MIT STUDI-BUDGET"}
 DAYS_LONG = ["MONTAG", "DIENSTAG", "MITTWOCH", "DONNERSTAG", "FREITAG", "SAMSTAG", "SONNTAG"]
 DAYS = ["MO", "DI", "MI", "DO", "FR", "SA", "SO"]
 MON = ["JAN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"]
@@ -42,6 +42,8 @@ def spec(p):
     word = WORD.get(fmt) or C.MONTHS[s.month - 1].upper()
     if fmt == "monat":
         stamp, days = "UNI · CAMPUS · ASTA", []
+    elif fmt in ("heute", "morgen"):
+        stamp, days = f"{DAYS_LONG[s.weekday()]} · {s.day}. {MON[s.month - 1]} · FRANKFURT", [DAYS[s.weekday()]]
     elif fmt == "wochenende":
         stamp, days = f"{s.day}.–{e.day}. {MON[e.month - 1]} · FRANKFURT", ["FR", "SA", "SO"]
     else:

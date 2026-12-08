@@ -33,7 +33,10 @@
   "formats": [
     "wochenende",
     "monat",
-    "girlsnight"
+    "girlsnight",
+    "woche",
+    "heute",
+    "morgen"
   ],
   "filter": {
     "_info": "Junge Frauen ≈18–30 (Gen Z). Recherche: feiern meist in kleinen Gruppen bzw. nur mit Freundinnen, wollen Erlebnisse zum Mitmachen (Workshops, Food, Run Clubs), Tages-/frühe Partys, Märkte/Vintage; Frauen-Rabatte und Ladies Nights stark. Alle Genres, keine Uhrzeitgrenzen (wie events.frankfurt).",
@@ -189,6 +192,18 @@
           "karaoke",
           "rooftop"
         ]
+      },
+      "heute": {
+        "n": 6,
+        "min_n": 3
+      },
+      "morgen": {
+        "n": 6,
+        "min_n": 3
+      },
+      "woche": {
+        "n": 6,
+        "min_n": 3
       }
     }
   },
@@ -225,5 +240,26 @@
     "Carl-Theodor-Reiffenstein-Platz 5": "über den Dächern Frankfurts",
     "Bonez MC": "Bounz Emm Zieh",
     "RAF Camora": "Raff Kamora"
+  },
+  "research": {
+    "audience": "Junge Frauen ≈18–30 (Gen Z): gehen meist in kleinen Gruppen oder nur mit Freundinnen aus, wollen Erlebnisse zum Mitmachen, frühe/Tages-Partys, Ladies Nights und Frauen-Rabatte; Sicherheit und gute Stimmung zählen.",
+    "focus": [
+      "Ladies Nights, Mädelsabende, freier/günstiger Eintritt für Frauen",
+      "Workshops (Töpfern, Schmuck, Malen, Häkeln, Kerzen)",
+      "Brunch, Supper Clubs, Food-Events",
+      "Day Partys, Rooftop, Silent Disco",
+      "Vintage-/Flohmärkte, Kleidertausch",
+      "Run Clubs, Yoga-Events",
+      "Comedy, Karaoke, Drag-Shows",
+      "Konzerte, die bei jungen Frauen gerade angesagt sind"
+    ],
+    "avoid": [
+      "Ü30+, Herrenabend",
+      "Dinner-Shows, Gala"
+    ],
+    "sources_extra": [
+      "Instagram-Accounts von Frankfurter Clubs/Bars mit Ladies Nights",
+      "Eventbrite-Kategorie Workshops/Hobbys"
+    ]
   }
 }

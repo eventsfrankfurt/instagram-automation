@@ -1,6 +1,7 @@
-name: Tages-Reels events.frankfurt
+name: Tages-Reels (alle Accounts)
 # „Was geht heute in Frankfurt?“ (morgens) und „Was geht morgen in Frankfurt?“ (mittags) – täglich, komplett auf GitHub:
-# Louco-Auswahl (+ beliebte Events anderer Anbieter aus extern/events.frankfurt/<datum>.json) → Stimme (GEMINI_API_KEY) → Reel → Ablage in accounts/events.frankfurt/posts/<format>/<datum>/ →
+# für alle vier Accounts (Carl, 08.12.2026), je Account: Louco-Auswahl (+ beliebte Events anderer Anbieter aus extern/<handle>/<datum>.json)
+# → Stimme (GEMINI_API_KEY) → Reel → Ablage in accounts/<handle>/posts/<format>/<datum>/ →
 # danach „Reels automatisch posten“ (heute 5–11 Uhr, morgen 11–21 Uhr) und „Link-Seite aktualisieren“.
 # Zu wenig passende Events → fällt aus (kein Post).
 on:
@@ -10,6 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       format: {description: "heute oder morgen", required: true, default: "heute"}
+      account: {description: "nur dieser Account (leer = alle vier)", default: ""}
       post: {description: "Ablegen und posten (aus = nur Test, Reel als Download)", type: boolean, default: true}
       force: {description: "Sofort posten, auch außerhalb des Zeitfensters (von Hand)", type: boolean, default: false}
       date: {description: "Posttag YYYY-MM-DD (leer = heute, nur für Tests)", default: ""}
@@ -22,74 +24,100 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        acc: [events.frankfurt, frankfurtforgirls, 069studentlife, 069millenials]
+    env:
+      ACC: ${{ matrix.acc }}
     steps:
+      - name: Account auswählen
+        id: sel
+        run: |
+          A="${{ inputs.account }}"
+          if [ -z "$A" ] || [ "$A" = "$ACC" ]; then echo "go=1" >> $GITHUB_OUTPUT; else echo "go=0" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
+        if: steps.sel.outputs.go == '1'
       - uses: actions/setup-python@v5
+        if: steps.sel.outputs.go == '1'
         with: {python-version: "3.12"}
       - name: Format bestimmen
+        if: steps.sel.outputs.go == '1'
         run: |
           F="${{ inputs.format }}"
           [ "${{ github.event.schedule }}" = "41 5 * * *" ] && F=heute
           [ "${{ github.event.schedule }}" = "23 11 * * *" ] && F=morgen
           echo "FMT=$F" >> $GITHUB_ENV; D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Europe/Berlin date +%F); echo "DAY=$D" >> $GITHUB_ENV
       - name: Einrichten
+        if: steps.sel.outputs.go == '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
       - name: Beliebte Events anderer Anbieter recherchieren (Gemini + Google-Suche)
+        if: steps.sel.outputs.go == '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           T="$DAY"; [ "$FMT" = morgen ] && T=$(date -d "$DAY + 1 day" +%F)
-          python tools/extern_research.py events.frankfurt "$T" || true
+          python tools/extern_research.py $ACC "$T" || true
       - name: Planen (Louco) und anreichern
+        if: steps.sel.outputs.go == '1'
         id: plan
         run: |
           set -o pipefail
           T="$DAY"; [ "$FMT" = morgen ] && T=$(date -d "$DAY + 1 day" +%F)
-          mkdir -p "out/events.frankfurt/$FMT"
-          if [ -f "extern/events.frankfurt/$T.json" ]; then   # beliebte Events anderer Anbieter (Claude-Recherche), Louco hat Vorrang
-            cp "extern/events.frankfurt/$T.json" "out/events.frankfurt/$FMT/extern.json"; echo "Andere Anbieter: extern/events.frankfurt/$T.json"
+          mkdir -p "out/$ACC/$FMT"
+          if [ -f "extern/$ACC/$T.json" ]; then   # beliebte Events anderer Anbieter (Claude-Recherche), Louco hat Vorrang
+            cp "extern/$ACC/$T.json" "out/$ACC/$FMT/extern.json"; echo "Andere Anbieter: extern/$ACC/$T.json"
           fi
-          if python -m efa.run plan --account events.frankfurt --format "$FMT" --date "$DAY" 2>&1 | tee plan.log; then
-            python -m efa.run enrich --account events.frankfurt --format "$FMT"; echo "ok=1" >> $GITHUB_OUTPUT
+          if python -m efa.run plan --account $ACC --format "$FMT" --date "$DAY" 2>&1 | tee plan.log; then
+            python -m efa.run enrich --account $ACC --format "$FMT"; echo "ok=1" >> $GITHUB_OUTPUT
           elif grep -q "fällt aus" plan.log; then echo "::notice::$FMT fällt heute aus (zu wenig Events)"; echo "ok=0" >> $GITHUB_OUTPUT
           else exit 1; fi
       - name: Stimme und Reel
-        if: steps.plan.outputs.ok == '1'
+        if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHISPER_MODEL: small
         run: |
           [ -n "$GEMINI_API_KEY" ] || { echo "GEMINI_API_KEY fehlt"; exit 1; }
-          python -m efa.run render --account events.frankfurt --format "$FMT"
+          python -m efa.run render --account $ACC --format "$FMT"
       - name: Automatische Prüfung (sonst nicht posten)
-        if: steps.plan.outputs.ok == '1'
-        run: python tools/qa_check.py "out/events.frankfurt/$FMT"
+        if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1'
+        run: python tools/qa_check.py "out/$ACC/$FMT"
       - name: Ablegen
-        if: steps.plan.outputs.ok == '1'
-        run: python -m efa.run archive --account events.frankfurt --format "$FMT"
+        if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1'
+        run: python -m efa.run archive --account $ACC --format "$FMT"
       - name: Ablegen und Posten anstoßen
-        if: steps.plan.outputs.ok == '1' && (github.event_name == 'schedule' || inputs.post)
+        if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1' && (github.event_name == 'schedule' || inputs.post)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add accounts/events.frankfurt/posts/$FMT extern/events.frankfurt
+          git add accounts/$ACC/posts/$FMT extern/$ACC
           git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
-          git commit -m "events.frankfurt: Tages-Reel $FMT $DAY"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
-          gh workflow run autopost.yml -f dry_run=false -f force=${{ inputs.force && 'true' || 'false' }}
-          gh workflow run linkpage.yml
+          git commit -m "$ACC: Tages-Reel $FMT $DAY"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 10 + 5)); done
       - name: Reel zum Download
-        if: always() && steps.plan.outputs.ok == '1'
+        if: steps.sel.outputs.go == '1' && always() && steps.plan.outputs.ok == '1'
         uses: actions/upload-artifact@v4
         with:
-          name: tages-reel-${{ env.FMT }}
+          name: tages-reel-${{ matrix.acc }}-${{ env.FMT }}
           path: |
-            out/events.frankfurt/${{ env.FMT }}/reel.mp4
-            out/events.frankfurt/${{ env.FMT }}/caption_reel.txt
-            out/events.frankfurt/${{ env.FMT }}/voice/voice_check.txt
-            out/events.frankfurt/${{ env.FMT }}/qa.json
+            out/${{ matrix.acc }}/${{ env.FMT }}/reel.mp4
+            out/${{ matrix.acc }}/${{ env.FMT }}/caption_reel.txt
+            out/${{ matrix.acc }}/${{ env.FMT }}/voice/voice_check.txt
+            out/${{ matrix.acc }}/${{ env.FMT }}/qa.json
           retention-days: 7
+  post:
+    needs: build
+    if: always() && (github.event_name == 'schedule' || inputs.post)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Posten und Link-Seite anstoßen (einmal für alle Accounts)
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+        run: |
+          gh workflow run autopost.yml -f dry_run=false -f force=${{ inputs.force && 'true' || 'false' }}
+          gh workflow run linkpage.yml

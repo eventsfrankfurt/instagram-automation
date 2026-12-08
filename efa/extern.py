@@ -133,11 +133,49 @@ def load(out, louco_events):
     return keep, {"datei": str(f.name), "verwendbar": len(keep), "verworfen": dropped}
 
 
+SOURCES = ["Eventbrite", "Luma", "Eventim", "Reservix", "rausgegangen.de", "Fever", "frankfurt-tipp.de (Veranstaltungskalender)",
+           "Instagram „Frankfurt Lieblingsort“", "Instagram „Leben wie Gott in Frankfurt“", "Programme der großen Locations"]
+
+
+def brief(account, fmt, date):
+    """Recherche-Auftrag für einen Account/ein Format (Carl, 08.12.2026): Zielgruppe aus account.json → research,
+    wie viele andere Events nötig sind (30–50 % Louco), Filterregeln und Pflichtquellen. Gibt Text zurück."""
+    import math, datetime as dt
+    from . import config as C, louco, select as sel
+    cfg = C.load(account, need_assets=False)
+    start, end = sel.period(fmt, date or dt.date.today().isoformat())
+    r, res = sel.rules(fmt), cfg.get("research") or {}
+    n = r.get("n") or C.FORMAT_N.get(fmt, 8)
+    picks, cands = sel.pick(louco.search(start.isoformat(), end.isoformat()), fmt, start, end, n=n)
+    lo = len(cands)
+    use_lo = min(lo, math.floor(n * r.get("louco_share", 0.5)))
+    need = n - use_lo
+    rules = []
+    if r.get("max_price") is not None: rules.append(f"Preis bekannt und höchstens {r['max_price']:g} €")
+    if r.get("weekdays"): rules.append("nur " + ", ".join(r["weekdays"]))
+    if r.get("require_keywords"): rules.append("muss eins davon im Titel/Text haben: " + ", ".join(r["require_keywords"][:14]) + " …")
+    if r.get("allow_multi") is False: rules.append("nur eintägige Events")
+    L = [f"RECHERCHE {account} · {fmt} · {start}–{end}",
+         f"Zielgruppe: {res.get('audience', '–')}",
+         f"Louco: {lo} passende Events → {use_lo} davon ins Reel (max. 50 %). Gesucht: mindestens {need} sehr beliebte andere Events (+1–2 Reserve), damit {n} voll werden.",
+         "Wonach suchen (Zielgruppe zuerst, alle Genres erlaubt):"] + [f"  - {x}" for x in res.get("focus", [])]
+    if res.get("avoid"): L += ["Nicht nehmen:"] + [f"  - {x}" for x in res["avoid"]]
+    if rules: L += ["Format-/Account-Regeln (gelten auch für andere Anbieter):"] + [f"  - {x}" for x in rules]
+    L += ["Immer durchsehen und vergleichen: " + ", ".join(SOURCES + res.get("sources_extra", [])),
+          f"Nur popularity ≥ {MIN_POPULARITY} mit Beleg (Beliebtheit BEI DIESER ZIELGRUPPE), tickets_available: true laut offizieller Seite,",
+          "url = offizielle Event-/Ticketseite, echtes Pressefoto (photo_url + credit), spoken für schwierige Namen. Nichts erfinden.",
+          f"Schreiben nach out/{account}/{fmt}/extern.json, prüfen: python3 -m efa.extern --account {account} --format {fmt} --date {date or start}"]
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     from . import config as C, louco, select as sel
     ap = argparse.ArgumentParser(); ap.add_argument("--account", required=True); ap.add_argument("--format", required=True)
     ap.add_argument("--date"); ap.add_argument("--out")
+    ap.add_argument("--brief", action="store_true", help="Recherche-Auftrag für Zielgruppe und Format ausgeben")
     a = ap.parse_args()
+    if a.brief:
+        print(brief(a.account, a.format, a.date)); raise SystemExit
     C.load(a.account, need_assets=False)
     import datetime as dt
     start, end = sel.period(a.format, a.date or dt.date.today().isoformat())
@@ -145,5 +183,8 @@ if __name__ == "__main__":
     ev = louco.search(start.isoformat(), end.isoformat())
     keep, rep = load(out, ev)
     print(json.dumps(rep, ensure_ascii=False, indent=1))
+    sel.pick(ev + keep, a.format, start, end)          # Account-Filter gilt auch für andere Anbieter
+    rej = {x["id"]: x["why"] for x in sel.pick.rejected}
     for r in keep:
-        print("ok:", r["start_date"], r["name"], "·", r["venue"]["name"], "·", r["extern"]["source"])
+        why = rej.get(r["id"])
+        print("ok:" if not why else "Filter:", r["start_date"], r["name"], "·", r["venue"]["name"], "·", r["extern"]["source"], f"→ {why}" if why else "")

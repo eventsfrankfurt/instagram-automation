@@ -104,5 +104,17 @@
       }
     }
   },
-  "generator": "efa"
+  "generator": "efa",
+  "research": {
+    "audience": "Alle in Frankfurt (Hauptaccount) – die größten und beliebtesten Events der Stadt, quer durch alle Genres.",
+    "focus": [
+      "Konzerte großer Acts (Festhalle, Jahrhunderthalle, Batschkapp, Zoom, Gibson)",
+      "Comedy-Stars",
+      "große Partys und Clubnächte",
+      "Sport-Highlights (Eintracht, Löwen, Skyliners)",
+      "Märkte und Stadtfeste",
+      "ausverkauft drohende Shows"
+    ],
+    "avoid": []
+  }
 }

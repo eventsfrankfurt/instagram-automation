@@ -73,17 +73,24 @@ INTRO = {
         "wochenende": "Dein Wochenende mit Studi-Budget.",
         "monat": "Studi-Events im {monat}.",
         "studipartys": "Die Studipartys der Woche.",
+        "heute": "Heute mit Studi-Budget. {n} Ideen für {tag}.",
+        "morgen": "Morgen mit Studi-Budget. {n} Ideen für {tag}.",
     },
     "frankfurtforgirls": {
         "wochenende": "Dein Wochenende in Frankfurt. {n} Pläne, die sich lohnen.",
         "monat": "Die schönsten Abende im {monat}.",
         "girlsnight": "Hier sind {n} Ideen für diese Woche.",
+        "woche": "Deine Woche in Frankfurt. {n} schöne Pläne.",
+        "heute": "Heute in Frankfurt. {n} Ideen für {tag}.",
+        "morgen": "Morgen in Frankfurt. {n} Ideen für {tag}.",
     },
     "069millenials": {
         "woche": "Die Woche in Frankfurt: {n} Abende.",
         "wochenende": "Das Wochenende in Frankfurt.",
         "monat": "Der {monat} in Frankfurt, in {n} Nächten.",
         "feierabend": "{n} Ideen für nach der Arbeit.",
+        "heute": "Heute in Frankfurt: {n} Ideen für {tag}.",
+        "morgen": "Morgen in Frankfurt: {n} Ideen für {tag}.",
     },
 }
 OUTRO = {
@@ -97,17 +104,24 @@ HEAD = {
         "wochenende": "Wochenende mit Studi-Budget 🎓💸\n{rng} in Frankfurt:",
         "monat": "Studi-Events im {monat} 🎓\nCampus, Uni und alles drumherum:",
         "studipartys": "Die Studipartys der Woche 🪩\n{rng}:",
+        "heute": "Heute mit Studi-Budget 🎓\n{tag}, {datum} in Frankfurt:",
+        "morgen": "Morgen mit Studi-Budget 🎓\n{tag}, {datum} in Frankfurt:",
     },
     "frankfurtforgirls": {
         "wochenende": "Dein Wochenende in Frankfurt ✨\n{rng} · {n} Pläne:",
         "monat": "Die schönsten Abende im {monat} 🤍",
         "girlsnight": "Girls Night diese Woche 💌\n{rng}:",
+        "woche": "Deine Woche in Frankfurt ✨\n{rng} · {n} Pläne:",
+        "heute": "Heute in Frankfurt ✨\n{tag}, {datum} · {n} Ideen:",
+        "morgen": "Morgen in Frankfurt ✨\n{tag}, {datum} · {n} Ideen:",
     },
     "069millenials": {
         "woche": "Die Woche in Frankfurt 📸\n{rng} · {n} Abende, null Ausreden:",
         "wochenende": "Wochenende in Frankfurt 📸\n{rng} – Freitag ist schon verplant:",
         "monat": "Der {monat} in Frankfurt 📸 {n} Nächte:",
         "feierabend": "Feierabend, und dann? 📸\nIdeen für nach der Arbeit, {rng}:",
+        "heute": "Heute in Frankfurt 📸\n{tag}, {datum} · {n} Ideen:",
+        "morgen": "Morgen in Frankfurt 📸\n{tag}, {datum} · {n} Ideen:",
     },
 }
 FOOT = {
@@ -118,7 +132,7 @@ FOOT = {
 
 
 def lines(acc, fmt, items, start, end, hook=None):
-    ctx = dict(n=len(items), monat=C.MONTHS[_d(start).month - 1])
+    ctx = dict(n=len(items), monat=C.MONTHS[_d(start).month - 1], tag=C.WEEKDAYS_LONG[_d(start).weekday()], datum=f"{_d(start).day}. {C.MONTHS[_d(start).month - 1]}")
     out = [((hook or {}).get("spoken", "") + " " + INTRO[acc][fmt].format(**ctx)).strip()]
     for it in items:
         extra = price_spoken(it.get("price")) + "." if acc == "069studentlife" and it.get("price") else ""
@@ -129,7 +143,7 @@ def lines(acc, fmt, items, start, end, hook=None):
 
 def caption(acc, p):
     items, fmt = p["events"], p["format"]
-    ctx = dict(n=len(items), monat=C.MONTHS[_d(p["start"]).month - 1], rng=rng(p["start"], p["end"]))
+    ctx = dict(n=len(items), monat=C.MONTHS[_d(p["start"]).month - 1], rng=rng(p["start"], p["end"]), tag=C.WEEKDAYS_LONG[_d(p["start"]).weekday()], datum=f"{_d(p["start"]).day}. {C.MONTHS[_d(p["start"]).month - 1]}")
     rows = []
     for it in items:
         em = EMOJI.get(it["tag"], EMOJI.get(it["main"], "✨"))

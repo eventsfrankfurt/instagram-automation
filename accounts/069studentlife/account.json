@@ -35,7 +35,9 @@
     "woche",
     "wochenende",
     "monat",
-    "studipartys"
+    "studipartys",
+    "heute",
+    "morgen"
   ],
   "filter": {
     "_info": "Studierende. Budget: Ø 61–65 €/Monat für Freizeit, Kultur, Sport (Sozialerhebung DSW) → bis 20 € je Event, gratis bevorzugt. Punkte für Uni-Bezug, Mitmach-Formate, Partys. Alle Genres, keine Uhrzeitgrenzen (wie events.frankfurt). Monat nur echte Studi-Events, Studipartys nur Partys.",
@@ -172,6 +174,14 @@
           "tunes",
           "bash"
         ]
+      },
+      "heute": {
+        "n": 6,
+        "min_n": 3
+      },
+      "morgen": {
+        "n": 6,
+        "min_n": 3
       }
     }
   },
@@ -193,5 +203,26 @@
     "Carl-Theodor-Reiffenstein-Platz 5": "über den Dächern Frankfurts",
     "Bonez MC": "Bounz Emm Zieh",
     "RAF Camora": "Raff Kamora"
+  },
+  "research": {
+    "audience": "Studierende (Goethe-Uni, Frankfurt UAS, HfMDK, Frankfurt School): kleines Budget (Ø 61–65 €/Monat Freizeit laut Sozialerhebung), Gen Z – Mitmachen, Gemeinschaft, günstig oder gratis.",
+    "focus": [
+      "AStA-/Fachschafts-/Semesterpartys",
+      "Partys mit Studi-Rabatt oder freiem Eintritt",
+      "Poetry Slam, Open Mic, Impro",
+      "Pub-Quiz, Karaoke, Silent Disco",
+      "Workshops, Run Clubs, Flohmärkte",
+      "günstige Konzerte und Clubnächte bis 20 €"
+    ],
+    "avoid": [
+      "über 20 € (Monat 25 €) oder Preis unbekannt",
+      "Dinner, Gala, Premium",
+      "Ü30+"
+    ],
+    "sources_extra": [
+      "AStA Goethe-Uni und Frankfurt UAS (Websites, Instagram)",
+      "Studentenwerk Frankfurt",
+      "Clubs mit Studi-Abenden"
+    ]
   }
 }

@@ -34,7 +34,9 @@
     "woche",
     "wochenende",
     "monat",
-    "feierabend"
+    "feierabend",
+    "heute",
+    "morgen"
   ],
   "filter": {
     "_info": "Millennials (≈1981–1996). Recherche: Nostalgie-Partys +19 % (90er/2000er/Throwback), Konzerte/Festivals vor Clubs, Early-Bird-Angebote, Quiz/Karaoke/Food-Erlebnisse, Afterwork. Alle Genres, keine Preisgrenze, keine Uhrzeitgrenzen (wie events.frankfurt).",
@@ -113,6 +115,14 @@
           "Mi",
           "Do"
         ]
+      },
+      "heute": {
+        "n": 6,
+        "min_n": 3
+      },
+      "morgen": {
+        "n": 6,
+        "min_n": 3
       }
     }
   },
@@ -147,5 +157,23 @@
     "Carl-Theodor-Reiffenstein-Platz 5": "über den Dächern Frankfurts",
     "Bonez MC": "Bounz Emm Zieh",
     "RAF Camora": "Raff Kamora"
+  },
+  "research": {
+    "audience": "Millennials (Jahrgänge ≈1981–1996, heute ≈30–45): berufstätig, Nostalgie (90er/2000er) zieht, Konzerte und Festivals vor Clubs, Afterwork unter der Woche, Early-Bird-Angebote, Quiz/Karaoke/Food-Erlebnisse; Budget ist kein Thema.",
+    "focus": [
+      "90er-/2000er-/Throwback-Partys, Ü30-Partys",
+      "Tribute- und Reunion-Konzerte, Jubiläumstouren",
+      "Konzerte von Acts der 2000er/2010er",
+      "Afterwork, Pub-Quiz, Karaoke",
+      "Tastings (Wein, Gin, Food), Supper Clubs",
+      "Comedy und Live-Podcasts"
+    ],
+    "avoid": [
+      "Senioren, Ü60"
+    ],
+    "sources_extra": [
+      "Batschkapp, Zoom, Das Bett, Nachtleben (Konzertprogramme)",
+      "Ü30-Partyreihen in Frankfurt"
+    ]
   }
 }

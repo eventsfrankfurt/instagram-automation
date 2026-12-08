@@ -10,9 +10,10 @@ from .. import config as C
 
 BLK, WHT, ORG = "#0B0B0B", "#EDEDE6", "#FF5A1F"
 A = common.anim
-WORD = {"woche": "DIE WOCHE", "wochenende": "WOCHENENDE", "feierabend": "FEIERABEND"}
+WORD = {"woche": "DIE WOCHE", "wochenende": "WOCHENENDE", "feierabend": "FEIERABEND", "heute": "HEUTE", "morgen": "MORGEN"}
 SCRAWL = {"woche": "{n} abende, null ausreden", "wochenende": "freitag ist schon verplant",
-          "monat": "der monat in {n} nächten", "feierabend": "nach der arbeit noch raus?"}
+          "monat": "der monat in {n} nächten", "feierabend": "nach der arbeit noch raus?",
+          "heute": "heute nicht couch", "morgen": "morgen schon verplant"}
 
 
 def esc(t): return H.escape(t or "")
@@ -91,7 +92,7 @@ def hook(p, s, d):
     size = 205 if len(word) <= 9 else 190
     size = 200 if fmt == "monat" else size
     rng = f"{C.MONTHS[st.month - 1][:3].upper()} {st.year}" if fmt == "monat" else (
-        "MO–DO AB 17" if fmt == "feierabend" else f"{st.day}.–{en.day}.{en.month}.")
+        "MO–DO" if fmt == "feierabend" else (f"{C.WEEKDAYS[st.weekday()].upper()} {st.day}.{st.month}." if fmt in ("heute", "morgen") else f"{st.day}.–{en.day}.{en.month}."))
     t = p["thumb"]
     hk = (p.get("hook") or {}).get("screen")
     scr = hk or SCRAWL[fmt].format(n=n)

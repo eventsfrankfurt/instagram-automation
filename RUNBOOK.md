@@ -30,7 +30,9 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 2. `bash setup.sh`
 3. `python3 -m efa.run plan --account $ACCOUNT --format $FORMAT --date $DATUM` (erst nur Louco: zeigt, welche Louco-Events
    es gibt). Bei `monat` prüfen, dass `start` in `plan.json` der 1. des Folgemonats ist.
-3a. **Andere Anbieter recherchieren** (Web): passende Events im Zeitraum, die nicht in Louco sind – etwa so viele, wie der
+3a. **Andere Anbieter recherchieren** (Web). Zuerst den Auftrag holen: `python3 -m efa.extern --brief --account $ACCOUNT --format $FORMAT --date $DATUM`
+   (Zielgruppe aus `account.json` → `research`, wie viele andere Events nötig sind, Filter- und Formatregeln, Pflichtquellen).
+   Gesucht wird nach dem, was **bei dieser Zielgruppe** beliebt ist (alle Genres erlaubt). Passende Events im Zeitraum, die nicht in Louco sind – etwa so viele, wie der
    Plan Events hat (Carl, 08.12.2026: IMMER 30–50 % Louco, der Rest wird mit den beliebtesten anderen Events aufgefüllt –
    also genug recherchieren, dass die Liste voll wird). **Nur sehr beliebte Events** (Carl, 07.12.2026, fürs Engagement):
    bekannte Künstler/Acts, große Locations, (fast) ausverkauft, viel Reichweite oder Presse – mit `popularity` (1–10, nur ≥ 7
@@ -69,6 +71,24 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
     und `posted.json` in den Post-Ordner schreibt. Deshalb **nur committen, wenn alle Prüfungen aus Schritt 6 bestanden sind**;
     sonst nichts committen und den Grund melden. Selbst nicht posten.
 11. Zusammenfassen: Account, Ordner, Events, gepostet ja/nein (Media-IDs), offene Punkte.
+
+## Tägliche Recherche (alle Accounts, Tages-Reels)
+
+Für die geplante Claude-Aufgabe „Tägliche Recherche“ (05:21 Europe/Berlin). Der GitHub-Workflow „Tages-Reels (alle Accounts)“
+baut danach für jeden Account „Heute“ (06:41) und „Morgen“ (12:23) und liest `extern/<handle>/<YYYY-MM-DD>.json`.
+
+1. `git checkout main && git pull --rebase origin main`, `bash setup.sh`. efa/extern.py (Pflichtfelder) und Schritt 3a oben lesen.
+2. Für jeden Account (events.frankfurt, frankfurtforgirls, 069studentlife, 069millenials) und für HEUTE und MORGEN (Europe/Berlin):
+   a. Auftrag holen: `python3 -m efa.extern --brief --account <handle> --format heute|morgen --date <heute>`.
+   b. Im Web nach dem Auftrag suchen: Zielgruppe zuerst, Pflichtquellen vergleichen, nur popularity ≥ 7 mit Beleg,
+      nur verfügbare Tickets, auf der offiziellen Seite geprüft, echtes Pressefoto, `spoken` für schwierige Namen. Nichts erfinden.
+      Ein Event darf in mehreren Accounts stehen, wenn es zur jeweiligen Zielgruppe passt.
+   c. Als `out/<handle>/<format>/extern.json` ablegen und prüfen: `python3 -m efa.extern --account <handle> --format <format> --date <heute>`
+      – „Filter“, „in Louco vorhanden“ oder „Foto nicht ladbar“ weglassen und ersetzen, bis genug verwendbar sind.
+   d. Nach `extern/<handle>/<datum>.json` schreiben (Datum = Tag des Events; leere Liste [], wenn wirklich nichts passt).
+      Gibt es die Datei schon, nicht überschreiben, aber ergänzen, wenn zu wenige verwendbar sind.
+3. Nur `extern/` committen und direkt auf main pushen. Nichts bauen, nichts posten.
+4. Kurz zusammenfassen: je Account und Tag aufgenommene Events (Quelle, Beleg), verworfene mit Grund, was die Pflichtquellen lieferten.
 
 ## Mit Freigabe über Slack (optional)
 
