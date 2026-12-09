@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-09",
+ "profile": {
+  "id": "17841463637452254",
+  "followers_count": 4,
+  "media_count": 2,
+  "username": "069studentlife"
+ },
+ "account_last_7_days": {
+  "reach": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "views": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "accounts_engaged": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "total_interactions": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "likes": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "comments": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "saves": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "shares": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "follows_and_unfollows": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "profile_links_taps": {
+   "error": "(#10) Application does not have permission for this action"
+  }
+ },
+ "media": [
+  {
+   "id": "18075470519685934",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-07T11:03:37+0000",
+   "permalink": "https://www.instagram.com/reel/DgpRvpbAq8o/",
+   "like_count": 1,
+   "comments_count": 0,
+   "caption_start": "Ein Abend ab 6 Euro? Geht.\nDeine Woche mit Studi-Budget 🎓💸\n7.–13. Dezember in Fr",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "17975372961191788",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-02T13:59:33+0000",
+   "permalink": "https://www.instagram.com/reel/Dgct4nLAq26/",
+   "like_count": 1,
+   "comments_count": 0,
+   "caption_start": "Wochenende mit Studi-Budget 🎓💸\n4.–6. Dezember in Frankfurt, von gratis bis 16 €:",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  }
+ ]
+}

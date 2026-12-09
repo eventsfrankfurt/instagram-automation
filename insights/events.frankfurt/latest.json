@@ -1,9 +1,9 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "profile": {
   "id": "17841456557485017",
-  "followers_count": 24,
-  "media_count": 7,
+  "followers_count": 34,
+  "media_count": 8,
   "name": "Events in Frankfurt",
   "username": "events.frankfurt"
  },
@@ -41,14 +41,53 @@
  },
  "media": [
   {
-   "id": "18137583394753839",
+   "id": "18137166292668447",
    "media_type": "VIDEO",
    "media_product_type": "REELS",
-   "timestamp": "2026-12-07T14:34:14+0000",
-   "permalink": "https://www.instagram.com/reel/Dgpp2K4g2vm/",
-   "like_count": 3,
-   "comments_count": 1,
-   "caption_start": "Heute Abend noch nichts vor? Was geht heute in Frankfurt? ⚡ 3 Tipps für Montag, ",
+   "timestamp": "2026-12-08T13:39:37+0000",
+   "permalink": "https://www.instagram.com/reel/DgsIWiksbSv/",
+   "like_count": 4,
+   "comments_count": 0,
+   "caption_start": "Morgen schon was vor? Was geht morgen in Frankfurt? 🗓️ 6 Tipps für Mittwoch, 9. ",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18096101750222444",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-08T06:40:12+0000",
+   "permalink": "https://www.instagram.com/reel/DgrYZDTJ6U8/",
+   "like_count": 4,
+   "comments_count": 0,
+   "caption_start": "Heute Abend noch nichts vor? Was geht heute in Frankfurt? ⚡ 3 Tipps für Dienstag",
    "insights": {
     "views": {
      "error": "(#10) Application does not have permission for this action"
@@ -202,7 +241,7 @@
    "media_product_type": "FEED",
    "timestamp": "2026-12-01T13:37:32+0000",
    "permalink": "https://www.instagram.com/p/DgaGoopjTzv/",
-   "like_count": 5,
+   "like_count": 6,
    "comments_count": 0,
    "caption_start": "Was geht am Wochenende in Frankfurt? 🍷🎶 Unsere 8 Tipps für Fr 4. bis So 6. Dezem",
    "insights": {
@@ -274,7 +313,7 @@
    "media_product_type": "FEED",
    "timestamp": "2026-12-01T12:32:59+0000",
    "permalink": "https://www.instagram.com/p/DgZ_PyzDWNV/",
-   "like_count": 3,
+   "like_count": 5,
    "comments_count": 0,
    "caption_start": "Dezember in Frankfurt 🎄 8 Events, die du nicht verpassen solltest 👇\n\n🎄 bis 22.12",
    "insights": {
