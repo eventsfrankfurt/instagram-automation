@@ -195,7 +195,7 @@ Schlägt er fehl, vor dem nächsten geplanten Lauf beheben.
 
 | Tag | Uhrzeit | Lauf |
 |---|---|---|
-| Mo | 06:17 · 07:13 · 07:37 · 07:53 · 08:07 · 08:31 | events.frankfurt Woche · 069studentlife Woche · 069studentlife Studipartys · frankfurtforgirls Woche (Aufgabe noch anzulegen) · 069millenials Woche · 069millenials Feierabend |
+| Mo | 06:17 · 07:13 · 07:37 · 07:53 · 08:07 · 08:31 | events.frankfurt Woche · 069studentlife Woche · 069studentlife Studipartys · frankfurtforgirls Woche · 069millenials Woche · 069millenials Feierabend |
 | Mi | 07:19 | frankfurtforgirls Girls Night |
 | Do | 06:23 · 07:11 · 07:41 · 08:13 | events.frankfurt Wochenende · 069studentlife Wochenende · frankfurtforgirls Wochenende · 069millenials Wochenende |
 | 27. | 06:41 · 07:17 · 07:43 · 08:19 | Monat: events.frankfurt · 069studentlife · frankfurtforgirls · 069millenials |
