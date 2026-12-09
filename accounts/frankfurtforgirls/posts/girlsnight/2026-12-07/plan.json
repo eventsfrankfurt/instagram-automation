@@ -1,0 +1,386 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "hook": {
+  "spoken": "Lust zu tanzen?",
+  "screen": "Lust zu tanzen?",
+  "id": "data:Lust zu tanzen?"
+ },
+ "format": "girlsnight",
+ "start": "2026-12-07",
+ "end": "2026-12-13",
+ "teaser": false,
+ "thumb": {
+  "fmt": "girlsnight",
+  "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_d57cb154f7.jpg",
+  "photo_aspect": 1.0,
+  "photo_bg": null,
+  "credit": "Tanzhaus West",
+  "sub": "7. – 13. Dezember · 5 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 7. – So 13. Dezember",
+ "events": [
+  {
+   "id": "ext_75e682b70e",
+   "name": "Urban Club Band – Live & DJs",
+   "title": "Urban Club Band – Live & DJs",
+   "tag": "Party",
+   "when": "Do 10.12.",
+   "info": "22:00 Uhr · Gibson Club · ab 12 €",
+   "venue": "Gibson Club",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_4400cb7444.jpg",
+   "credit": "Bild: Gibson Club",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 711.0,
+   "share_url": "https://gibson-club.de/events/urban-club-band-4/",
+   "main": "Party",
+   "spoken": "Urban Club Band – Live & DJs",
+   "spoken_when": "Donnerstag, 22 Uhr",
+   "price": "ab 12 €",
+   "time": "22:00",
+   "spoken_t": "Urban Club Band – Live und DJs",
+   "spoken_v": "Gibson Club",
+   "kind": "Party",
+   "price_eur": 12.0,
+   "source": "Gibson Club",
+   "extern": true,
+   "url": "https://gibson-club.de/events/urban-club-band-4/",
+   "photo_url": "https://gibson-club.de/wp-content/uploads/GIB_UBC_2026_098.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_5696710b06",
+   "name": "HYPERTRANCE – The End",
+   "title": "HYPERTRANCE – The End",
+   "tag": "Electronic",
+   "when": "Fr 11.12.",
+   "info": "23:00 Uhr · Tanzhaus West · ab 15 €",
+   "venue": "Tanzhaus West",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_d57cb154f7.jpg",
+   "credit": "Bild: Plakat HYPERTRANCE / Tanzhaus West",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/hypertrance-6/251364",
+   "main": "Electronic",
+   "spoken": "Hyper-Trance",
+   "spoken_when": "Freitag, 23 Uhr",
+   "price": "ab 15 €",
+   "time": "23:00",
+   "spoken_t": "Hyper-Trance",
+   "spoken_v": "Tanzhaus West",
+   "kind": "Electronic",
+   "price_eur": 15.0,
+   "source": "XCEED / Tanzhaus West",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/hypertrance-6/251364",
+   "photo_url": "https://images.xceed.me/events/banners/hypertrance-6-frankfurt-xceed-square-fbe3.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_qx8k8urc8j",
+   "name": "DepecheBoot - Das WeihnachtsDepecheBoot 2026 ab Frankfurt am Main",
+   "title": "DepecheBoot",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Sa 12.12.",
+   "info": "19:45 Uhr · Primus-Linie · ab 37,85 €",
+   "venue": "Primus-Linie",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_9201a78e82.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/depecheboot-das-weihnachtsdepecheboot-2026-ab-frankfurt-am-main-evnt_qx8k8urc8j",
+   "main": "Freizeitaktivitäten",
+   "spoken": "DepecheBoot",
+   "spoken_when": "Samstag, 19:45 Uhr",
+   "price": "ab 37,85 €",
+   "time": "19:45",
+   "spoken_t": "DepecheBoot",
+   "spoken_v": "auf dem Main, mit der Primus-Linie",
+   "kind": "Party",
+   "price_eur": 37.85,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/depecheboot-das-weihnachtsdepecheboot-2026-ab-frankfurt-am-main-evnt_qx8k8urc8j",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/depecheboot-das-weihnachtsdepecheboot-2026-ab-frankfurt-am-main-evnt_qx8k8urc8j",
+    "description": "Electronic Dance Art präsentiert:\r\nDepecheBoot - Die DepecheMode, 80er & Synthie Pop Party\r\nauf 2 Floors auf dem Main\r\n\r\nWenn ausverkauft, dann ausverkauft!\r\nWir empfehlen - sofort zuzuschlagen!\r\n\r\nWas gibt es schöneres als über den Main zu schippern, sich mit Freunden zu treffen und die Musik zu hören die man mag! DepecheBoot sticht wieder in See! \r\n\r\nWieder auf 2 Floors und mit viel abwechslungsreicher Musik. Tickets gibt es ab sofort in unserem Shop. \r\n\r\nDu warst nicht auf dem DepecheBoot? Dann schau Dir doch mal die Bilder von den letzten Partys an. Die findest Du auf http://www.depecheboot.de/\r\n\r\nEs wird KEINE ABENDKASSE geben.\r\n\r\nWenn ausverkauft, dann ausverkauft!\r\nWir empfehlen - sofort zuzuschlagen!\r\n\r\nIhr möchtet ein Tisch reservieren. Kein Problem. Ein Tisch kostet 23€, dies lohnt sich für Gruppen ab ca. 6 Leute. Natürlich machen wir das auch gern für weniger Personen. Ein Tisch sind gleich 6 Personen. Wenn Ihr mehr Leute seid, bitte 2 oder mehr Tische ordern. Ihr bekommt ca. 3 Wochen vor Abfahrt von uns eine Bestätigung des Tisches inkl. mehr Infos.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-depecheboot-das-weihnachtsdepecheboot-2026-ab-frankfurt-am-main-in-frankfurt-am-main-wappen-von-frankfurt-am-12-12-2026/e2606021"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2606021_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "title": "Cool Aid - X-mas Konzert",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Sa 12.12.",
+   "info": "20:00 Uhr · Romanfabrik · ab 6 €",
+   "venue": "Romanfabrik",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_021a28f02e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.8,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Cool Aid - X-mas Konzert",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 6 €",
+   "time": "20:00",
+   "spoken_t": "Cool Aid - X-mas Konzert",
+   "spoken_v": "Romanfabrik",
+   "kind": "Tanz",
+   "price_eur": 6.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+    "description": "In keine Schublade? Dann eben Newtro! Seit 2019 mischen Cool Aid aus Frankfurt Indiepop, Funk, Disco, Synthpop und New Wave zu einem Sound, der gleichzeitig vintage und ziemlich gegenwärtig klingt. Mit ihrem Debütalbum „Fragments“ schlagen die fünf Musiker*innen ein neues Kapitel auf und bringen pulsierende Beats, lässige Grooves und jede Menge musikalische Überraschungen auf die Bühne. Mal entspannt, mal tanzbar, mal irgendwo zwischen Retro und Zukunft – Cool Aid machen Musik für alle, die sich nicht gern festlegen. \r\n\r\nWer Cool Aid schon vor zwei Jahren beim „Lokal Listener“ in der ROMANFABRIK erlebt hat, weiß: Diese Band funktioniert nicht nur auf Platte, sondern ganz besonders live. Zeit also für ein Wiedersehen – und für alle anderen wird es höchste Zeit, Cool Aid kennenzulernen. Also: Winterjacke aus, Discokugel an und Cool Aid rein! \r\n\r\nMit: Aubrey Sabayle (Gesang), Dawid Galicki (Bass), Jeremy Adam (Gitarre), Malte Blumrich (Drums) und Max Noske (Keys, Gesang).",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-cool-aid-x-mas-konzert-in-frankfurt-am-main-romanfabrik-am-12-12-2026/e2615104"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_4cc09247e1",
+   "name": "Bratty Party",
+   "title": "Bratty Party",
+   "tag": "Party",
+   "when": "Sa 12.12.",
+   "info": "23:00 Uhr · ZOOM Frankfurt",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_41659cb27d.jpg",
+   "credit": "Bild: Plakat Bratty / ZOOM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.0,
+   "photo_bg": {
+    "lr": "#87d000",
+    "tb": "#87d000"
+   },
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 708.0,
+   "share_url": "https://zoomfrankfurt.com/programm/bratty-party-2026-12",
+   "main": "Party",
+   "spoken": "Bratty Party",
+   "spoken_when": "Samstag, 23 Uhr",
+   "price": "",
+   "time": "23:00",
+   "spoken_t": "Bratty Party",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Party",
+   "price_eur": null,
+   "source": "ZOOM Frankfurt",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/bratty-party-2026-12",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/bratty-party-2026-12/f5c6804a46-1776762194/bratty_1212.webp",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 2,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_5696710b06",
+   "name": "HYPERTRANCE – The End",
+   "date": "2026-12-11",
+   "venue": "Tanzhaus West",
+   "score": 803.0,
+   "source": "XCEED / Tanzhaus West"
+  },
+  {
+   "id": "ext_75e682b70e",
+   "name": "Urban Club Band – Live & DJs",
+   "date": "2026-12-10",
+   "venue": "Gibson Club",
+   "score": 711.0,
+   "source": "Gibson Club"
+  },
+  {
+   "id": "ext_4cc09247e1",
+   "name": "Bratty Party",
+   "date": "2026-12-12",
+   "venue": "ZOOM Frankfurt",
+   "score": 708.0,
+   "source": "ZOOM Frankfurt"
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "date": "2026-12-12",
+   "venue": "Romanfabrik",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_qx8k8urc8j",
+   "name": "DepecheBoot - Das WeihnachtsDepecheBoot 2026 ab Frankfurt am Main",
+   "date": "2026-12-12",
+   "venue": "Primus-Linie / Frankfurter Personenschiffahrt Anton Nauheimer GmbH",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert"
+}
