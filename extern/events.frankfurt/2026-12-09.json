@@ -34,5 +34,23 @@
   "popularity_reason": "Einer der bekanntesten Cartoonisten Deutschlands („Shit happens!“, seit den 2000ern Kult im Netz, Millionen Social-Media-Fans); Tickets laut batschkapp.net „InStock“, Abendkasse; Preis ab 35,50 € laut mvp.de/Eventim (08.12.)",
   "tickets_available": true,
   "spoken": "Ralf Ruute"
+ },
+ {
+  "title": "Kinky Boots – The Musical",
+  "date": "2026-12-09",
+  "time": "19:30",
+  "venue": "The English Theatre",
+  "city": "Frankfurt am Main",
+  "category": "Musical",
+  "price": "ab 51,35 €",
+  "url": "https://english-theatre.de/kinky-boots/",
+  "source": "English Theatre Frankfurt",
+  "photo_url": "https://english-theatre.de/wp-content/uploads/2026/06/A4_Kinky-2-scaled.jpg",
+  "credit": "Bild: English Theatre Frankfurt",
+  "popularity": 7,
+  "popularity_reason": "Broadway-Hit (Cyndi Lauper/Harvey Fierstein) als Hauptproduktion des English Theatre 21.11.2026–21.03.2027; hessenschau zur Premiere: 14.000 Tickets seit September verkauft; Vorstellung 09.12. im offiziellen Ticketkalender buchbar, nicht als ausverkauft markiert",
+  "tickets_available": true,
+  "spoken": "Kinki Buhts – das Musical",
+  "description": "Broadway-Musical auf Englisch im English Theatre an der Gallusanlage."
  }
 ]
