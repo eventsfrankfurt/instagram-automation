@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Kinky Boots – The Musical",
+  "date": "2026-12-10",
+  "time": "19:30",
+  "venue": "The English Theatre",
+  "city": "Frankfurt am Main",
+  "category": "Musical",
+  "price": "ab 47 €",
+  "url": "https://english-theatre.de/kinky-boots/",
+  "source": "English Theatre Frankfurt",
+  "photo_url": "https://english-theatre.de/wp-content/uploads/2026/06/A4_Kinky-2-scaled.jpg",
+  "credit": "Bild: English Theatre Frankfurt",
+  "popularity": 7,
+  "popularity_reason": "Broadway-Hit (Cyndi Lauper/Harvey Fierstein) als Hauptproduktion des English Theatre bis 21.03.2027; hessenschau zur Premiere: 14.000 Tickets seit September verkauft; Vorstellung 10.12. im offiziellen Ticketkalender buchbar, nicht als ausverkauft markiert",
+  "tickets_available": true,
+  "spoken": "Kinki Buhts – das Musical",
+  "description": "Broadway-Musical auf Englisch im English Theatre an der Gallusanlage."
+ },
+ {
+  "title": "STORIES – The Tap Dance Sensation",
+  "date": "2026-12-10",
+  "time": "19:30",
+  "venue": "myticket Jahrhunderthalle Frankfurt",
+  "city": "Frankfurt am Main",
+  "category": "Shows",
+  "price": "ab 50,40 €",
+  "url": "https://www.eventim.de/noapp/event/20975510/",
+  "source": "Eventim",
+  "photo_url": "https://www.rbdancecompany.com/wp-content/uploads/2024/06/Stories_Affiche-2025-2026-682x1024.jpg",
+  "credit": "Bild: RB Dance Company",
+  "popularity": 7,
+  "popularity_reason": "RB Dance Company (France's Got Talent Finale 2018/2024, 3 Trophées de la Comédie Musicale), über 300.000 Zuschauer, erste Deutschland-Tour; prinz.de 10.12.: Vorverkauf, kein Ausverkauft-Hinweis; zweite Frankfurter Show 10.12. laut mvp.de/prinz.de/rbdancecompany.com im Vorverkauf",
+  "tickets_available": true,
+  "spoken": "Stories – The Tap Dance Sensation",
+  "description": "Stepptanz-Show der RB Dance Company."
+ }
+]
