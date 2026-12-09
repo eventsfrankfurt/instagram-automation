@@ -118,8 +118,8 @@
     "avoid": []
   },
   "music": {
-    "file": "assets_music/infraction_upbeat_event_travel.mp3",
+    "file": "assets_music/infraction_upbeat_funk_retro_vlog.mp3",
     "volume": 0.38,
-    "drop": 10.0
+    "drop": 17.0
   }
 }
