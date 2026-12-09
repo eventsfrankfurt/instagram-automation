@@ -1,0 +1,575 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "hook": {
+  "spoken": "Morgen schon was vor? Ein paar davon kosten sogar nichts.",
+  "screen": "Einiges sogar gratis",
+  "id": "data:Einiges sogar gratis"
+ },
+ "format": "morgen",
+ "start": "2026-12-10",
+ "end": "2026-12-10",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_78305bf7c8.jpg",
+  "photo_aspect": 0.666,
+  "photo_bg": null,
+  "credit": "Jahrhunderthalle Frankfurt",
+  "day": "Donnerstag, 10. Dezember",
+  "word": "Morgen",
+  "sub": "Do 10. Dezember · 6 Tipps"
+ },
+ "intro_title": "Einiges sogar gratis",
+ "intro_pill": "Donnerstag, 10. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": true,
+   "score": 71.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_nnc389fvco",
+   "name": "Weihnachtsmarkt - Frankfurt University",
+   "title": "Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "16:00 Uhr",
+   "info": "16:00 Uhr · Frankfurt University of Applied Sciences · Eintritt frei",
+   "venue": "Frankfurt University of Applied Sciences",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_077e922b03.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.75,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 63.0,
+   "share_url": "https://louco.app/events/weihnachtsmarkt-frankfurt-university-evnt_nnc389fvco",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Weihnachtsmarkt",
+   "spoken_when": "Um 16 Uhr",
+   "price": "Eintritt frei",
+   "time": "16:00",
+   "spoken_t": "Weihnachtsmarkt",
+   "spoken_v": "Frankfurt U-A-S",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/weihnachtsmarkt-frankfurt-university-evnt_nnc389fvco",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/weihnachtsmarkt-frankfurt-university-evnt_nnc389fvco",
+    "description": "🎄 Weihnachtsmarkt Frankfurt University of Applied Science 2026 🎅✨<br><br>Die schönste Zeit des Jahres steht vor der Tür! Kommt vorbei und verbringt mit uns einen gemütlichen Abend in weihnachtlicher Atmosphäre. Genießt die festliche Stimmung und lasst gemeinsam das Jahr ausklingen.<br><br>📅 10. Dezember 2026<br>🕓 16–22 Uhr<br>📍 Frankfurt University of Applied Sciences im Werkhof hinter der Bibliothek<br><br>Bringt eure Freund*innen mit und erlebt gemeinsam einen schönen Weihnachtsabend auf dem Campus!<br><br>Wir freuen uns auf euch! ❤️<br><br>Euer AStA",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-placements/evnt_nnc389fvco/f5009994-0865-427f-9d92-f97b2702acc3.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-placements/evnt_nnc389fvco/f5009994-0865-427f-9d92-f97b2702acc3.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-placements/evnt_nnc389fvco/f5009994-0865-427f-9d92-f97b2702acc3.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-placements/evnt_nnc389fvco/f5009994-0865-427f-9d92-f97b2702acc3.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4d6afe42-f4b5-4c88-a707-bfc69625b64f/evnt_nnc389fvco/3e7cee64-0a50-4b36-8f62-693ec79506a8.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4d6afe42-f4b5-4c88-a707-bfc69625b64f/evnt_nnc389fvco/3e7cee64-0a50-4b36-8f62-693ec79506a8.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4d6afe42-f4b5-4c88-a707-bfc69625b64f/evnt_nnc389fvco/3e7cee64-0a50-4b36-8f62-693ec79506a8.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mknad0033p",
+   "name": "Große Reihe | Mahler 2",
+   "title": "Große Reihe · Mahler 2",
+   "tag": "Klassikkonzerte",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Alte Oper · ab 22 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_33f3705662.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/grosse-reihe-mahler-2-evnt_mknad0033p",
+   "main": "Kultur & Shows",
+   "spoken": "Große Reihe | Mahler 2",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 22 €",
+   "time": "19:00",
+   "spoken_t": "Große Reihe | Mahler 2",
+   "spoken_v": "Alte Oper",
+   "kind": "Klassikkonzerte",
+   "price_eur": 22.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/grosse-reihe-mahler-2-evnt_mknad0033p",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/grosse-reihe-mahler-2-evnt_mknad0033p",
+    "description": "Mahler 2\r\n\r\nMahler – Aufbruch ins Unerhörte \r\n\r\nChen Reiss | Sopran\r\nMichaela Schuster | Mezzosopran\r\nMDR-Rundfunkchor\r\nPhilippe Jordan | Dirigent\r\n\r\nGustav Mahler | 2. Sinfonie\r\n\r\nSie ist eine der großformatigsten, klanggewaltigsten und auch atemberaubendsten Sinfonien, denen man im Konzertsaal begegnen kann: Die »Auferstehungssinfonie« – ein Werk der Überwältigung, das alle Register zieht, in Sachen Ausdruck wie auch Materialeinsatz. \r\nSopran- und Altsolo, ein großer Chor, Orgel, Harfen, umfangreiches Schlagwerk, und aus der Ferne noch eine zweite Orchestergruppe mit Hörnern, Trompeten, Pauken und Perkussion – da ist ein Dirigent gefragt, der den Klang aufbaut wie ein Architekt. Der Schweizer Philippe Jordan ist hier die erste Wahl, er versteht sich auf Struktur und Balance, aber auch auf das Loslassen im richtigen Moment. »Ekstase ja, aber immer kontrolliert«, so beschrieb er sein Mahler-Dirigieren einmal in einem Interview. »Als Dirigent muss man sich davor hüten, ihn zu sehr zu genießen.« Zusammen mit der 1. Sinfonie, die Susanna Mälkki wenige Wochen zuvor präsentiert, beleuchtet diese »Zweite« Mahlers »Aufbruch ins Unerhörte«: das frühe sinfonische Schaffen eines Komponisten, der dieser Gattung Räume erschloss, die sich vorzustellen vor ihm keiner wagte. \r\n\r\nKonzerteinführung: 18 Uhr\r\nKonzertdauer: ca. 90 Minuten  – ohne Pause!\r\n___________\r\n\r\nIt is one of the most large-scale, powerful and breathtaking symphonies that can be heard in a concert hall: the »Resurrection S",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-grosse-reihe--mahler-2-in-frankfurt-am-main-alte-oper--grosser-saal-am-10-12-2026/e2522638"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2522638_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_1f81bc66f4",
+   "name": "STORIES – The Tap Dance Sensation",
+   "title": "STORIES – The Tap Dance Sensation",
+   "tag": "Shows",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Jahrhunderthalle Frankfurt · ab 50,40 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_78305bf7c8.jpg",
+   "credit": "Bild: RB Dance Company",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 706.0,
+   "share_url": "https://www.eventim.de/noapp/event/20975510/",
+   "main": "Shows",
+   "spoken": "Stories – The Tap Dance Sensation",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 50,40 €",
+   "time": "19:30",
+   "spoken_t": "Stories – The Tap Dance Sensation",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Shows",
+   "price_eur": 50.4,
+   "source": "Eventim",
+   "extern": true,
+   "url": "https://www.eventim.de/noapp/event/20975510/",
+   "photo_url": "https://www.rbdancecompany.com/wp-content/uploads/2024/06/Stories_Affiche-2025-2026-682x1024.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_3989a002bf",
+   "name": "Kinky Boots – The Musical",
+   "title": "Kinky Boots – The Musical",
+   "tag": "Musical",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · The English Theatre · ab 47 €",
+   "venue": "The English Theatre",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_7a474626ac.jpg",
+   "credit": "Bild: English Theatre Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.706,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://english-theatre.de/kinky-boots/",
+   "main": "Musical",
+   "spoken": "Kinki Buhts – das Musical",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 47 €",
+   "time": "19:30",
+   "spoken_t": "Kinki Buhts – das Musical",
+   "spoken_v": "The English Theatre",
+   "kind": "Musical",
+   "price_eur": 47.0,
+   "source": "English Theatre Frankfurt",
+   "extern": true,
+   "url": "https://english-theatre.de/kinky-boots/",
+   "photo_url": "https://english-theatre.de/wp-content/uploads/2026/06/A4_Kinky-2-scaled.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b8oxr21xlm",
+   "name": "Wennnichtjetztwanndann Best-of",
+   "title": "Wennnichtjetztwanndann Best-of",
+   "tag": "Kabarett",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_a5ba76dcfc.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.391,
+   "photo_bg": null,
+   "date": "2026-12-10",
+   "multi": false,
+   "score": 11.0,
+   "share_url": "https://louco.app/events/wennnichtjetztwanndann-best-of-evnt_b8oxr21xlm",
+   "main": "Kultur & Shows",
+   "spoken": "Wennnichtjetztwanndann Best-of",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 19,50 €",
+   "time": "20:00",
+   "spoken_t": "Wennnichtjetztwanndann Best-of",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Kabarett",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wennnichtjetztwanndann-best-of-evnt_b8oxr21xlm",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wennnichtjetztwanndann-best-of-evnt_b8oxr21xlm",
+    "description": "Die Schmiere ist seit vielen Jahrzehnten Kult, ein Geheimtipp der Subkultur in Frankfurt-City und im Keller des Karmeliterklosters immer einen Besuch wert.\r\nGabriele Meyer, Effi B. Rolfs und Matthias Stich sind KabaretistInnen, AutorInnen, Darstellende zugleich und haben sich endlich auf den Weg gemacht ein Best-of zu konzipieren.\r\nWennnichtjetztwanndann?\r\nGenau.\r\nJetzt!\r\n20 Lieblingsszenen und Highlights aus vielen Jahren und Programmen der SCHMIERE.\r\nSatire vom Feinsten.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-wennnichtjetztwanndann-best-of-in-frankfurt-am-main-die-schmiere-am-10-12-2026/e2598703"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_541456_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_1f81bc66f4",
+   "name": "STORIES – The Tap Dance Sensation",
+   "date": "2026-12-10",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 706.0,
+   "source": "Eventim"
+  },
+  {
+   "id": "ext_3989a002bf",
+   "name": "Kinky Boots – The Musical",
+   "date": "2026-12-10",
+   "venue": "The English Theatre",
+   "score": 703.0,
+   "source": "English Theatre Frankfurt"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-10",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 71.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nnc389fvco",
+   "name": "Weihnachtsmarkt - Frankfurt University",
+   "date": "2026-12-10",
+   "venue": "Frankfurt University of Applied Sciences",
+   "score": 63.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-10",
+   "venue": "Römerberg",
+   "score": 34.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c82ul1bfwx",
+   "name": "Simone Dede Ayivi & Kompliz*innen - Schwarze Leute - Reclaiming Memories",
+   "date": "2026-12-10",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mknad0033p",
+   "name": "Große Reihe | Mahler 2",
+   "date": "2026-12-10",
+   "venue": "Alte Oper",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_9e1b8lzga6",
+   "name": "CONGUSTO IMPROSHOW",
+   "date": "2026-12-10",
+   "venue": "Brotfabrik",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8oxr21xlm",
+   "name": "Wennnichtjetztwanndann Best-of",
+   "date": "2026-12-10",
+   "venue": "Theater Die Schmiere",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_xscvoratgc",
+   "name": "Claire Waldoff - anders als die Andern! - Lieder und Leben der queeren Kabarettikone der 1920er Jahre.",
+   "date": "2026-12-10",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sd43fau8w7",
+   "name": "Herz rotschwarz gestreift - Der Eintracht-Talk mit Henni Nachtsheim - Gast: MATZE THOMA",
+   "date": "2026-12-10",
+   "venue": "Kabarett Die Käs",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mko7wj0ev9",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-10",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4b46ofdnhj",
+   "name": "Alte Liebe. Von Elke Heidenreich",
+   "date": "2026-12-10",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "26e7de595ef9de9f0f225ff1f8e1820cd33b953c",
+  "event": null
+ }
+}
