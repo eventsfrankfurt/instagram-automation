@@ -108,16 +108,20 @@ def add_music(reel, events_start):
     reel = pathlib.Path(reel)
     dur = float(sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(reel)],
                        capture_output=True, text=True).stdout)
-    start = max(0.0, float(m.get("drop", 0)) - float(events_start))     # Song-Position bei Sekunde 0 des Reels
+    drop, ev = float(m.get("drop", 0)), float(events_start)
+    start = max(0.0, drop - ev)          # Song-Position bei Sekunde 0 des Reels
+    delay = max(0.0, ev - drop)          # Intro/Hook länger als der Drop: Song später einsetzen, Drop bleibt auf dem ersten Event (Carl, 09.12.2026)
     lufs = -14 + 20 * math.log10(max(0.05, float(m.get("volume", 0.5))))
     tmp = reel.with_name("music_tmp.mp4")
-    fil = (f"[1:a]atrim=start={start:.3f}:duration={dur:.3f},asetpts=PTS-STARTPTS,aresample=48000,"
+    ms = int(round(delay * 1000))
+    fil = (f"[1:a]atrim=start={start:.3f}:duration={max(0.1, dur - delay):.3f},asetpts=PTS-STARTPTS,aresample=48000,"
+           f"adelay={ms}|{ms},apad,atrim=duration={dur:.3f},"
            f"loudnorm=I={lufs:.1f}:TP=-3:LRA=11,afade=t=in:d=0.4,afade=t=out:st={max(0, dur - 1.5):.3f}:d=1.5[m];"
            f"[0:a]aresample=48000[v];[v][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     sp.run(["ffmpeg", "-y", "-v", "error", "-i", str(reel), "-i", str(src), "-filter_complex", fil,
             "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(tmp)], check=True)
     os.replace(tmp, reel)
-    print(f"Musik: {src.name} ab {start:.1f} s (Drop {m.get('drop')} s auf erstem Event bei {events_start:.1f} s), {lufs:.0f} LUFS")
+    print(f"Musik: {src.name} ab {start:.1f} s, Einsatz bei {delay:.1f} s (Drop {m.get('drop')} s auf erstem Event bei {events_start:.1f} s), {lufs:.0f} LUFS")
     return True
 
 

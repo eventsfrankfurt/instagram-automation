@@ -57,7 +57,7 @@ Account-Filter an; `render` nimmt den Generator aus `account.json` → `generato
   Gemeinsamer Unterbau efa/gens/common.py: Szenenlängen aus den Sprach-Schnipseln, Bilder per `window.seek(t)`,
   Ton-Mix (Stimme + Effekte aus efa/assets_sfx, geduckt, −14 LUFS).
 - Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
-- **Musik**: `account.json` → `music` {file, volume, drop}, `efa/gens/common.add_music` (Drop auf dem ersten Event). Justice-Song am 08.12.2026 entfernt (Carl), neuer Song folgt; ohne `music` laufen Reels ohne Musik.
+- **Musik** (Carl, 09.12.2026): events.frankfurt nutzt „Upbeat Funk Retro Vlog“ von Infraction (`assets_music/infraction_upbeat_funk_retro_vlog.mp3`, erste 110 s der 5-Titel-Datei), `account.json` → `music` {file, volume 0.38, **drop 17.0**}. **Sekunde 17 im Song fällt immer genau auf das erste Event** (`efa/gens/common.add_music`): ist das Intro/der Hook kürzer, startet der Song mittendrin; ist es länger als 17 s, setzt der Song entsprechend später ein. Andere Accounts erst nach Carls OK (Musik hängt bisher nur am efa-Generator). Ohne `music` laufen Reels ohne Musik.
 - Test ohne Stimme: `render --silent` (stumme Schnipsel) – nur zum Prüfen, nie ablegen oder posten.
 - Studi-Sticker (Carls Bögen) liegen in efa/gens/studi/st und lib; Schriften für alle per `python3 -m efa.bootstrap_assets`.
 
