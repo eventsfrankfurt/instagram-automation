@@ -1,0 +1,743 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "hook": {
+  "spoken": "Die Hits von damals, live.",
+  "screen": "die hits von damals, live",
+  "id": "data:die hits von damals, live"
+ },
+ "format": "wochenende",
+ "start": "2026-12-11",
+ "end": "2026-12-13",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_d10a453617.jpg",
+  "photo_aspect": 0.668,
+  "photo_bg": null,
+  "credit": "Tokonoma",
+  "sub": "11. – 13. Dezember · 7 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 11. – So 13. Dezember",
+ "events": [
+  {
+   "id": "evnt_mkpha7i9b6",
+   "name": "Four Imaginary Boys - The Cure Tribute",
+   "title": "Four Imaginary Boys",
+   "tag": "Rock & Pop",
+   "when": "Fr 11.12.",
+   "info": "20:00 Uhr · DAS BETT · ab 26,30 €",
+   "venue": "DAS BETT",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_9a42d24eb3.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 28.0,
+   "share_url": "https://louco.app/events/four-imaginary-boys-the-cure-tribute-evnt_mkpha7i9b6",
+   "main": "Konzerte & Festivals",
+   "spoken": "Four Imaginary Boys",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 26,30 €",
+   "time": "20:00",
+   "spoken_t": "Four Imaginary Boys",
+   "spoken_v": "DAS BETT",
+   "kind": "Rock & Pop",
+   "price_eur": 26.3,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/four-imaginary-boys-the-cure-tribute-evnt_mkpha7i9b6",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/four-imaginary-boys-the-cure-tribute-evnt_mkpha7i9b6",
+    "description": "Four Imaginary Boys – Deutschlands gefragteste sowie Europas meistgebuchte The Cure Tribute\r\nBand - besteht aus vier Herzblutmusikern, die sich seit 2006 leidenschaftlich dem Gesamtwerk von\r\nThe Cure widmen und dem Geist der legendären Wave-Götter huldigen.\r\nSpricht man von The Cure, denkt man an die unverwechselbare und unnachahmliche Stimme von\r\nRobert Smith. Imitation oder gar Parodie verbieten sich, nur gut, dass es sich beim Frontmann der\r\nFour Imaginary Boys um einen vokalen Seelenverwandten zu handeln scheint. Dabei geht es den\r\nFour Imaginary Boys nicht darum, reine Klone ihrer Helden zu sein. Viel wichtiger ist ihnen, mit\r\nsphärischen Klängen und Soundflächen, die einzigartige Atmosphäre der Cure-Songs zu erzeugen\r\nund auf das Publikum zu übertragen. Somit sind die eigentlichen Stars des Abends die\r\nunvergänglichen Songs von The Cure, die Generationen von Gothic/Alternative/Pop-Bands bis\r\nheute geprägt haben.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-four-imaginary-boys-the-cure-tribute-in-frankfurt-am-main-das-bett-am-11-12-2026/e2413523"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_505102_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_s8b2eoi4le",
+   "name": "CITY OF THE SUN",
+   "title": "CITY OF THE SUN",
+   "tag": "Alternative & Indie Rock",
+   "when": "Fr 11.12.",
+   "info": "20:00 Uhr · Brotfabrik · ab 28,50 €",
+   "venue": "Brotfabrik",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_1efa48ae8d.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 23.0,
+   "share_url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+   "main": "Konzerte & Festivals",
+   "spoken": "CITY OF THE SUN",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 28,50 €",
+   "time": "20:00",
+   "spoken_t": "CITY OF THE SUN",
+   "spoken_v": "Brotfabrik",
+   "kind": "Alternative & Indie Rock",
+   "price_eur": 28.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-city-of-the-sun-in-frankfurt-am-main-brotfabrik-am-11-12-2026/e2582595"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_fab20bff0a",
+   "name": "Tanz in Frankfurt",
+   "title": "Tanz in Frankfurt",
+   "tag": "Electronic",
+   "when": "Fr 11.12.",
+   "info": "22:00 Uhr · Tokonoma · ab 10 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_d10a453617.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 903.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/tanz-in-frankfurt-5/248488",
+   "main": "Electronic",
+   "spoken": "Tanz in Frankfurt",
+   "spoken_when": "Freitag, 22 Uhr",
+   "price": "ab 10 €",
+   "time": "22:00",
+   "spoken_t": "Tanz in Frankfurt",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 10.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/tanz-in-frankfurt-5/248488",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/689e0d2b0401330f0186ef9e_Rent%20our%20Space-100.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_348c9569c5",
+   "name": "Flohmarkt am Museumsufer",
+   "title": "Flohmarkt am Museumsufer",
+   "tag": "Flohmarkt",
+   "when": "Sa 12.12.",
+   "info": "09:00 Uhr · Schaumainkai · Eintritt frei",
+   "venue": "Schaumainkai",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_99ce785e23.jpg",
+   "credit": "Bild: HFM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.39,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 809.0,
+   "share_url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "main": "Flohmarkt",
+   "spoken": "Flohmarkt am Museumsufer",
+   "spoken_when": "Samstag, 09 Uhr",
+   "price": "Eintritt frei",
+   "time": "09:00",
+   "spoken_t": "Flohmarkt am Museumsufer",
+   "spoken_v": "Schaumainkai",
+   "kind": "Flohmarkt",
+   "price_eur": 0.0,
+   "source": "HFM Frankfurt",
+   "extern": true,
+   "url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "photo_url": "https://www.hfm-frankfurt.de/fileadmin/mediapool/HFM/Markt/csm_Website_Startseite_Flohmarkt__d878c74d59_1.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_1qfrfbxzrk",
+   "name": "Live 2026 - EBI",
+   "title": "Live 2026 - EBI",
+   "tag": "Rock & Pop",
+   "when": "Sa 12.12.",
+   "info": "21:00 Uhr · Jahrhunderthalle Frankfurt · ab 80,15 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_2c4952dff3.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 23.0,
+   "share_url": "https://louco.app/events/live-2026-ebi-evnt_1qfrfbxzrk",
+   "main": "Konzerte & Festivals",
+   "spoken": "Live 2026 - EBI",
+   "spoken_when": "Samstag, 21 Uhr",
+   "price": "ab 80,15 €",
+   "time": "21:00",
+   "spoken_t": "Live 2026 - EBI",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 80.15,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/live-2026-ebi-evnt_1qfrfbxzrk",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/live-2026-ebi-evnt_1qfrfbxzrk",
+    "description": "Tickets für EBI Live 2026 in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229896586121&table=false&choiceSelectionDone=false&productId=10229896560567&tourId=10229897121617"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/292ba415-e796-48b5-8d5a-2083b6c9c99d.png"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_cc45e68559",
+   "name": "TEEN SPIRIT – 90s/2000s Rock Party",
+   "title": "TEEN SPIRIT – 90s/2000s Rock Party",
+   "tag": "Party",
+   "when": "Sa 12.12.",
+   "info": "21:00 Uhr · Nachtleben · ab 9,52 €",
+   "venue": "Nachtleben",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_2b89f0d69e.jpg",
+   "credit": "Bild: Plakat What The Rock!? / Batschkapp",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.979,
+   "photo_bg": {
+    "lr": "#ebe9e7",
+    "tb": "#edebe8"
+   },
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 757.0,
+   "share_url": "https://www.eventbrite.de/e/teen-spirit-90s-2000s-rock-party-frankfurt-tickets-2002466790074",
+   "main": "Party",
+   "spoken": "Tien Spirit",
+   "spoken_when": "Samstag, 21 Uhr",
+   "price": "ab 9,52 €",
+   "time": "21:00",
+   "spoken_t": "Tien Spirit",
+   "spoken_v": "Nachtleben",
+   "kind": "Party",
+   "price_eur": 9.52,
+   "source": "Eventbrite / Batschkapp",
+   "extern": true,
+   "url": "https://www.eventbrite.de/e/teen-spirit-90s-2000s-rock-party-frankfurt-tickets-2002466790074",
+   "photo_url": "https://api-directus.batschkapp.net/assets/fd7af6cb-df72-4a25-875e-b6568d3e2dfe",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_758d7c4ac8",
+   "name": "De Ding & de Anner – Die Podcast-Show live",
+   "title": "De Ding & de Anner",
+   "tag": "Comedy",
+   "when": "So 13.12.",
+   "info": "19:00 Uhr · Batschkapp",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_5c94c0453b.jpg",
+   "credit": "Bild: Batschkapp / De Ding & de Anner",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.979,
+   "photo_bg": null,
+   "date": "2026-12-13",
+   "multi": false,
+   "score": 805.0,
+   "share_url": "https://www.batschkapp.net/events/de-ding-und-de-anner-frankfurt-batschkapp-2026-12-13-190000",
+   "main": "Comedy",
+   "spoken": "De Ding und de Anner",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "",
+   "time": "19:00",
+   "spoken_t": "De Ding und de Anner",
+   "spoken_v": "Batschkapp",
+   "kind": "Comedy",
+   "price_eur": null,
+   "source": "Batschkapp",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/de-ding-und-de-anner-frankfurt-batschkapp-2026-12-13-190000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/2cd45d78-3563-4d71-9813-1f51b4b83a75",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 4,
+  "louco_min": 3,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_fab20bff0a",
+   "name": "Tanz in Frankfurt",
+   "date": "2026-12-11",
+   "venue": "Tokonoma",
+   "score": 903.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "ext_348c9569c5",
+   "name": "Flohmarkt am Museumsufer",
+   "date": "2026-12-12",
+   "venue": "Schaumainkai",
+   "score": 809.0,
+   "source": "HFM Frankfurt"
+  },
+  {
+   "id": "ext_758d7c4ac8",
+   "name": "De Ding & de Anner – Die Podcast-Show live",
+   "date": "2026-12-13",
+   "venue": "Batschkapp",
+   "score": 805.0,
+   "source": "Batschkapp"
+  },
+  {
+   "id": "ext_cc45e68559",
+   "name": "TEEN SPIRIT – 90s/2000s Rock Party",
+   "date": "2026-12-12",
+   "venue": "Nachtleben",
+   "score": 757.0,
+   "source": "Eventbrite / Batschkapp"
+  },
+  {
+   "id": "evnt_mkpha7i9b6",
+   "name": "Four Imaginary Boys - The Cure Tribute",
+   "date": "2026-12-11",
+   "venue": "DAS BETT",
+   "score": 28.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s8b2eoi4le",
+   "name": "CITY OF THE SUN",
+   "date": "2026-12-11",
+   "venue": "Brotfabrik",
+   "score": 23.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfrfbxzrk",
+   "name": "Live 2026 - EBI",
+   "date": "2026-12-12",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 23.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_l9tq5ulwfw",
+   "name": "AVATAR - DON’T GO IN THE FOREST ‘26",
+   "date": "2026-12-13",
+   "venue": "ZOOM Frankfurt",
+   "score": 20.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4aen43340n",
+   "name": "Ndanane Percussion Collective & Percussion Workshop - Tradition trifft Moderne",
+   "date": "2026-12-11",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 18.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "date": "2026-12-12",
+   "venue": "Romanfabrik",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_qx8k8urc8j",
+   "name": "DepecheBoot - Das WeihnachtsDepecheBoot 2026 ab Frankfurt am Main",
+   "date": "2026-12-12",
+   "venue": "Primus-Linie / Frankfurter Personenschiffahrt Anton Nauheimer GmbH",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkro7gd1xt",
+   "name": "Bis dass Dein Tod uns scheidet - Eine rabenschwarze Komödie von Lars Lienen",
+   "date": "2026-12-12",
+   "venue": "Theater Alte Brücke",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_hlriq8igon",
+   "name": "Figuralchor Frankfurt - Weihnachtskonzert 2026",
+   "date": "2026-12-13",
+   "venue": "Evangelische St. Jakobskirche Frankfurt/Main",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8qkxx6fct",
+   "name": "Szenenritter - Impro-Theater",
+   "date": "2026-12-13",
+   "venue": "Theater Die Schmiere",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjmbcbg4k",
+   "name": "Löwen Frankfurt vs. EHC Red Bull München",
+   "date": "2026-12-13",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_higivdn1re",
+   "name": "Auf den Flügeln der Musik - Weihnachten in der Volksbühne - Mit Michael Quast und jungen Solistinnen und Solisten der Kronberg Academy",
+   "date": "2026-12-11",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_rkbeqsmgmr",
+   "name": "XWAVE - UP IN SMOKE TOUR 2026",
+   "date": "2026-12-11",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_2huulz3je0",
+   "name": "Heartstrings Duett - The Greatest Christmas Songs… and Why",
+   "date": "2026-12-11",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfpga8yae",
+   "name": "KAOS SHOW EUROPE TOUR - KAOS SHOW Live",
+   "date": "2026-12-11",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfpgb360r",
+   "name": "Fantazyor - NIKITA SHEVCHUK",
+   "date": "2026-12-11",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkpx2hzyeo",
+   "name": "Große Reihe | Mahler 2",
+   "date": "2026-12-11",
+   "venue": "Alte Oper",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkopnsnvmx",
+   "name": "MANDOWAR - The Joe Must Go On",
+   "date": "2026-12-11",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_j74ie6ml1g",
+   "name": "Verantwortung – Dr. Volker Wissing Bundesminister a.D.",
+   "date": "2026-12-11",
+   "venue": "Haus am Dom",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4dt5258tb4",
+   "name": "Keiner hat gesagt, dass Du ausziehen sollst. Von Nick Hornby",
+   "date": "2026-12-11",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkr4h67hnm",
+   "name": "APRIL ART - Tour 2026",
+   "date": "2026-12-12",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b5rhjknr82",
+   "name": "hart aber fake 2.0",
+   "date": "2026-12-12",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w8g6jyxkyf",
+   "name": "Weihnachtsspecial",
+   "date": "2026-12-13",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl0ijpy2gb",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-13",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mktr6n9z5b",
+   "name": "Liebling, wer hat mein Navi-Dad™ verstellt? - Unsere neue Weihnachtssatire!",
+   "date": "2026-12-13",
+   "venue": "Theater Alte Brücke",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfif7s5",
+   "name": "2026 - Schwanensee - SCHWANENSEE",
+   "date": "2026-12-13",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfhgvrk",
+   "name": "2026 - Der Nussknacker - NUSSKNACKER",
+   "date": "2026-12-13",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m2b3oqbcl",
+   "name": "Das Mixtape",
+   "date": "2026-12-13",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_0cpbsiby0q",
+   "name": "SCHIRENC PLAYS PUNGENT STENCH",
+   "date": "2026-12-11",
+   "venue": "ELFER MUSIC CLUB",
+   "score": 8.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "85c7e2ea8cf1d8d894331f64f1020f040f6c2237",
+  "event": "evnt_mkpha7i9b6"
+ }
+}
