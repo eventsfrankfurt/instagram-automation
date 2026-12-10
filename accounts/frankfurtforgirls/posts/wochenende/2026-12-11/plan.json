@@ -1,0 +1,645 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "hook": {
+  "spoken": "Lust zu tanzen?",
+  "screen": "Lust zu tanzen?",
+  "id": "data:Lust zu tanzen?"
+ },
+ "format": "wochenende",
+ "start": "2026-12-11",
+ "end": "2026-12-13",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_d10a453617.jpg",
+  "photo_aspect": 0.668,
+  "photo_bg": null,
+  "credit": "Tokonoma",
+  "sub": "11. – 13. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 11. – So 13. Dezember",
+ "events": [
+  {
+   "id": "evnt_s8b2eoi4le",
+   "name": "CITY OF THE SUN",
+   "title": "CITY OF THE SUN",
+   "tag": "Alternative & Indie Rock",
+   "when": "Fr 11.12.",
+   "info": "20:00 Uhr · Brotfabrik · ab 28,50 €",
+   "venue": "Brotfabrik",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_1efa48ae8d.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 22.0,
+   "share_url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+   "main": "Konzerte & Festivals",
+   "spoken": "CITY OF THE SUN",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 28,50 €",
+   "time": "20:00",
+   "spoken_t": "CITY OF THE SUN",
+   "spoken_v": "Brotfabrik",
+   "kind": "Alternative & Indie Rock",
+   "price_eur": 28.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/city-of-the-sun-evnt_s8b2eoi4le",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-city-of-the-sun-in-frankfurt-am-main-brotfabrik-am-11-12-2026/e2582595"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2582595_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_fab20bff0a",
+   "name": "Tanz in Frankfurt",
+   "title": "Tanz in Frankfurt",
+   "tag": "Electronic",
+   "when": "Fr 11.12.",
+   "info": "22:00 Uhr · Tokonoma · ab 10 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_d10a453617.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 903.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/tanz-in-frankfurt-5/248488",
+   "main": "Electronic",
+   "spoken": "Tanz in Frankfurt",
+   "spoken_when": "Freitag, 22 Uhr",
+   "price": "ab 10 €",
+   "time": "22:00",
+   "spoken_t": "Tanz in Frankfurt",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 10.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/tanz-in-frankfurt-5/248488",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/689e0d2b0401330f0186ef9e_Rent%20our%20Space-100.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_5696710b06",
+   "name": "HYPERTRANCE – The End",
+   "title": "HYPERTRANCE – The End",
+   "tag": "Party",
+   "when": "Fr 11.12.",
+   "info": "23:00 Uhr · Tanzhaus West · ab 15 €",
+   "venue": "Tanzhaus West",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_d57cb154f7.jpg",
+   "credit": "Bild: Plakat HYPERTRANCE / Tanzhaus West",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-11",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/hypertrance-6/251364",
+   "main": "Party",
+   "spoken": "Hyper-Trance",
+   "spoken_when": "Freitag, 23 Uhr",
+   "price": "ab 15 €",
+   "time": "23:00",
+   "spoken_t": "Hyper-Trance",
+   "spoken_v": "Tanzhaus West",
+   "kind": "Party",
+   "price_eur": 15.0,
+   "source": "XCEED / Tanzhaus West",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/hypertrance-6/251364",
+   "photo_url": "https://images.xceed.me/events/banners/hypertrance-6-frankfurt-xceed-square-fbe3.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_348c9569c5",
+   "name": "Flohmarkt am Museumsufer",
+   "title": "Flohmarkt am Museumsufer",
+   "tag": "Vintage-Flohmarkt",
+   "when": "Sa 12.12.",
+   "info": "09:00 Uhr · Schaumainkai · Eintritt frei",
+   "venue": "Schaumainkai",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_99ce785e23.jpg",
+   "credit": "Bild: HFM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.39,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 818.0,
+   "share_url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "main": "Vintage-Flohmarkt",
+   "spoken": "Flohmarkt am Museumsufer",
+   "spoken_when": "Samstag, 09 Uhr",
+   "price": "Eintritt frei",
+   "time": "09:00",
+   "spoken_t": "Flohmarkt am Museumsufer",
+   "spoken_v": "Schaumainkai",
+   "kind": "Vintage-Flohmarkt",
+   "price_eur": 0.0,
+   "source": "HFM Frankfurt",
+   "extern": true,
+   "url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "photo_url": "https://www.hfm-frankfurt.de/fileadmin/mediapool/HFM/Markt/csm_Website_Startseite_Flohmarkt__d878c74d59_1.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_4cc09247e1",
+   "name": "Bratty Party",
+   "title": "Bratty Party",
+   "tag": "Party",
+   "when": "Sa 12.12.",
+   "info": "23:00 Uhr · ZOOM Frankfurt",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_41659cb27d.jpg",
+   "credit": "Bild: Plakat Bratty / ZOOM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.0,
+   "photo_bg": {
+    "lr": "#87d000",
+    "tb": "#87d000"
+   },
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 708.0,
+   "share_url": "https://zoomfrankfurt.com/programm/bratty-party-2026-12",
+   "main": "Party",
+   "spoken": "Bratty Party",
+   "spoken_when": "Samstag, 23 Uhr",
+   "price": "",
+   "time": "23:00",
+   "spoken_t": "Bratty Party",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Party",
+   "price_eur": null,
+   "source": "ZOOM Frankfurt",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/bratty-party-2026-12",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/bratty-party-2026-12/f5c6804a46-1776762194/bratty_1212.webp",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b8qkxx6fct",
+   "name": "Szenenritter - Impro-Theater",
+   "title": "Szenenritter - Impro-Theater",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "So 13.12.",
+   "info": "19:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_b79d0aad9e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.6,
+   "photo_bg": {
+    "lr": "#120c14",
+    "tb": null
+   },
+   "date": "2026-12-13",
+   "multi": false,
+   "score": 12.0,
+   "share_url": "https://louco.app/events/szenenritter-impro-theater-evnt_b8qkxx6fct",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Szenenritter - Impro-Theater",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "ab 19,50 €",
+   "time": "19:00",
+   "spoken_t": "Szenenritter - Impro-Theater",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Impro",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/szenenritter-impro-theater-evnt_b8qkxx6fct",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/szenenritter-impro-theater-evnt_b8qkxx6fct",
+    "description": "Impro-Theater\r\nErlebt einen Abend, der nur für Euch entsteht!\r\nWillkommen zu einer Show, wie Ihr sie noch nie erlebt habt – und wie sie nie wieder genauso stattfinden wird! Ob ein Zuruf aus dem Publikum, eine Melodie unseres Bühnenmusikers oder einfach die Energie im Raum – alles kann der Funke sein, der eine Szene zum Leben erweckt. Ohne Drehbuch, aber mit viel Herz und Spielfreude, erschaffen wir mit unserem Szenenritter-Ensemble Geschichten – die berühren, begeistern und zum Lachen bringen.\r\nLasst Euch mitreißen bei einem Abend voller überraschender Wendungen, nahbarer Figuren und lebendiger Fantasie. Werdet durch Zuruf Teil einer Darbietung, die nur im Hier und Jetzt existiert.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-szenenritter-impro-theater-in-frankfurt-am-main-die-schmiere-am-13-12-2026/e2598743"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 2,
+  "ext": 4,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_fab20bff0a",
+   "name": "Tanz in Frankfurt",
+   "date": "2026-12-11",
+   "venue": "Tokonoma",
+   "score": 903.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "ext_348c9569c5",
+   "name": "Flohmarkt am Museumsufer",
+   "date": "2026-12-12",
+   "venue": "Schaumainkai",
+   "score": 818.0,
+   "source": "HFM Frankfurt"
+  },
+  {
+   "id": "ext_5696710b06",
+   "name": "HYPERTRANCE – The End",
+   "date": "2026-12-11",
+   "venue": "Tanzhaus West",
+   "score": 803.0,
+   "source": "XCEED / Tanzhaus West"
+  },
+  {
+   "id": "ext_4cc09247e1",
+   "name": "Bratty Party",
+   "date": "2026-12-12",
+   "venue": "ZOOM Frankfurt",
+   "score": 708.0,
+   "source": "ZOOM Frankfurt"
+  },
+  {
+   "id": "evnt_s8b2eoi4le",
+   "name": "CITY OF THE SUN",
+   "date": "2026-12-11",
+   "venue": "Brotfabrik",
+   "score": 22.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkpha7i9b6",
+   "name": "Four Imaginary Boys - The Cure Tribute",
+   "date": "2026-12-11",
+   "venue": "DAS BETT",
+   "score": 22.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4aen43340n",
+   "name": "Ndanane Percussion Collective & Percussion Workshop - Tradition trifft Moderne",
+   "date": "2026-12-11",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 20.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "date": "2026-12-12",
+   "venue": "Romanfabrik",
+   "score": 19.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkro7gd1xt",
+   "name": "Bis dass Dein Tod uns scheidet - Eine rabenschwarze Komödie von Lars Lienen",
+   "date": "2026-12-12",
+   "venue": "Theater Alte Brücke",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8qkxx6fct",
+   "name": "Szenenritter - Impro-Theater",
+   "date": "2026-12-13",
+   "venue": "Theater Die Schmiere",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_qx8k8urc8j",
+   "name": "DepecheBoot - Das WeihnachtsDepecheBoot 2026 ab Frankfurt am Main",
+   "date": "2026-12-12",
+   "venue": "Primus-Linie / Frankfurter Personenschiffahrt Anton Nauheimer GmbH",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjmbcbg4k",
+   "name": "Löwen Frankfurt vs. EHC Red Bull München",
+   "date": "2026-12-13",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_higivdn1re",
+   "name": "Auf den Flügeln der Musik - Weihnachten in der Volksbühne - Mit Michael Quast und jungen Solistinnen und Solisten der Kronberg Academy",
+   "date": "2026-12-11",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_rkbeqsmgmr",
+   "name": "XWAVE - UP IN SMOKE TOUR 2026",
+   "date": "2026-12-11",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_2huulz3je0",
+   "name": "Heartstrings Duett - The Greatest Christmas Songs… and Why",
+   "date": "2026-12-11",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfpga8yae",
+   "name": "KAOS SHOW EUROPE TOUR - KAOS SHOW Live",
+   "date": "2026-12-11",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfpgb360r",
+   "name": "Fantazyor - NIKITA SHEVCHUK",
+   "date": "2026-12-11",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkpx2hzyeo",
+   "name": "Große Reihe | Mahler 2",
+   "date": "2026-12-11",
+   "venue": "Alte Oper",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkopnsnvmx",
+   "name": "MANDOWAR - The Joe Must Go On",
+   "date": "2026-12-11",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_j74ie6ml1g",
+   "name": "Verantwortung – Dr. Volker Wissing Bundesminister a.D.",
+   "date": "2026-12-11",
+   "venue": "Haus am Dom",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4dt5258tb4",
+   "name": "Keiner hat gesagt, dass Du ausziehen sollst. Von Nick Hornby",
+   "date": "2026-12-11",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkr4h67hnm",
+   "name": "APRIL ART - Tour 2026",
+   "date": "2026-12-12",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b5rhjknr82",
+   "name": "hart aber fake 2.0",
+   "date": "2026-12-12",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_hlriq8igon",
+   "name": "Figuralchor Frankfurt - Weihnachtskonzert 2026",
+   "date": "2026-12-13",
+   "venue": "Evangelische St. Jakobskirche Frankfurt/Main",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w8g6jyxkyf",
+   "name": "Weihnachtsspecial",
+   "date": "2026-12-13",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl0ijpy2gb",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-13",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mktr6n9z5b",
+   "name": "Liebling, wer hat mein Navi-Dad™ verstellt? - Unsere neue Weihnachtssatire!",
+   "date": "2026-12-13",
+   "venue": "Theater Alte Brücke",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfif7s5",
+   "name": "2026 - Schwanensee - SCHWANENSEE",
+   "date": "2026-12-13",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfhgvrk",
+   "name": "2026 - Der Nussknacker - NUSSKNACKER",
+   "date": "2026-12-13",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m2b3oqbcl",
+   "name": "Das Mixtape",
+   "date": "2026-12-13",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_0cpbsiby0q",
+   "name": "SCHIRENC PLAYS PUNGENT STENCH",
+   "date": "2026-12-11",
+   "venue": "ELFER MUSIC CLUB",
+   "score": 8.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "9ed8b1a6416a927d5186fb39b1e0f80cc7075172",
+  "event": null
+ }
+}
