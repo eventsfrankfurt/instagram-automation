@@ -109,7 +109,7 @@ def plan(fmt, date, out):
         sw = it["spoken_when"]; sw = sw[0].lower() + sw[1:] if pre.startswith("Und ") and pre == "Und " else sw
         lines.append(f"{pre}{sw}: {spoken(it['spoken'])}. {spoken(it['venue'])}.")
     if gen == "efa":
-        lines.append(f"Speicher dir das. Und folg {C.HANDLE_SPOKEN}!")
+        lines.append(f"Speicher dir das. Alle Infos und Tickets findest du über den Link in der Bio. Und folg {C.HANDLE_SPOKEN}!")
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, mix=getattr(sel.pick, "mix", None), extern_report=ext_report, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"], source=c.get("source", "Louco")) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")

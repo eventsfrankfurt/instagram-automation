@@ -129,7 +129,7 @@ def outro(p, s, d):
 {snaps}
 <div class="a big" style="left:70px;right:110px;top:1130px;font-size:170px;{A('slam', .35, s + 1.1, 'cubic-bezier(.2,1.3,.4,1)')}">WER KOMMT<br>MIT?</div>
 <div class="a scr" style="left:90px;top:1430px;font-size:38px;transform:rotate(-3deg);{A('fade', .4, s + 1.5, 'ease')}">markier deine freunde →</div>
-<div class="a mono" style="left:84px;top:1505px;font-size:24px;opacity:.7;{A('fade', .4, s + 1.8, 'ease')}">@069MILLENIALS</div>
+<div class="a mono" style="left:84px;top:1492px;font-size:28px;background:{ORG};color:{BLK};padding:8px 18px;{A('fade', .4, s + 1.8, 'ease')}">LINK IN BIO · @069MILLENIALS</div>
 <div class="grain"></div></div>"""
 
 

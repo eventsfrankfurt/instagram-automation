@@ -119,6 +119,7 @@ def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px, ho
     rows = "".join(f"<div style='overflow:hidden'><div class='disp' style='font-size:138px;color:{c};{a('up', .5, s+.1+k*.28)}'>{t}</div></div>" for k, (t, c) in enumerate([("Speichern.", WHITE), ("Teilen.", CREAM), ("Hingehen.", WHITE)]))
     html.append(f"""<div class='scene' data-s='{s}' data-e='{TOTAL}' style='background:{RED}'><div style='position:absolute;left:80px;top:360px'>{rows}</div>
       <div class='pill' style='position:absolute;left:80px;top:1060px;background:{WHITE};color:{RED};font-size:46px;padding:20px 40px;{a('pop', .5, s+1.0, 'cubic-bezier(.3,1.5,.5,1)')}'>@{C.HANDLE}</div>
+      <div class='pill' style='position:absolute;left:80px;top:1190px;background:{INK};color:{WHITE};font-size:46px;padding:20px 40px;{a('pop', .5, s+1.3, 'cubic-bezier(.3,1.5,.5,1)')}'>Link in Bio</div>
       <img src='{LOGO_W}' style='position:absolute;right:60px;top:1130px;height:460px;{a('pop', .6, s+.6, 'cubic-bezier(.3,1.5,.5,1)')}'></div>""")
     html.append("".join(f"<div style='position:absolute;inset:0;background:{RED if k%2 else INK};z-index:50;{a('wipe', .45, S[k]-0.22, 'cubic-bezier(.7,0,.3,1)')}'></div>" for k in range(1, len(S))))
     A = C.ASSETS

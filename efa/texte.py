@@ -94,9 +94,9 @@ INTRO = {
     },
 }
 OUTRO = {
-    "069studentlife": "Welches nimmst du mit? Schreib's in die Kommentare.",
-    "frankfurtforgirls": "Mit wem gehst du hin? Markier deine Mädels.",
-    "069millenials": "Wer kommt mit? Markier deine Freunde.",
+    "069studentlife": "Welches nimmst du mit? Schreib's in die Kommentare. Tickets gibt's über den Link in der Bio.",
+    "frankfurtforgirls": "Mit wem gehst du hin? Markier deine Mädels. Tickets findet ihr über den Link in der Bio.",
+    "069millenials": "Wer kommt mit? Markier deine Freunde. Tickets über den Link in der Bio.",
 }
 HEAD = {
     "069studentlife": {

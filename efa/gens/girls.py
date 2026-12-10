@@ -149,7 +149,7 @@ def outro(p, s, d):
   <div class="it" style="font-size:92px;line-height:1.05;{A('up', .6, s + .5)}">Mit wem</div>
   <div class="se" style="font-size:150px;line-height:.95;font-style:italic;{A('up', .7, s + .7)}">gehst du hin?</div>
   <div style="font-size:42px;margin-top:46px;font-weight:500;{A('fade', .5, s + 1.1, 'ease')}">Markier deine Mädels ♡</div></div>
-<div class="a" style="left:0;right:0;top:1320px;text-align:center;{A('pop', .45, s + 1.4)}"><span class="pill" style="background:{MOKKA};color:{CREAM}">Tickets bei den Veranstaltern</span></div>
+<div class="a" style="left:0;right:0;top:1320px;text-align:center;{A('pop', .45, s + 1.4)}"><span class="pill" style="background:{MOKKA};color:{CREAM};font-size:36px;padding:18px 34px 16px">Tickets · Link in Bio</span></div>
 <div class="a cap" style="left:0;right:0;top:1440px;text-align:center;font-size:26px;color:{BORD};{A('fade', .5, s + 1.6, 'ease')}">@frankfurtforgirls</div>
 <div class="grain"></div></div>"""
 
