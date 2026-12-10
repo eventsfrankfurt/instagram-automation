@@ -3,7 +3,7 @@
 Ton (account.json → tone): locker, nur leichte Kommentare, nichts Zwanghaftes.
 Alle Events kommen aus plan.json (= Louco). Hier werden nie Events ergänzt.
 """
-import datetime as dt
+import datetime as dt, re
 from . import config as C
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Rock & Pop": "🎸", "Alternative & Indie Rock": "🎸", "Hip-Hop & R&B": "🎧", "House & Electronic": "🪩",
@@ -133,7 +133,8 @@ FOOT = {
 
 def lines(acc, fmt, items, start, end, hook=None):
     ctx = dict(n=len(items), monat=C.MONTHS[_d(start).month - 1], tag=C.WEEKDAYS_LONG[_d(start).weekday()], datum=f"{_d(start).day}. {C.MONTHS[_d(start).month - 1]}")
-    out = [((hook or {}).get("spoken", "") + " " + INTRO[acc][fmt].format(**ctx)).strip()]
+    hook = hook or {}
+    out = [hook["spoken"] if hook.get("full") else (hook.get("spoken", "") + " " + INTRO[acc][fmt].format(**ctx)).strip()]
     for it in items:
         extra = price_spoken(it.get("price")) + "." if acc == "069studentlife" and it.get("price") else ""
         out.append(card_line(it, extra))
@@ -151,4 +152,6 @@ def caption(acc, p):
         rows.append(f"{em} {it['when']}{(' ' + it['time']) if it.get('time') and not it['multi'] else ''} · {it['title']} · {it['venue']}{pr}")
     tags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT.get(fmt, '')}".strip()
     first = (p.get("hook") or {}).get("spoken")
+    if first and (p.get("hook") or {}).get("full"):      # Pool-Hook: nur der erste Satz als Caption-Aufhänger
+        first = first[:first.index("?") + 1] if "?" in first else re.split(r"(?<=[!.])\s", first)[0]
     return (f"{first}\n" if first else "") + f"{HEAD[acc][fmt].format(**ctx)}\n\n" + "\n".join(rows) + f"\n\n{FOOT[acc]}\n\n{tags}\n"

@@ -97,11 +97,11 @@ def plan(fmt, date, out):
         t.update(sub=f"{start.day}. – {end.day}. {C.MONTHS[end.month - 1]} · {n} Tipps")
         intro_title, intro_pill = "Was geht dieses Wochenende?", f"Fr {start.day}. – So {end.day}. {C.MONTHS[end.month - 1]}"
         first = f"Was geht dieses Wochenende in {C.CITY}? Die letzten beiden solltest du auf keinen Fall verpassen!"
-    hook = hooks.pick(C.ACCOUNT, fmt, items, start)
+    hook = hooks.pick(C.ACCOUNT, fmt, items, start, teaser)
     if gen == "efa" and hook["spoken"]:      # events.frankfurt: Hook vorne, Bildtext im Intro
         tail = ("Die letzten beiden solltest du auf keinen Fall verpassen!" if teaser else
                 f"Hier sind {n} Tipps für {'den ' + C.MONTHS[start.month - 1] if fmt == 'monat' else (fmt if fmt in ('heute', 'morgen') else 'deine Woche')}!")
-        first = f"{hook['spoken']} {tail}"
+        first = hook["spoken"] if hook.get("full") else f"{hook['spoken']} {tail}"
         intro_title = hook["screen"]
     lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat(), hook)
     for i, it in enumerate(items if gen == "efa" else []):

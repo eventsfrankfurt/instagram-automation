@@ -6,7 +6,7 @@ Regeln:
 - Locker, kurz (Bildtext ≤ 28 Zeichen), passend zum Ton des Accounts (account.json → tone).
 - Abwechslung: unter den passenden Hooks wird nach Kalenderwoche rotiert; datenbasierte Hooks haben Vorrang.
 """
-import datetime as dt
+import datetime as dt, random
 from . import config as C
 
 
@@ -83,8 +83,120 @@ LIB = {
 }
 
 
-def pick(acc, fmt, items, start):
-    """Gibt {"spoken", "screen", "id"} zurück."""
+def abends(items):
+    """True, wenn alle Events abends sind (ab 17 Uhr, nicht ganztags/mehrtägig) – nur dann „Abend“ sagen, sonst „Tag“."""
+    def late(it):
+        try: return int(str(it.get("time", "")).split(":")[0]) >= 17
+        except ValueError: return False
+    return bool(items) and all(late(it) and it.get("when") != "ganztags" and not it.get("multi") for it in items)
+
+
+def _ohne_abend(s):
+    """„Abend“ raus, wenn nicht alle Events abends sind (Carl, 10.12.2026)."""
+    for a, b in (("Heute Abend ", "Heute "), ("heute Abend", "heute"), ("Morgen Abend ", "Morgen "), ("morgen Abend", "morgen"),
+                 ("für den Abend", "für den Tag"), ("euren Abend", "euren Tag"), ("deinen Abend", "deinen Tag")):
+        s = s.replace(a, b)
+    return s
+
+
+# Kategorien für „X oder Y?“ – nur, was wirklich im Plan ist; Reihenfolge = Vorrang
+KAT = [("Comedy", ("comedy", "kabarett", "impro")), ("Konzert", ("konzert",)), ("Party", ("party", "clubnacht", " dj", "rave")),
+       ("Musical", ("musical",)), ("Theater", ("theater",)), ("Eishockey", ("eishockey",)), ("Fußball", ("fußball",)),
+       ("Basketball", ("basketball",)), ("Weihnachtsmarkt", ("weihnachtsmarkt",)), ("Kino", ("kino", "film"))]
+
+
+def _kats(items):
+    text = " ".join(f" {it.get('name', '')} {it.get('kind', '')} {it.get('tag', '')} {it.get('main', '')}".lower() for it in items)
+    return [k for k, keys in KAT if any(x in text for x in keys)]
+
+
+# Hook-Pool (Carl, Canvas „Reel-Stile“, 10.12.2026): zufällig für heute/morgen/woche/wochenende, alle 4 Accounts ähnlich.
+# Ganzer erster Satz inkl. Überleitung („Hier kommen {n} Ideen.“) – run.py/texte.py hängen dann nichts mehr an.
+# Platzhalter: {n} Anzahl Events, {Wann}/{wann} heute/morgen/diese Woche/am Wochenende, {abend} " Abend" nur wenn alle
+# Events abends sind (sonst leer), {fuer} für heute/…/fürs Wochenende, {euren}/{deinen} Abend|Tag|Woche|Wochenende,
+# {k1}/{k2} zwei Kategorien, die wirklich im Plan sind.
+# (id, Bedingung, gesprochen, Bildtext ≤ 28 Zeichen). id "lib" = bisheriger Hook aus LIB (+ Intro-Satz aus texte.py).
+LIB_HOOK = ("lib", None, None, None)
+POOL = {
+    "events.frankfurt": [
+        ("hook1", None, "{Wann}{abend} noch nichts vor? Hier sind {n} Ideen {fuer}.", "{Wann} noch nichts vor?"),
+        ("hook2", None, "Was geht {wann} in Frankfurt? Hier sind {n} Ideen.", "Was geht {wann}?"),
+        ("hook5", None, "Noch nichts vor? Hier kommen {n} Ideen {fuer}.", "Noch nichts vor?"),
+        ("teaser1", lambda f: f["teaser"], "Das sind {n} Events in Frankfurt. Die letzten beiden solltest du auf keinen Fall verpassen.", "{n} Events in Frankfurt"),
+        ("teaser3", None, "{Wann}{abend} nichts vor? Hier kommen {n} Ideen.", "{Wann} nichts vor?"),
+        ("teaser4", None, "Ihr habt {fuer} noch keinen Plan? Hier kommen {n} Ideen.", "Noch keinen Plan?"),
+        ("teaser5", lambda f: len(f["kats"]) >= 2, "{k1} oder {k2}? Hier kommen {n} Events {fuer} in Frankfurt.", "{k1} oder {k2}?"),
+        ("hart1", None, "Stopp! {Wann}{abend} schon was vor? Hier sind {n} Ideen für {euren} in Frankfurt.", "Stopp! Schon was vor?"),
+        ("hart2", None, "Och, in Frankfurt geht wirklich gar nichts. Falsch! Hier sind {n} Events {fuer}.", "Nichts los? Falsch!"),
+        ("hart4", None, "Ihr sucht noch nach einem Plan {fuer}? Hier sind {n} Ideen für {euren} in Frankfurt.", "Noch keinen Plan?"),
+        ("hart5", None, "Schick das an die Person, die {fuer} noch keinen Plan hat. {n} Ideen {fuer} in Frankfurt.", "Schick das weiter!"),
+    ],
+    "frankfurtforgirls": [
+        LIB_HOOK,
+        ("teaser1", None, "Das sind {n} Pläne {fuer} in Frankfurt. Einer davon ist bestimmt eurer.", "{n} Pläne für euch"),
+        ("teaser3", None, "{Wann}{abend} noch nichts vor? Hier kommen {n} schöne Pläne für euch.", "{wann} noch nichts vor?"),
+        ("teaser4", None, "Ihr habt {fuer} noch keinen Plan? Hier kommen {n} Ideen für euch.", "noch keinen Plan?"),
+        ("teaser5", lambda f: len(f["kats"]) >= 2, "{k1} oder {k2}? Hier kommen {n} Pläne {fuer} in Frankfurt.", "{k1} oder {k2}?"),
+        ("hart1", None, "Stopp! {Wann}{abend} schon was vor? Hier sind {n} Ideen für {euren} in Frankfurt.", "stopp. schon was vor?"),
+        ("hart2", None, "Och, in Frankfurt ist nichts los? Falsch! Hier sind {n} Pläne {fuer}.", "nichts los? falsch."),
+        ("hart4", None, "Ihr sucht noch nach einem Plan {fuer}? Hier sind {n} Ideen für {euren} in Frankfurt.", "noch auf der Suche?"),
+        ("hart5", None, "Schick das an die Freundin, die {fuer} noch keinen Plan hat. {n} Ideen {fuer} in Frankfurt.", "schick das deiner Freundin"),
+    ],
+    "069studentlife": [
+        LIB_HOOK,
+        ("teaser1", None, "Das sind {n} Events {fuer} in Frankfurt. Eins passt bestimmt zu dir.", "{n} EVENTS FÜR DICH"),
+        ("teaser3", None, "{Wann}{abend} nix vor? Hier kommen {n} Ideen.", "{Wann} nix vor?"),
+        ("teaser4", None, "Du hast {fuer} noch keinen Plan? Hier kommen {n} Ideen.", "NOCH KEIN PLAN?"),
+        ("teaser5", lambda f: len(f["kats"]) >= 2, "{k1} oder {k2}? Hier kommen {n} Events {fuer} in Frankfurt.", "{k1} oder {k2}?"),
+        ("hart1", None, "Stopp! {Wann}{abend} schon was vor? Hier sind {n} Ideen für {deinen} in Frankfurt.", "STOPP! SCHON WAS VOR?"),
+        ("hart2", None, "Och, in Frankfurt ist nix los? Falsch! Hier sind {n} Events {fuer}.", "NIX LOS? FALSCH!"),
+        ("hart4", None, "Du suchst noch nach einem Plan {fuer}? Hier sind {n} Ideen für {deinen} in Frankfurt.", "NOCH AUF DER SUCHE?"),
+        ("hart5", None, "Schick das an die Person aus deinem Kurs, die {fuer} noch keinen Plan hat. {n} Ideen {fuer} in Frankfurt.", "SCHICK DAS DEINEM KURS"),
+    ],
+    "069millenials": [
+        LIB_HOOK,
+        ("teaser1", None, "Das sind {n} Events {fuer} in Frankfurt. Eins davon ist deins.", "eins davon ist deins"),
+        ("teaser3", None, "{Wann}{abend} nichts vor? Hier kommen {n} Ideen. Die Couch ist keine davon.", "{wann} nichts vor?"),
+        ("teaser4", None, "Noch keinen Plan {fuer}? Hier kommen {n} Ideen.", "noch kein plan?"),
+        ("teaser5", lambda f: len(f["kats"]) >= 2, "{k1} oder {k2}? Ehrlich gesagt: beides. Hier kommen {n} Ideen {fuer}.", "{k1} oder {k2}?"),
+        ("hart1", None, "Stopp! {Wann}{abend} schon was vor? Hier sind {n} Ideen für {deinen} in Frankfurt.", "stopp. schon was vor?"),
+        ("hart2", None, "In Frankfurt ist nichts los? Falsch. Hier sind {n} Events {fuer}.", "nichts los? falsch."),
+        ("hart4", None, "Du suchst noch einen Plan {fuer}? Hier sind {n} Ideen. Die Couch ist nicht dabei.", "noch auf der suche?"),
+        ("hart5", None, "Schick das an die Person, die {fuer} noch keinen Plan hat. {n} Ideen {fuer} in Frankfurt.", "schick das weiter"),
+    ],
+}
+POOL_FORMATS = ("heute", "morgen", "woche", "wochenende")
+EFA_POOL = POOL["events.frankfurt"]
+
+
+def _ctx(fmt, items, teaser):
+    ab = fmt in ("heute", "morgen") and abends(items)
+    wann = {"heute": "heute", "morgen": "morgen", "woche": "diese Woche", "wochenende": "am Wochenende"}[fmt]
+    fuer = {"heute": "für heute", "morgen": "für morgen", "woche": "für diese Woche", "wochenende": "fürs Wochenende"}[fmt]
+    euren = {"woche": "eure Woche", "wochenende": "euer Wochenende"}.get(fmt, "euren Abend" if ab else "euren Tag")
+    deinen = {"woche": "deine Woche", "wochenende": "dein Wochenende"}.get(fmt, "deinen Abend" if ab else "deinen Tag")
+    k = _kats(items) + ["", ""]
+    return dict(n=len(items), wann=wann, Wann=wann[0].upper() + wann[1:], abend=" Abend" if ab else "", fuer=fuer, euren=euren, deinen=deinen,
+                k1=k[0], k2=k[1], teaser=teaser, kats=_kats(items))
+
+
+def pick(acc, fmt, items, start, teaser=False):
+    """Gibt {"spoken", "screen", "id", "full"} zurück. full=True: spoken ist schon der ganze erste Satz (ohne Überleitung)."""
+    start = dt.date.fromisoformat(start) if isinstance(start, str) else start
+    if acc in POOL and fmt in POOL_FORMATS:
+        f = _ctx(fmt, items, teaser)
+        pool = [(i, s, b) for i, cond, s, b in POOL[acc] if cond is None or cond(f)]
+        i, s, b = random.choice(pool)
+        if i != "lib":
+            b = b.format(**f)
+            return {"spoken": s.format(**f), "screen": b if len(b) <= 28 else ("Noch nichts vor?" if b[:1].isupper() else "noch nichts vor?"), "id": f"pool:{i}", "full": True}
+    h = _pick_lib(acc, fmt, items, start)
+    if fmt in ("heute", "morgen") and not abends(items):
+        h["spoken"], h["screen"] = _ohne_abend(h["spoken"]), _ohne_abend(h["screen"])
+    return h
+
+
+def _pick_lib(acc, fmt, items, start):
     start = dt.date.fromisoformat(start) if isinstance(start, str) else start
     lib = LIB.get(acc, {}); f = facts(items, start)
     ctx = dict(n=f["n"], p=_eur(f["cheapest"]) if f["cheapest"] is not None else "", monat=f["monat"])
