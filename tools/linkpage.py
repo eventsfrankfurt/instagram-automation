@@ -23,16 +23,16 @@ CATS = [("heute", "Heute"), ("morgen", "Morgen"), ("wochenende", "Dieses Wochene
 THEMES = {
     "events.frankfurt": dict(path="", title="events.frankfurt", tagline="Was geht in Frankfurt? Alle Events aus unseren Reels.",
         acc="#E1251B", bg="#F4F1EA", ink="#1C1C1E", mute="#6B675F", line="#E2DCD0", top_fg="#FFFFFF", hot_fg="#FFFFFF",
-        disp=("archivo-black.woff2", 400, "normal"), body=("space-grotesk-500.woff2", "space-grotesk-700.woff2"), upper=True, radius=18, avatar="cover"),
+        disp=("archivo-black.woff2", 400, "normal"), body=("space-grotesk-500.woff2", "space-grotesk-700.woff2"), upper=True, radius=18, avatar="cover", h1em=11.7, h1max=34),
     "frankfurtforgirls": dict(path="frankfurtforgirls/", title="frankfurt for girls", tagline="Schöne Pläne für dich und deine Mädels – alles aus unseren Reels.",
         acc="#7A2E3A", bg="#F6EFE6", ink="#3B2A24", mute="#7B6A62", line="#EAD9CF", top="#F2C6CF", top_fg="#3B2A24", hot_fg="#F6EFE6",
-        disp=("fraunces-600i.woff2", 600, "italic"), body=("dm-sans-500.woff2", "dm-sans-700.woff2"), upper=False, radius=26, avatar="cover"),
+        disp=("fraunces-600i.woff2", 600, "italic"), body=("dm-sans-500.woff2", "dm-sans-700.woff2"), upper=False, radius=26, avatar="cover", h1em=8.3, h1max=38),
     "069studentlife": dict(path="069studentlife/", title="069studentlife", tagline="Frankfurt mit Studi-Budget – alles aus unseren Reels.",
         acc="#D7261E", bg="#F7F0E7", ink="#1C1C1E", mute="#5F5A52", line="#E6DCCB", top="#F4E04D", top_fg="#1C1C1E", hot_fg="#FFFFFF",
-        disp=("unbounded-900.woff2", 900, "normal"), body=("manrope-700.woff2", "manrope-800.woff2"), upper=True, radius=6, avatar="contain"),
+        disp=("unbounded-900.woff2", 900, "normal"), body=("manrope-700.woff2", "manrope-800.woff2"), upper=True, radius=6, avatar="cover", h1em=11.6, h1max=34),
     "069millenials": dict(path="069millenials/", title="069millenials", tagline="Raus aus dem Alltag – alles aus unseren Reels.",
         acc="#FF5A1F", bg="#0B0B0B", ink="#EDEDE6", mute="#A3A39B", line="#2A2A28", card="#161616", top="#0B0B0B", top_fg="#EDEDE6", hot_fg="#0B0B0B",
-        disp=("anton.woff2", 400, "normal"), body=("space-mono-400.woff2", "space-mono-700.woff2"), upper=True, radius=0, avatar="cover"),
+        disp=("anton.woff2", 400, "normal"), body=("space-mono-400.woff2", "space-mono-700.woff2"), upper=True, radius=0, avatar="cover", h1em=5.7, h1max=44),
 }
 
 esc = lambda s: html.escape(str(s or ""), quote=True)
@@ -170,15 +170,17 @@ CSS = """
 body{background:var(--cream);color:var(--ink);font:500 16px/1.45 BO,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px 48px}
-.top{background:var(--top);color:var(--topfg);padding:28px 18px 26px;text-align:center}
-.top img{width:88px;height:88px;border-radius:50%%;background:var(--cream);object-fit:%(avatar)s;box-shadow:0 0 0 3px var(--topfg)}
-.top h1{font:%(dw)s %(ds)s 30px/1.05 DI,Impact,sans-serif;text-transform:%(tt)s;letter-spacing:-.5px;margin-top:14px}
-.top p{opacity:.9;margin-top:6px;font-size:15px}
-.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--topfg);margin-bottom:12px;min-height:44px}
+.top{background:var(--top);color:var(--topfg);padding:28px 20px 26px;text-align:center;overflow:hidden}
+.top img{display:block;margin:0 auto;width:96px;height:96px;border-radius:50%%;object-fit:%(avatar)s;box-shadow:0 0 0 3px var(--topfg)}
+.top h1{font:%(dw)s %(ds)s 30px/1.1 DI,Impact,sans-serif;text-transform:%(tt)s;margin:16px auto 0;max-width:520px;overflow-wrap:anywhere;text-wrap:balance}
+.top h1.fit{font-size:min(%(h1max)spx,calc((min(100vw,560px) - 44px) / %(h1em)s));white-space:nowrap}
+.top p{opacity:.9;margin:8px auto 0;max-width:400px;font-size:15px;text-wrap:balance}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--topfg);margin-bottom:10px;min-height:44px}
 .cats{display:grid;gap:12px;margin-top:22px}
 .cat{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--rad);padding:18px 20px;min-height:76px}
 .cat:active,.cat:hover{border-color:var(--ink)}
-.cat b{display:block;font:%(dw)s %(ds)s 22px/1.1 DI,Impact,sans-serif;text-transform:%(tt)s}
+.cat>span:first-child{min-width:0}
+.cat b{display:block;font:%(dw)s %(ds)s clamp(18px,5.4vw,22px)/1.15 DI,Impact,sans-serif;text-transform:%(tt)s;text-wrap:balance}
 .cat small{color:var(--mute);font-size:14px}
 .cat .n{flex:none;min-width:44px;height:44px;border-radius:999px;background:var(--red);color:var(--hotfg);display:grid;place-items:center;font-weight:700}
 .cat.zero{opacity:.55}.cat.zero .n{background:var(--line);color:var(--mute)}
@@ -194,7 +196,7 @@ a{color:inherit;text-decoration:none}
 .ev .mt{color:var(--mute);font-size:14px;margin-top:4px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:46px;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:700}
 .empty{text-align:center;color:var(--mute);margin-top:30px}
-.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:28px;text-wrap:balance}
 .foot a{text-decoration:underline}
 """
 
@@ -227,7 +229,7 @@ def page(title, body, r, desc):
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}"><meta name="theme-color" content="{page.th['acc']}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{r}assets/logo.png"><link rel="icon" href="{r}assets/logo.png">
+<meta property="og:image" content="{r}assets/logo.png"><link rel="icon" href="{r}assets/logo.png?v={page.lv}">
 <style>{CSS % dict(page.vars, r=r)}</style></head><body>{body}{page.data}{JS}</body></html>"""
 
 
@@ -238,7 +240,7 @@ def build(handle, out, today, download):
     page.vars = dict(acc=th["acc"], bg=th["bg"], ink=th["ink"], mute=th["mute"], line=th["line"], card=th.get("card", "#FFFFFF"),
                      top=th.get("top", th["acc"]), top_fg=th["top_fg"], hot_fg=th["hot_fg"], radius=th["radius"], avatar=th["avatar"],
                      df=th["disp"][0], dw=th["disp"][1], ds=th["disp"][2], b1=th["body"][0], b2=th["body"][1],
-                     tt="uppercase" if th["upper"] else "none")
+                     tt="uppercase" if th["upper"] else "none", h1em=th["h1em"], h1max=th["h1max"])
     for sub in ["heute", "morgen", "woche", "wochenende", "monat", "girlsnight", "studipartys", "feierabend", "img"]:
         shutil.rmtree(out / sub, ignore_errors=True)
     (out / "assets").mkdir(parents=True, exist_ok=True)
@@ -246,14 +248,15 @@ def build(handle, out, today, download):
     for f in [th["disp"][0], *th["body"]]:
         shutil.copy(A / f, out / "assets" / f)
     shutil.copy(A / f"logo_{handle}.png", out / "assets" / "logo.png")
+    page.lv = hashlib.sha1((A / f"logo_{handle}.png").read_bytes()).hexdigest()[:8]   # neues Logo sofort sichtbar (Cache)
 
     cats = collect(handle, today, out / "img", download)
     data = lambda cat=None: "<script>window.LP=" + json.dumps({"built": today.isoformat(), "cat": cat, "pool": collect.pool},
                                                                ensure_ascii=False).replace("</", "<\\/") + "</script>"
     page.data = data()
     head = lambda r, sub, back=False: (f'<header class="top">{"<a class=back href=" + chr(34) + r + chr(34) + ">← Alle Kategorien</a><br>" if back else ""}'
-                                       f'<img src="{r}assets/logo.png" alt="{esc(th['title'])}" width="88" height="88">'
-                                       f'<h1>{esc(sub[0])}</h1><p>{esc(sub[1])}</p></header>')
+                                       f'<img src="{r}assets/logo.png?v={page.lv}" alt="{esc(th['title'])}" width="96" height="96">'
+                                       f'<h1{" class=fit" if not back else ""}>{esc(sub[0])}</h1><p>{esc(sub[1])}</p></header>')
     foot = (f'<p class="foot">Alle Events aus unseren Reels · Stand {today.day}.{today.month}.{today.year}<br>'
             f'<a href="https://www.instagram.com/{handle}/">@{handle} auf Instagram</a></p>')
 
