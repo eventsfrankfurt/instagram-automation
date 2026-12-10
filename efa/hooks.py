@@ -189,7 +189,9 @@ def pick(acc, fmt, items, start, teaser=False):
         i, s, b = random.choice(pool)
         if i != "lib":
             b = b.format(**f)
-            return {"spoken": s.format(**f), "screen": b if len(b) <= 28 else ("Noch nichts vor?" if b[:1].isupper() else "noch nichts vor?"), "id": f"pool:{i}", "full": True}
+            ctx = {x: f[x] for x in ("n", "wann", "fuer", "k1", "k2")}
+            return {"spoken": s.format(**f), "screen": b if len(b) <= 28 else ("Noch nichts vor?" if b[:1].isupper() else "noch nichts vor?"),
+                    "id": f"pool:{i}", "full": True, "ctx": ctx}
     h = _pick_lib(acc, fmt, items, start)
     if fmt in ("heute", "morgen") and not abends(items):
         h["spoken"], h["screen"] = _ohne_abend(h["spoken"]), _ohne_abend(h["screen"])

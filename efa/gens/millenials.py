@@ -5,7 +5,7 @@ Digicam-Datum, „● REC“, Edding-Kritzeleien. Titelbild: Schnappschuss 1020 
 Claim „keiner feiert wie millennials“ nur in der Bio, nicht im Reel. CTA „markier deine freunde“.
 """
 import datetime as dt, html as H, pathlib
-from . import common
+from . import common, hookfx
 from .. import config as C
 
 BLK, WHT, ORG = "#0B0B0B", "#EDEDE6", "#FF5A1F"
@@ -93,6 +93,9 @@ def hook(p, s, d):
     size = 200 if fmt == "monat" else size
     rng = f"{C.MONTHS[st.month - 1][:3].upper()} {st.year}" if fmt == "monat" else (
         "MO–DO" if fmt == "feierabend" else (f"{C.WEEKDAYS[st.weekday()].upper()} {st.day}.{st.month}." if fmt in ("heute", "morgen") else f"{st.day}.–{en.day}.{en.month}."))
+    fx = hookfx.scene("069millenials", p, s, d, '<div class="scene" id="hook">', top_bar('REC', rng, s))
+    if fx:
+        return fx
     t = p["thumb"]
     hk = (p.get("hook") or {}).get("screen")
     scr = hk or SCRAWL[fmt].format(n=n)

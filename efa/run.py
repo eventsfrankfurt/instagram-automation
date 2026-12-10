@@ -194,7 +194,7 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
             files, model = voice.split(lines, out / "voice" / "voice_full.wav", out / "voice"), "wiederverwendet"
         else:
             files, model = voice.synthesize(lines, out / "voice")
-        reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"])
+        reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
         reel_info["voice_model"] = model
         from .gens.common import ig_export, add_music
         if not silent:

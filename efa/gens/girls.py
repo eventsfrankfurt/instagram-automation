@@ -5,7 +5,7 @@ Rund-Siegel „ausgehen in frankfurt“. Titelbild: Bogen 1000 x 1190 (Foto ≥ 
 Sicherer Bereich: Inhalt zwischen y≈150 und ≈1500, rechts 120 px frei.
 """
 import datetime as dt, html as H, pathlib
-from . import common
+from . import common, hookfx
 from .. import config as C, texte
 
 CREAM, MOKKA, ROSE, BORD = "#F6EFE6", "#3B2A24", "#F2C6CF", "#7A2E3A"
@@ -62,6 +62,11 @@ def esc(t): return H.escape(t or "")
 
 
 def hook(p, s, d):
+    st0 = dt.date.fromisoformat(p["start"])
+    fx = hookfx.scene("frankfurtforgirls", p, s, d, f'<div class="scene" id="hook" style="background:{CREAM};color:{MOKKA}">',
+                      f'<div class="a mast" style="top:150px;{A("fade", .5, s + .1, "ease")}"><span>frankfurt for girls</span><i></i><span style="letter-spacing:.18em">{st0.day}.{st0.month}.</span></div>')
+    if fx:
+        return fx
     fmt, st, en = p["format"], dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
     n, mon = len(p["events"]), C.MONTHS[st.month - 1]
     if fmt == "wochenende":

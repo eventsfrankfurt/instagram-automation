@@ -46,7 +46,7 @@ def words(text, start, size, color, step=0.07):
                    f"<span class='disp' style='display:inline-block;font-size:{size}px;color:{color};{a('up', .45, start + k*step)}'>{w}</span></span>"
                    for k, w in enumerate(text.split()))
 
-def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px):
+def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px, hook=None):
     n = len(events)
     def pixel_stack(k, reveal):
         out = f"<img src='{px[k][0]}' style='position:absolute;inset:0;width:900px;height:640px;object-fit:cover'>"
@@ -82,6 +82,14 @@ def build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px):
     html = [f"""<div class='scene' data-s='{s}' data-e='{s+d}' style='background:{intro_bg}'>
       <div class='pill' style='position:absolute;left:80px;top:170px;background:{RED if intro_bg != RED else WHITE};color:{WHITE if intro_bg != RED else RED};{a('pop', .4, s+.05, 'cubic-bezier(.3,1.5,.5,1)')}'>{intro_pill}</div>
       <div style='position:absolute;left:80px;right:60px;top:270px;line-height:.95'>{words(intro_title, s+.05, 140 if len(intro_title) <= 18 else 110, intro_fg, .06)}</div>{tiles}</div>"""]
+    # Hook mit eigener Mechanik (Pool-Hook, Carl 10.12.2026) ersetzt das Intro
+    from .gens import hookfx
+    fx = hookfx.scene("events.frankfurt", dict(hook=hook, events=events, account="events.frankfurt"), S[0], D[0],
+                      f"<div class='scene' data-s='{S[0]}' data-e='{S[0] + D[0]}' style='background:{INK}'>",
+                      f"<div class='pill' style='position:absolute;left:80px;top:150px;background:{RED};color:{WHITE};{a('pop', .4, S[0] + .05, 'cubic-bezier(.3,1.5,.5,1)')}'>{intro_pill}</div>",
+                      voff=0.1, vdur=D[0] - 0.3, touri=uri)
+    if fx:
+        html = [fx]
     # Events
     for i, e in enumerate(events):
         s, d = S[i + 1], D[i + 1]
@@ -143,7 +151,7 @@ async def _frames(html_path, frames_dir, total, chrome):
             await pg.screenshot(path=str(pathlib.Path(frames_dir) / f"f{k:05d}.jpg"), type="jpeg", quality=90)
         await b.close()
 
-def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_pill, chrome=None):
+def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_pill, chrome=None, hook=None):
     work = pathlib.Path(work); (work / "px").mkdir(parents=True, exist_ok=True); fr = work / "frames"; fr.mkdir(exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
     D = [dur(v) + PAD for v in voice_files]
@@ -152,7 +160,7 @@ def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_p
     for i, e in enumerate(events):
         if teaser and i >= len(events) - 2:
             e["reveal_delay"] = min(2.6, max(0.9, D[i + 1] * 0.4)) if i == len(events) - 2 else 0.9
-    (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px))
+    (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px, hook))
     asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
     # Ton: Stimme + Whoosh bei jedem Szenenwechsel, Effekte werden unter der Stimme leiser
     inputs, filt, k, vl, sl = [], [], 0, [], []

@@ -4,7 +4,7 @@ Hook: großes Polaroid (Foto ≥ 50 % der Fläche), Erpresserbrief-Titel, roter 
 Karten: Tag + Uhrzeit, Foto mit Klebeband, gelber Preis-Sticker, Titel, Sticker passend zur Kategorie.
 """
 import datetime as dt, pathlib
-from .. import common
+from .. import common, hookfx
 from . import engine as E
 from ... import config as C, texte
 
@@ -64,7 +64,10 @@ def spec(p):
 
 def build(p, scenes):
     sp = spec(p); g = E.Gen(7); H = E.H
-    body = [E.hook_scene(g, sp, scenes[0][1], scenes[0][2], False, H)]
+    s0, d0 = scenes[0][1], scenes[0][2]
+    fx = hookfx.scene("069studentlife", p, s0, d0, '<div class="scene" id="hook">',
+                      E.daystrip(sp["days"], sp["active"], (E.W - len(sp["days"]) * 112) // 2 + 8, 120, s0 + .1, False) if sp["days"] else "")
+    body = [fx or E.hook_scene(g, sp, s0, d0, False, H)]
     for i, ev in enumerate(sp["events"]):
         body.append(E.card_scene(g, sp, i, ev, scenes[i + 1][1], scenes[i + 1][2], False, H))
     body.append(E.outro_scene(g, sp, scenes[-1][1], scenes[-1][2], False, H))
