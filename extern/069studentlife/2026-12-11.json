@@ -16,5 +16,41 @@
   "tickets_available": true,
   "spoken": "Goldstandard – Stand-ap-Comedy-Schoukeis",
   "description": "75 Minuten deutscher Stand-up mit vier Frankfurter Comedians und Moderation."
+ },
+ {
+  "title": "COMEDY KITCHEN – English Open Mic",
+  "date": "2026-12-11",
+  "time": "20:30",
+  "venue": "Francis",
+  "category": "Comedy",
+  "price": "ab 9,97 €",
+  "url": "https://www.eventbrite.de/e/comedy-kitchen-english-comedy-open-mic-at-francis-ffm-tickets-2002835188965",
+  "source": "Eventbrite",
+  "photo_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194934663%2F574447759039%2F1%2Foriginal.20261002-193049?w=940&auto=format%2Ccompress&q=75&sharp=10&s=64cd5b457ecb8121a68f22cc9021cec3",
+  "credit": "Bild: The Comedy Community",
+  "popularity": 7,
+  "popularity_reason": "The Comedy Community laut Eventbrite: 1,4k Follower, 1.480 Events, 18k Gäste; englisches Open Mic, beliebt bei internationalen Studis; Eventbrite: InStock, 9,97 €",
+  "spoken": "Comedy Kitchen – English Open Mic",
+  "description": "Englischsprachiges Stand-up-Open-Mic im Restaurant Francis nahe Hauptbahnhof.",
+  "city": "Frankfurt am Main",
+  "tickets_available": true
+ },
+ {
+  "title": "Comedy für Freunde – New Jokes",
+  "date": "2026-12-11",
+  "time": "18:30",
+  "venue": "Comedy für Freunde Club",
+  "category": "Comedy",
+  "price": "ab 11,83 €",
+  "url": "https://www.eventbrite.de/e/comedy-fur-freunde-new-jokes-tickets-2003201636018",
+  "source": "Eventbrite",
+  "photo_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1195443810%2F1305743516943%2F1%2Foriginal.20261009-123223?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=cdd88361ec98093c5b760303a5fa37a7",
+  "credit": "Bild: Comedy für Freunde",
+  "popularity": 7,
+  "popularity_reason": "Eigener Comedy-Club mit 740 Events laut Eventbrite, 5,0 Sterne bei 157 Bewertungen; Eventbrite: InStock, 11,83 €",
+  "spoken": "Comedy für Freunde – New Jokes",
+  "description": "Newcomer-Comedians testen ihre neuesten Witze im Comedy-für-Freunde-Club.",
+  "city": "Frankfurt am Main",
+  "tickets_available": true
  }
 ]
