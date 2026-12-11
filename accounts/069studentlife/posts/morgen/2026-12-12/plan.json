@@ -1,0 +1,513 @@
+{
+ "account": "069studentlife",
+ "handle": "069studentlife",
+ "generator": "studi",
+ "hook": {
+  "spoken": "Du hast für morgen noch keinen Plan? Hier kommen 6 Ideen.",
+  "screen": "NOCH KEIN PLAN?",
+  "id": "pool:teaser4",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "morgen",
+   "fuer": "für morgen",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "morgen",
+ "start": "2026-12-12",
+ "end": "2026-12-12",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_8d54022f3f.jpg",
+  "photo_aspect": 1.0,
+  "photo_bg": null,
+  "credit": "Tanzhaus West",
+  "day": "Samstag, 12. Dezember",
+  "word": "Morgen",
+  "sub": "Sa 12. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht morgen?",
+ "intro_pill": "Samstag, 12. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": true,
+   "score": 99.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "title": "Cool Aid - X-mas Konzert",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Romanfabrik · ab 6 €",
+   "venue": "Romanfabrik",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_021a28f02e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.8,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 19.0,
+   "share_url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Cool Aid - X-mas Konzert",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 6 €",
+   "time": "20:00",
+   "spoken_t": "Cool Aid - X-mas Konzert",
+   "spoken_v": "Romanfabrik",
+   "kind": "Tanz",
+   "price_eur": 6.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cool-aid-x-mas-konzert-evnt_go9e3aq36z",
+    "description": "In keine Schublade? Dann eben Newtro! Seit 2019 mischen Cool Aid aus Frankfurt Indiepop, Funk, Disco, Synthpop und New Wave zu einem Sound, der gleichzeitig vintage und ziemlich gegenwärtig klingt. Mit ihrem Debütalbum „Fragments“ schlagen die fünf Musiker*innen ein neues Kapitel auf und bringen pulsierende Beats, lässige Grooves und jede Menge musikalische Überraschungen auf die Bühne. Mal entspannt, mal tanzbar, mal irgendwo zwischen Retro und Zukunft – Cool Aid machen Musik für alle, die sich nicht gern festlegen. \r\n\r\nWer Cool Aid schon vor zwei Jahren beim „Lokal Listener“ in der ROMANFABRIK erlebt hat, weiß: Diese Band funktioniert nicht nur auf Platte, sondern ganz besonders live. Zeit also für ein Wiedersehen – und für alle anderen wird es höchste Zeit, Cool Aid kennenzulernen. Also: Winterjacke aus, Discokugel an und Cool Aid rein! \r\n\r\nMit: Aubrey Sabayle (Gesang), Dawid Galicki (Bass), Jeremy Adam (Gitarre), Malte Blumrich (Drums) und Max Noske (Keys, Gesang).",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-cool-aid-x-mas-konzert-in-frankfurt-am-main-romanfabrik-am-12-12-2026/e2615104"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552442_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b5rhjknr82",
+   "name": "hart aber fake 2.0",
+   "title": "hart aber fake 2.0",
+   "tag": "Kabarett",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_b8a74073f9.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": {
+    "lr": "#040402",
+    "tb": null
+   },
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjknr82",
+   "main": "Kultur & Shows",
+   "spoken": "hart aber fake 2.0",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 19,50 €",
+   "time": "20:00",
+   "spoken_t": "hart aber fake 2.0",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Kabarett",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjknr82",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjknr82",
+    "description": "Ein aktuelles Szenen-Kabarett-Programm der Schmiere mit Gabriele Meyer, Effi B. Rolfs und Jan-Markus Dieckmann.\r\nhart aber fake - fragen Sie ihren Algorythmus oder gehen Sie einfach in die Schmiere.\r\n20 Fakes und Fakten, Szenen und Momente.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-hart-aber-fake-20-in-frankfurt-am-main-die-schmiere-am-12-12-2026/e2598695"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_7fe5fdaec1",
+   "name": "COMEDY KITCHEN – Comedy Open Mic",
+   "title": "COMEDY KITCHEN – Comedy Open Mic",
+   "tag": "Comedy",
+   "when": "20:30 Uhr",
+   "info": "20:30 Uhr · Francis · ab 11,83 €",
+   "venue": "Francis",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_9a20053000.jpg",
+   "credit": "Bild: The Comedy Community",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.0,
+   "photo_bg": {
+    "lr": "#331d02",
+    "tb": null
+   },
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 708.0,
+   "share_url": "https://www.eventbrite.de/e/comedy-kitchen-deutsches-comedy-open-mic-im-francis-ffm-tickets-1984885057639",
+   "main": "Comedy",
+   "spoken": "Comedy Kitchen – Open Mic im Francis",
+   "spoken_when": "Um 20 Uhr 30",
+   "price": "ab 11,83 €",
+   "time": "20:30",
+   "spoken_t": "Comedy Kitchen – Open Mic im Francis",
+   "spoken_v": "Francis",
+   "kind": "Comedy",
+   "price_eur": 11.83,
+   "source": "Eventbrite",
+   "extern": true,
+   "url": "https://www.eventbrite.de/e/comedy-kitchen-deutsches-comedy-open-mic-im-francis-ffm-tickets-1984885057639",
+   "photo_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1173369586%2F574447759039%2F1%2Foriginal.20251221-235757?w=940&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C2000%2C1000&s=a19507c41d83ddaaa2da1094cf80cf96",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_903c250dea",
+   "name": "bratty – Charli-xcx-Party",
+   "title": "bratty – Charli-xcx-Party",
+   "tag": "Party",
+   "when": "23:00 Uhr",
+   "info": "23:00 Uhr · ZOOM Kantine · ab 11 €",
+   "venue": "ZOOM Kantine",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_41659cb27d.jpg",
+   "credit": "Bild: ZOOM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.0,
+   "photo_bg": {
+    "lr": "#87d000",
+    "tb": "#87d000"
+   },
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 808.0,
+   "share_url": "https://www.eventbrite.de/e/bratty-w-charli-xcx-other-brat-coded-artists-frankfurt-tickets-1987409517366",
+   "main": "Party",
+   "spoken": "Bratti – die Tscharli-Ex-Si-Ex-Party",
+   "spoken_when": "Um 23 Uhr",
+   "price": "ab 11 €",
+   "time": "23:00",
+   "spoken_t": "Bratti – die Tscharli-Ex-Si-Ex-Party",
+   "spoken_v": "ZOOM Kantine",
+   "kind": "Party",
+   "price_eur": 11.0,
+   "source": "Eventbrite / ZOOM",
+   "extern": true,
+   "url": "https://www.eventbrite.de/e/bratty-w-charli-xcx-other-brat-coded-artists-frankfurt-tickets-1987409517366",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/bratty-party-2026-12/f5c6804a46-1776762194/bratty_1212.webp",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_1a8e7c0ba5",
+   "name": "COLOURS mit WOODKIN live",
+   "title": "COLOURS mit WOODKIN live",
+   "tag": "Party",
+   "when": "23:00 Uhr",
+   "info": "23:00 Uhr · Tanzhaus West · ab 19 €",
+   "venue": "Tanzhaus West",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_8d54022f3f.jpg",
+   "credit": "Bild: COLOURS / Tanzhaus West",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-12",
+   "multi": false,
+   "score": 708.0,
+   "share_url": "https://stagedates.com/events/colours-with-woodkin-live-ozzy-riot-rachel-raw-tanzhaus-west-20261212-jOCTV",
+   "main": "Party",
+   "spoken": "Colours im Tanzhaus West",
+   "spoken_when": "Um 23 Uhr",
+   "price": "ab 19 €",
+   "time": "23:00",
+   "spoken_t": "Colours im Tanzhaus West",
+   "spoken_v": "Tanzhaus West",
+   "kind": "Party",
+   "price_eur": 19.0,
+   "source": "Tanzhaus West / stagedates",
+   "extern": true,
+   "url": "https://stagedates.com/events/colours-with-woodkin-live-ozzy-riot-rachel-raw-tanzhaus-west-20261212-jOCTV",
+   "photo_url": "https://storage.googleapis.com/stdts-prod-cdn-bucket/events/eCtf2DMFKF9f-thumbnail.webp",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_903c250dea",
+   "name": "bratty – Charli-xcx-Party",
+   "date": "2026-12-12",
+   "venue": "ZOOM Kantine",
+   "score": 808.0,
+   "source": "Eventbrite / ZOOM"
+  },
+  {
+   "id": "ext_1a8e7c0ba5",
+   "name": "COLOURS mit WOODKIN live",
+   "date": "2026-12-12",
+   "venue": "Tanzhaus West",
+   "score": 708.0,
+   "source": "Tanzhaus West / stagedates"
+  },
+  {
+   "id": "ext_7fe5fdaec1",
+   "name": "COMEDY KITCHEN – Comedy Open Mic",
+   "date": "2026-12-12",
+   "venue": "Francis",
+   "score": 708.0,
+   "source": "Eventbrite"
+  },
+  {
+   "id": "ext_cc45e68559",
+   "name": "TEEN SPIRIT – 90s/2000s Rock Party",
+   "date": "2026-12-12",
+   "venue": "Nachtleben",
+   "score": 708.0,
+   "source": "Eventbrite"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-12",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 99.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-12",
+   "venue": "Römerberg",
+   "score": 39.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_go9e3aq36z",
+   "name": "Cool Aid - X-mas Konzert",
+   "date": "2026-12-12",
+   "venue": "Romanfabrik",
+   "score": 19.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b5rhjknr82",
+   "name": "hart aber fake 2.0",
+   "date": "2026-12-12",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "c8681ce9854fcb77d946a92a827eededc4036fa5",
+  "event": null
+ }
+}
