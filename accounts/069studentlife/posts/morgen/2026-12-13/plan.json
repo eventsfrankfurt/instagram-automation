@@ -1,0 +1,339 @@
+{
+ "account": "069studentlife",
+ "handle": "069studentlife",
+ "generator": "studi",
+ "hook": {
+  "spoken": "Gratis rausgehen? Geht.",
+  "screen": "GRATIS? GEHT.",
+  "id": "data:GRATIS? GEHT."
+ },
+ "format": "morgen",
+ "start": "2026-12-13",
+ "end": "2026-12-13",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_766373f48c.jpg",
+  "photo_aspect": 1.5,
+  "photo_bg": null,
+  "credit": "Carl-Theodor-Reiffenstein-Platz 5",
+  "day": "Sonntag, 13. Dezember",
+  "word": "Morgen",
+  "sub": "So 13. Dezember · 3 Tipps"
+ },
+ "intro_title": "Was geht morgen?",
+ "intro_pill": "Sonntag, 13. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-13",
+   "multi": true,
+   "score": 108.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apjmbcbg4k",
+   "name": "Löwen Frankfurt vs. EHC Red Bull München",
+   "title": "Löwen Frankfurt vs. EHC Red Bull München",
+   "tag": "Sonstiger Sport",
+   "when": "16:30 Uhr",
+   "info": "16:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_1da86cd56f.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#ffffff",
+    "tb": "#ffffff"
+   },
+   "date": "2026-12-13",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-ehc-red-bull-munchen-evnt_apjmbcbg4k",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen EHC Red Bull München",
+   "spoken_when": "Um 16 Uhr 30",
+   "price": "ab 9 €",
+   "time": "16:30",
+   "spoken_t": "Löwen Frankfurt gegen EHC Red Bull München",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-ehc-red-bull-munchen-evnt_apjmbcbg4k",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-ehc-red-bull-munchen-evnt_apjmbcbg4k",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-ehc-red-bull-muenchen-in-frankfurt-am-main-nix-eissporthalle-am-13-12-2026/e2593582",
+     "https://www.reservix.de/tickets-loewen-frankfurt-ehc-red-bull-muenchen-in-frankfurt-am-main-nix-eissporthalle-am-13-12-2026/e2599813"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593582_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b8qkxx6fct",
+   "name": "Szenenritter - Impro-Theater",
+   "title": "Szenenritter - Impro-Theater",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/069studentlife/morgen/img/event_b79d0aad9e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.6,
+   "photo_bg": {
+    "lr": "#120c14",
+    "tb": null
+   },
+   "date": "2026-12-13",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/szenenritter-impro-theater-evnt_b8qkxx6fct",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Szenenritter - Impro-Theater",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 19,50 €",
+   "time": "19:00",
+   "spoken_t": "Szenenritter - Impro-Theater",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Impro",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/szenenritter-impro-theater-evnt_b8qkxx6fct",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/szenenritter-impro-theater-evnt_b8qkxx6fct",
+    "description": "Impro-Theater\r\nErlebt einen Abend, der nur für Euch entsteht!\r\nWillkommen zu einer Show, wie Ihr sie noch nie erlebt habt – und wie sie nie wieder genauso stattfinden wird! Ob ein Zuruf aus dem Publikum, eine Melodie unseres Bühnenmusikers oder einfach die Energie im Raum – alles kann der Funke sein, der eine Szene zum Leben erweckt. Ohne Drehbuch, aber mit viel Herz und Spielfreude, erschaffen wir mit unserem Szenenritter-Ensemble Geschichten – die berühren, begeistern und zum Lachen bringen.\r\nLasst Euch mitreißen bei einem Abend voller überraschender Wendungen, nahbarer Figuren und lebendiger Fantasie. Werdet durch Zuruf Teil einer Darbietung, die nur im Hier und Jetzt existiert.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-szenenritter-impro-theater-in-frankfurt-am-main-die-schmiere-am-13-12-2026/e2598743"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2598743_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 0,
+  "louco_min": 0,
+  "louco_max": 6,
+  "andere_max": 0
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 0,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-13",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 108.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-13",
+   "venue": "Römerberg",
+   "score": 39.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8qkxx6fct",
+   "name": "Szenenritter - Impro-Theater",
+   "date": "2026-12-13",
+   "venue": "Theater Die Schmiere",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjmbcbg4k",
+   "name": "Löwen Frankfurt vs. EHC Red Bull München",
+   "date": "2026-12-13",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "4ff285a24ff9c40431692ddf7a417cdf4bff94b6",
+  "event": "evnt_apjmbcbg4k"
+ }
+}
