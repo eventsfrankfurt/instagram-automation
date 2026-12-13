@@ -1,0 +1,20 @@
+[
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "title": "Frankfurter Rudelsingen – vorweihnachtlich",
+  "date": "2026-12-14",
+  "time": "19:30",
+  "venue": "Batschkapp",
+  "category": "Konzert",
+  "price": "ab 15 €",
+  "url": "https://www.batschkapp.de/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+  "source": "Batschkapp / rudelsingen.de",
+  "photo_url": "https://api-directus.batschkapp.net/assets/a07011ed-2683-483c-a7c0-212db4b8822f",
+  "credit": "Bild: Batschkapp / Rudelsingen",
+  "popularity": 8,
+  "popularity_reason": "Schon die 29. Ausgabe in der großen Halle der Batschkapp, Folgetermine 2027 stehen fest; batschkapp.de: nicht ausverkauft, Ticketshop: alle Kategorien aktiv (Stehplatz 17 €, ermäßigt 15 €)",
+  "spoken": "Rudelsingen in der Batschkapp",
+  "description": "Hunderte singen gemeinsam Pop-Hits und Weihnachtslieder mit, die Texte stehen auf der Leinwand."
+ }
+]
