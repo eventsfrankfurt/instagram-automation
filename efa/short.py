@@ -1,17 +1,20 @@
 """Kurz-Reel für events.frankfurt (Test ab 14.12.2026, Carl): kein Intro-Bild, das erste Event ist ab Sekunde 0 zu sehen.
 
-Sprachzeilen: [Hook, Event 1, Event 2, Event 3, Outro]. Bilder:
-  Szene 1 = Event 1 randlos, während der Hook läuft steht er groß im Bild, danach kommen Titel/Zeit/Ort von Event 1.
+Sprachzeilen: [„Heute in Frankfurt!“, Event 1, Event 2, Event 3, Outro]. Bilder:
+  Szene 1 = Event 1 ab Sekunde 0 (gesprochen wird zuerst nur „Heute/Morgen in Frankfurt!“, kein Hook-Satz).
   Szene 2, 3 = Event 2, 3. Zum Schluss kurzes Outro mit „Link in Bio“.
 „HEUTE IN FRANKFURT“ bzw. „MORGEN IN FRANKFURT“ steht die ganze Zeit oben im Bild.
 """
 import asyncio, pathlib, re
 from . import config as C
 from .design import b64, uri, LOGO_W
-from .reel import framed, a, words, dur, _frames, mux, PAD
+from .reel import framed, a, words, dur, _frames, mux
 
 RED, WHITE, CREAM, INK = C.RED, C.WHITE, C.CREAM, C.INK
 N = 3            # Events je Kurz-Reel
+TTS_TEMPO = 1.15  # schneller als die normalen Reels (Carl 14.12.2026: „zu langsam“)
+TTS_STYLE = "Sprich schnell, energiegeladen und locker wie in einem kurzen Instagram-Reel, ohne Pausen zwischen den Sätzen:"
+GAP = 0.08       # Pause nach jedem Satz
 W, H = 1080, 1920
 
 
@@ -48,7 +51,7 @@ def photos(events, work):
     return out
 
 
-def build_html(events, S, D, TOTAL, fmt, day, hook_screen, px):
+def build_html(events, S, D, TOTAL, fmt, day, px):
     n = len(events)
     word = "Heute" if fmt == "heute" else "Morgen"
     # Szenengrenzen: Event 1 läuft vom Start bis zum Ende seines Satzes (Hook + Event-1-Zeile)
@@ -63,18 +66,14 @@ def build_html(events, S, D, TOTAL, fmt, day, hook_screen, px):
     html = []
     for i, e in enumerate(events):
         s, e_end = bounds[i]; d = e_end - s
-        rev = S[i + 1] + 0.05            # Titel/Zeit kommen, wenn die Event-Zeile gesprochen wird
+        rev = 0.25 if i == 0 else S[i + 1] + 0.05   # Event 1 sofort, die anderen, wenn ihre Zeile gesprochen wird
         k = e.get("kind") if e.get("kind") not in (None, "", "Event", "Events") else e["tag"]
         tag = re.sub(r"\s*\(.*?\)", "", k or "").strip()
         tsz = 96 if len(e["title"]) <= 20 else (80 if len(e["title"]) <= 34 else 66)
-        hook = ""
-        if i == 0 and hook_screen:
-            hook = (f"<div style='position:absolute;left:80px;right:80px;top:720px;z-index:4;{a('hookOut', .3, rev - .25, 'ease-in')}'>"
-                    f"<div style='line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.55)'>{words(hook_screen, 0.0, 118 if len(hook_screen) <= 18 else 96, WHITE, .05)}</div></div>")
         html.append(f"""<div class='scene' data-s='{s}' data-e='{e_end}' style='background:{INK}'>
       <div style='position:absolute;inset:0;{a('kb', d, s, 'linear')}'><img src='{px[i]}' style='width:{W}px;height:{H}px;object-fit:cover'></div>
       <div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.12) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,.55) 64%,rgba(0,0,0,.88) 100%)'></div>
-      {progress(i, s, d)}{hook}
+      {progress(i, s, d)}
       <div style='position:absolute;left:80px;right:80px;top:1030px;display:flex;flex-direction:column;gap:26px;align-items:flex-start'>
         {f"<div class='pill' style='background:{WHITE};color:{INK};font-size:30px;{a('pop', .4, rev, 'cubic-bezier(.3,1.5,.5,1)')}'>{tag}</div>" if tag else ""}
         <div style='line-height:.95'>{words(e['title'], rev + .08, tsz, WHITE)}</div>
@@ -85,7 +84,7 @@ def build_html(events, S, D, TOTAL, fmt, day, hook_screen, px):
     # Outro: kurz, „Link in Bio“
     s = S[n + 1]
     html.append(f"""<div class='scene' data-s='{s}' data-e='{TOTAL}' style='background:{INK}'>
-      <div style='position:absolute;left:80px;top:720px;line-height:.95'>{words("Mehr Events + Tickets", s + .05, 108, WHITE, .06)}</div>
+      <div style='position:absolute;left:80px;top:720px;line-height:.95'>{words("Mehr Events + Tickets", s + .05, 108, WHITE, .04)}</div>
       <div class='pill' style='position:absolute;left:80px;top:1010px;background:{RED};color:{WHITE};font-size:56px;padding:22px 44px;{a('pop', .5, s + .4, 'cubic-bezier(.3,1.5,.5,1)')}'>Link in Bio</div>
       <div class='pill' style='position:absolute;left:80px;top:1150px;background:{WHITE};color:{INK};font-size:40px;padding:18px 36px;{a('pop', .5, s + .7, 'cubic-bezier(.3,1.5,.5,1)')}'>@{C.HANDLE}</div>
       <img src='{LOGO_W}' style='position:absolute;right:60px;top:1110px;height:380px;{a('pop', .6, s + .5, 'cubic-bezier(.3,1.5,.5,1)')}'></div>""")
@@ -106,18 +105,18 @@ def build_html(events, S, D, TOTAL, fmt, day, hook_screen, px):
 .pill{{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:34px;letter-spacing:1px;text-transform:uppercase}}
 @keyframes up{{from{{transform:translateY(110%)}}to{{transform:none}}}} @keyframes pop{{0%{{transform:scale(0)}}100%{{transform:scale(1)}}}}
 @keyframes fadeUp{{from{{transform:translateY(40px);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-@keyframes kb{{from{{transform:scale(1.02)}}to{{transform:scale(1.12)}}}} @keyframes hookOut{{from{{opacity:1;transform:none}}to{{opacity:0;transform:translateY(-60px)}}}}
+@keyframes kb{{from{{transform:scale(1.02)}}to{{transform:scale(1.12)}}}} 
 @keyframes wipe{{0%{{transform:translateX(-100%)}}50%{{transform:translateX(0)}}100%{{transform:translateX(100%)}}}}"""
     return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(html)}</body></html>"
 
 
-def render(events, voice_files, out_mp4, work, fmt, day, hook_screen, chrome=None):
+def render(events, voice_files, out_mp4, work, fmt, day, chrome=None):
     work = pathlib.Path(work); work.mkdir(parents=True, exist_ok=True); fr = work / "frames"; fr.mkdir(exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
-    D = [dur(v) + (0.1 if k == 0 else PAD) for k, v in enumerate(voice_files)]
-    S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.4
+    D = [dur(v) + GAP for v in voice_files]
+    S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
     px = photos(events, work)
-    (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, day, hook_screen, px))
+    (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, day, px))
     asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
     mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=range(2, len(S)))
     return dict(S=S, D=D, TOTAL=TOTAL, style="kurz")

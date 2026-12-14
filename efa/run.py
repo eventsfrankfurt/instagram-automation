@@ -110,14 +110,16 @@ def plan(fmt, date, out, kurz=None):
                 f"Hier sind {n} Tipps für {'den ' + C.MONTHS[start.month - 1] if fmt == 'monat' else (fmt if fmt in ('heute', 'morgen') else 'deine Woche')}!")
         first = hook["spoken"] if hook.get("full") else f"{hook['spoken']} {tail}"
         intro_title = hook["screen"]
+    if kurz:   # Carl 14.12.2026: kein Intro-Satz, nur „Heute/Morgen in Frankfurt“, schnell
+        first = f"{'Heute' if fmt == 'heute' else 'Morgen'} in {C.CITY}!"
     lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat(), hook)
     for i, it in enumerate(items if gen == "efa" else []):
         pre = "Und jetzt die zwei, die du nicht verpassen darfst. " if teaser and i == n - 2 else ("Und " if teaser and i == n - 1 else "")
         sw = it["spoken_when"]; sw = sw[0].lower() + sw[1:] if pre.startswith("Und ") and pre == "Und " else sw
-        ven = "" if (it["venue"] or "").lower() in it["spoken"].lower() else f" {spoken(it['venue'])}."   # Ort nicht doppelt
+        ven = "" if kurz or (it["venue"] or "").lower() in it["spoken"].lower() else f" {spoken(it['venue'])}."   # Ort nicht doppelt; Kurz-Reel: Ort nur im Bild
         lines.append(f"{pre}{sw}: {spoken(it['spoken'])}.{ven}")
     if gen == "efa":
-        lines.append(f"Mehr Events und alle Tickets findest du über den Link in der Bio. Folg {C.HANDLE_SPOKEN}!" if kurz else
+        lines.append("Mehr Events und Tickets: Link in der Bio!" if kurz else
                      f"Speicher dir das. Alle Infos und Tickets findest du über den Link in der Bio. Und folg {C.HANDLE_SPOKEN}!")
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, style="kurz" if kurz else None, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, mix=getattr(sel.pick, "mix", None), extern_report=ext_report, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"], source=c.get("source", "Louco")) for c in cands[:40]])
@@ -202,10 +204,13 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
         elif reuse_voice and (out / "voice" / "voice_full.wav").exists():
             files, model = voice.split(lines, out / "voice" / "voice_full.wav", out / "voice"), "wiederverwendet"
         else:
+            if p.get("style") == "kurz":
+                from . import short
+                C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, short.TTS_TEMPO
             files, model = voice.synthesize(lines, out / "voice")
         if p.get("style") == "kurz":
             from . import short
-            reel_info = short.render(items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"], (p.get("hook") or {}).get("screen"))
+            reel_info = short.render(items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"])
         else:
             reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
         reel_info["voice_model"] = model
