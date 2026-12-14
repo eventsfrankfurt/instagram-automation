@@ -1,0 +1,908 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "hook": {
+  "spoken": "In Frankfurt ist nichts los? Falsch. Hier sind 8 Events für diese Woche.",
+  "screen": "nichts los? falsch.",
+  "id": "pool:hart2",
+  "full": true,
+  "ctx": {
+   "n": 8,
+   "wann": "diese Woche",
+   "fuer": "für diese Woche",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "woche",
+ "start": "2026-12-14",
+ "end": "2026-12-20",
+ "teaser": false,
+ "thumb": {
+  "fmt": "woche",
+  "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_99ce785e23.jpg",
+  "photo_aspect": 1.39,
+  "photo_bg": null,
+  "credit": "Lindleystraße",
+  "kw": 51,
+  "days": [
+   "Mo 14",
+   "Di 15",
+   "Mi 16",
+   "Do 17",
+   "Fr 18",
+   "Sa 19",
+   "So 20"
+  ],
+  "hot": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sub": "14.12. – 20.12. · 8 Tipps"
+ },
+ "intro_title": "Was geht diese Woche?",
+ "intro_pill": "KW 51 · 14.12. – 20.12.",
+ "events": [
+  {
+   "id": "ext_52a211f547",
+   "name": "29. Frankfurter Rudelsingen",
+   "title": "29. Frankfurter Rudelsingen",
+   "tag": "Mitsing-Konzert",
+   "when": "Mo 14.12.",
+   "info": "19:30 Uhr · Batschkapp",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_44694ae773.jpg",
+   "credit": "Bild: Rudelsingen / Batschkapp",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.979,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 800.0,
+   "share_url": "https://www.batschkapp.net/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "main": "Mitsing-Konzert",
+   "spoken": "Rudelsingen",
+   "spoken_when": "Montag, 19:30 Uhr",
+   "price": "",
+   "time": "19:30",
+   "spoken_t": "Rudelsingen",
+   "spoken_v": "Batschkapp",
+   "kind": "Mitsing-Konzert",
+   "price_eur": null,
+   "source": "Batschkapp",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/ecbdf5b7-e4b2-48fd-b5a4-8ba195853162",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkv8gi28cy",
+   "name": "10 JAHRE WELTHITS AUF HESSISCH - JUBILÄUMSSHOW MIT GÄSTEN",
+   "title": "10 JAHRE WELTHITS AUF HESSISCH",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Di 15.12.",
+   "info": "20:00 Uhr · ZOOM Frankfurt · ab 29,50 €",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_5ddd39d367.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-15",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/10-jahre-welthits-auf-hessisch-jubilaumsshow-mit-gasten-evnt_mkv8gi28cy",
+   "main": "Freizeitaktivitäten",
+   "spoken": "10 JAHRE WELTHITS AUF HESSISCH",
+   "spoken_when": "Dienstag, 20 Uhr",
+   "price": "ab 29,50 €",
+   "time": "20:00",
+   "spoken_t": "10 JAHRE WELTHITS AUF HESSISCH",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Event",
+   "price_eur": 29.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/10-jahre-welthits-auf-hessisch-jubilaumsshow-mit-gasten-evnt_mkv8gi28cy",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/10-jahre-welthits-auf-hessisch-jubilaumsshow-mit-gasten-evnt_mkv8gi28cy",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-10-jahre-welthits-auf-hessisch-jubilaeumsshow-mit-gaesten-in-frankfurt-zoom-saal-am-15-12-2026/e2558757"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_538672_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_c3bmohuf0a",
+   "name": "Forced Entertainment - Everything Must Go",
+   "title": "Forced Entertainment",
+   "tag": "Theater",
+   "when": "Mi 16.12.",
+   "info": "20:00 Uhr · Künstler*innenhaus Mousonturm · ab 8 €",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_7bd43eb899.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": null,
+   "date": "2026-12-16",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/forced-entertainment-everything-must-go-evnt_c3bmohuf0a",
+   "main": "Kultur & Shows",
+   "spoken": "Forced Entertainment",
+   "spoken_when": "Mittwoch, 20 Uhr",
+   "price": "ab 8 €",
+   "time": "20:00",
+   "spoken_t": "Forced Entertainment",
+   "spoken_v": "Musonturm",
+   "kind": "Theater",
+   "price_eur": 8.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/forced-entertainment-everything-must-go-evnt_c3bmohuf0a",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/forced-entertainment-everything-must-go-evnt_c3bmohuf0a",
+    "description": "„Everything is a joke, but nothing is funny. Or everything is funny, and nothing is joke.“\r\n\r\nSpät nachts in einer Bar: Drinks, Träume, Tränen, Worte – alles fließt wie von Geisterhand gesteuert durcheinander. Sechs Performer*innen von Forced Entertainment bewegen sich durch diese seltsame Zwischenwelt. Verwirrte KI-Stimmen fahren in ihre lebendigen, schwitzenden, erschöpften Körper – und während sich die Lage immer weiter zuspitzt, scheint nicht mehr klar zu sein, wo wir uns befinden und wer hier eigentlich spricht.\r\n\r\nAus alltäglicher Sprache mixed Forced Entertainment einen wilden, dadaistischen Sprachstrom. Gesprächsfetzen drehen sich im Kreis, Geschichten und Figuren tauchen auf und verschwinden wieder. Während auf der Bühne die absurde Bar-Nacht ihren Lauf nimmt, dringt die Welt draußen immer stärker herein: Die Wirtschaft ist zusammengebrochen, Städte liegen in Trümmern, Straßen versinken im Schlamm. Etwas ist gründlich schiefgelaufen.\r\n\r\nMit „Everything Must Go“ führen die legendären britischen Performance-Pioniere ihre Auseinandersetzung mit KI-Stimmen und Lippensynchronisation fort. Zwischen Sprachwitz, körperlicher Ekstase und Weltuntergang entsteht ein flirrendes Porträt unserer Gegenwart – bitterböse, grotesk und voller Leben.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-forced-entertainment-everything-must-go-in-frankfurt-am-main-mousonturm-saal-am-16-12-2026/e2631885"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556540_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkx1khjwqh",
+   "name": "SLAM IN DER BROTFABRIK",
+   "title": "SLAM IN DER BROTFABRIK",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 17.12.",
+   "info": "20:00 Uhr · Brotfabrik · ab 12 €",
+   "venue": "Brotfabrik",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_94699e982e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 12.0,
+   "share_url": "https://louco.app/events/slam-in-der-brotfabrik-evnt_mkx1khjwqh",
+   "main": "Freizeitaktivitäten",
+   "spoken": "SLAM IN DER BROTFABRIK",
+   "spoken_when": "Donnerstag, 20 Uhr",
+   "price": "ab 12 €",
+   "time": "20:00",
+   "spoken_t": "SLAM IN DER BROTFABRIK",
+   "spoken_v": "Brotfabrik",
+   "kind": "Slam",
+   "price_eur": 12.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/slam-in-der-brotfabrik-evnt_mkx1khjwqh",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/slam-in-der-brotfabrik-evnt_mkx1khjwqh",
+    "description": "Ein Zeitlimit, ein Text, ein Mikrofon – mehr braucht es nicht für einen Poetry Slam.\r\nUnter den Augen einer zufällig gewählten Publikumsjury begeistern Meister*innen der Performance und spannende Newcomer*innen mit Wortkaskaden, lyrischen Figuren, Kurzgeschichten, Gedichten, komödiantischen Dialogen und vielem mehr. Die Kunst lebt, sie braucht Unterstützung, ein Publikum, eine Bühne, sie karikiert die Gesellschaft oder lädt ein zum Abschalten. Poetry Slam ist ein literarisches Chamäleon. Moderiert wird die Sondersendung des literarischen Vortrags vom mehrfachen Hessenmeister und Bronzemedaillengewinner der deutschsprachigen Meisterschaften, Jan Cönig.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-slam-in-der-brotfabrik-in-frankfurt-am-main-brotfabrik-am-17-12-2026/e2468868"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_4878ed4fa9",
+   "name": "CIRCLE",
+   "title": "CIRCLE",
+   "tag": "Electronic",
+   "when": "Fr 18.12.",
+   "info": "23:59 Uhr · Tokonoma · ab 10 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_f36c164cce.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/circle-45/253318",
+   "main": "Electronic",
+   "spoken": "Circle im Tokonoma",
+   "spoken_when": "Freitag, 23:59 Uhr",
+   "price": "ab 10 €",
+   "time": "23:59",
+   "spoken_t": "Circle im Tokonoma",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 10.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/circle-45/253318",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/68fe7b8ae85a95d10a68aba9_TOKONOMA%20DRIFT%20WEBSITE-p-1600.jpeg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_cac0b3a92c",
+   "name": "Flohmarkt am Osthafen",
+   "title": "Flohmarkt am Osthafen",
+   "tag": "Flohmarkt",
+   "when": "Sa 19.12.",
+   "info": "09:00 Uhr · Lindleystraße · Eintritt frei",
+   "venue": "Lindleystraße",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_99ce785e23.jpg",
+   "credit": "Bild: HFM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.39,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 812.0,
+   "share_url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "main": "Flohmarkt",
+   "spoken": "Flohmarkt am Osthafen",
+   "spoken_when": "Samstag, 09 Uhr",
+   "price": "Eintritt frei",
+   "time": "09:00",
+   "spoken_t": "Flohmarkt am Osthafen",
+   "spoken_v": "Lindleystraße",
+   "kind": "Flohmarkt",
+   "price_eur": 0.0,
+   "source": "HFM Frankfurt",
+   "extern": true,
+   "url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "photo_url": "https://www.hfm-frankfurt.de/fileadmin/mediapool/HFM/Markt/csm_Website_Startseite_Flohmarkt__d878c74d59_1.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_04f4057ed8",
+   "name": "Settka's Tanzclub – Classics bis Charts",
+   "title": "Settka's Tanzclub",
+   "tag": "Party",
+   "when": "Sa 19.12.",
+   "info": "21:00 Uhr · Nachtleben · ab 10 €",
+   "venue": "Nachtleben",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_ebf8dbcd6e.jpg",
+   "credit": "Bild: Plakat Nachtleben",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 707.0,
+   "share_url": "https://www.batschkapp.net/events/settkas-tanzclub-frankfurt-nachtleben-2026-12-19-210000",
+   "main": "Party",
+   "spoken": "Settkas Tanzclub",
+   "spoken_when": "Samstag, 21 Uhr",
+   "price": "ab 10 €",
+   "time": "21:00",
+   "spoken_t": "Settkas Tanzclub",
+   "spoken_v": "Nachtleben",
+   "kind": "Party",
+   "price_eur": 10.0,
+   "source": "Batschkapp / Nachtleben",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/settkas-tanzclub-frankfurt-nachtleben-2026-12-19-210000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/c5f9d80e-e372-47bf-b06f-d1ce3d55680c",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mgadfi4g91",
+   "name": "The Christmas Show - Hans Sigl",
+   "title": "The Christmas Show - Hans Sigl",
+   "tag": "Talks, Lesungen & Podcasts",
+   "when": "So 20.12.",
+   "info": "19:30 Uhr · Alte Oper · ab 70,90 €",
+   "venue": "Alte Oper",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_30e40a2923.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-20",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/the-christmas-show-hans-sigl-evnt_mgadfi4g91",
+   "main": "Kultur & Shows",
+   "spoken": "The Christmas Show - Hans Sigl",
+   "spoken_when": "Sonntag, 19:30 Uhr",
+   "price": "ab 70,90 €",
+   "time": "19:30",
+   "spoken_t": "The Christmas Show - Hans Sigl",
+   "spoken_v": "Alte Oper",
+   "kind": "Talks, Lesungen & Podcasts",
+   "price_eur": 70.9,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/the-christmas-show-hans-sigl-evnt_mgadfi4g91",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/the-christmas-show-hans-sigl-evnt_mgadfi4g91",
+    "description": "Tickets für Hans Sigl The Christmas Show in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229790279031&table=false&choiceSelectionDone=false&productId=10229790277042&tourId=10229791442993"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/44f16822-44dc-4227-838f-17009d76af4e.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 4,
+  "louco_min": 3,
+  "louco_max": 4,
+  "andere_max": 5
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_cac0b3a92c",
+   "name": "Flohmarkt am Osthafen",
+   "date": "2026-12-19",
+   "venue": "Lindleystraße",
+   "score": 812.0,
+   "source": "HFM Frankfurt"
+  },
+  {
+   "id": "ext_52a211f547",
+   "name": "29. Frankfurter Rudelsingen",
+   "date": "2026-12-14",
+   "venue": "Batschkapp",
+   "score": 800.0,
+   "source": "Batschkapp"
+  },
+  {
+   "id": "ext_04f4057ed8",
+   "name": "Settka's Tanzclub – Classics bis Charts",
+   "date": "2026-12-19",
+   "venue": "Nachtleben",
+   "score": 707.0,
+   "source": "Batschkapp / Nachtleben"
+  },
+  {
+   "id": "ext_4878ed4fa9",
+   "name": "CIRCLE",
+   "date": "2026-12-18",
+   "venue": "Tokonoma",
+   "score": 703.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "evnt_m0elvfdccs",
+   "name": "Sirka Elspaß & Alexander Schnickmann - Paulus Böhmer entdecken",
+   "date": "2026-12-14",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkycx9rk94",
+   "name": "ALEX IM WESTERLAND - 17 Jahre Alex im Westerland - Special Guests: Fries Against - Tribute to Rise Against  Roach Resort - Tribute to Papa Roach",
+   "date": "2026-12-18",
+   "venue": "Batschkapp",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_aum90kbun8",
+   "name": "HGich.T Live + Acid Aftershow - 30 JAHRE TOUR",
+   "date": "2026-12-18",
+   "venue": "DAS BETT",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkv8gi28cy",
+   "name": "10 JAHRE WELTHITS AUF HESSISCH - JUBILÄUMSSHOW MIT GÄSTEN",
+   "date": "2026-12-15",
+   "venue": "ZOOM Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfi4g91",
+   "name": "The Christmas Show - Hans Sigl",
+   "date": "2026-12-20",
+   "venue": "Alte Oper",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s8gbtp65n2",
+   "name": "Das Fest",
+   "date": "2026-12-14",
+   "venue": "Stalburg Theater",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_vl0txivvtx",
+   "name": "Die Acht Frauen - Eine musikalische Kriminalkomödie",
+   "date": "2026-12-18",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyktdgqw0",
+   "name": "TIR NAN OG - Born to Folk",
+   "date": "2026-12-18",
+   "venue": "Nachtleben",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkuks432ov",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "date": "2026-12-14",
+   "venue": "Kabarett Die Käs",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkx1khjwqh",
+   "name": "SLAM IN DER BROTFABRIK",
+   "date": "2026-12-17",
+   "venue": "Brotfabrik",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfhv425",
+   "name": "Fast Life Forever Tour 2026 - AZET",
+   "date": "2026-12-15",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjq9dq5rb",
+   "name": "Löwen Frankfurt vs. Grizzlys Wolfsburg",
+   "date": "2026-12-20",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg1duf8f2e",
+   "name": "Rea Garvey’s Christmas Calling",
+   "date": "2026-12-17",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bgrd5n03",
+   "name": "Tim Etchells - Frankfurt (Photodump)",
+   "date": "2026-12-15",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_bdyipx3qzz",
+   "name": "Der Fuchs – Improvisationstheater",
+   "date": "2026-12-15",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s1oxsahom4",
+   "name": "SKYLINERS vs. London Lions",
+   "date": "2026-12-15",
+   "venue": "ARENA",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bmohuf0a",
+   "name": "Forced Entertainment - Everything Must Go",
+   "date": "2026-12-16",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_tfu240cjny",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-16",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkw4100ywl",
+   "name": "Fussball 2000 live - WEIHNACHTSSTIMMUNG? JAHRESRÜCKBLICK 2026 - LIVE IN DER BATSCHKAPP!",
+   "date": "2026-12-16",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvu5sgud7",
+   "name": "Jo van Nelsen - Hesselbach-Lesung: Weihnachten mit den Hesselbachs",
+   "date": "2026-12-16",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvgclbmqm",
+   "name": "Mittwochabend - \"Der große Festhallen Show Abend\" präsentiert von DREAME.de",
+   "date": "2026-12-16",
+   "venue": "Festhalle Messe Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ws0po3a7is",
+   "name": "Ella & Louis Jazz Club im Holzhausenschlösschen - Thomas Siffling – Christmas Time Is Here",
+   "date": "2026-12-17",
+   "venue": "Holzhausenschlößchen",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkwjt7zefo",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-17",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ygygh1hsk3",
+   "name": "XO ARMOR",
+   "date": "2026-12-17",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8ozq1fg1p",
+   "name": "Wennnichtjetztwanndann Best-of",
+   "date": "2026-12-17",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4b48ngm9m7",
+   "name": "Alte Liebe. Von Elke Heidenreich",
+   "date": "2026-12-17",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_xnxgsk5fku",
+   "name": "SOIL - neuer Boden für den NeoSoul presented by NI-KA & Jona Heckmann // The Music of Robert Glasper",
+   "date": "2026-12-18",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_gqyy6b4md4",
+   "name": "The Horst Sessions #89 - feat. Lorenzo Leone + Gabriel Schwarz",
+   "date": "2026-12-18",
+   "venue": "Romanfabrik",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w8h81jibvu",
+   "name": "Rhapsody in Jazz",
+   "date": "2026-12-18",
+   "venue": "HR-Fernsehstudios",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl1nzfhz9a",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-18",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyymlnyao",
+   "name": "Giulia Enders - Organisch",
+   "date": "2026-12-18",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8p9l7dgun",
+   "name": "In Stöckelschuhen durchs Himbeereis",
+   "date": "2026-12-18",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m2h0sb00w",
+   "name": "Das Mixtape",
+   "date": "2026-12-18",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml0xnohy0a",
+   "name": "Max Goldt",
+   "date": "2026-12-19",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkzu7206jc",
+   "name": "Weimarer Kabarett - Pleiten, Pech und Tannen",
+   "date": "2026-12-19",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_higkuf1b9j",
+   "name": "Auf den Flügeln der Musik - Weihnachten in der Volksbühne - Mit Michael Quast und jungen Solistinnen und Solisten der Kronberg Academy",
+   "date": "2026-12-20",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "d59f9f184b06e8745545f3f84d7f1acff11e2bc3",
+  "event": "ext_52a211f547"
+ }
+}
