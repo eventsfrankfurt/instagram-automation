@@ -163,12 +163,17 @@ def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_p
             e["reveal_delay"] = min(2.6, max(0.9, D[i + 1] * 0.4)) if i == len(events) - 2 else 0.9
     (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, teaser, intro_title, intro_pill, px, hook))
     asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
-    # Ton: Stimme + Whoosh bei jedem Szenenwechsel, Effekte werden unter der Stimme leiser
+    mux(voice_files, S, TOTAL, work, fr, out_mp4)
+    return dict(S=S, D=D, TOTAL=TOTAL)
+
+def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None):
+    """Ton: Stimme + Whoosh bei jedem Szenenwechsel (cuts, Standard: jeder Satz), Effekte unter der Stimme leiser; dann Bilder + Ton → mp4."""
+    work = pathlib.Path(work)
     inputs, filt, k, vl, sl = [], [], 0, [], []
     for i, v in enumerate(voice_files):
         off = S[i] + (0.1 if i == 0 else 0.12)
         inputs += ["-i", str(v)]; filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(off*1000)}:all=1[v{k}]"); vl.append(f"[v{k}]"); k += 1
-    for i in range(1, len(S)):
+    for i in (cuts if cuts is not None else range(1, len(S))):
         inputs += ["-i", str(C.ASSETS / "whoosh.wav")]
         filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.5,adelay={int(max(S[i]-0.96,0)*1000)}:all=1[s{k}]"); sl.append(f"[s{k}]"); k += 1
     filt += ["".join(vl) + f"amix=inputs={len(vl)}:normalize=0,apad=whole_dur={TOTAL:.2f}[voice]",
@@ -178,4 +183,3 @@ def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_p
     subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "44100", "-ac", "2", str(work / "mix.wav")], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(fr / "f%05d.jpg"), "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out_mp4)], check=True)
-    return dict(S=S, D=D, TOTAL=TOTAL)

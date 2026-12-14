@@ -32,7 +32,7 @@ def spoken(text):
     for k, v in C.PRONOUNCE.items(): text = text.replace(k, v)
     return text.replace("&", "und").replace(" x ", " mal ")
 
-def plan(fmt, date, out):
+def plan(fmt, date, out, kurz=None):
     out = pathlib.Path(out); (out / "img").mkdir(parents=True, exist_ok=True)
     start, end = sel.period(fmt, date)
     events = louco.search(start.isoformat(), end.isoformat())
@@ -68,6 +68,13 @@ def plan(fmt, date, out):
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
                           photo_url=(x["raw"].get("extern") or {}).get("photo_url")))
+    # Kurz-Reel (Test ab 14.12.2026): 3 Events, kein Intro-Bild – per --kurz oder account.json → short_formats
+    if kurz is None:
+        kurz = gen == "efa" and fmt in (C.ACCOUNT_CFG.get("short_formats") or [])
+    kurz = bool(kurz) and gen == "efa" and fmt in ("heute", "morgen")
+    if kurz:
+        from . import short
+        items = short.choose(items)
     n = len(items)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
@@ -107,10 +114,12 @@ def plan(fmt, date, out):
     for i, it in enumerate(items if gen == "efa" else []):
         pre = "Und jetzt die zwei, die du nicht verpassen darfst. " if teaser and i == n - 2 else ("Und " if teaser and i == n - 1 else "")
         sw = it["spoken_when"]; sw = sw[0].lower() + sw[1:] if pre.startswith("Und ") and pre == "Und " else sw
-        lines.append(f"{pre}{sw}: {spoken(it['spoken'])}. {spoken(it['venue'])}.")
+        ven = "" if (it["venue"] or "").lower() in it["spoken"].lower() else f" {spoken(it['venue'])}."   # Ort nicht doppelt
+        lines.append(f"{pre}{sw}: {spoken(it['spoken'])}.{ven}")
     if gen == "efa":
-        lines.append(f"Speicher dir das. Alle Infos und Tickets findest du über den Link in der Bio. Und folg {C.HANDLE_SPOKEN}!")
-    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
+        lines.append(f"Mehr Events und alle Tickets findest du über den Link in der Bio. Folg {C.HANDLE_SPOKEN}!" if kurz else
+                     f"Speicher dir das. Alle Infos und Tickets findest du über den Link in der Bio. Und folg {C.HANDLE_SPOKEN}!")
+    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, style="kurz" if kurz else None, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, mix=getattr(sel.pick, "mix", None), extern_report=ext_report, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"], source=c.get("source", "Louco")) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
@@ -194,11 +203,15 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
             files, model = voice.split(lines, out / "voice" / "voice_full.wav", out / "voice"), "wiederverwendet"
         else:
             files, model = voice.synthesize(lines, out / "voice")
-        reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
+        if p.get("style") == "kurz":
+            from . import short
+            reel_info = short.render(items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"], (p.get("hook") or {}).get("screen"))
+        else:
+            reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
         reel_info["voice_model"] = model
         from .gens.common import ig_export, add_music
         if not silent:
-            add_music(out / "reel.mp4", reel_info["S"][1])      # Drop des Songs auf das erste Event
+            add_music(out / "reel.mp4", 0.0 if p.get("style") == "kurz" else reel_info["S"][1])      # Drop des Songs auf das erste Event
         ig_export(out / "reel.mp4", out / "reel.mp4")   # Instagram-taugliche Endkodierung (auch für events.frankfurt)
     with zipfile.ZipFile(out / zip_name(p), "w") as z:
         for f in sorted(car.glob("*.png")): z.write(f, f"karussell/{f.name}")
@@ -261,6 +274,7 @@ if __name__ == "__main__":
     ap.add_argument("--silent", action="store_true", help="Test ohne Stimme (stumme Schnipsel), nie posten")
     ap.add_argument("--reuse-voice", action="store_true", help="vorhandene Sprachaufnahme neu schneiden statt neu erzeugen")
     ap.add_argument("--notes", help="Notizdatei für archive (Standard: <out>/NOTES.md)")
+    ap.add_argument("--kurz", action="store_true", default=None, help="Kurz-Reel (3 Events, ohne Intro-Bild) für heute/morgen")
     a = ap.parse_args()
     C.load(a.account, need_assets=None)
     if not a.out:
@@ -268,7 +282,7 @@ if __name__ == "__main__":
         a.out = str(C.ROOT / "out" / a.account / a.format)
     if a.cmd in ("plan", "all"):
         if not a.format: ap.error("plan braucht --format")
-        plan(a.format, a.date, a.out)
+        plan(a.format, a.date, a.out, a.kurz)
     if a.cmd in ("enrich", "all"): enrich(a.out)
     if a.cmd in ("render", "all"): render(a.out, not a.no_reel, a.reuse_voice, a.silent)
     if a.cmd in ("archive", "all"): archive(a.out, a.notes)
