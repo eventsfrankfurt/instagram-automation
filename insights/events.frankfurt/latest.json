@@ -3,43 +3,44 @@
  "profile": {
   "id": "17841456557485017",
   "followers_count": 73,
-  "media_count": 19,
+  "media_count": 20,
   "name": "Events in Frankfurt",
   "username": "events.frankfurt"
  },
  "account_last_7_days": {
-  "reach": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "views": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "accounts_engaged": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "total_interactions": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "likes": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "comments": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "saves": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "shares": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "follows_and_unfollows": {
-   "error": "(#10) Application does not have permission for this action"
-  },
-  "profile_links_taps": {
-   "error": "(#10) Application does not have permission for this action"
-  }
+  "reach": 342,
+  "views": 1332,
+  "accounts_engaged": 22,
+  "total_interactions": 130,
+  "likes": 120,
+  "comments": 3,
+  "saves": 2,
+  "shares": 4,
+  "follows_and_unfollows": null,
+  "profile_links_taps": 0
  },
  "media": [
+  {
+   "id": "18670318930017979",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-14T06:41:56+0000",
+   "permalink": "https://www.instagram.com/reel/Dg61UZVqYSU/",
+   "like_count": 1,
+   "comments_count": 0,
+   "caption_start": "Stopp! Diese Woche schon was vor? Hier sind 8 Ideen für eure Woche in Frankfurt.",
+   "insights": {
+    "views": 19,
+    "reach": 11,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 5872,
+    "ig_reels_video_view_total_time": 46982
+   }
+  },
   {
    "id": "18145287979715879",
    "media_type": "VIDEO",
@@ -50,33 +51,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für morgen noch keinen Plan? Hier kommen 6 Ideen. Was geht morgen in Fr",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 54,
+    "reach": 47,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 2654,
+    "ig_reels_video_view_total_time": 135360
    }
   },
   {
@@ -89,33 +72,15 @@
    "comments_count": 0,
    "caption_start": "Schick das an die Person, die für heute noch keinen Plan hat. 6 Ideen für heute ",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 63,
+    "reach": 45,
+    "saved": 0,
+    "shares": 1,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 3872,
+    "ig_reels_video_view_total_time": 178137
    }
   },
   {
@@ -128,33 +93,15 @@
    "comments_count": 0,
    "caption_start": "Och, in Frankfurt geht wirklich gar nichts. Falsch! Hier sind 6 Events für morge",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 39,
+    "reach": 22,
+    "saved": 0,
+    "shares": 0,
+    "likes": 4,
+    "comments": 0,
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 3406,
+    "ig_reels_video_view_total_time": 81746
    }
   },
   {
@@ -167,33 +114,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für heute noch keinen Plan? Hier kommen 6 Ideen. Was geht heute in Fran",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 40,
+    "reach": 21,
+    "saved": 0,
+    "shares": 0,
+    "likes": 2,
+    "comments": 0,
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 5460,
+    "ig_reels_video_view_total_time": 136518
    }
   },
   {
@@ -206,33 +135,15 @@
    "comments_count": 0,
    "caption_start": "Was geht morgen in Frankfurt? Hier sind 6 Ideen. Was geht morgen in Frankfurt? 🗓",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 54,
+    "reach": 37,
+    "saved": 0,
+    "shares": 1,
+    "likes": 4,
+    "comments": 0,
+    "total_interactions": 5,
+    "ig_reels_avg_watch_time": 5105,
+    "ig_reels_video_view_total_time": 229767
    }
   },
   {
@@ -245,33 +156,15 @@
    "comments_count": 0,
    "caption_start": "Schick das an die Person, die für heute noch keinen Plan hat. 6 Ideen für heute ",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 34,
+    "reach": 23,
+    "saved": 0,
+    "shares": 0,
+    "likes": 4,
+    "comments": 0,
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 4197,
+    "ig_reels_video_view_total_time": 117542
    }
   },
   {
@@ -284,33 +177,15 @@
    "comments_count": 1,
    "caption_start": "Morgen nichts vor? Hier kommen 6 Ideen. Was geht morgen in Frankfurt? 🗓️ 6 Tipps",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 40,
+    "reach": 32,
+    "saved": 0,
+    "shares": 0,
+    "likes": 6,
+    "comments": 1,
+    "total_interactions": 7,
+    "ig_reels_avg_watch_time": 4794,
+    "ig_reels_video_view_total_time": 163019
    }
   },
   {
@@ -323,33 +198,15 @@
    "comments_count": 0,
    "caption_start": "Heute Abend noch nichts vor? Und ja, es wird getanzt. Was geht heute in Frankfur",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 42,
+    "reach": 30,
+    "saved": 0,
+    "shares": 0,
+    "likes": 6,
+    "comments": 0,
+    "total_interactions": 6,
+    "ig_reels_avg_watch_time": 7426,
+    "ig_reels_video_view_total_time": 259914
    }
   },
   {
@@ -362,33 +219,15 @@
    "comments_count": 1,
    "caption_start": "Noch keine Pläne fürs Wochenende? Und ja, es wird getanzt. Was geht dieses Woche",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 47,
+    "reach": 32,
+    "saved": 0,
+    "shares": 0,
+    "likes": 7,
+    "comments": 1,
+    "total_interactions": 8,
+    "ig_reels_avg_watch_time": 6322,
+    "ig_reels_video_view_total_time": 233935
    }
   },
   {
@@ -401,33 +240,15 @@
    "comments_count": 0,
    "caption_start": "Morgen schon was vor? Ein paar davon kosten sogar nichts. Was geht morgen in Fra",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 51,
+    "reach": 29,
+    "saved": 0,
+    "shares": 1,
+    "likes": 6,
+    "comments": 0,
+    "total_interactions": 7,
+    "ig_reels_avg_watch_time": 7667,
+    "ig_reels_video_view_total_time": 268360
    }
   },
   {
@@ -440,33 +261,15 @@
    "comments_count": 0,
    "caption_start": "Heute Abend noch nichts vor? Was geht heute in Frankfurt? ⚡ 6 Tipps für Mittwoch",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 86,
+    "reach": 62,
+    "saved": 1,
+    "shares": 1,
+    "likes": 5,
+    "comments": 0,
+    "total_interactions": 7,
+    "ig_reels_avg_watch_time": 6178,
+    "ig_reels_video_view_total_time": 426298
    }
   },
   {
@@ -479,33 +282,15 @@
    "comments_count": 0,
    "caption_start": "Morgen schon was vor? Was geht morgen in Frankfurt? 🗓️ 6 Tipps für Mittwoch, 9. ",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 70,
+    "reach": 36,
+    "saved": 0,
+    "shares": 0,
+    "likes": 5,
+    "comments": 0,
+    "total_interactions": 5,
+    "ig_reels_avg_watch_time": 7110,
+    "ig_reels_video_view_total_time": 327081
    }
   },
   {
@@ -518,33 +303,15 @@
    "comments_count": 0,
    "caption_start": "Heute Abend noch nichts vor? Was geht heute in Frankfurt? ⚡ 3 Tipps für Dienstag",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 69,
+    "reach": 43,
+    "saved": 1,
+    "shares": 0,
+    "likes": 6,
+    "comments": 0,
+    "total_interactions": 7,
+    "ig_reels_avg_watch_time": 4823,
+    "ig_reels_video_view_total_time": 250840
    }
   },
   {
@@ -557,33 +324,15 @@
    "comments_count": 0,
    "caption_start": "Morgen schon was vor? Was geht morgen in Frankfurt? 🗓️ 3 Tipps für Dienstag, 8. ",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 41,
+    "reach": 23,
+    "saved": 0,
+    "shares": 0,
+    "likes": 5,
+    "comments": 0,
+    "total_interactions": 5,
+    "ig_reels_avg_watch_time": 5983,
+    "ig_reels_video_view_total_time": 179490
    }
   },
   {
@@ -596,33 +345,15 @@
    "comments_count": 0,
    "caption_start": "Diese Woche noch nichts vor? Was geht diese Woche in Frankfurt? 📅 8 Tipps für 7.",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 54,
+    "reach": 37,
+    "saved": 0,
+    "shares": 0,
+    "likes": 7,
+    "comments": 0,
+    "total_interactions": 7,
+    "ig_reels_avg_watch_time": 6094,
+    "ig_reels_video_view_total_time": 316890
    }
   },
   {
@@ -635,33 +366,15 @@
    "comments_count": 0,
    "caption_start": "Was geht am Wochenende in Frankfurt? 🍷🎶 Unsere 8 Tipps für Fr 4. bis So 6. Dezem",
    "insights": {
-    "views": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "reach": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "saved": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "shares": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "likes": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "comments": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
-    }
+    "views": 51,
+    "reach": 22,
+    "saved": 0,
+    "shares": 0,
+    "likes": 10,
+    "comments": 0,
+    "total_interactions": 10,
+    "ig_reels_avg_watch_time": 13080,
+    "ig_reels_video_view_total_time": 510123
    }
   },
   {
@@ -675,25 +388,25 @@
    "caption_start": "Was geht am Wochenende in Frankfurt? 🍷🎶 Unsere 8 Tipps für Fr 4. bis So 6. Dezem",
    "insights": {
     "views": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "reach": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "saved": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "shares": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "likes": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "comments": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     }
    }
   },
@@ -708,31 +421,31 @@
    "caption_start": "Dezember in Frankfurt 🎄 8 Events in 40 Sekunden – welches ist deins? 👇\n\n🎄 Weihna",
    "insights": {
     "views": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "reach": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "saved": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "shares": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "likes": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "comments": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "ig_reels_avg_watch_time": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "ig_reels_video_view_total_time": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     }
    }
   },
@@ -747,25 +460,25 @@
    "caption_start": "Dezember in Frankfurt 🎄 8 Events, die du nicht verpassen solltest 👇\n\n🎄 bis 22.12",
    "insights": {
     "views": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "reach": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "saved": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "shares": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "likes": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "comments": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     },
     "total_interactions": {
-     "error": "(#10) Application does not have permission for this action"
+     "error": "Invalid parameter"
     }
    }
   }

@@ -3,7 +3,7 @@
  "profile": {
   "id": "17841429130844105",
   "followers_count": 18,
-  "media_count": 13,
+  "media_count": 15,
   "name": "Events für frankfurter girls 🌇",
   "username": "frankfurtforgirls"
  },
@@ -40,6 +40,84 @@
   }
  },
  "media": [
+  {
+   "id": "17956819251048959",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-14T08:37:11+0000",
+   "permalink": "https://www.instagram.com/reel/Dg7Cg9gtHrj/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Das sind 6 Pläne für heute in Frankfurt.\nHeute in Frankfurt ✨\nMontag, 14. Dezemb",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18087941666569914",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-14T07:07:52+0000",
+   "permalink": "https://www.instagram.com/reel/Dg64U1cRIuA/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Das sind 6 Pläne für diese Woche in Frankfurt.\nDeine Woche in Frankfurt ✨\n14.–20",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
   {
    "id": "18123998515998726",
    "media_type": "VIDEO",
