@@ -41,7 +41,11 @@ def plan(fmt, date, out, kurz=None):
     if sel.pick.skipped:
         raise SystemExit(f"{C.ACCOUNT} {fmt} {start}–{end} fällt aus: {sel.pick.skipped}")
     gen = C.ACCOUNT_CFG.get("generator", "efa")
-    teaser = fmt == "wochenende" and gen == "efa"
+    # Kurz-Reel (Carl 14.12.2026, alle Formate von events.frankfurt): 3 Events, kein Intro – per --kurz oder account.json → short_formats
+    if kurz is None:
+        kurz = gen == "efa" and fmt in (C.ACCOUNT_CFG.get("short_formats") or [])
+    kurz = bool(kurz) and gen == "efa"
+    teaser = fmt == "wochenende" and gen == "efa" and not kurz
     if teaser and len(picks) >= 4:   # die zwei stärksten ans Ende = „Must See“
         top = sorted(picks, key=lambda x: -x["score"])[:2]
         picks = [p for p in picks if p not in top] + sorted(top, key=lambda x: x["score"])
@@ -68,10 +72,6 @@ def plan(fmt, date, out, kurz=None):
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
                           photo_url=(x["raw"].get("extern") or {}).get("photo_url")))
-    # Kurz-Reel (Test ab 14.12.2026): 3 Events, kein Intro-Bild – per --kurz oder account.json → short_formats
-    if kurz is None:
-        kurz = gen == "efa" and fmt in (C.ACCOUNT_CFG.get("short_formats") or [])
-    kurz = bool(kurz) and gen == "efa" and fmt in ("heute", "morgen")
     if kurz:
         from . import short
         items = short.choose(items)
@@ -110,8 +110,9 @@ def plan(fmt, date, out, kurz=None):
                 f"Hier sind {n} Tipps für {'den ' + C.MONTHS[start.month - 1] if fmt == 'monat' else (fmt if fmt in ('heute', 'morgen') else 'deine Woche')}!")
         first = hook["spoken"] if hook.get("full") else f"{hook['spoken']} {tail}"
         intro_title = hook["screen"]
-    if kurz:   # Carl 14.12.2026: kein Intro-Satz, nur „Heute/Morgen in Frankfurt“, schnell
-        first = f"{'Heute' if fmt == 'heute' else 'Morgen'} in {C.CITY}!"
+    if kurz:   # Carl 14.12.2026: kein Intro-Satz, nur „Heute in Frankfurt!“ usw., schnell
+        from . import short
+        first = f"{short.spoken_head(fmt, start)} in {C.CITY}!"
     lines = [first] if gen == "efa" else texte.lines(C.ACCOUNT, fmt, items, start.isoformat(), end.isoformat(), hook)
     for i, it in enumerate(items if gen == "efa" else []):
         pre = "Und jetzt die zwei, die du nicht verpassen darfst. " if teaser and i == n - 2 else ("Und " if teaser and i == n - 1 else "")
@@ -210,7 +211,7 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
             files, model = voice.synthesize(lines, out / "voice")
         if p.get("style") == "kurz":
             from . import short
-            reel_info = short.render(items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"])
+            reel_info = short.render(items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"], p["start"])
         else:
             reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
         reel_info["voice_model"] = model
@@ -279,7 +280,7 @@ if __name__ == "__main__":
     ap.add_argument("--silent", action="store_true", help="Test ohne Stimme (stumme Schnipsel), nie posten")
     ap.add_argument("--reuse-voice", action="store_true", help="vorhandene Sprachaufnahme neu schneiden statt neu erzeugen")
     ap.add_argument("--notes", help="Notizdatei für archive (Standard: <out>/NOTES.md)")
-    ap.add_argument("--kurz", action="store_true", default=None, help="Kurz-Reel (3 Events, ohne Intro-Bild) für heute/morgen")
+    ap.add_argument("--kurz", action="store_true", default=None, help="Kurz-Reel (3 Events, ohne Intro-Bild)")
     a = ap.parse_args()
     C.load(a.account, need_assets=None)
     if not a.out:

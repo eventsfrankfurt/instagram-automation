@@ -3,7 +3,7 @@
 Sprachzeilen: [„Heute in Frankfurt!“, Event 1, Event 2, Event 3, Outro]. Bilder:
   Szene 1 = Event 1 ab Sekunde 0 (gesprochen wird zuerst nur „Heute/Morgen in Frankfurt!“, kein Hook-Satz).
   Szene 2, 3 = Event 2, 3. Zum Schluss kurzes Outro mit „Link in Bio“.
-„HEUTE IN FRANKFURT“ bzw. „MORGEN IN FRANKFURT“ steht die ganze Zeit oben im Bild.
+„HEUTE IN FRANKFURT“ (Morgen, Diese Woche, Wochenende, Monatsname) steht die ganze Zeit oben im Bild.
 """
 import asyncio, pathlib, re
 from . import config as C
@@ -18,9 +18,23 @@ GAP = 0.08       # Pause nach jedem Satz
 W, H = 1080, 1920
 
 
+def head(fmt, start):
+    """Großes Wort der Kopfzeile (darunter „in Frankfurt“)."""
+    import datetime as dt
+    start = dt.date.fromisoformat(str(start))
+    return {"heute": "Heute", "morgen": "Morgen", "woche": "Diese Woche", "wochenende": "Wochenende"}.get(fmt) or C.MONTHS[start.month - 1]
+
+
+def spoken_head(fmt, start):
+    """Einziger Einstiegssatz ohne „in Frankfurt“: „Heute“, „Dieses Wochenende“, „Im Dezember“ …"""
+    w = head(fmt, start)
+    return {"Wochenende": "Dieses Wochenende"}.get(w, w if fmt != "monat" else f"Im {w}")
+
+
 def choose(items, n=N):
-    """n Events: die mit der höchsten Punktzahl, mindestens ein Louco-Event (Quellen-Mix), dann nach Uhrzeit sortiert."""
-    best = sorted(items, key=lambda x: -x["score"])
+    """n Events mit echtem Foto: die mit der höchsten Punktzahl, mindestens ein Louco-Event (Quellen-Mix), dann nach Uhrzeit sortiert."""
+    real = [x for x in items if x.get("photo_kind") != "stock"]     # keine Symbolbilder (sonst postet qa_check nicht)
+    best = sorted(real if len(real) >= n else items, key=lambda x: -x["score"])
     pick = best[:n]
     if not any(not x["extern"] for x in pick):
         louco = [x for x in best if not x["extern"]]
@@ -51,9 +65,10 @@ def photos(events, work):
     return out
 
 
-def build_html(events, S, D, TOTAL, fmt, day, px):
+def build_html(events, S, D, TOTAL, fmt, day, px, start):
     n = len(events)
-    word = "Heute" if fmt == "heute" else "Morgen"
+    word = head(fmt, start)
+    wsz = min(132, int(880 / (0.82 * len(word))))   # passt in die Breite (Archivo Black ≈ 0,82 em je Zeichen)
     # Szenengrenzen: Event 1 läuft vom Start bis zum Ende seines Satzes (Hook + Event-1-Zeile)
     bounds = [(0.0, S[2])] + [(S[i + 1], S[i + 2]) for i in range(1, n)]
     def progress(i, s, d):
@@ -90,7 +105,7 @@ def build_html(events, S, D, TOTAL, fmt, day, px):
       <img src='{LOGO_W}' style='position:absolute;right:60px;top:1110px;height:380px;{a('pop', .6, s + .5, 'cubic-bezier(.3,1.5,.5,1)')}'></div>""")
     # Kopfzeile, immer sichtbar (Carl: „Heute in Frankfurt“ muss immer dastehen)
     html.append(f"""<div style='position:absolute;left:80px;top:200px;z-index:20'>
-      <div class='disp' style='display:inline-block;background:{RED};color:{WHITE};font-size:132px;padding:14px 26px 6px;border-radius:14px'>{word}</div>
+      <div class='disp' style='display:inline-block;background:{RED};color:{WHITE};font-size:{wsz}px;padding:14px 26px 6px;border-radius:14px'>{word}</div>
       <div class='disp' style='color:{WHITE};font-size:66px;margin-top:14px;text-shadow:0 4px 20px rgba(0,0,0,.5)'>in {C.CITY}</div>
       <div style='color:{WHITE};font-size:30px;font-weight:700;margin-top:10px;letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)'>{day}</div></div>""")
     # Schnitt-Blitz zwischen den Events
@@ -110,13 +125,13 @@ def build_html(events, S, D, TOTAL, fmt, day, px):
     return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(html)}</body></html>"
 
 
-def render(events, voice_files, out_mp4, work, fmt, day, chrome=None):
+def render(events, voice_files, out_mp4, work, fmt, day, start, chrome=None):
     work = pathlib.Path(work); work.mkdir(parents=True, exist_ok=True); fr = work / "frames"; fr.mkdir(exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
     D = [dur(v) + GAP for v in voice_files]
     S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
     px = photos(events, work)
-    (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, day, px))
+    (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, day, px, start))
     asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
     mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=range(2, len(S)))
     return dict(S=S, D=D, TOTAL=TOTAL, style="kurz")

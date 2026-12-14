@@ -1,6 +1,6 @@
 """Automatische Prüfung eines fertigen Reels vor dem Ablegen/Posten (für Läufe ohne Claude, z. B. Tages-Reels).
 
-Prüft: Reel vorhanden und 10–90 s lang, mindestens 3 Events, keine Symbolbilder, alle Events im Zeitraum,
+Prüft: Reel vorhanden und 7–90 s lang, mindestens 3 Events, keine Symbolbilder, alle Events im Zeitraum,
 Sprachaufnahme passt zum Skript (Spracherkennung voice/voice_check.txt gegen lines.txt).
 Exit 0 = ok, 1 = nicht posten. Ergebnis zusätzlich in <out>/qa.json.
 
@@ -23,8 +23,8 @@ def main(out):
     else:
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(reel)],
                                  capture_output=True, text=True).stdout or 0)
-        if not 10 <= d <= 90:
-            probs.append(f"Länge {d:.1f} s außerhalb 10–90 s")
+        if not 7 <= d <= 90:     # Kurz-Reels (events.frankfurt) ≈ 11 s
+            probs.append(f"Länge {d:.1f} s außerhalb 7–90 s")
     ev = plan.get("events", [])
     if len(ev) < 3:
         probs.append(f"nur {len(ev)} Events")
