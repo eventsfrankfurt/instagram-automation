@@ -1,0 +1,540 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "hook": {
+  "spoken": "Das sind 6 Pläne für heute in Frankfurt. Einer davon ist bestimmt eurer.",
+  "screen": "6 Pläne für euch",
+  "id": "pool:teaser1",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-14",
+ "end": "2026-12-14",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_ffa585eb42.jpg",
+  "photo_aspect": 1.0,
+  "photo_bg": null,
+  "credit": "Batschkapp",
+  "day": "Montag, 14. Dezember",
+  "word": "Heute",
+  "sub": "Mo 14. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht heute?",
+ "intro_pill": "Montag, 14. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": true,
+   "score": 116.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_m0elvfdccs",
+   "name": "Sirka Elspaß & Alexander Schnickmann - Paulus Böhmer entdecken",
+   "title": "Sirka Elspaß & Alexander Schnickmann",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Künstler*innenhaus Mousonturm · ab 6 €",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_d9de91bb1f.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 18.0,
+   "share_url": "https://louco.app/events/sirka-elspass-alexander-schnickmann-paulus-bohmer-entdecken-evnt_m0elvfdccs",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Sirka Elspaß & Alexander Schnickmann",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 6 €",
+   "time": "19:30",
+   "spoken_t": "Sirka Elspaß und Alexander Schnickmann",
+   "spoken_v": "Musonturm",
+   "kind": "Konzert",
+   "price_eur": 6.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/sirka-elspass-alexander-schnickmann-paulus-bohmer-entdecken-evnt_m0elvfdccs",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/sirka-elspass-alexander-schnickmann-paulus-bohmer-entdecken-evnt_m0elvfdccs",
+    "description": "»Allen Bakterien in mir ist das Verlangen nach Sanftmut und Wasser, nach Wurmnähe und Pasta nah.«\r\n- Paulus Böhmer -\r\n\r\nDie Langgedichte von Paulus Böhmer sind von einer Bewegung geprägt, die der Rezeptionsgeschichte dieses solitären Lyrikers nicht unähnlich ist: Wellenförmig bauen sie sich auf in ihrem Drang, die Welt im Ganzen zu durchdringen, und ebben dann langsam wieder in eine sanfte Ruhe, um sich ein weiteres Mal aufzutürmen. Über viele Jahre war Böhmer ein »writer’s writer«, hochgeschätzt von der lyrischen Avantgarde. Mit dem Hölty-Preis 2010, dem Robert-Gernhardt-Preis 2013 und dem Peter-Huchel-Preis 2015 wurde er in der Spätphase seines Schaffens auch dem breiten, lyrikinteressierten Publikum bekannt.\r\n\r\nIn diesem Jahr wäre Paulus Böhmer, der 2018 verstarb, 90 Jahre alt geworden – Zeit, einer neuen, jungen Lyrikgeneration dabei zuzuschauen, wie sie diesen sprachmächtigen Dichter entdeckt. Gemeinsam mit Romina Nikolic, die sich literarisch und wissenschaftlich lange mit dem Werk Paulus Böhmers auseinandergesetzt hat, gehen zwei eigensinnige und ganz und gar unterschiedliche Stimmen auf Erkundungsreise: Sirka Elspaß, deren kristalline Gedichtstrukturen mal erschütternd, mal mit Witz ein verletzliches Ich in der Welt verorten, und Alexander Schnickmann, dessen epische Langgedichte eine ganz ähnliche Traditionslinie verfolgen wie jene von Böhmer. Vom Kaddish bis zum Fuchsleuchten, vom Urschleim bis ins Weltall: Es wird alles seinen Platz finden auf unserer Bühne.\r\n\r\nMod",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-sirka-elspass--alexander-schnickmann-paulus-boehmer-entdecken-in-frankfurt-am-main-hessisches-literaturforum-im-mousonturm-ev-am-14-12-2026/e2622415"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_7b948af0e1",
+   "name": "Frankfurter Rudelsingen – vorweihnachtlich",
+   "title": "Frankfurter Rudelsingen",
+   "tag": "Konzert",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Batschkapp · ab 15 €",
+   "venue": "Batschkapp",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_ffa585eb42.jpg",
+   "credit": "Bild: Batschkapp / Rudelsingen",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.batschkapp.de/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "main": "Konzert",
+   "spoken": "Rudelsingen in der Batschkapp",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 15 €",
+   "time": "19:30",
+   "spoken_t": "Rudelsingen in der Batschkapp",
+   "spoken_v": "Batschkapp",
+   "kind": "Konzert",
+   "price_eur": 15.0,
+   "source": "Batschkapp / rudelsingen.de",
+   "extern": true,
+   "url": "https://www.batschkapp.de/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/a07011ed-2683-483c-a7c0-212db4b8822f",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkuks432ov",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "title": "Magic Monday Show",
+   "tag": "Kabarett",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Kabarett Die Käs · ab 28,30 €",
+   "venue": "Kabarett Die Käs",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_724119daa0.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": {
+    "lr": "#050506",
+    "tb": null
+   },
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/magic-monday-show-wunder-witze-weltniveau-evnt_mkuks432ov",
+   "main": "Kultur & Shows",
+   "spoken": "Magic Monday Show",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 28,30 €",
+   "time": "20:00",
+   "spoken_t": "Magic Monday Show",
+   "spoken_v": "Kabarett Die Käs",
+   "kind": "Kabarett",
+   "price_eur": 28.3,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/magic-monday-show-wunder-witze-weltniveau-evnt_mkuks432ov",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/magic-monday-show-wunder-witze-weltniveau-evnt_mkuks432ov",
+    "description": "Endlich ist es so weit: Die Magic Monday Show kommt in die Käs!\r\n\r\nSeit fünundzwanzig Jahren regelmäßig ausverkauft – längst hat die Frankfurter Zauber-Comedy Show Kultstatus erreicht. Nun beglückt das eingespielte Chaos-Ensemble das Publikum der Käs mit seinen Sensationen vom unteren Ende des Showgeschäfts.\r\n\r\nVier Typen voller Hoffnung: Monsieur Brezelberger, der fast echte Franzose, der modisch und stilistisch nie ganz über die Tragik seines eigenen Glimmersakkos hinausgekommen ist, Heinz, der sich in hemmungsloser Selbstüberschätzung nicht als Muttersöhnchen sieht, sondern als Titan der Kartenkunst und leidenschaftlichen Herzensbrecher, Trucker Hermann, seines Zeichens Meister der Elektrotechnik und der geschliffenen Publikumsbeschimpfung. Und mittendrin Moderator Herr Schmid (in Armani), dessen größter Trick es ist, aus all dem am Ende doch immer so etwas wie eine Show zustande zu bringen.\r\n\r\nDie Magic Monday Show, das ist weltmeisterliche Zauberkunst, grandiose Improvisation und Edel-Trash auf höchstem Niveau. Mit elektronischen Mitteln verfeinert.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-magic-monday-show-wunder-witze-weltniveau-in-frankfurt-die-kaes-am-14-12-2026/e2428018"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_s8gbtp65n2",
+   "name": "Das Fest",
+   "title": "Das Fest",
+   "tag": "Theater",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Stalburg Theater · ab 26 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_a1c0384b48.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.498,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 13.0,
+   "share_url": "https://louco.app/events/das-fest-evnt_s8gbtp65n2",
+   "main": "Kultur & Shows",
+   "spoken": "Das Fest",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 26 €",
+   "time": "20:00",
+   "spoken_t": "Das Fest",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 26.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/das-fest-evnt_s8gbtp65n2",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/das-fest-evnt_s8gbtp65n2",
+    "description": "Der geachtete, geliebte und gutmütige Familienvater lädt Familie und Freunde zu seinem 60. Geburtstag zum Essen ein, um das Leben und auch ein bisschen sich selbst zu feiern. Alle sind sie da. Die schrullige Tante, der rechthaberische Großvater, die fast taube und blinde Urgroßmutter, der Hippie-Onkel, der intellektuelle, schwule Cousin und diverse verzogene Kinder. Ach ja, alle eben!\r\n\r\nDoch als der älteste Sohn sein Glas erhebt und ein lang gehütetes Geheimnis über seinen Vater enthüllt, wird die Festgesellschaft auf die Probe gestellt. Bittere Wahrheit droht die Stimmung des Festes zu beeinflussen. Doch eine gute Gesellschaft, die hält sowas aus, die lässt sich den Spaß nicht verderben.\r\n\r\nGemeinsam mit den Gästen nehmen die Zuschauer Platz an der großen Tafel dieser ganz besonderen Familienfeier. Sarah Kortmann (Regie) greift das Motiv der Verdrängung des gleichnamigen Films von Thomas Vinterberg auf und setzt der schockierenden Enthüllung ein hoch unterhaltendes, rauschendes Fest entgegen.\r\n\r\nEine Produktion von Kortmann&Konsorten\r\n\r\nDarsteller: Jochen Döring, Daniela Fonda, Andreas Jahncke und Marlene Zimmer\r\nRegie: Sarah Kortmann\r\nDramaturgie: Lucia Primavera\r\nBühne: Prisca Ludwig",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-das-fest-in-frankfurt-am-main-stalburg-theater-am-14-12-2026/e2592938"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2592938_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_ff420628ed",
+   "name": "Candlelight: Ed Sheeran & Coldplay",
+   "title": "Candlelight: Ed Sheeran & Coldplay",
+   "tag": "Konzert",
+   "when": "20:30 Uhr",
+   "info": "20:30 Uhr · Logenhaus zur Einigkeit · ab 43,50 €",
+   "venue": "Logenhaus zur Einigkeit",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_24c06b5234.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://feverup.com/m/151734",
+   "main": "Konzert",
+   "spoken": "Kändellait: Ed Schieren und Koldplei",
+   "spoken_when": "Um 20 Uhr 30",
+   "price": "ab 43,50 €",
+   "time": "20:30",
+   "spoken_t": "Kändellait: Ed Schieren und Koldplei",
+   "spoken_v": "Logenhaus zur Einigkeit",
+   "kind": "Konzert",
+   "price_eur": 43.5,
+   "source": "Fever",
+   "extern": true,
+   "url": "https://feverup.com/m/151734",
+   "photo_url": "https://applications-media.feverup.com/image/upload/fever2/plan/photo/cf4ecad0-1f76-11f0-99d8-76e4fa916312.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_7b948af0e1",
+   "name": "Frankfurter Rudelsingen – vorweihnachtlich",
+   "date": "2026-12-14",
+   "venue": "Batschkapp",
+   "score": 803.0,
+   "source": "Batschkapp / rudelsingen.de"
+  },
+  {
+   "id": "ext_ff420628ed",
+   "name": "Candlelight: Ed Sheeran & Coldplay",
+   "date": "2026-12-14",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 803.0,
+   "source": "Fever"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-14",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 116.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-14",
+   "venue": "Römerberg",
+   "score": 34.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_m0elvfdccs",
+   "name": "Sirka Elspaß & Alexander Schnickmann - Paulus Böhmer entdecken",
+   "date": "2026-12-14",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 18.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkuks432ov",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "date": "2026-12-14",
+   "venue": "Kabarett Die Käs",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s8gbtp65n2",
+   "name": "Das Fest",
+   "date": "2026-12-14",
+   "venue": "Stalburg Theater",
+   "score": 13.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "6d0df405c3771734a783ba0a8a71b7b59e3528e9",
+  "event": "evnt_mkuks432ov"
+ }
+}
