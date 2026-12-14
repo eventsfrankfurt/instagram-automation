@@ -1,0 +1,653 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "hook": {
+  "spoken": "Feierabend heißt nicht Sofa.",
+  "screen": "feierabend ≠ sofa",
+  "id": "format:feierabend ≠ sofa"
+ },
+ "format": "feierabend",
+ "start": "2026-12-14",
+ "end": "2026-12-17",
+ "teaser": false,
+ "thumb": {
+  "fmt": "feierabend",
+  "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_44694ae773.jpg",
+  "photo_aspect": 1.979,
+  "photo_bg": null,
+  "credit": "Batschkapp",
+  "sub": "14. – 17. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 14. – So 17. Dezember",
+ "events": [
+  {
+   "id": "ext_52a211f547",
+   "name": "29. Frankfurter Rudelsingen",
+   "title": "29. Frankfurter Rudelsingen",
+   "tag": "Mitsing-Konzert",
+   "when": "Mo 14.12.",
+   "info": "19:30 Uhr · Batschkapp",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_44694ae773.jpg",
+   "credit": "Bild: Rudelsingen / Batschkapp",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.979,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 800.0,
+   "share_url": "https://www.batschkapp.net/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "main": "Mitsing-Konzert",
+   "spoken": "Rudelsingen",
+   "spoken_when": "Montag, 19:30 Uhr",
+   "price": "",
+   "time": "19:30",
+   "spoken_t": "Rudelsingen",
+   "spoken_v": "Batschkapp",
+   "kind": "Mitsing-Konzert",
+   "price_eur": null,
+   "source": "Batschkapp",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/ecbdf5b7-e4b2-48fd-b5a4-8ba195853162",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_m0elvfdccs",
+   "name": "Sirka Elspaß & Alexander Schnickmann - Paulus Böhmer entdecken",
+   "title": "Sirka Elspaß & Alexander Schnickmann",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Mo 14.12.",
+   "info": "19:30 Uhr · Künstler*innenhaus Mousonturm · ab 6 €",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_d9de91bb1f.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/sirka-elspass-alexander-schnickmann-paulus-bohmer-entdecken-evnt_m0elvfdccs",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Sirka Elspaß & Alexander Schnickmann",
+   "spoken_when": "Montag, 19:30 Uhr",
+   "price": "ab 6 €",
+   "time": "19:30",
+   "spoken_t": "Sirka Elspaß und Alexander Schnickmann",
+   "spoken_v": "Musonturm",
+   "kind": "Konzert",
+   "price_eur": 6.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/sirka-elspass-alexander-schnickmann-paulus-bohmer-entdecken-evnt_m0elvfdccs",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/sirka-elspass-alexander-schnickmann-paulus-bohmer-entdecken-evnt_m0elvfdccs",
+    "description": "»Allen Bakterien in mir ist das Verlangen nach Sanftmut und Wasser, nach Wurmnähe und Pasta nah.«\r\n- Paulus Böhmer -\r\n\r\nDie Langgedichte von Paulus Böhmer sind von einer Bewegung geprägt, die der Rezeptionsgeschichte dieses solitären Lyrikers nicht unähnlich ist: Wellenförmig bauen sie sich auf in ihrem Drang, die Welt im Ganzen zu durchdringen, und ebben dann langsam wieder in eine sanfte Ruhe, um sich ein weiteres Mal aufzutürmen. Über viele Jahre war Böhmer ein »writer’s writer«, hochgeschätzt von der lyrischen Avantgarde. Mit dem Hölty-Preis 2010, dem Robert-Gernhardt-Preis 2013 und dem Peter-Huchel-Preis 2015 wurde er in der Spätphase seines Schaffens auch dem breiten, lyrikinteressierten Publikum bekannt.\r\n\r\nIn diesem Jahr wäre Paulus Böhmer, der 2018 verstarb, 90 Jahre alt geworden – Zeit, einer neuen, jungen Lyrikgeneration dabei zuzuschauen, wie sie diesen sprachmächtigen Dichter entdeckt. Gemeinsam mit Romina Nikolic, die sich literarisch und wissenschaftlich lange mit dem Werk Paulus Böhmers auseinandergesetzt hat, gehen zwei eigensinnige und ganz und gar unterschiedliche Stimmen auf Erkundungsreise: Sirka Elspaß, deren kristalline Gedichtstrukturen mal erschütternd, mal mit Witz ein verletzliches Ich in der Welt verorten, und Alexander Schnickmann, dessen epische Langgedichte eine ganz ähnliche Traditionslinie verfolgen wie jene von Böhmer. Vom Kaddish bis zum Fuchsleuchten, vom Urschleim bis ins Weltall: Es wird alles seinen Platz finden auf unserer Bühne.\r\n\r\nMod",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-sirka-elspass--alexander-schnickmann-paulus-boehmer-entdecken-in-frankfurt-am-main-hessisches-literaturforum-im-mousonturm-ev-am-14-12-2026/e2622415"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_554376_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkuks432ov",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "title": "Magic Monday Show",
+   "tag": "Kabarett",
+   "when": "Mo 14.12.",
+   "info": "20:00 Uhr · Kabarett Die Käs · ab 28,30 €",
+   "venue": "Kabarett Die Käs",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_724119daa0.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": {
+    "lr": "#050506",
+    "tb": null
+   },
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/magic-monday-show-wunder-witze-weltniveau-evnt_mkuks432ov",
+   "main": "Kultur & Shows",
+   "spoken": "Magic Monday Show",
+   "spoken_when": "Montag, 20 Uhr",
+   "price": "ab 28,30 €",
+   "time": "20:00",
+   "spoken_t": "Magic Monday Show",
+   "spoken_v": "Kabarett Die Käs",
+   "kind": "Kabarett",
+   "price_eur": 28.3,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/magic-monday-show-wunder-witze-weltniveau-evnt_mkuks432ov",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/magic-monday-show-wunder-witze-weltniveau-evnt_mkuks432ov",
+    "description": "Endlich ist es so weit: Die Magic Monday Show kommt in die Käs!\r\n\r\nSeit fünundzwanzig Jahren regelmäßig ausverkauft – längst hat die Frankfurter Zauber-Comedy Show Kultstatus erreicht. Nun beglückt das eingespielte Chaos-Ensemble das Publikum der Käs mit seinen Sensationen vom unteren Ende des Showgeschäfts.\r\n\r\nVier Typen voller Hoffnung: Monsieur Brezelberger, der fast echte Franzose, der modisch und stilistisch nie ganz über die Tragik seines eigenen Glimmersakkos hinausgekommen ist, Heinz, der sich in hemmungsloser Selbstüberschätzung nicht als Muttersöhnchen sieht, sondern als Titan der Kartenkunst und leidenschaftlichen Herzensbrecher, Trucker Hermann, seines Zeichens Meister der Elektrotechnik und der geschliffenen Publikumsbeschimpfung. Und mittendrin Moderator Herr Schmid (in Armani), dessen größter Trick es ist, aus all dem am Ende doch immer so etwas wie eine Show zustande zu bringen.\r\n\r\nDie Magic Monday Show, das ist weltmeisterliche Zauberkunst, grandiose Improvisation und Edel-Trash auf höchstem Niveau. Mit elektronischen Mitteln verfeinert.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-magic-monday-show-wunder-witze-weltniveau-in-frankfurt-die-kaes-am-14-12-2026/e2428018"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_263680_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mgadfhv425",
+   "name": "Fast Life Forever Tour 2026 - AZET",
+   "title": "Fast Life Forever  - AZET",
+   "tag": "Hip-Hop & R&B",
+   "when": "Di 15.12.",
+   "info": "20:00 Uhr · Jahrhunderthalle Frankfurt · ab 55 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/venue_fc4ad990fd.jpg",
+   "credit": "Location: Jahrhunderthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 2.516,
+   "photo_bg": null,
+   "date": "2026-12-15",
+   "multi": false,
+   "score": 13.0,
+   "share_url": "https://louco.app/events/fast-life-forever-tour-2026-azet-evnt_mgadfhv425",
+   "main": "Konzerte & Festivals",
+   "spoken": "Fast Life Forever Tour 2026",
+   "spoken_when": "Dienstag, 20 Uhr",
+   "price": "ab 55 €",
+   "time": "20:00",
+   "spoken_t": "Fast Life Forever Tour 2026",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Hip-Hop & R&B",
+   "price_eur": 55.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/fast-life-forever-tour-2026-azet-evnt_mgadfhv425",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/fast-life-forever-tour-2026-azet-evnt_mgadfhv425",
+    "description": "Tickets für AZET Fast Life Forever Tour 2026 in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229339381144&table=false&choiceSelectionDone=false&productId=10229339381037&tourId=10229339522634"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/d6949354-1102-450b-9619-d4867c604242.png"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_tfu240cjny",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "title": "Wer kocht, schießt nicht",
+   "tag": "Theater",
+   "when": "Mi 16.12.",
+   "info": "20:00 Uhr · Stalburg Theater · ab 26 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/venue_31940ddb75.jpg",
+   "credit": "Location: Stalburg Theater",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 1.333,
+   "photo_bg": null,
+   "date": "2026-12-16",
+   "multi": false,
+   "score": 11.0,
+   "share_url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu240cjny",
+   "main": "Kultur & Shows",
+   "spoken": "Wer kocht, schießt nicht",
+   "spoken_when": "Mittwoch, 20 Uhr",
+   "price": "ab 26 €",
+   "time": "20:00",
+   "spoken_t": "Wer kocht, schießt nicht",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 26.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu240cjny",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu240cjny",
+    "description": "Eine Koch-Satire von Michael Herl\r\n\r\nDr. Kögel: Ilja Kamphues\r\nRegie: Manfred Roth\r\nBühnenbild/Licht: Herbert Huber\r\nFotos: Harald Schröder\r\n\r\nEine Produktion des Stalburg Theaters in Zusammenarbeit mit dem Hessischen Rundfunk\r\n\r\nUraufführung 26. September 2002 im Stalburg Theater",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-in-frankfurt-am-main-stalburg-theater-am-16-12-2026/e2604665"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ws0po3a7is",
+   "name": "Ella & Louis Jazz Club im Holzhausenschlösschen - Thomas Siffling – Christmas Time Is Here",
+   "title": "Ella & Louis Jazz Club im…",
+   "tag": "Jazz & Blues",
+   "when": "Do 17.12.",
+   "info": "19:30 Uhr · Holzhausenschlößchen · ab 15 €",
+   "venue": "Holzhausenschlößchen",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_b23c0e4cf1.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/ella-louis-jazz-club-im-holzhausenschlosschen-thomas-siffling-christmas-time-is-here-evnt_ws0po3a7is",
+   "main": "Konzerte & Festivals",
+   "spoken": "Ella & Louis Jazz Club im Holzhausenschlösschen",
+   "spoken_when": "Donnerstag, 19:30 Uhr",
+   "price": "ab 15 €",
+   "time": "19:30",
+   "spoken_t": "Ella und Louis Jazz Club im Holzhausenschlösschen",
+   "spoken_v": "Holzhausenschlößchen",
+   "kind": "Jazz & Blues",
+   "price_eur": 15.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/ella-louis-jazz-club-im-holzhausenschlosschen-thomas-siffling-christmas-time-is-here-evnt_ws0po3a7is",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/ella-louis-jazz-club-im-holzhausenschlosschen-thomas-siffling-christmas-time-is-here-evnt_ws0po3a7is",
+    "description": "Menna Mulugeta (Vocals)\r\nThomas Siffling (Trompete, Flügelhorn)\r\nSebastian Gahler (Klavier)\r\nNico Brandenburg (Bass)\r\nOliver Strauch (Drums)\r\n\r\nIn bereits liebgewonnener Tradition begibt sich der Trompeter und Entertainer Thomas Siffling auch 2026 wieder auf eine musikalisch-emotionale vorweihnachtliche Reise. Dabei vereint der charismatische Trompeter gemeinsam mit seiner Band swingende Jazz- Interpretationen klassischer und moderner Weihnachtslieder und begeistert immer wieder mit seiner einzigartigen, lyrischen Art des Trompetenspiels. Nicht ohne Grund bezeichnet die Frankfurter Allgemeine Zeitung Thomas Siffling als „einen wahren Jazzverführer“.\r\n\r\n   Sein samtweicher und lyrischer Flügelhorn-Sound und seine melodiebezogenen Soli passen perfekt in die festliche Tradition der Vorweihnachtszeit. Gemeinsam mit der charismatischen und stimmgewaltigen Sängerin Menna Mulugeta bildet er eine vertraute und humorvolle Frontline, die durch eine pulsierende Rhythmusgruppe unterstützt wird.\r\n\r\nMit dabei der Saarbrücker Schlagzeuger Oliver Strauch und die beiden Düsseldorfer Musiker Nico Brandenburg am Kontrabass und Sebastian Gahler am Klavier. Und so ist gute Stimmung vorprogrammiert, die bei Sifflings Konzerten sowieso nie zu kurz kommt. Charmant und launig führt er durch die kurzweiligen Abende. Die Badische Zeitung bringt es treffend auf den Punkt: „Thomas Siffling ist ein Entertainer, der das Publikum mit seiner Musik zu packen weiß und zwischen den Stücken mit den Zuhörern sche",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-ella--louis-jazz-club-im-holzhausenschloesschen-thomas-siffling--christmas-time-is-here-in-frankfurt-am-main-holzhausenschloesschen-am-17-12-2026/e2575093"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2575093_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 5,
+  "ext": 1,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_52a211f547",
+   "name": "29. Frankfurter Rudelsingen",
+   "date": "2026-12-14",
+   "venue": "Batschkapp",
+   "score": 800.0,
+   "source": "Batschkapp"
+  },
+  {
+   "id": "evnt_m0elvfdccs",
+   "name": "Sirka Elspaß & Alexander Schnickmann - Paulus Böhmer entdecken",
+   "date": "2026-12-14",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkuks432ov",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "date": "2026-12-14",
+   "venue": "Kabarett Die Käs",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s8gbtp65n2",
+   "name": "Das Fest",
+   "date": "2026-12-14",
+   "venue": "Stalburg Theater",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfhv425",
+   "name": "Fast Life Forever Tour 2026 - AZET",
+   "date": "2026-12-15",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_tfu240cjny",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-16",
+   "venue": "Stalburg Theater",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg1duf8f2e",
+   "name": "Rea Garvey’s Christmas Calling",
+   "date": "2026-12-17",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bgrd5n03",
+   "name": "Tim Etchells - Frankfurt (Photodump)",
+   "date": "2026-12-15",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_bdyipx3qzz",
+   "name": "Der Fuchs – Improvisationstheater",
+   "date": "2026-12-15",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkw4100ywl",
+   "name": "Fussball 2000 live - WEIHNACHTSSTIMMUNG? JAHRESRÜCKBLICK 2026 - LIVE IN DER BATSCHKAPP!",
+   "date": "2026-12-16",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvu5sgud7",
+   "name": "Jo van Nelsen - Hesselbach-Lesung: Weihnachten mit den Hesselbachs",
+   "date": "2026-12-16",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ws0po3a7is",
+   "name": "Ella & Louis Jazz Club im Holzhausenschlösschen - Thomas Siffling – Christmas Time Is Here",
+   "date": "2026-12-17",
+   "venue": "Holzhausenschlößchen",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkwjt7zefo",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-17",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ygygh1hsk3",
+   "name": "XO ARMOR",
+   "date": "2026-12-17",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8ozq1fg1p",
+   "name": "Wennnichtjetztwanndann Best-of",
+   "date": "2026-12-17",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4b48ngm9m7",
+   "name": "Alte Liebe. Von Elke Heidenreich",
+   "date": "2026-12-17",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg55zktntr",
+   "name": "Paula Lambert",
+   "date": "2026-12-15",
+   "venue": "Batschkapp",
+   "score": 7.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "6d0df405c3771734a783ba0a8a71b7b59e3528e9",
+  "event": "evnt_mkuks432ov"
+ }
+}
