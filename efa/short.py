@@ -12,9 +12,10 @@ from .reel import framed, a, words, dur, _frames, mux
 
 RED, WHITE, CREAM, INK = C.RED, C.WHITE, C.CREAM, C.INK
 N = 3            # Events je Kurz-Reel
-TTS_TEMPO = 1.15  # schneller als die normalen Reels (Carl 14.12.2026: „zu langsam“)
-TTS_STYLE = "Sprich schnell, energiegeladen und locker wie in einem kurzen Instagram-Reel, ohne Pausen zwischen den Sätzen:"
-GAP = 0.08       # Pause nach jedem Satz
+TTS_TEMPO = 1.0   # Carl 14.12.2026: erst „zu langsam“ (1,15), dann „doch zu schnell“ → normales Sprechtempo
+TTS_STYLE = "Sprich zügig, locker und gut gelaunt wie in einem Instagram-Reel, aber nicht gehetzt, mit einer kurzen Pause nach jedem Event:"
+GAP = 0.35       # Pause nach jedem Satz (vorher 0,08 – zu schnell)
+EVENT_MIN = 3.2  # jede Event-Zeile mindestens so lange im Bild
 W, H = 1080, 1920
 
 
@@ -129,6 +130,7 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, chrome=None):
     work = pathlib.Path(work); work.mkdir(parents=True, exist_ok=True); fr = work / "frames"; fr.mkdir(exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
     D = [dur(v) + GAP for v in voice_files]
+    D = [max(d, EVENT_MIN) if 1 <= i <= len(events) else d for i, d in enumerate(D)]
     S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
     px = photos(events, work)
     (work / "reel.html").write_text(build_html(events, S, D, TOTAL, fmt, day, px, start))
