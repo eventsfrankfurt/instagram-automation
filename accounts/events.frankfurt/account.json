@@ -128,5 +128,10 @@
     "woche",
     "wochenende",
     "monat"
-  ]
+  ],
+  "pace": {
+    "pad": 0.7,
+    "card_min": 4.5
+  },
+  "tts_style": "Sprich locker und entspannt, nicht gehetzt, mit einer kurzen Pause nach jedem Event:"
 }

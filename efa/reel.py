@@ -155,7 +155,10 @@ async def _frames(html_path, frames_dir, total, chrome):
 def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_pill, chrome=None, hook=None):
     work = pathlib.Path(work); (work / "px").mkdir(parents=True, exist_ok=True); fr = work / "frames"; fr.mkdir(exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
-    D = [dur(v) + PAD for v in voice_files]
+    pace = C.ACCOUNT_CFG.get("pace", {})   # Tempo je Account: Pause nach jeder Zeile, Mindestlänge je Event-Karte
+    pad, card_min = float(pace.get("pad", PAD)), float(pace.get("card_min", 0))
+    D = [dur(v) + pad for v in voice_files]
+    D = [max(d, card_min) if 0 < i < len(D) - 1 else d for i, d in enumerate(D)]
     S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.6
     px = [pixel_versions(e["photo"], work / "px", f"e{i}", aspect=e.get("photo_aspect"), bg=e.get("photo_bg")) for i, e in enumerate(events)]
     for i, e in enumerate(events):
