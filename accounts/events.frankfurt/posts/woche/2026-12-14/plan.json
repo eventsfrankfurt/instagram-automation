@@ -1,0 +1,674 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "hook": {
+  "spoken": "Stopp! Diese Woche schon was vor? Hier sind 8 Ideen für eure Woche in Frankfurt.",
+  "screen": "Stopp! Schon was vor?",
+  "id": "pool:hart1",
+  "full": true,
+  "ctx": {
+   "n": 8,
+   "wann": "diese Woche",
+   "fuer": "für diese Woche",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "woche",
+ "start": "2026-12-14",
+ "end": "2026-12-20",
+ "teaser": false,
+ "thumb": {
+  "fmt": "woche",
+  "photo": "out/events.frankfurt/woche/img/event_29077e14f0.jpg",
+  "photo_aspect": 1.501,
+  "photo_bg": null,
+  "credit": "Festhalle Frankfurt",
+  "kw": 51,
+  "days": [
+   "Mo 14",
+   "Di 15",
+   "Mi 16",
+   "Do 17",
+   "Fr 18",
+   "Sa 19",
+   "So 20"
+  ],
+  "hot": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sub": "14.12. – 20.12. · 8 Tipps"
+ },
+ "intro_title": "Stopp! Schon was vor?",
+ "intro_pill": "KW 51 · 14.12. – 20.12.",
+ "events": [
+  {
+   "id": "ext_7b948af0e1",
+   "name": "Frankfurter Rudelsingen – vorweihnachtlich",
+   "title": "Frankfurter Rudelsingen",
+   "tag": "Konzert",
+   "when": "Mo 14.12.",
+   "info": "19:30 Uhr · Batschkapp · ab 15 €",
+   "venue": "Batschkapp",
+   "photo": "out/events.frankfurt/woche/img/event_ffa585eb42.jpg",
+   "credit": "Bild: Batschkapp / Rudelsingen",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-14",
+   "multi": false,
+   "score": 807.0,
+   "share_url": "https://www.batschkapp.de/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "main": "Konzert",
+   "spoken": "Rudelsingen",
+   "spoken_when": "Montag, 19:30 Uhr",
+   "price": "ab 15 €",
+   "time": "19:30",
+   "spoken_t": "Rudelsingen",
+   "spoken_v": "Batschkapp",
+   "kind": "Konzert",
+   "price_eur": 15.0,
+   "source": "Batschkapp / rudelsingen.de",
+   "extern": true,
+   "url": "https://www.batschkapp.de/events/29-vorweihnachtliche-frankfurter-rudelsingen-frankfurt-batschkapp-2026-12-14-193000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/a07011ed-2683-483c-a7c0-212db4b8822f",
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "evnt_mgadfhv425",
+   "name": "Fast Life Forever Tour 2026 - AZET",
+   "title": "AZET – Fast Life Forever",
+   "tag": "Hip-Hop & R&B",
+   "when": "Di 15.12.",
+   "info": "20:00 Uhr · Jahrhunderthalle Frankfurt · ab 55 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "out/events.frankfurt/woche/img/venue_fc4ad990fd.jpg",
+   "credit": "Location: Jahrhunderthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 2.516,
+   "photo_bg": null,
+   "date": "2026-12-15",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/fast-life-forever-tour-2026-azet-evnt_mgadfhv425",
+   "main": "Konzerte & Festivals",
+   "spoken": "Asett live",
+   "spoken_when": "Dienstag, 20 Uhr",
+   "price": "ab 55 €",
+   "time": "20:00",
+   "spoken_t": "Asett live",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Hip-Hop & R&B",
+   "price_eur": 55.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/fast-life-forever-tour-2026-azet-evnt_mgadfhv425",
+   "photo_url": null,
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "evnt_mkw4100ywl",
+   "name": "Fussball 2000 live - WEIHNACHTSSTIMMUNG? JAHRESRÜCKBLICK 2026 - LIVE IN DER BATSCHKAPP!",
+   "title": "Fussball 2000 live",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Mi 16.12.",
+   "info": "20:00 Uhr · Batschkapp · ab 33,15 €",
+   "venue": "Batschkapp",
+   "photo": "out/events.frankfurt/woche/img/event_23cb04a33f.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#fcfcfc",
+    "tb": null
+   },
+   "date": "2026-12-16",
+   "multi": false,
+   "score": 13.0,
+   "share_url": "https://louco.app/events/fussball-2000-live-weihnachtsstimmung-jahresruckblick-2026-live-in-der-batschkapp-evnt_mkw4100ywl",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Fussball 2000 live",
+   "spoken_when": "Mittwoch, 20 Uhr",
+   "price": "ab 33,15 €",
+   "time": "20:00",
+   "spoken_t": "Fussball 2000 live",
+   "spoken_v": "Batschkapp",
+   "kind": "Party",
+   "price_eur": 33.15,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/fussball-2000-live-weihnachtsstimmung-jahresruckblick-2026-live-in-der-batschkapp-evnt_mkw4100ywl",
+   "photo_url": null,
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "evnt_mg1duf8f2e",
+   "name": "Rea Garvey’s Christmas Calling",
+   "title": "Rea Garvey – Christmas Calling",
+   "tag": "Rock & Pop",
+   "when": "Do 17.12.",
+   "info": "20:00 Uhr · Jahrhunderthalle Frankfurt · ab 52 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "out/events.frankfurt/woche/img/event_9a39edc273.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.833,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/rea-garveys-christmas-calling-evnt_mg1duf8f2e",
+   "main": "Konzerte & Festivals",
+   "spoken": "Rea Garvey – Christmas Calling",
+   "spoken_when": "Donnerstag, 20 Uhr",
+   "price": "ab 52 €",
+   "time": "20:00",
+   "spoken_t": "Rea Garvey – Christmas Calling",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 52.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/rea-garveys-christmas-calling-evnt_mg1duf8f2e",
+   "photo_url": null,
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "ext_52add5d129",
+   "name": "Candlelight: Weihnachtsfilm-Soundtracks",
+   "title": "Candlelight: Weihnachtsfilm-Musik",
+   "tag": "Konzert",
+   "when": "Fr 18.12.",
+   "info": "17:45 Uhr · Literaturhaus Frankfurt · ab 34 €",
+   "venue": "Literaturhaus Frankfurt",
+   "photo": "out/events.frankfurt/woche/img/event_58c3fc3adf.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://feverup.com/m/627887",
+   "main": "Konzert",
+   "spoken": "Kändellait: Weihnachtsfilm-Musik",
+   "spoken_when": "Freitag, 17:45 Uhr",
+   "price": "ab 34 €",
+   "time": "17:45",
+   "spoken_t": "Kändellait: Weihnachtsfilm-Musik",
+   "spoken_v": "Literaturhaus Frankfurt",
+   "kind": "Konzert",
+   "price_eur": 34.0,
+   "source": "Fever",
+   "extern": true,
+   "url": "https://feverup.com/m/627887",
+   "photo_url": "https://applications-media.feverup.com/image/upload/fever2/plan/photo/433c6d42-3f9f-11f0-8f81-aad6a9c3e2dc.jpg",
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "evnt_mkycx9rk94",
+   "name": "ALEX IM WESTERLAND - 17 Jahre Alex im Westerland - Special Guests: Fries Against - Tribute to Rise Against  Roach Resort - Tribute to Papa Roach",
+   "title": "Alex im Westerland – 17 Jahre",
+   "tag": "Rock & Pop",
+   "when": "Fr 18.12.",
+   "info": "19:30 Uhr · Batschkapp · ab 29,85 €",
+   "venue": "Batschkapp",
+   "photo": "out/events.frankfurt/woche/img/event_b474ae9b69.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/alex-im-westerland-17-jahre-alex-im-westerland-special-guests-fries-against-tribute-to-rise-against-roach-resort-tribute-to-papa-roach-evnt_mkycx9rk94",
+   "main": "Konzerte & Festivals",
+   "spoken": "Alex im Westerland – 17 Jahre",
+   "spoken_when": "Freitag, 19:30 Uhr",
+   "price": "ab 29,85 €",
+   "time": "19:30",
+   "spoken_t": "Alex im Westerland – 17 Jahre",
+   "spoken_v": "Batschkapp",
+   "kind": "Rock & Pop",
+   "price_eur": 29.85,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/alex-im-westerland-17-jahre-alex-im-westerland-special-guests-fries-against-tribute-to-rise-against-roach-resort-tribute-to-papa-roach-evnt_mkycx9rk94",
+   "photo_url": null,
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "ext_1d45d9a02b",
+   "name": "David Puentez – We Are Together",
+   "title": "David Puentez – We Are Together",
+   "tag": "Party",
+   "when": "Sa 19.12.",
+   "info": "20:00 Uhr · ZOOM Frankfurt · ab 36,70 €",
+   "venue": "ZOOM Frankfurt",
+   "photo": "out/events.frankfurt/woche/img/event_62ca68d6c7.jpg",
+   "credit": "Bild: We Are Together / ZOOM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 710.0,
+   "share_url": "https://zoomfrankfurt.com/programm/david-puentez-2026",
+   "main": "Party",
+   "spoken": "David Pu-entes",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 36,70 €",
+   "time": "20:00",
+   "spoken_t": "David Pu-entes",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Party",
+   "price_eur": 36.7,
+   "source": "ZOOM Frankfurt / mvp.de",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/david-puentez-2026",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/david-puentez-2026/d41e36cb5a-1777906180/1912_wat_banner_final.png",
+   "research": {
+    "status": "geprüft"
+   }
+  },
+  {
+   "id": "ext_721ab7e58c",
+   "name": "Festhallen-Reitturnier vs. Großer Preis von Hessen",
+   "title": "Festhallen-Reitturnier",
+   "tag": "Sport",
+   "when": "So 20.12.",
+   "info": "13:15 Uhr · Festhalle Frankfurt · ab 22 €",
+   "venue": "Festhalle Frankfurt",
+   "photo": "out/events.frankfurt/woche/img/event_29077e14f0.jpg",
+   "credit": "Bild: Internationales Festhallen Reitturnier Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-20",
+   "multi": false,
+   "score": 808.0,
+   "share_url": "https://festhallenreitturnier-frankfurt.reservix.de/tickets-sonntag-nachmittagsveranstaltung-2026-in-frankfurt-am-main-festhalle-frankfurt-am-20-12-2026/e2461550",
+   "main": "Sport",
+   "spoken": "Festhallen-Reitturnier, Großer Preis von Hessen",
+   "spoken_when": "Sonntag, 13:15 Uhr",
+   "price": "ab 22 €",
+   "time": "13:15",
+   "spoken_t": "Festhallen-Reitturnier, Großer Preis von Hessen",
+   "spoken_v": "Festhalle Frankfurt",
+   "kind": "Sport",
+   "price_eur": 22.0,
+   "source": "Festhallen Reitturnier / Reservix",
+   "extern": true,
+   "url": "https://festhallenreitturnier-frankfurt.reservix.de/tickets-sonntag-nachmittagsveranstaltung-2026-in-frankfurt-am-main-festhalle-frankfurt-am-20-12-2026/e2461550",
+   "photo_url": "https://cdn.reservix.com/core/img/event/slideEvent_2461196_0.jpg",
+   "research": {
+    "status": "geprüft"
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 4,
+  "louco_min": 3,
+  "louco_max": 4,
+  "andere_max": 5
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 6,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_721ab7e58c",
+   "name": "Festhallen-Reitturnier vs. Großer Preis von Hessen",
+   "date": "2026-12-20",
+   "venue": "Festhalle Frankfurt",
+   "score": 808.0,
+   "source": "Festhallen Reitturnier / Reservix"
+  },
+  {
+   "id": "ext_7b948af0e1",
+   "name": "Frankfurter Rudelsingen – vorweihnachtlich",
+   "date": "2026-12-14",
+   "venue": "Batschkapp",
+   "score": 807.0,
+   "source": "Batschkapp / rudelsingen.de"
+  },
+  {
+   "id": "ext_1d45d9a02b",
+   "name": "David Puentez – We Are Together",
+   "date": "2026-12-19",
+   "venue": "ZOOM Frankfurt",
+   "score": 710.0,
+   "source": "ZOOM Frankfurt / mvp.de"
+  },
+  {
+   "id": "ext_503c6ad95c",
+   "name": "Jamin – Roadrunner Tour 2026",
+   "date": "2026-12-15",
+   "venue": "Das Bett",
+   "score": 707.0,
+   "source": "Das Bett"
+  },
+  {
+   "id": "ext_52add5d129",
+   "name": "Candlelight: Weihnachtsfilm-Soundtracks",
+   "date": "2026-12-18",
+   "venue": "Literaturhaus Frankfurt",
+   "score": 703.0,
+   "source": "Fever"
+  },
+  {
+   "id": "ext_472cb05aa5",
+   "name": "Candlelight: Sezen Aksu",
+   "date": "2026-12-15",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 703.0,
+   "source": "Fever"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-14",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 112.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-14",
+   "venue": "Römerberg",
+   "score": 37.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg1fth9knk",
+   "name": "VEGA - WEIHNACHTS-AKUSTIK SHOW - Leise rieselt der Schnee",
+   "date": "2026-12-19",
+   "venue": "Batschkapp",
+   "score": 20.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_aum90kbun8",
+   "name": "HGich.T Live + Acid Aftershow - 30 JAHRE TOUR",
+   "date": "2026-12-18",
+   "venue": "DAS BETT",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_m0elvfdccs",
+   "name": "Sirka Elspaß & Alexander Schnickmann - Paulus Böhmer entdecken",
+   "date": "2026-12-14",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfhv425",
+   "name": "Fast Life Forever Tour 2026 - AZET",
+   "date": "2026-12-15",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg1duf8f2e",
+   "name": "Rea Garvey’s Christmas Calling",
+   "date": "2026-12-17",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkycx9rk94",
+   "name": "ALEX IM WESTERLAND - 17 Jahre Alex im Westerland - Special Guests: Fries Against - Tribute to Rise Against  Roach Resort - Tribute to Papa Roach",
+   "date": "2026-12-18",
+   "venue": "Batschkapp",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_n1svp7qwkg",
+   "name": "Bird's View",
+   "date": "2026-12-20",
+   "venue": "Nachtleben",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_gqyy6b4md4",
+   "name": "The Horst Sessions #89 - feat. Lorenzo Leone + Gabriel Schwarz",
+   "date": "2026-12-18",
+   "venue": "Romanfabrik",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkv8gi28cy",
+   "name": "10 JAHRE WELTHITS AUF HESSISCH - JUBILÄUMSSHOW MIT GÄSTEN",
+   "date": "2026-12-15",
+   "venue": "ZOOM Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg55zktntr",
+   "name": "Paula Lambert",
+   "date": "2026-12-15",
+   "venue": "Batschkapp",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkw4100ywl",
+   "name": "Fussball 2000 live - WEIHNACHTSSTIMMUNG? JAHRESRÜCKBLICK 2026 - LIVE IN DER BATSCHKAPP!",
+   "date": "2026-12-16",
+   "venue": "Batschkapp",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvgclbmqm",
+   "name": "Mittwochabend - \"Der große Festhallen Show Abend\" präsentiert von DREAME.de",
+   "date": "2026-12-16",
+   "venue": "Festhalle Messe Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ygygh1hsk3",
+   "name": "XO ARMOR",
+   "date": "2026-12-17",
+   "venue": "Nachtleben",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyktdgqw0",
+   "name": "TIR NAN OG - Born to Folk",
+   "date": "2026-12-18",
+   "venue": "Nachtleben",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjq9dq5rb",
+   "name": "Löwen Frankfurt vs. Grizzlys Wolfsburg",
+   "date": "2026-12-20",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s8gbtp65n2",
+   "name": "Das Fest",
+   "date": "2026-12-14",
+   "venue": "Stalburg Theater",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkuks432ov",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "date": "2026-12-14",
+   "venue": "Kabarett Die Käs",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bgrd5n03",
+   "name": "Tim Etchells - Frankfurt (Photodump)",
+   "date": "2026-12-15",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bmohuf0a",
+   "name": "Forced Entertainment - Everything Must Go",
+   "date": "2026-12-16",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ws0po3a7is",
+   "name": "Ella & Louis Jazz Club im Holzhausenschlösschen - Thomas Siffling – Christmas Time Is Here",
+   "date": "2026-12-17",
+   "venue": "Holzhausenschlößchen",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkx1khjwqh",
+   "name": "SLAM IN DER BROTFABRIK",
+   "date": "2026-12-17",
+   "venue": "Brotfabrik",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w8h81jibvu",
+   "name": "Rhapsody in Jazz",
+   "date": "2026-12-18",
+   "venue": "HR-Fernsehstudios",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyymlnyao",
+   "name": "Giulia Enders - Organisch",
+   "date": "2026-12-18",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml0xnohy0a",
+   "name": "Max Goldt",
+   "date": "2026-12-19",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml2ivlyshc",
+   "name": "ERDMÖBEL - Weihnachtstour 2026",
+   "date": "2026-12-20",
+   "venue": "Brotfabrik",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfi4g91",
+   "name": "The Christmas Show - Hans Sigl",
+   "date": "2026-12-20",
+   "venue": "Alte Oper",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s1oxsahom4",
+   "name": "SKYLINERS vs. London Lions",
+   "date": "2026-12-15",
+   "venue": "ARENA",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_bdyipx3qzz",
+   "name": "Der Fuchs – Improvisationstheater",
+   "date": "2026-12-15",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_tfu240cjny",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-16",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvu5sgud7",
+   "name": "Jo van Nelsen - Hesselbach-Lesung: Weihnachten mit den Hesselbachs",
+   "date": "2026-12-16",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkwjt7zefo",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-17",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8ozq1fg1p",
+   "name": "Wennnichtjetztwanndann Best-of",
+   "date": "2026-12-17",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "cover": {
+  "photo_sha": "c40b71270eeeed175a3b4dbc3bf0ef4cc175050e",
+  "event": null
+ }
+}
