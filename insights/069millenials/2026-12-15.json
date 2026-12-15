@@ -1,0 +1,472 @@
+{
+ "date": "2026-12-15",
+ "profile": {
+  "id": "17841451011299166",
+  "followers_count": 0,
+  "media_count": 11,
+  "username": "069millenials"
+ },
+ "account_last_7_days": {
+  "reach": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "views": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "accounts_engaged": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "total_interactions": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "likes": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "comments": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "saves": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "shares": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "follows_and_unfollows": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "profile_links_taps": {
+   "error": "(#10) Application does not have permission for this action"
+  }
+ },
+ "media": [
+  {
+   "id": "18072834683591690",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-14T13:24:35+0000",
+   "permalink": "https://www.instagram.com/reel/Dg7jaOozKH_/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Du suchst noch einen Plan für morgen?\nMorgen in Frankfurt 📸\nDienstag, 15. Dezemb",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18092293205328419",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-14T07:42:19+0000",
+   "permalink": "https://www.instagram.com/reel/Dg68PQ5ACqm/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Feierabend heißt nicht Sofa.\nFeierabend, und dann? 📸\nIdeen für nach der Arbeit, ",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18132332111515063",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-14T07:19:33+0000",
+   "permalink": "https://www.instagram.com/reel/Dg65ocGMqlA/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "In Frankfurt ist nichts los?\nDie Woche in Frankfurt 📸\n14.–20. Dezember · 8 Pläne",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "17991027297104756",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-13T12:40:22+0000",
+   "permalink": "https://www.instagram.com/reel/Dg45kaghCK-/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Schick das an die Person, die für morgen noch keinen Plan hat.\nMorgen in Frankfu",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18362123674219617",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-13T07:44:02+0000",
+   "permalink": "https://www.instagram.com/reel/Dg4XowmhorF/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "In Frankfurt ist nichts los?\nHeute in Frankfurt 📸\nSonntag, 13. Dezember · 6 Idee",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18087525572722185",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-12T12:45:12+0000",
+   "permalink": "https://www.instagram.com/reel/Dg2VV2AFjaQ/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Du suchst noch einen Plan für morgen?\nMorgen in Frankfurt 📸\nSonntag, 13. Dezembe",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18027659612934495",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-12T07:16:29+0000",
+   "permalink": "https://www.instagram.com/reel/Dg1vsJMBoNK/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Noch keinen Plan für heute?\nHeute in Frankfurt 📸\nSamstag, 12. Dezember · 6 Ideen",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18121501208095562",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-10T07:24:25+0000",
+   "permalink": "https://www.instagram.com/reel/DgwnAVYu2MU/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Die Hits von damals, live.\nWochenende in Frankfurt 📸\n11.–13. Dezember – Freitag ",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "17879609217650311",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-08T13:43:25+0000",
+   "permalink": "https://www.instagram.com/reel/DgsI0l_RLhF/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Lachen statt Couch.\nMorgen in Frankfurt 📸\nMittwoch, 9. Dezember · 5 Ideen:\n\n✨ ga",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18231861724329785",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-07T11:03:04+0000",
+   "permalink": "https://www.instagram.com/reel/DgpRpc8pugT/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Lachen statt Couch.\nDie Woche in Frankfurt 📸\n7.–13. Dezember · 7 Abende, null Au",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
+  {
+   "id": "18400708390160854",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-07T11:02:13+0000",
+   "permalink": "https://www.instagram.com/reel/DgpRlPkJfFD/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Feierabend heißt nicht Sofa.\nNetflix fragt eh gleich, ob ihr noch schaut. 📸\nIdee",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  }
+ ]
+}
