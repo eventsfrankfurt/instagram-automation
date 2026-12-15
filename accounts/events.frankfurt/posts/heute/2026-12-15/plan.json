@@ -1,0 +1,334 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "hook": {
+  "spoken": "Heute noch nichts vor? Hier sind 3 Ideen für heute.",
+  "screen": "Heute noch nichts vor?",
+  "id": "pool:hook1",
+  "full": true,
+  "ctx": {
+   "n": 3,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-15",
+ "end": "2026-12-15",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_5736d0b0ea.jpg",
+  "photo_aspect": 2.0,
+  "photo_bg": null,
+  "credit": "French Bento Bar",
+  "day": "Dienstag, 15. Dezember",
+  "word": "Heute",
+  "sub": "Di 15. Dezember · 3 Tipps"
+ },
+ "intro_title": "Heute noch nichts vor?",
+ "intro_pill": "Dienstag, 15. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-15",
+   "multi": true,
+   "score": 122.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_007ea50944",
+   "name": "SHOWTIME! Deutscher Comedy Cocktail",
+   "title": "SHOWTIME! Deutscher Comedy Cocktail",
+   "tag": "Comedy",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · French Bento Bar · ab 11,83 €",
+   "venue": "French Bento Bar",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_5736d0b0ea.jpg",
+   "credit": "Bild: The Comedy Community",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.0,
+   "photo_bg": null,
+   "date": "2026-12-15",
+   "multi": false,
+   "score": 705.0,
+   "share_url": "https://www.eventbrite.de/e/showtime-deutscher-comedy-cocktail-in-der-french-bento-bar-tickets-1978798154548",
+   "main": "Comedy",
+   "spoken": "Showtime – Deutscher Comedy Cocktail",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 11,83 €",
+   "time": "19:30",
+   "spoken_t": "Showtime – Deutscher Comedy Cocktail",
+   "spoken_v": "French Bento Bar",
+   "kind": "Comedy",
+   "price_eur": 11.83,
+   "source": "Eventbrite",
+   "extern": true,
+   "url": "https://www.eventbrite.de/e/showtime-deutscher-comedy-cocktail-in-der-french-bento-bar-tickets-1978798154548",
+   "photo_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194736564%2F574447759039%2F1%2Foriginal.20260930-161157?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=09f8e08edcac60d581f0c8654cc14e27",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_503c6ad95c",
+   "name": "Jamin – Roadrunner Tour 2026",
+   "title": "Jamin – Roadrunner",
+   "tag": "Konzert",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Das Bett · ab 30 €",
+   "venue": "Das Bett",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_2d487592ec.jpg",
+   "credit": "Bild: Hypnotize Live / Cold Life",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#06080c",
+    "tb": "#03070d"
+   },
+   "date": "2026-12-15",
+   "multi": false,
+   "score": 707.0,
+   "share_url": "https://bett-frankfurt.de/event/jamin-2/",
+   "main": "Konzert",
+   "spoken": "Dschamin live im Bett",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 30 €",
+   "time": "20:00",
+   "spoken_t": "Dschamin live im Bett",
+   "spoken_v": "Das Bett",
+   "kind": "Konzert",
+   "price_eur": 30.0,
+   "source": "Das Bett",
+   "extern": true,
+   "url": "https://bett-frankfurt.de/event/jamin-2/",
+   "photo_url": "https://bett-frankfurt.de/wp-content/uploads/2026/03/Jamin_RRTour2026_1zu1.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_503c6ad95c",
+   "name": "Jamin – Roadrunner Tour 2026",
+   "date": "2026-12-15",
+   "venue": "Das Bett",
+   "score": 707.0,
+   "source": "Das Bett"
+  },
+  {
+   "id": "ext_007ea50944",
+   "name": "SHOWTIME! Deutscher Comedy Cocktail",
+   "date": "2026-12-15",
+   "venue": "French Bento Bar",
+   "score": 705.0,
+   "source": "Eventbrite"
+  },
+  {
+   "id": "ext_449a30a6d2",
+   "name": "Candlelight: Tribut an Metallica",
+   "date": "2026-12-15",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 703.0,
+   "source": "Fever"
+  },
+  {
+   "id": "ext_472cb05aa5",
+   "name": "Candlelight: Sezen Aksu",
+   "date": "2026-12-15",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 703.0,
+   "source": "Fever"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-15",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 122.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-15",
+   "venue": "Römerberg",
+   "score": 39.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgadfhv425",
+   "name": "Fast Life Forever Tour 2026 - AZET",
+   "date": "2026-12-15",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 23.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkv8gi28cy",
+   "name": "10 JAHRE WELTHITS AUF HESSISCH - JUBILÄUMSSHOW MIT GÄSTEN",
+   "date": "2026-12-15",
+   "venue": "ZOOM Frankfurt",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s1oxsahom4",
+   "name": "SKYLINERS vs. London Lions",
+   "date": "2026-12-15",
+   "venue": "ARENA",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bgrd5n03",
+   "name": "Tim Etchells - Frankfurt (Photodump)",
+   "date": "2026-12-15",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg55zktntr",
+   "name": "Paula Lambert",
+   "date": "2026-12-15",
+   "venue": "Batschkapp",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_bdyipx3qzz",
+   "name": "Der Fuchs – Improvisationstheater",
+   "date": "2026-12-15",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkv2jel026",
+   "name": "Magic Monday Show - Wunder, Witze, Weltniveau",
+   "date": "2026-12-15",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "e640abdcc7749c419a4c9675b0947e62c8f94efa",
+  "event": "ext_503c6ad95c"
+ }
+}
