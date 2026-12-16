@@ -1,0 +1,337 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "hook": {
+  "spoken": "Ihr sucht noch nach einem Plan für heute? Hier sind 3 Ideen für euren Tag in Frankfurt.",
+  "screen": "Noch keinen Plan?",
+  "id": "pool:hart4",
+  "full": true,
+  "ctx": {
+   "n": 3,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Konzert",
+   "k2": "Weihnachtsmarkt"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-16",
+ "end": "2026-12-16",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_47db1ca759.jpg",
+  "photo_aspect": 1.94,
+  "photo_bg": null,
+  "credit": "ZOOM Frankfurt",
+  "day": "Mittwoch, 16. Dezember",
+  "word": "Heute",
+  "sub": "Mi 16. Dezember · 3 Tipps"
+ },
+ "intro_title": "Noch keinen Plan?",
+ "intro_pill": "Mittwoch, 16. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-16",
+   "multi": true,
+   "score": 128.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkvgclbmqm",
+   "name": "Mittwochabend - \"Der große Festhallen Show Abend\" präsentiert von DREAME.de",
+   "title": "Mittwochabend",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Festhalle Messe Frankfurt · ab 29,50 €",
+   "venue": "Festhalle Messe Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_ba6211ae7c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-16",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/mittwochabend-der-grosse-festhallen-show-abend-prasentiert-von-dreamede-evnt_mkvgclbmqm",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Mittwochabend",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 29,50 €",
+   "time": "19:00",
+   "spoken_t": "Mittwochabend",
+   "spoken_v": "Festhalle Messe Frankfurt",
+   "kind": "Event",
+   "price_eur": 29.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/mittwochabend-der-grosse-festhallen-show-abend-prasentiert-von-dreamede-evnt_mkvgclbmqm",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/mittwochabend-der-grosse-festhallen-show-abend-prasentiert-von-dreamede-evnt_mkvgclbmqm",
+    "description": "VORLÄUFIGES PROGRAMM! ÄNDERUNGEN VORBEHALTEN\r\n\r\nEinlass ab 16:30 Uhr \r\nÖffnung der Ausstellung 16:30 Uhr\r\n\r\nKurz vor Weihnachten findet in der Main-Metropole ein sportlich wie gesellschaftlich außergewöhnliches Event statt: Das IFRF, eines der größten und traditionsreichsten Reitturniere Deutschlands, begeistert an vier Turniertagen die gesamte Reitsportszene sowie kleine und große Pferdefans mit einem gleichermaßen anspruchsvollen wie unterhaltsamen Programm.\r\n\r\nDen Auftakt am Mittwochabend macht der große Festhallen Showabend!\r\n\r\n\r\nGenießen Sie einen fantastischen Showabend in weihnachtlichen Atmosphäre.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-mittwochabend-der-grosse-festhallen-show-abend-praesentiert-von-dreamede-in-frankfurt-am-main-festhalle-frankfurt-am-16-12-2026/e2461181",
+     "https://www.reservix.de/tickets-vip-mittwochabend-der-grosse-festhallen-show-abend-ein-abend-der-verbindet-in-frankfurt-am-main-festhalle-frankfurt-am-16-12-2026/e2582637"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2461181_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_a889115d06",
+   "name": "INNA – Echoes Tour 2026",
+   "title": "INNA – Echoes",
+   "tag": "Konzert",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · ZOOM Frankfurt · ab 199,90 €",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_47db1ca759.jpg",
+   "credit": "Bild: ZOOM Frankfurt / Echo Concerts",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.94,
+   "photo_bg": null,
+   "date": "2026-12-16",
+   "multi": false,
+   "score": 807.0,
+   "share_url": "https://zoomfrankfurt.com/programm/inna-26-12",
+   "main": "Konzert",
+   "spoken": "Inna – Echoes Tour im Zoom",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 199,90 €",
+   "time": "20:00",
+   "spoken_t": "Inna – Echoes Tour im Zoom",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Konzert",
+   "price_eur": 199.9,
+   "source": "ZOOM Frankfurt / mvp.de",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/inna-26-12",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/inna-26-12/f5612c36f2-1793273593/csm_inna-echoes-tour-tickets_543737_original_87a0e2705b.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 5,
+  "ext": 1,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_a889115d06",
+   "name": "INNA – Echoes Tour 2026",
+   "date": "2026-12-16",
+   "venue": "ZOOM Frankfurt",
+   "score": 807.0,
+   "source": "ZOOM Frankfurt / mvp.de"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-16",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 128.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-16",
+   "venue": "Römerberg",
+   "score": 39.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvgclbmqm",
+   "name": "Mittwochabend - \"Der große Festhallen Show Abend\" präsentiert von DREAME.de",
+   "date": "2026-12-16",
+   "venue": "Festhalle Messe Frankfurt",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_tfu240cjny",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-16",
+   "venue": "Stalburg Theater",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkw4100ywl",
+   "name": "Fussball 2000 live - WEIHNACHTSSTIMMUNG? JAHRESRÜCKBLICK 2026 - LIVE IN DER BATSCHKAPP!",
+   "date": "2026-12-16",
+   "venue": "Batschkapp",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ws0dtvqj0r",
+   "name": "Ella & Louis Jazz Club im Holzhausenschlösschen - Thomas Siffling – Christmas Time Is Here",
+   "date": "2026-12-16",
+   "venue": "Holzhausenschlößchen",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3biqffcx1",
+   "name": "Tim Etchells - Frankfurt (Photodump)",
+   "date": "2026-12-16",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkvu5sgud7",
+   "name": "Jo van Nelsen - Hesselbach-Lesung: Weihnachten mit den Hesselbachs",
+   "date": "2026-12-16",
+   "venue": "Kabarett Die Käs",
+   "score": 11.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert"
+}
