@@ -1,0 +1,38 @@
+[
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "date": "2026-12-17",
+  "title": "Urban Club Band – Afterwork im Gibson",
+  "time": "21:00",
+  "venue": "GIBSON Club",
+  "category": "Party",
+  "price": "Eintritt frei bis 22 Uhr, danach 12 €",
+  "url": "https://gibson-club.de/events/urban-club-band-5/",
+  "source": "GIBSON Club",
+  "photo_url": "https://gibson-club.de/wp-content/uploads/GIB_UBC_2026_098.jpg",
+  "credit": "Bild: GIBSON Club",
+  "popularity": 8,
+  "popularity_reason": "Gibson an der Zeil zählt zu den bekanntesten Clubs Frankfurts (bis 900 Gäste); Donnerstags-Afterwork mit der Urban Club Band (frühere KingKa-Band) als feste Reihe; offizielle Seite: 'Freier Eintritt: 21:00 Uhr', danach Abendkasse 12 €",
+  "spoken": "Örban Klapp Bänd im Gibson",
+  "description": "Die Urban Club Band spielt live Hits und Classics, danach geht es mit DJ auf der Tanzfläche weiter."
+ },
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "date": "2026-12-17",
+  "title": "OOPS NIGHT – Karaoke",
+  "time": "22:00",
+  "venue": "Elferclub",
+  "category": "Party",
+  "price": "Eintritt frei",
+  "url": "https://www.elferclub.de/events/a3316b8e-2b7e-412c-8063-710efad6b92e",
+  "source": "Elferclub",
+  "photo_url": "https://elferclub.de/storage/505/conversions/01KTRFK8E50144MBQSQ19ZCVV3-optimized.jpg",
+  "credit": "Bild: Elferclub",
+  "popularity": 7,
+  "popularity_reason": "Feste Donnerstags-Karaoke im Elferclub in Sachsenhausen bis 3 Uhr, mit Beer Pong und Kicker; offizielle Seite: 'Eintritt? Natürlich FREI!'",
+  "spoken": "Uups Neit – Karaoke im Elfer",
+  "description": "Karaoke-Nacht mit freiem Eintritt, Beer Pong und Kicker bis drei Uhr morgens."
+ }
+]
