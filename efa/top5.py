@@ -76,43 +76,48 @@ def build_html(data, spots, px, S, D, TOTAL, parts):
     order = sorted(spots, key=lambda x: -x["rang"]); n = len(order)
     bounds = [(0.0, S[2])] + [(S[i + 1], S[i + 2]) for i in range(1, n)]
     html = []
+    CREAM = C.CREAM
     for i, s in enumerate(order):
         t0, t1 = bounds[i]; d = t1 - t0
         line_s, line_d = S[i + 1], D[i + 1] - GAP
         head, vs = parts[i]
-        rev = 0.25 if i == 0 else line_s + 0.05
+        rev = 0.2 if i == 0 else line_s + 0.05
         # Chip-Zeitpunkt = Anteil der Zeichen bis zu diesem Vorteil an der ganzen Zeile (Sprechtempo ≈ gleichmäßig)
         total = len(head) + sum(len(v) + 2 for v in vs); pos = len(head); chips = ""
         for k, v in enumerate(s["vorteile"][:4]):
-            at = max(rev + .5, line_s + line_d * pos / total - .15); pos += len(vs[k]) + 2
-            chips += (f"<div style='display:inline-block;background:rgba(255,255,255,.96);color:{INK};font-weight:700;font-size:40px;"
-                      f"padding:13px 26px;border-radius:16px;{a('chip', .35, at, 'cubic-bezier(.3,1.4,.5,1)')}'>{H.escape(v['text'])}</div>")
-        imgs = f"<img src='{px[i][0]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover'>"
-        if len(px[i]) > 1:   # zweites Foto blendet zur Hälfte über
-            imgs += f"<img src='{px[i][1]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover;{a('fadeIn', .5, t0 + d * .5)}'>"
-        nsz = 92 if len(s["name"]) <= 16 else (76 if len(s["name"]) <= 26 else 62)
+            at = max(rev + .45, line_s + line_d * pos / total - .15); pos += len(vs[k]) + 2
+            chips += (f"<div style='background:{CREAM};color:{INK};font-weight:700;font-size:36px;padding:14px 26px;border-radius:999px;"
+                      f"box-shadow:0 6px 18px rgba(0,0,0,.25);{a('chip', .4, at, 'cubic-bezier(.3,1.4,.5,1)')}'>{H.escape(v['text'])}</div>")
+        card = f"<img src='{px[i][0][1]}' style='position:absolute;inset:0;width:100%;height:100%;object-fit:cover'>"
+        bg = f"<img src='{px[i][0][0]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover'>"
+        if len(px[i]) > 1:   # zweites Foto blendet zur Hälfte über (Karte und Hintergrund)
+            card += f"<img src='{px[i][1][1]}' style='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;{a('fadeIn', .6, t0 + d * .5)}'>"
+            bg += f"<img src='{px[i][1][0]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover;{a('fadeIn', .6, t0 + d * .5)}'>"
+        nsz = 84 if len(s["name"]) <= 18 else (70 if len(s["name"]) <= 26 else 58)
+        meta = " · ".join(x for x in [s.get("stadtteil"), s.get("art")] if x)
         html.append(f"""<div class='scene' data-s='{t0}' data-e='{t1}' style='background:{INK}'>
-      <div style='position:absolute;inset:0;{a('kb', d, t0, 'linear')}'>{imgs}</div>
-      <div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.1) 28%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 56%,rgba(0,0,0,.9) 100%)'></div>
-      <div style='position:absolute;right:80px;top:480px;font-size:22px;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.7)'>Bild: {H.escape(s['name'])}</div>
-      <div style='position:absolute;left:80px;right:80px;top:900px;display:flex;align-items:flex-end;gap:26px'>
-        <div class='disp' style='font-size:190px;color:{RED};line-height:.8;{a('pop', .45, rev - .15, 'cubic-bezier(.3,1.5,.5,1)')}'>#{s['rang']}</div>
-        <div style='padding-bottom:6px'><div style='line-height:.95'>{words(s['name'], rev, nsz, WHITE, .05)}</div>
-          <div style='font-size:32px;font-weight:700;color:rgba(255,255,255,.85);margin-top:10px;{a('fadeUp', .4, rev + .25)}'>{H.escape(' · '.join(x for x in [s.get('art'), s.get('stadtteil')] if x))}</div></div></div>
-      <div style='position:absolute;left:80px;right:100px;top:1180px;display:flex;flex-direction:column;align-items:flex-start;gap:14px'>{chips}</div></div>""")
+      {bg}<div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.55),rgba(20,16,14,.78) 60%,rgba(20,16,14,.92))'></div>
+      <div style='position:absolute;left:60px;top:330px;width:960px;height:800px;border-radius:44px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);{a('cardIn', .55, t0 + (0 if i == 0 else .1))}'>
+        <div style='position:absolute;inset:0;{a('kb', d, t0, 'linear')}'>{card}</div></div>
+      <div class='disp' style='position:absolute;left:24px;top:280px;width:180px;height:180px;border-radius:50%;background:{RED};color:{WHITE};display:flex;align-items:center;justify-content:center;font-size:92px;letter-spacing:-3px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:6px solid {CREAM};{a('pop', .45, t0 + .15, 'cubic-bezier(.3,1.6,.5,1)')}'>#{s['rang']}</div>
+      <div style='position:absolute;left:70px;right:70px;top:1170px'>
+        <div style='line-height:.95'>{words(s['name'], rev, nsz, WHITE, .05)}</div>
+        <div style='font-size:34px;font-weight:700;color:rgba(255,255,255,.88);margin-top:14px;{a('fadeUp', .4, rev + .2)}'>📍 {H.escape(meta)}</div>
+        <div style='display:flex;flex-wrap:wrap;gap:14px;margin-top:26px'>{chips}</div></div></div>""")
     s0 = S[n + 1]
     html.append(f"""<div class='scene' data-s='{s0}' data-e='{TOTAL}' style='background:{INK}'>
+      <img src='{px[-1][0][0]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover;opacity:.55'>
       <div style='position:absolute;left:80px;right:80px;top:680px;line-height:.95'>{words("Speicher dir die Liste", s0 + .05, 104, WHITE, .05)}</div>
       <div class='pill' style='position:absolute;left:80px;top:1000px;background:{RED};color:{WHITE};font-size:56px;padding:22px 44px;{a('pop', .5, s0 + .5, 'cubic-bezier(.3,1.5,.5,1)')}'>Alle Spots: Link in Bio</div>
       <div class='pill' style='position:absolute;left:80px;top:1140px;background:{WHITE};color:{INK};font-size:40px;padding:18px 36px;{a('pop', .5, s0 + .8, 'cubic-bezier(.3,1.5,.5,1)')}'>@{C.HANDLE}</div>
       <img src='{LOGO_W}' style='position:absolute;right:60px;top:1110px;height:380px;{a('pop', .6, s0 + .6, 'cubic-bezier(.3,1.5,.5,1)')}'></div>""")
-    thema = data["thema"]; tsz = min(96, int(900 / (0.8 * len(thema))))
-    html.append(f"""<div style='position:absolute;left:80px;top:200px;z-index:20'>
-      <div style='display:flex;align-items:center;gap:20px'><div class='disp' style='background:{RED};color:{WHITE};font-size:96px;padding:12px 24px 4px;border-radius:14px'>Top 5</div></div>
-      <div class='disp' style='color:{WHITE};font-size:{tsz}px;margin-top:16px;text-shadow:0 4px 20px rgba(0,0,0,.5)'>{H.escape(thema)}</div>
-      <div class='disp' style='color:{WHITE};font-size:44px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,.5)'>in {C.CITY}</div></div>""")
+    thema = data["thema"]; tsz = min(64, int(760 / (0.8 * len(thema))))
+    html.append(f"""<div style='position:absolute;left:60px;right:60px;top:150px;z-index:20;display:flex;align-items:center;gap:22px'>
+      <div class='disp' style='background:{RED};color:{WHITE};font-size:64px;padding:12px 22px 6px;border-radius:14px'>Top 5</div>
+      <div><div class='disp' style='color:{WHITE};font-size:{tsz}px'>{H.escape(thema)}</div>
+        <div style='color:rgba(255,255,255,.85);font-size:30px;font-weight:700;margin-top:4px;letter-spacing:1px;text-transform:uppercase'>in {C.CITY}</div></div></div>""")
     segs = "".join(f"<div style='flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden'><div style='height:100%;background:{WHITE};transform-origin:left;{a('bar', bounds[k][1] - bounds[k][0], bounds[k][0], 'linear')}'></div></div>" for k in range(n))
-    html.append(f"<div style='position:absolute;left:80px;right:80px;top:150px;display:flex;gap:10px;z-index:21'>{segs}</div>")
+    html.append(f"<div style='position:absolute;left:80px;right:80px;top:100px;display:flex;gap:10px;z-index:21'>{segs}</div>")
     html.append("".join(f"<div style='position:absolute;inset:0;background:{RED};z-index:10;{a('wipe', .4, t - .2, 'cubic-bezier(.7,0,.3,1)')}'></div>" for t in [b[0] for b in bounds[1:]] + [S[n + 1]]))
     A = C.ASSETS
     css = f"""@font-face{{font-family:'AB';src:url(data:font/woff2;base64,{b64(A/'fonts/archivo-black-latin-400-normal.woff2')}) format('woff2');}}
@@ -123,9 +128,24 @@ def build_html(data, spots, px, S, D, TOTAL, parts):
 @keyframes up{{from{{transform:translateY(110%)}}to{{transform:none}}}} @keyframes pop{{0%{{transform:scale(0)}}100%{{transform:scale(1)}}}}
 @keyframes chip{{from{{transform:translateX(-40px) scale(.8);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes fadeIn{{from{{opacity:0}}to{{opacity:1}}}}
 @keyframes fadeUp{{from{{transform:translateY(30px);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-@keyframes kb{{from{{transform:scale(1.02)}}to{{transform:scale(1.12)}}}}
+@keyframes kb{{from{{transform:scale(1.0)}}to{{transform:scale(1.08)}}}} @keyframes cardIn{{from{{transform:translateY(60px) scale(.94);opacity:0}}to{{transform:none;opacity:1}}}}
 @keyframes wipe{{0%{{transform:translateX(-100%)}}50%{{transform:translateX(0)}}100%{{transform:translateX(100%)}}}}"""
     return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(html)}</body></html>"
+
+
+def _prep(src, work, key):
+    """(Hintergrund unscharf 1080x1920, Karte 960x800 randlos zugeschnitten) als data-URIs."""
+    from PIL import Image, ImageFilter, ImageEnhance
+    from .design import uri
+    im = Image.open(src).convert("RGB")
+    def cover(img, w, h):
+        r = max(w / img.width, h / img.height); img = img.resize((int(img.width * r) + 1, int(img.height * r) + 1), Image.LANCZOS)
+        l, t = (img.width - w) // 2, (img.height - h) // 2
+        return img.crop((l, t, l + w, t + h))
+    bg = ImageEnhance.Brightness(cover(im, 540, 960).filter(ImageFilter.GaussianBlur(22))).enhance(.8).resize((W, H_), Image.LANCZOS)
+    fb, fc = pathlib.Path(work) / f"bg{key}.jpg", pathlib.Path(work) / f"card{key}.jpg"
+    bg.save(fb, quality=85); cover(im, 960, 800).save(fc, quality=92)
+    return uri(fb), uri(fc)
 
 
 def caption(data):
@@ -136,12 +156,11 @@ def caption(data):
         rows.append(f"#{s['rang']} {s['name']}{ig} – {s.get('stadtteil', '')}\n" + " · ".join(_emojiless(v["text"]) for v in s["vorteile"][:4])
                     + (f"\n📍 {s['adresse']}" if s.get("adresse") else ""))
     return (f"Top 5 {data['thema']} in {C.CITY} 📍 {data.get('outro') or 'Speicher dir das!'}\n\n" + "\n\n".join(rows)
-            + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\nBilder: die jeweiligen Spots (offizielle Websites).\n\n" + tags)
+            + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\n" + tags)
 
 
 def build(spots_file, out, date, silent=False, chrome=None):
     from .reel import dur, _frames, mux
-    from .short import fullframe
     from .design import uri
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); work = out / "work"; work.mkdir(exist_ok=True)
     data = json.loads(pathlib.Path(spots_file).read_text(encoding="utf8"))
@@ -166,7 +185,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
     for i, ps in enumerate(photos):
         row = []
         for k, p in enumerate(ps):
-            f = work / f"full{i}_{k}.jpg"; fullframe(p, cy=640).save(f, quality=90); row.append(uri(f))
+            row.append(_prep(p, work, f"{i}_{k}"))
         px.append(row)
     fr = work / "frames"; fr.mkdir(exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
@@ -181,7 +200,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],
              start=date, end=date, spots_file=str(spots_file), voice_model=model,
              events=[dict(id=f"spot{s['rang']}", title=s["name"], venue=s.get("stadtteil"), photo=str(photos[i][0]), real_photo=True,
-                          photo_kind="event", credit=f"Bild: {s['name']}", date=date, multi=True, url=s.get("website"))
+                          photo_kind="event", credit=" ", date=date, multi=True, url=s.get("website"))
                      for i, s in enumerate(order)])
     # Cover-Foto: #1 zuerst
     p["events"].sort(key=lambda e: e["id"] != "spot1")
