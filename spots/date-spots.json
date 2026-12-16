@@ -1,0 +1,179 @@
+{
+ "thema": "Date-Spots",
+ "thema_gesprochen": "Date-Spots",
+ "outro": "Speicher dir das für dein nächstes Date!",
+ "hashtags": "#datefrankfurt #dateideen #frankfurtdate #datespots",
+ "recherche": "16.12.2026, Inspiration: LemonSwan, gokonfetti, Merian, freizeitmonster, Prinz; Vorteile auf den offiziellen Seiten geprüft",
+ "spots": [
+  {
+   "rang": 5,
+   "name": "Amélie's Wohnzimmer",
+   "name_gesprochen": "Amelies Wohnzimmer",
+   "art": "Café",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Affentorplatz 20, 60594 Frankfurt am Main",
+   "website": "https://www.amelies-wohnzimmer.de/",
+   "vorteile": [
+    {
+     "text": "🥐 Frühstück bis 15 Uhr",
+     "quelle": "https://www.amelies-wohnzimmer.de/"
+    },
+    {
+     "text": "🍕 Flammkuchen & Wein",
+     "quelle": "https://www.amelies-wohnzimmer.de/"
+    },
+    {
+     "text": "🌱 Vegan & vegetarisch",
+     "quelle": "https://www.amelies-wohnzimmer.de/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://cdn.website-editor.net/49ca788be87f4e0cb791a49f5e893395/dms3rep/multi/e2830500-9885-4846-b2d3-b10c775b444b.jpg",
+     "quelle_seite": "https://www.amelies-wohnzimmer.de/"
+    },
+    {
+     "url": "https://cdn.website-editor.net/49ca788be87f4e0cb791a49f5e893395/dms3rep/multi/832f0ade-efe7-4b2c-8b40-2550dfa82a87.jpg",
+     "quelle_seite": "https://www.amelies-wohnzimmer.de/"
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "name": "Palmengarten Winterlichter",
+   "art": "Lichterspaziergang",
+   "stadtteil": "Westend",
+   "adresse": "Siesmayerstraße 63, 60323 Frankfurt am Main",
+   "website": "https://www.palmengarten.de/",
+   "vorteile": [
+    {
+     "text": "✨ Rund 20 Installationen",
+     "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
+    },
+    {
+     "text": "🐧 Leuchtende Polarwelt",
+     "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
+    },
+    {
+     "text": "🎟️ Ticket 12 €, ermäßigt 5 €",
+     "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
+    },
+    {
+     "text": "📅 Nur bis 10. Januar",
+     "quelle": "https://www.palmengarten.de/de/ihr-besuch/palmengarten.html"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/5_Winterlichter_Palmengarten.jpg",
+     "quelle_seite": "https://www.palmengarten.de/de/mediathek/presse.html"
+    },
+    {
+     "url": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/4_Winterlichter_Palmengarten.jpg",
+     "quelle_seite": "https://www.palmengarten.de/de/mediathek/presse.html"
+    }
+   ]
+  },
+  {
+   "rang": 3,
+   "name": "NFT Skybar",
+   "name_gesprochen": "N F T Skybar",
+   "art": "Bar",
+   "stadtteil": "Europaviertel",
+   "adresse": "Brüsseler Straße 1-3, 60327 Frankfurt am Main",
+   "website": "https://www.nft-skybar.com/de/",
+   "vorteile": [
+    {
+     "text": "🌆 Skyline aus 185 Metern",
+     "quelle": "https://www.nft-skybar.com/de/"
+    },
+    {
+     "text": "🔭 360°-Blick im 47. Stock",
+     "quelle": "https://www.nft-skybar.com/de/"
+    },
+    {
+     "text": "🕐 Fr & Sa bis 2 Uhr",
+     "quelle": "https://www.nft-skybar.com/de/contact/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.nft-skybar.com/wp-content/uploads/2022/11/GALLERY_Full_01.jpg",
+     "quelle_seite": "https://www.nft-skybar.com/de/gallery/"
+    },
+    {
+     "url": "https://www.nft-skybar.com/wp-content/uploads/2026/08/nhow_Frankfurt_Bar_Skybar_cocktail_strawberry_velvet.jpg",
+     "quelle_seite": "https://www.nft-skybar.com/de/gallery/"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "name": "Mon Amie Maxi",
+   "art": "Brasserie",
+   "stadtteil": "Westend",
+   "adresse": "Bockenheimer Landstraße 31, 60325 Frankfurt am Main",
+   "website": "https://www.mook-group.de/monamiemaxi/",
+   "vorteile": [
+    {
+     "text": "🦪 Brasserie & Austernbar",
+     "quelle": "https://www.mook-group.de/monamiemaxi/"
+    },
+    {
+     "text": "💎 Kronleuchter & Blumen",
+     "quelle": "https://www.mook-group.de/monamiemaxi/"
+    },
+    {
+     "text": "🏆 Designkonzept des Jahres",
+     "quelle": "https://www.mook-group.de/monamiemaxi/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.mook-group.de/monamiemaxi/images/gallery/large/IMG_2211.jpg",
+     "quelle_seite": "https://www.mook-group.de/monamiemaxi/"
+    },
+    {
+     "url": "https://www.mook-group.de/monamiemaxi/images/gallery/large/IMG_5020.jpg",
+     "quelle_seite": "https://www.mook-group.de/monamiemaxi/"
+    }
+   ]
+  },
+  {
+   "rang": 1,
+   "name": "Franziska im Henninger Turm",
+   "art": "Restaurant",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Hainer Weg 72, 60599 Frankfurt am Main",
+   "website": "https://www.mook-group.de/franziska/",
+   "vorteile": [
+    {
+     "text": "🌇 360°-Skyline-Blick",
+     "quelle": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "text": "🏙️ Oben im Henninger Turm",
+     "quelle": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "text": "🍸 Cocktail-Bar im Turmfass",
+     "quelle": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "text": "🕐 Fr & Sa bis 1 Uhr",
+     "quelle": "https://www.mook-group.de/franziska/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.mook-group.de/franziska/images/gallery/large/4S3A0067.jpg",
+     "quelle_seite": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "url": "https://www.mook-group.de/franziska/images/gallery/large/4S3A9291.jpg",
+     "quelle_seite": "https://www.mook-group.de/franziska/"
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,8 @@ from . import config as C
 
 W, H_ = 1080, 1920
 ZAHL = {1: "eins", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}
-GAP, SPOT_MIN = 0.35, 4.2
+GAP, SPOT_MIN = 0.3, 4.0
+TTS_TEMPO = 1.1   # Top-5-Zeilen sind länger als Event-Zeilen → etwas zügiger (Ziel ≈ 35 s)
 
 
 def _emojiless(t):
@@ -48,14 +49,21 @@ def fetch_photos(spots, img):
     return out
 
 
+def _say(t):
+    """Vorteil-Chip → gesprochener Text."""
+    from .run import spoken
+    t = _emojiless(t).replace("Fr & Sa", "freitags und samstags").replace("Mo–Fr", "Montag bis Freitag")
+    return spoken(t).replace(" €", " Euro").replace("€", " Euro").replace("°", " Grad").rstrip(".")
+
+
 def lines_for(data):
     from .run import spoken
     lines = [f"Top 5 {data.get('thema_gesprochen') or data['thema']} in {C.CITY}!"]
     parts = []
     for s in sorted(data["spots"], key=lambda x: -x["rang"]):
-        head = f"Platz {ZAHL[s['rang']]}: {spoken(s['name'])}{(' in ' + s['stadtteil']) if s.get('stadtteil') else ''}."
-        vs = [spoken(_emojiless(v["text"])).replace("€", "Euro") for v in s["vorteile"][:4]]
-        lines.append(" ".join([head] + [v.rstrip(".") + "." for v in vs]))
+        head = f"Platz {ZAHL[s['rang']]}: {spoken(s.get('name_gesprochen') or s['name'])}."   # Stadtteil nur im Bild (kürzer)
+        vs = [_say(v["text"]) for v in s["vorteile"][:4]]
+        lines.append(head + " " + ", ".join(vs) + ".")
         parts.append((head, vs))
     lines.append(f"{data.get('outro') or 'Speicher dir das!'} Alle Spots findest du über den Link in der Bio.")
     return lines, parts
@@ -149,7 +157,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
         files, model = common.silent_voice(len(lines), out / "voice", (2.0, 5.0, 3.0)), "stumm (Test)"
     else:
         from . import voice, short
-        C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, short.TTS_TEMPO
+        C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, TTS_TEMPO
         files, model = voice.synthesize(lines, out / "voice")
     D = [dur(v) + GAP for v in files]
     D = [max(d, SPOT_MIN) if 1 <= i <= 5 else d for i, d in enumerate(D)]
