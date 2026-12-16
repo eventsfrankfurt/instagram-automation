@@ -1,25 +1,67 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "profile": {
   "id": "17841456557485017",
   "followers_count": 74,
-  "media_count": 21,
+  "media_count": 23,
   "name": "Events in Frankfurt",
   "username": "events.frankfurt"
  },
  "account_last_7_days": {
-  "reach": 273,
-  "views": 1258,
-  "accounts_engaged": 21,
-  "total_interactions": 124,
-  "likes": 115,
+  "reach": 270,
+  "views": 1126,
+  "accounts_engaged": 18,
+  "total_interactions": 116,
+  "likes": 108,
   "comments": 2,
-  "saves": 2,
+  "saves": 1,
   "shares": 4,
   "follows_and_unfollows": null,
   "profile_links_taps": 0
  },
  "media": [
+  {
+   "id": "18104715818679349",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-15T13:17:17+0000",
+   "permalink": "https://www.instagram.com/reel/Dg-HZfKAoT_/",
+   "like_count": 3,
+   "comments_count": 0,
+   "caption_start": "Ihr habt für morgen noch keinen Plan? Hier kommen 3 Ideen. Was geht morgen in Fr",
+   "insights": {
+    "views": 25,
+    "reach": 18,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 3310,
+    "ig_reels_video_view_total_time": 66215
+   }
+  },
+  {
+   "id": "18133711628486924",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-15T08:16:29+0000",
+   "permalink": "https://www.instagram.com/reel/Dg9k-itP87Z/",
+   "like_count": 3,
+   "comments_count": 0,
+   "caption_start": "Heute noch nichts vor? Hier sind 3 Ideen für heute. Was geht heute in Frankfurt?",
+   "insights": {
+    "views": 26,
+    "reach": 18,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 6127,
+    "ig_reels_video_view_total_time": 134795
+   }
+  },
   {
    "id": "18015478767002277",
    "media_type": "VIDEO",
@@ -100,8 +142,8 @@
     "likes": 4,
     "comments": 0,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 3693,
-    "ig_reels_video_view_total_time": 188387
+    "ig_reels_avg_watch_time": 3653,
+    "ig_reels_video_view_total_time": 189995
    }
   },
   {
@@ -135,15 +177,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für heute noch keinen Plan? Hier kommen 6 Ideen. Was geht heute in Fran",
    "insights": {
-    "views": 42,
+    "views": 43,
     "reach": 21,
     "saved": 0,
     "shares": 0,
     "likes": 2,
     "comments": 0,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 5143,
-    "ig_reels_video_view_total_time": 138866
+    "ig_reels_avg_watch_time": 5121,
+    "ig_reels_video_view_total_time": 143395
    }
   },
   {
@@ -289,8 +331,8 @@
     "likes": 6,
     "comments": 0,
     "total_interactions": 8,
-    "ig_reels_avg_watch_time": 6098,
-    "ig_reels_video_view_total_time": 426882
+    "ig_reels_avg_watch_time": 6053,
+    "ig_reels_video_view_total_time": 429827
    }
   },
   {
