@@ -54,20 +54,20 @@ def _sha(p): return hashlib.sha1(pathlib.Path(p).read_bytes()).hexdigest()
 
 
 def used_covers():
-    """Inhalts-Hashes aller bisher als Cover genutzten Fotos (alle Accounts)."""
-    used = set()
+    """Inhalts-Hashes aller bisher als Cover genutzten Fotos (alle Accounts) → Starttag der letzten Nutzung."""
+    used = {}
     for f in (ROOT / "accounts").glob("*/posts/*/*/plan.json"):
         try:
-            c = json.loads(f.read_text()).get("cover") or {}
+            d = json.loads(f.read_text()); c = d.get("cover") or {}
         except Exception:
             continue
-        if c.get("photo_sha"): used.add(c["photo_sha"])
+        if c.get("photo_sha"): used[c["photo_sha"]] = max(used.get(c["photo_sha"], ""), d.get("start", ""))
     return used
 
 
 def pick_photo(p, out):
     """Erstes echtes Foto (Titelbild-Wahl, dann Events der Reihe nach), das noch nie Cover war."""
-    used, seen, cands = used_covers(), set(), []
+    used, seen, cands, found = used_covers(), set(), [], []
     t = p.get("thumb") or {}
     if t.get("photo"): cands.append((t["photo"], t.get("photo_aspect"), t.get("credit", ""), None))
     for e in p.get("events", []):
@@ -84,6 +84,13 @@ def pick_photo(p, out):
         seen.add(s)
         if s not in used:
             return dict(path=f, aspect=a, credit=cr, sha=s, event=eid)
+        found.append(dict(path=f, aspect=a, credit=cr, sha=s, event=eid, last=used[s]))
+    # Alle Fotos waren schon Cover (passiert bei wenigen Events): nie auf das alte Titelbild zurückfallen (Carl 16.12.2026),
+    # sondern das Foto nehmen, das am längsten nicht mehr Cover war.
+    if found:
+        ph = min(found, key=lambda x: x["last"]); ph["reused"] = True
+        print(f"Cover: alle Fotos schon genutzt – nehme das am längsten nicht genutzte (zuletzt {ph.pop('last')})")
+        return ph
     return None
 
 
@@ -159,7 +166,7 @@ def make(account, p, out):
         return None
     png = out / "thumb_reel.png"
     asyncio.run(_shot(html(account, p, ph), png))
-    p["cover"] = dict(photo_sha=ph["sha"], event=ph["event"])
+    p["cover"] = dict(photo_sha=ph["sha"], event=ph["event"], **({"reused": True} if ph.get("reused") else {}))
     pf = out / "plan.json"
     if pf.exists():
         d = json.loads(pf.read_text()); d["cover"] = p["cover"]; pf.write_text(json.dumps(d, ensure_ascii=False, indent=1))
