@@ -1,0 +1,489 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Diese Woche ist Girls Night.",
+  "screen": "Girls Night?",
+  "id": "format:Girls Night?"
+ },
+ "format": "girlsnight",
+ "start": "2026-12-14",
+ "end": "2026-12-20",
+ "teaser": false,
+ "thumb": {
+  "fmt": "girlsnight",
+  "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_84db4519f4.jpg",
+  "photo_aspect": 1.0,
+  "photo_bg": null,
+  "credit": "Nachtleben",
+  "sub": "14. – 20. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 14. – So 20. Dezember",
+ "events": [
+  {
+   "id": "evnt_ygygh1hsk3",
+   "name": "XO ARMOR",
+   "title": "XO ARMOR",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 17.12.",
+   "info": "20:00 Uhr · Nachtleben · ab 25,45 €",
+   "venue": "Nachtleben",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_84db4519f4.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/xo-armor-evnt_ygygh1hsk3",
+   "main": "Freizeitaktivitäten",
+   "spoken": "XO ARMOR",
+   "spoken_when": "Donnerstag, 20 Uhr",
+   "price": "ab 25,45 €",
+   "time": "20:00",
+   "spoken_t": "XO ARMOR",
+   "spoken_v": "Nachtleben",
+   "kind": "Musical",
+   "price_eur": 25.45,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/xo-armor-evnt_ygygh1hsk3",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/xo-armor-evnt_ygygh1hsk3",
+    "description": "From the volcanoes of Germany’s Eifel region rises one of the most exciting spearheads of the modern heavy scene: XO Armor. Since their formation in 2021, the quartet has established itself not just as a metalcore band, but as a rebellious force that fuses trap, techno, pop, and everything in between to free metal from its constricting corset—both musically and visually, oscillating between high-fashion attitude, streetwear, and dystopian aesthetics.\r\nWith their 2023 album Nublar, XO Armor crashed into the scene like an asteroid: a story of self-discovery that engages with the prehistoric world of dinosaurs in a metaphorical way not only visually but thematically. Inspired by Isla Nublar from Jurassic Park, they construct a musical universe that is just as dense, threatening, and unpredictable as its fog-shrouded namesake— a concept album that makes listeners dance along the fault line between primal force and the search for identity.\r\nYet XO Armor do not linger in their own dino mythology. After their first European tour and a successful festival summer last year, they skid into entirely new territory on burning tires with their new single Pyromancer (featuring phonk superstar Isolate.exe). A musicalized Need for Speed race blending phonk, Memphis rap, and metal, raising the starting flag for a completely new era of XO Armor. \r\nBuilding on this fresh direction, modern heavy scene’s most mischievous rascals kick off the new year with a true mind melter: Brainrot. A song about",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-xo-armor-in-frankfurt-am-main-nachtleben-am-17-12-2026/e2606975"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_550827_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_4eaaab5798",
+   "name": "Urban Club Band – Live & DJ",
+   "title": "Urban Club Band – Live & DJ",
+   "tag": "Party",
+   "when": "Do 17.12.",
+   "info": "21:00 Uhr · Gibson Club · ab 12 €",
+   "venue": "Gibson Club",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_4400cb7444.jpg",
+   "credit": "Bild: Gibson Club",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://gibson-club.de/events/urban-club-band-5/",
+   "main": "Party",
+   "spoken": "Urban Club Band – Live & DJ",
+   "spoken_when": "Donnerstag, 21 Uhr",
+   "price": "ab 12 €",
+   "time": "21:00",
+   "spoken_t": "Urban Club Band – Live und DJ",
+   "spoken_v": "Gibson Club",
+   "kind": "Party",
+   "price_eur": 12.0,
+   "source": "Gibson Club",
+   "extern": true,
+   "url": "https://gibson-club.de/events/urban-club-band-5/",
+   "photo_url": "https://gibson-club.de/wp-content/uploads/GIB_UBC_2026_098.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_4m2h0sb00w",
+   "name": "Das Mixtape",
+   "title": "Das Mixtape",
+   "tag": "Theater",
+   "when": "Fr 18.12.",
+   "info": "20:00 Uhr · Stalburg Theater · ab 32 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_dbaff69406.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/das-mixtape-evnt_4m2h0sb00w",
+   "main": "Kultur & Shows",
+   "spoken": "Das Mixtape",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 32 €",
+   "time": "20:00",
+   "spoken_t": "Das Mixtape",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 32.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/das-mixtape-evnt_4m2h0sb00w",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/das-mixtape-evnt_4m2h0sb00w",
+    "description": "Eine Beziehungsrevue mit dem Soundtrack der 80ies\r\n \r\nKathy und Lenny leben in Scheidung. Beim Auflösen der gemeinsamen Wohnung finden sie ein altes Mixtape wieder, das sie als junges Liebespaar in den 80er Jahren zusammen aufgenommen haben: Sie die A-Seite, er die B- Seite. Damals waren sie im großen Liebesglück. Nun wollen beide das Tape behalten und gönnen es einander nicht. Deswegen beschließen sie, darum zu batteln. Dabei kommt die nicht ganz ernst gemeinte Frage auf, ob sie die Musik der 80ies hätten weiter hören sollen? Ob sie als Paar dann vielleicht nicht gescheitert wären?\r\n \r\nSie probieren es aus. Spielerisch und tanzend gehen sie die wichtigsten Etappen ihrer Beziehung noch einmal durch und batteln um die Kassette – diesmal mit den Songs vom Mixtape unterlegt. Am Ende stellt sich nicht nur die Frage, wer das Mixtape behalten darf. Sondern auch, ob die Musik der 80er diese Liebe hätte retten können?\r\n \r\nEin unterhaltsamer Abend der nostalgischen Zeitreise – Von Just like Heaven über Blaue Augen bis Such a shame.\r\nUnd über allem steht natürlich Pat Benatars Erkenntnis: Love is a battlefield.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-das-mixtape-in-frankfurt-am-main-stalburg-theater-am-18-12-2026/e2597717"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_544887_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_aum90kbun8",
+   "name": "HGich.T Live + Acid Aftershow - 30 JAHRE TOUR",
+   "title": "HGich.T Live + Acid Aftershow",
+   "tag": "House & Electronic",
+   "when": "Fr 18.12.",
+   "info": "21:00 Uhr · DAS BETT · ab 31,80 €",
+   "venue": "DAS BETT",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_44dfa266cc.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.8,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 18.0,
+   "share_url": "https://louco.app/events/hgicht-live-acid-aftershow-30-jahre-tour-evnt_aum90kbun8",
+   "main": "Konzerte & Festivals",
+   "spoken": "HGich.T Live + Acid Aftershow",
+   "spoken_when": "Freitag, 21 Uhr",
+   "price": "ab 31,80 €",
+   "time": "21:00",
+   "spoken_t": "Hgich T Live + Acid Aftershow",
+   "spoken_v": "DAS BETT",
+   "kind": "House & Electronic",
+   "price_eur": 31.8,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/hgicht-live-acid-aftershow-30-jahre-tour-evnt_aum90kbun8",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/hgicht-live-acid-aftershow-30-jahre-tour-evnt_aum90kbun8",
+    "description": "Es wird eines der großen Konzerthighlights 2026 / 2027! HGich.T, das\r\nKünstlerkollektiv um Mastermind DJ Hundefriedhof gehen mit 34 Konzerten\r\nauf ihre letzte große Tournee durch Deutschland, Österreich und die\r\nSchweiz. Dazu erscheint zum diesjährigen 30. Bandjubiläum das neunte\r\nStudio-Album „Geld spielt keine Rolle“. Da bleibt kein Fanauge trocken.\r\nAlso auf drei: Bauarbeiter*Innen-Weste überstreifen, Schwarzlicht an und\r\nAnlage auf Maximum. Denn HGich.T, die Speerspitze der elektronischen\r\nHauruck-Konzepte, werden uns auf ihrer 30 JAHRE TOUR das Fell über die\r\nOhren ziehen. Also was? Genau, husch, husch zu HGich.T – und mal schön\r\nden Alltag in die Tonne kloppen.\r\nDa braucht es keine schnippischen Marketingtricks – hier sind\r\nKenner*Innen am Werk. „Das mit der Authentizität habe ich auch gleich\r\ngemerkt. Schade, dass die nie in Wacken spielen“, beklagt ein junger\r\nMann mit großem Monster-T-Shirt. „HGich.T – das ist Club-Kultur zum\r\nAnfassen“, schwärmt eine OBS-Rektorin aus Sindelfingen. „Recht hat sie“,\r\nunterstreicht eine Reisegruppe usbekischer Verhaltensforscher*Innen, die\r\nsich allesamt für eine fleischlose Ernährung sowie anschließenden\r\nReeperbahnbesuch entscheiden.\r\nAbschließend sei angemerkt, dass sowohl Album als auch Tour weniger als\r\nAbschluss, sondern vielmehr als fortgesetzte Maßnahme im Dienste der\r\nallgemeinen Verwirrung zu begreifen sind. Oder wie Tripmeister Eder es\r\nformuliert hätte: „Hurra, Hurra, die Außerirdischen sind da – alle\r\nfangen an zu lachen!“",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-hgicht-live--acid-aftershow-30-jahre-tour-in-frankfurt-am-main-das-bett-am-18-12-2026/e2572666"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542529_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_4878ed4fa9",
+   "name": "CIRCLE",
+   "title": "CIRCLE",
+   "tag": "Electronic",
+   "when": "Fr 18.12.",
+   "info": "23:59 Uhr · Tokonoma · ab 10 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_f36c164cce.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/circle-45/253318",
+   "main": "Electronic",
+   "spoken": "Circle im Tokonoma",
+   "spoken_when": "Freitag, 23:59 Uhr",
+   "price": "ab 10 €",
+   "time": "23:59",
+   "spoken_t": "Circle im Tokonoma",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 10.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/circle-45/253318",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/68fe7b8ae85a95d10a68aba9_TOKONOMA%20DRIFT%20WEBSITE-p-1600.jpeg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_1d45d9a02b",
+   "name": "David Puentez – We Are Together",
+   "title": "David Puentez – We Are Together",
+   "tag": "Party",
+   "when": "Sa 19.12.",
+   "info": "20:00 Uhr · ZOOM Frankfurt",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/girlsnight/img/event_62ca68d6c7.jpg",
+   "credit": "Bild: Plakat We Are Together / ZOOM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 800.0,
+   "share_url": "https://zoomfrankfurt.com/programm/david-puentez-2026",
+   "main": "Party",
+   "spoken": "David Puentez",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "",
+   "time": "20:00",
+   "spoken_t": "David Puentez",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Party",
+   "price_eur": null,
+   "source": "ZOOM Frankfurt",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/david-puentez-2026",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/david-puentez-2026/d41e36cb5a-1777906180/1912_wat_banner_final.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_1d45d9a02b",
+   "name": "David Puentez – We Are Together",
+   "date": "2026-12-19",
+   "venue": "ZOOM Frankfurt",
+   "score": 800.0,
+   "source": "ZOOM Frankfurt"
+  },
+  {
+   "id": "ext_4878ed4fa9",
+   "name": "CIRCLE",
+   "date": "2026-12-18",
+   "venue": "Tokonoma",
+   "score": 703.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "ext_4eaaab5798",
+   "name": "Urban Club Band – Live & DJ",
+   "date": "2026-12-17",
+   "venue": "Gibson Club",
+   "score": 703.0,
+   "source": "Gibson Club"
+  },
+  {
+   "id": "evnt_aum90kbun8",
+   "name": "HGich.T Live + Acid Aftershow - 30 JAHRE TOUR",
+   "date": "2026-12-18",
+   "venue": "DAS BETT",
+   "score": 18.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ygygh1hsk3",
+   "name": "XO ARMOR",
+   "date": "2026-12-17",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyktdgqw0",
+   "name": "TIR NAN OG - Born to Folk",
+   "date": "2026-12-18",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m2h0sb00w",
+   "name": "Das Mixtape",
+   "date": "2026-12-18",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "dc267071ac4997a1364ebe120782574c98cbd49b",
+  "event": null
+ }
+}
