@@ -95,6 +95,8 @@ def pick_photo(p, out):
 
 
 def texts(p):
+    if p["format"] == "top5":     # Top-5-Listen (Carl 16.12.2026): „TOP 5“ · Thema · in Frankfurt
+        return "Top 5", p["thema"], f"in Frankfurt · {p.get('untertitel') or 'zum Speichern'}"
     fmt, s, e = p["format"], dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
     n = len(p.get("events", []))
     word = MONTHS[s.month - 1] if fmt == "monat" else WORD.get(fmt, fmt.title())

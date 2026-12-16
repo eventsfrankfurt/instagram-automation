@@ -44,7 +44,7 @@ def runs(handle, today):
     out = []
     for p in sorted((ROOT / "accounts" / handle / "posts").glob("*/*/plan.json")):
         plan = json.loads(p.read_text(encoding="utf8"))
-        if D(plan["end"]) >= today:
+        if D(plan["end"]) >= today and plan.get("format") != "top5":   # Top-5-Listen sind keine Events (eigene Kategorie folgt)
             out.append(plan)
     return out
 

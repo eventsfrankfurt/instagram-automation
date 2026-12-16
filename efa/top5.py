@@ -1,0 +1,213 @@
+"""Top-5-Listen (Carl, 16.12.2026): „Top 5 Date-Spots“, „Italiener“, „Cafés“, „Gratis“ … – Uploads Dienstag und Freitag.
+
+Eingabe: spots/<thema>.json (recherchiert, Vorteile mit Beleg, Fotos NUR von der eigenen Website/Presse des Spots):
+  {"thema": "Date-Spots", "outro": "Speicher dir das für dein nächstes Date!", "hashtags": "#datefrankfurt …",
+   "spots": [{"rang": 5, "name": "…", "art": "Restaurant", "stadtteil": "…", "adresse": "…", "website": "…",
+              "instagram": "@…", "vorteile": [{"text": "🍝 Pasta hausgemacht", "quelle": "https://…"}],
+              "fotos": [{"url": "https://…", "quelle_seite": "https://…"}]}]}
+
+Reel im Stil des Kurz-Reels: kein Intro-Bild, gesprochen nur „Top 5 Date-Spots in Frankfurt!“, Countdown #5 → #1,
+je Spot Foto randlos + Platz + Name + Stadtteil, die 3–4 Vorteile erscheinen als Chips, wenn die Stimme sie sagt.
+Kopfzeile „TOP 5 · <THEMA> · IN FRANKFURT“ immer sichtbar. Outro mit Speichern-Aufruf + Link in Bio. Musik-Drop auf Sekunde 0.
+
+  python3 -m efa.top5 --account events.frankfurt --spots spots/date-spots.json --out DIR [--silent] [--date YYYY-MM-DD]
+  python3 -m efa.top5 … --archive   → accounts/<handle>/posts/top5/<datum>/ (postet dann der Autopost-Workflow)
+"""
+import argparse, asyncio, datetime as dt, html as H, json, pathlib, re, shutil, urllib.request, zipfile
+from . import config as C
+
+W, H_ = 1080, 1920
+ZAHL = {1: "eins", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}
+GAP, SPOT_MIN = 0.35, 4.2
+
+
+def _emojiless(t):
+    return re.sub(r"^[^\wÄÖÜäöü0-9€]+", "", t).strip()
+
+
+def fetch_photos(spots, img):
+    """Lädt die Fotos (nur offizielle Quellen laut JSON) nach img/; gibt je Spot die Liste der lokalen Pfade zurück."""
+    img.mkdir(parents=True, exist_ok=True)
+    out = []
+    for s in spots:
+        paths = []
+        for k, f in enumerate(s.get("fotos", [])[:2]):
+            dst = img / f"{s['rang']}_{k}.img"
+            if not dst.exists():
+                req = urllib.request.Request(f["url"], headers={"User-Agent": "Mozilla/5.0"})
+                dst.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+            from PIL import Image
+            try:
+                with Image.open(dst) as im: im.convert("RGB").save(dst.with_suffix(".jpg"), quality=92)
+                paths.append(dst.with_suffix(".jpg"))
+            except Exception as e:
+                print(f"Foto unbrauchbar ({s['name']}): {e}")
+        if not paths:
+            raise SystemExit(f"Kein Foto für {s['name']} – Spot ersetzen oder Foto nachtragen.")
+        out.append(paths)
+    return out
+
+
+def lines_for(data):
+    from .run import spoken
+    lines = [f"Top 5 {data.get('thema_gesprochen') or data['thema']} in {C.CITY}!"]
+    parts = []
+    for s in sorted(data["spots"], key=lambda x: -x["rang"]):
+        head = f"Platz {ZAHL[s['rang']]}: {spoken(s['name'])}{(' in ' + s['stadtteil']) if s.get('stadtteil') else ''}."
+        vs = [spoken(_emojiless(v["text"])).replace("€", "Euro") for v in s["vorteile"][:4]]
+        lines.append(" ".join([head] + [v.rstrip(".") + "." for v in vs]))
+        parts.append((head, vs))
+    lines.append(f"{data.get('outro') or 'Speicher dir das!'} Alle Spots findest du über den Link in der Bio.")
+    return lines, parts
+
+
+def build_html(data, spots, px, S, D, TOTAL, parts):
+    from .design import b64, uri, LOGO_W
+    from .reel import a, words
+    RED, WHITE, INK = C.RED, C.WHITE, C.INK
+    order = sorted(spots, key=lambda x: -x["rang"]); n = len(order)
+    bounds = [(0.0, S[2])] + [(S[i + 1], S[i + 2]) for i in range(1, n)]
+    html = []
+    for i, s in enumerate(order):
+        t0, t1 = bounds[i]; d = t1 - t0
+        line_s, line_d = S[i + 1], D[i + 1] - GAP
+        head, vs = parts[i]
+        rev = 0.25 if i == 0 else line_s + 0.05
+        # Chip-Zeitpunkt = Anteil der Zeichen bis zu diesem Vorteil an der ganzen Zeile (Sprechtempo ≈ gleichmäßig)
+        total = len(head) + sum(len(v) + 2 for v in vs); pos = len(head); chips = ""
+        for k, v in enumerate(s["vorteile"][:4]):
+            at = max(rev + .5, line_s + line_d * pos / total - .15); pos += len(vs[k]) + 2
+            chips += (f"<div style='display:inline-block;background:rgba(255,255,255,.96);color:{INK};font-weight:700;font-size:40px;"
+                      f"padding:13px 26px;border-radius:16px;{a('chip', .35, at, 'cubic-bezier(.3,1.4,.5,1)')}'>{H.escape(v['text'])}</div>")
+        imgs = f"<img src='{px[i][0]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover'>"
+        if len(px[i]) > 1:   # zweites Foto blendet zur Hälfte über
+            imgs += f"<img src='{px[i][1]}' style='position:absolute;inset:0;width:{W}px;height:{H_}px;object-fit:cover;{a('fadeIn', .5, t0 + d * .5)}'>"
+        nsz = 92 if len(s["name"]) <= 16 else (76 if len(s["name"]) <= 26 else 62)
+        html.append(f"""<div class='scene' data-s='{t0}' data-e='{t1}' style='background:{INK}'>
+      <div style='position:absolute;inset:0;{a('kb', d, t0, 'linear')}'>{imgs}</div>
+      <div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.1) 28%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 56%,rgba(0,0,0,.9) 100%)'></div>
+      <div style='position:absolute;right:80px;top:480px;font-size:22px;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.7)'>Bild: {H.escape(s['name'])}</div>
+      <div style='position:absolute;left:80px;right:80px;top:900px;display:flex;align-items:flex-end;gap:26px'>
+        <div class='disp' style='font-size:190px;color:{RED};line-height:.8;{a('pop', .45, rev - .15, 'cubic-bezier(.3,1.5,.5,1)')}'>#{s['rang']}</div>
+        <div style='padding-bottom:6px'><div style='line-height:.95'>{words(s['name'], rev, nsz, WHITE, .05)}</div>
+          <div style='font-size:32px;font-weight:700;color:rgba(255,255,255,.85);margin-top:10px;{a('fadeUp', .4, rev + .25)}'>{H.escape(' · '.join(x for x in [s.get('art'), s.get('stadtteil')] if x))}</div></div></div>
+      <div style='position:absolute;left:80px;right:100px;top:1180px;display:flex;flex-direction:column;align-items:flex-start;gap:14px'>{chips}</div></div>""")
+    s0 = S[n + 1]
+    html.append(f"""<div class='scene' data-s='{s0}' data-e='{TOTAL}' style='background:{INK}'>
+      <div style='position:absolute;left:80px;right:80px;top:680px;line-height:.95'>{words("Speicher dir die Liste", s0 + .05, 104, WHITE, .05)}</div>
+      <div class='pill' style='position:absolute;left:80px;top:1000px;background:{RED};color:{WHITE};font-size:56px;padding:22px 44px;{a('pop', .5, s0 + .5, 'cubic-bezier(.3,1.5,.5,1)')}'>Alle Spots: Link in Bio</div>
+      <div class='pill' style='position:absolute;left:80px;top:1140px;background:{WHITE};color:{INK};font-size:40px;padding:18px 36px;{a('pop', .5, s0 + .8, 'cubic-bezier(.3,1.5,.5,1)')}'>@{C.HANDLE}</div>
+      <img src='{LOGO_W}' style='position:absolute;right:60px;top:1110px;height:380px;{a('pop', .6, s0 + .6, 'cubic-bezier(.3,1.5,.5,1)')}'></div>""")
+    thema = data["thema"]; tsz = min(96, int(900 / (0.8 * len(thema))))
+    html.append(f"""<div style='position:absolute;left:80px;top:200px;z-index:20'>
+      <div style='display:flex;align-items:center;gap:20px'><div class='disp' style='background:{RED};color:{WHITE};font-size:96px;padding:12px 24px 4px;border-radius:14px'>Top 5</div></div>
+      <div class='disp' style='color:{WHITE};font-size:{tsz}px;margin-top:16px;text-shadow:0 4px 20px rgba(0,0,0,.5)'>{H.escape(thema)}</div>
+      <div class='disp' style='color:{WHITE};font-size:44px;margin-top:8px;text-shadow:0 4px 20px rgba(0,0,0,.5)'>in {C.CITY}</div></div>""")
+    segs = "".join(f"<div style='flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden'><div style='height:100%;background:{WHITE};transform-origin:left;{a('bar', bounds[k][1] - bounds[k][0], bounds[k][0], 'linear')}'></div></div>" for k in range(n))
+    html.append(f"<div style='position:absolute;left:80px;right:80px;top:150px;display:flex;gap:10px;z-index:21'>{segs}</div>")
+    html.append("".join(f"<div style='position:absolute;inset:0;background:{RED};z-index:10;{a('wipe', .4, t - .2, 'cubic-bezier(.7,0,.3,1)')}'></div>" for t in [b[0] for b in bounds[1:]] + [S[n + 1]]))
+    A = C.ASSETS
+    css = f"""@font-face{{font-family:'AB';src:url(data:font/woff2;base64,{b64(A/'fonts/archivo-black-latin-400-normal.woff2')}) format('woff2');}}
+@font-face{{font-family:'SG';font-weight:700;src:url(data:font/woff2;base64,{b64(A/'fonts/space-grotesk-latin-700-normal.woff2')}) format('woff2');}}
+*{{margin:0;padding:0;box-sizing:border-box}} body{{width:{W}px;height:{H_}px;overflow:hidden;font-family:'SG';background:{INK};position:relative}}
+.scene{{position:absolute;inset:0;overflow:hidden;visibility:hidden}} .disp{{font-family:'AB';text-transform:uppercase;line-height:.92;letter-spacing:-1px}}
+.pill{{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:34px;letter-spacing:1px;text-transform:uppercase}}
+@keyframes up{{from{{transform:translateY(110%)}}to{{transform:none}}}} @keyframes pop{{0%{{transform:scale(0)}}100%{{transform:scale(1)}}}}
+@keyframes chip{{from{{transform:translateX(-40px) scale(.8);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes fadeIn{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes fadeUp{{from{{transform:translateY(30px);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+@keyframes kb{{from{{transform:scale(1.02)}}to{{transform:scale(1.12)}}}}
+@keyframes wipe{{0%{{transform:translateX(-100%)}}50%{{transform:translateX(0)}}100%{{transform:translateX(100%)}}}}"""
+    return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{''.join(html)}</body></html>"
+
+
+def caption(data):
+    tags = " ".join(dict.fromkeys((data.get("hashtags", "") + " " + C.ACCOUNT_CFG.get("hashtags", "")).split()))
+    rows = []
+    for s in sorted(data["spots"], key=lambda x: -x["rang"]):
+        ig = f" {s['instagram']}" if s.get("instagram") else ""
+        rows.append(f"#{s['rang']} {s['name']}{ig} – {s.get('stadtteil', '')}\n" + " · ".join(_emojiless(v["text"]) for v in s["vorteile"][:4])
+                    + (f"\n📍 {s['adresse']}" if s.get("adresse") else ""))
+    return (f"Top 5 {data['thema']} in {C.CITY} 📍 {data.get('outro') or 'Speicher dir das!'}\n\n" + "\n\n".join(rows)
+            + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\nBilder: die jeweiligen Spots (offizielle Websites).\n\n" + tags)
+
+
+def build(spots_file, out, date, silent=False, chrome=None):
+    from .reel import dur, _frames, mux
+    from .short import fullframe
+    from .design import uri
+    out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); work = out / "work"; work.mkdir(exist_ok=True)
+    data = json.loads(pathlib.Path(spots_file).read_text(encoding="utf8"))
+    spots = data["spots"]; assert sorted(s["rang"] for s in spots) == [1, 2, 3, 4, 5], "genau Platz 1–5 nötig"
+    for s in spots:
+        assert 3 <= len(s["vorteile"]) <= 4, f"{s['name']}: 3–4 Vorteile nötig"
+    order = sorted(spots, key=lambda x: -x["rang"])
+    photos = fetch_photos(order, out / "img")
+    lines, parts = lines_for(data)
+    (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
+    if silent:
+        from .gens import common
+        files, model = common.silent_voice(len(lines), out / "voice", (2.0, 5.0, 3.0)), "stumm (Test)"
+    else:
+        from . import voice, short
+        C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, short.TTS_TEMPO
+        files, model = voice.synthesize(lines, out / "voice")
+    D = [dur(v) + GAP for v in files]
+    D = [max(d, SPOT_MIN) if 1 <= i <= 5 else d for i, d in enumerate(D)]
+    S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
+    px = []
+    for i, ps in enumerate(photos):
+        row = []
+        for k, p in enumerate(ps):
+            f = work / f"full{i}_{k}.jpg"; fullframe(p, cy=640).save(f, quality=90); row.append(uri(f))
+        px.append(row)
+    fr = work / "frames"; fr.mkdir(exist_ok=True)
+    for f in fr.glob("*.jpg"): f.unlink()
+    (work / "reel.html").write_text(build_html(data, spots, px, S, D, TOTAL, parts))
+    asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
+    mux(files, S, TOTAL, work, fr, out / "reel.mp4", cuts=range(2, len(S)))
+    from .gens.common import ig_export, add_music
+    if not silent:
+        add_music(out / "reel.mp4", 0.0)
+    ig_export(out / "reel.mp4", out / "reel.mp4")
+    # Plan (für Cover, Autopost, Link-Seite) + Caption
+    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],
+             start=date, end=date, spots_file=str(spots_file), voice_model=model,
+             events=[dict(id=f"spot{s['rang']}", title=s["name"], venue=s.get("stadtteil"), photo=str(photos[i][0]), real_photo=True,
+                          photo_kind="event", credit=f"Bild: {s['name']}", date=date, multi=True, url=s.get("website"))
+                     for i, s in enumerate(order)])
+    # Cover-Foto: #1 zuerst
+    p["events"].sort(key=lambda e: e["id"] != "spot1")
+    (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
+    (out / "caption_reel.txt").write_text(caption(data), encoding="utf8")
+    from . import cover
+    cover.make(C.ACCOUNT, p, out)
+    z = out / f"{C.ACCOUNT}_top5_{date}.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        for f in ["thumb_reel.png", "reel.mp4", "caption_reel.txt"]:
+            if (out / f).exists(): zf.write(out / f, f)
+    print("Fertig:", out, dict(TOTAL=round(TOTAL, 1), voice=model))
+    return p
+
+
+def archive(out):
+    out = pathlib.Path(out); p = json.loads((out / "plan.json").read_text())
+    if "stumm" in p.get("voice_model", ""):
+        raise SystemExit("Stummer Test – wird nicht abgelegt.")
+    dst = C.posts_dir("top5", p["start"]); dst.mkdir(parents=True, exist_ok=True)
+    for f in [out / f"{C.ACCOUNT}_top5_{p['start']}.zip", out / "caption_reel.txt", out / "plan.json"]:
+        shutil.copy2(f, dst / f.name)
+    shutil.copy2(p["spots_file"], dst / "spots.json")
+    print("Abgelegt:", dst.relative_to(C.ROOT))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--account", default="events.frankfurt"); ap.add_argument("--spots", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--date", default=dt.date.today().isoformat()); ap.add_argument("--silent", action="store_true")
+    ap.add_argument("--archive", action="store_true")
+    a = ap.parse_args()
+    C.load(a.account, need_assets=None)
+    if a.archive:
+        archive(a.out)
+    else:
+        build(a.spots, a.out, a.date, a.silent)
