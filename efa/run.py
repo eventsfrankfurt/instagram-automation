@@ -72,10 +72,7 @@ def plan(fmt, date, out, kurz=None):
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
                           photo_url=(x["raw"].get("extern") or {}).get("photo_url")))
-    if kurz:
-        from . import short
-        items = short.choose(items)
-    n = len(items)
+    n = len(items)      # Kurz-Reel zeigt wieder alle ausgewählten Events (Carl 16.12.2026: nicht nur 3)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
             or [it for it in items if it["real_photo"]] or items)
