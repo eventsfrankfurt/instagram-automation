@@ -1,0 +1,538 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "hook": {
+  "spoken": "Ihr habt für heute noch keinen Plan? Hier kommen 6 Ideen.",
+  "screen": "Noch keinen Plan?",
+  "id": "pool:teaser4",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-17",
+ "end": "2026-12-17",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_4400cb7444.jpg",
+  "photo_aspect": 1.778,
+  "photo_bg": null,
+  "credit": "GIBSON Club",
+  "day": "Donnerstag, 17. Dezember",
+  "word": "Heute",
+  "sub": "Do 17. Dezember · 6 Tipps"
+ },
+ "intro_title": "Noch keinen Plan?",
+ "intro_pill": "Donnerstag, 17. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": true,
+   "score": 138.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_3267afcb1b",
+   "name": "Candlelight: Das Beste der 80er",
+   "title": "Candlelight: Das Beste der 80er",
+   "tag": "Konzert",
+   "when": "17:45 Uhr",
+   "info": "17:45 Uhr · Literaturhaus Frankfurt · ab 32 €",
+   "venue": "Literaturhaus Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_faab806d1e.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://feverup.com/m/384842",
+   "main": "Konzert",
+   "spoken": "Kändellait: Das Beste der Achtziger",
+   "spoken_when": "Um 17 Uhr 45",
+   "price": "ab 32 €",
+   "time": "17:45",
+   "spoken_t": "Kändellait: Das Beste der Achtziger",
+   "spoken_v": "Literaturhaus Frankfurt",
+   "kind": "Konzert",
+   "price_eur": 32.0,
+   "source": "Fever",
+   "extern": true,
+   "url": "https://feverup.com/m/384842",
+   "photo_url": "https://applications-media.feverup.com/image/upload/f_auto,w_1080,h_1080/fever2/plan/photo/501c10e8-058a-11f0-9508-fa8a84692968.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mkx1khjwqh",
+   "name": "SLAM IN DER BROTFABRIK",
+   "title": "SLAM IN DER BROTFABRIK",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Brotfabrik · ab 12 €",
+   "venue": "Brotfabrik",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_94699e982e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 20.0,
+   "share_url": "https://louco.app/events/slam-in-der-brotfabrik-evnt_mkx1khjwqh",
+   "main": "Freizeitaktivitäten",
+   "spoken": "SLAM IN DER BROTFABRIK",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 12 €",
+   "time": "20:00",
+   "spoken_t": "SLAM IN DER BROTFABRIK",
+   "spoken_v": "Brotfabrik",
+   "kind": "Slam",
+   "price_eur": 12.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/slam-in-der-brotfabrik-evnt_mkx1khjwqh",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/slam-in-der-brotfabrik-evnt_mkx1khjwqh",
+    "description": "Ein Zeitlimit, ein Text, ein Mikrofon – mehr braucht es nicht für einen Poetry Slam.\r\nUnter den Augen einer zufällig gewählten Publikumsjury begeistern Meister*innen der Performance und spannende Newcomer*innen mit Wortkaskaden, lyrischen Figuren, Kurzgeschichten, Gedichten, komödiantischen Dialogen und vielem mehr. Die Kunst lebt, sie braucht Unterstützung, ein Publikum, eine Bühne, sie karikiert die Gesellschaft oder lädt ein zum Abschalten. Poetry Slam ist ein literarisches Chamäleon. Moderiert wird die Sondersendung des literarischen Vortrags vom mehrfachen Hessenmeister und Bronzemedaillengewinner der deutschsprachigen Meisterschaften, Jan Cönig.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-slam-in-der-brotfabrik-in-frankfurt-am-main-brotfabrik-am-17-12-2026/e2468868"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2468868_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mg1duf8f2e",
+   "name": "Rea Garvey’s Christmas Calling",
+   "title": "Rea Garvey’s Christmas Calling",
+   "tag": "Rock & Pop",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Jahrhunderthalle Frankfurt · ab 52 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_9a39edc273.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.833,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 19.0,
+   "share_url": "https://louco.app/events/rea-garveys-christmas-calling-evnt_mg1duf8f2e",
+   "main": "Konzerte & Festivals",
+   "spoken": "Rea Garvey’s Christmas Calling",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 52 €",
+   "time": "20:00",
+   "spoken_t": "Rea Garvey’s Christmas Calling",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 52.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/rea-garveys-christmas-calling-evnt_mg1duf8f2e",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/rea-garveys-christmas-calling-evnt_mg1duf8f2e",
+    "description": "Tickets für Rea Garvey´s Christmas Calling Show REA GARVEYS CHRISTMAS CALLING 2026 in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://ticketmaster.evyy.net/c/4210730/2038753/23890?u=https%3A%2F%2Fwww.ticketmaster.de%2Fevent%2Frea-garveys-christmas-calling-tickets%2F257471008&utm_medium=affiliate",
+     "https://shop.myticket.de/selection/event/seat?perfId=10229670776896&table=false&choiceSelectionDone=false&productId=10229670776784&tourId=10229671793847"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+     }
+    ],
+    "video_thumbnail": "https://s1.ticketm.net/dam/a/498/7c364c9f-31fb-45ff-a009-fb9cff250498_SOURCE"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_a486884af6",
+   "name": "Urban Club Band – Afterwork im Gibson",
+   "title": "Urban Club Band",
+   "tag": "Party",
+   "when": "21:00 Uhr",
+   "info": "21:00 Uhr · GIBSON Club · Eintritt frei",
+   "venue": "GIBSON Club",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_4400cb7444.jpg",
+   "credit": "Bild: GIBSON Club",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 810.0,
+   "share_url": "https://gibson-club.de/events/urban-club-band-5/",
+   "main": "Party",
+   "spoken": "Örban Klapp Bänd im Gibson",
+   "spoken_when": "Um 21 Uhr",
+   "price": "Eintritt frei",
+   "time": "21:00",
+   "spoken_t": "Örban Klapp Bänd im Gibson",
+   "spoken_v": "GIBSON Club",
+   "kind": "Party",
+   "price_eur": 0.0,
+   "source": "GIBSON Club",
+   "extern": true,
+   "url": "https://gibson-club.de/events/urban-club-band-5/",
+   "photo_url": "https://gibson-club.de/wp-content/uploads/GIB_UBC_2026_098.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_69d663f47f",
+   "name": "OOPS NIGHT – Karaoke",
+   "title": "OOPS NIGHT – Karaoke",
+   "tag": "Party",
+   "when": "22:00 Uhr",
+   "info": "22:00 Uhr · Elferclub · Eintritt frei",
+   "venue": "Elferclub",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_b8ca15c4c3.jpg",
+   "credit": "Bild: Elferclub",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.8,
+   "photo_bg": null,
+   "date": "2026-12-17",
+   "multi": false,
+   "score": 708.0,
+   "share_url": "https://www.elferclub.de/events/a3316b8e-2b7e-412c-8063-710efad6b92e",
+   "main": "Party",
+   "spoken": "Uups Neit – Karaoke im Elfer",
+   "spoken_when": "Um 22 Uhr",
+   "price": "Eintritt frei",
+   "time": "22:00",
+   "spoken_t": "Uups Neit – Karaoke im Elfer",
+   "spoken_v": "Elferclub",
+   "kind": "Party",
+   "price_eur": 0.0,
+   "source": "Elferclub",
+   "extern": true,
+   "url": "https://www.elferclub.de/events/a3316b8e-2b7e-412c-8063-710efad6b92e",
+   "photo_url": "https://elferclub.de/storage/505/conversions/01KTRFK8E50144MBQSQ19ZCVV3-optimized.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_a486884af6",
+   "name": "Urban Club Band – Afterwork im Gibson",
+   "date": "2026-12-17",
+   "venue": "GIBSON Club",
+   "score": 810.0,
+   "source": "GIBSON Club"
+  },
+  {
+   "id": "ext_69d663f47f",
+   "name": "OOPS NIGHT – Karaoke",
+   "date": "2026-12-17",
+   "venue": "Elferclub",
+   "score": 708.0,
+   "source": "Elferclub"
+  },
+  {
+   "id": "ext_3267afcb1b",
+   "name": "Candlelight: Das Beste der 80er",
+   "date": "2026-12-17",
+   "venue": "Literaturhaus Frankfurt",
+   "score": 703.0,
+   "source": "Fever"
+  },
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-17",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 138.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nugn7y9oaa",
+   "name": "Frankfurt Christmas Market Römerberg",
+   "date": "2026-12-17",
+   "venue": "Römerberg",
+   "score": 41.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkx1khjwqh",
+   "name": "SLAM IN DER BROTFABRIK",
+   "date": "2026-12-17",
+   "venue": "Brotfabrik",
+   "score": 20.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mg1duf8f2e",
+   "name": "Rea Garvey’s Christmas Calling",
+   "date": "2026-12-17",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 19.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ygygh1hsk3",
+   "name": "XO ARMOR",
+   "date": "2026-12-17",
+   "venue": "Nachtleben",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkwbx2zejf",
+   "name": "Donnerstag Abendveranstaltung 2026",
+   "date": "2026-12-17",
+   "venue": "Festhalle Messe Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8ozq1fg1p",
+   "name": "Wennnichtjetztwanndann Best-of",
+   "date": "2026-12-17",
+   "venue": "Theater Die Schmiere",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkwjt7zefo",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-17",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4b48ngm9m7",
+   "name": "Alte Liebe. Von Elke Heidenreich",
+   "date": "2026-12-17",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "551f80652391f2453648b648067943042776cf55",
+  "event": "ext_3267afcb1b"
+ }
+}
