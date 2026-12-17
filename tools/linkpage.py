@@ -7,7 +7,7 @@ Nur Events aus den Plänen (= aus Louco, = aus den Videos). Fotos werden herunte
 
 Aufruf: python tools/linkpage.py <handle> <zielordner> [--today YYYY-MM-DD] [--no-download]
 """
-import argparse, datetime, hashlib, html, io, json, pathlib, shutil, sys, urllib.request, zoneinfo
+import argparse, datetime, hashlib, html, io, json, pathlib, re, shutil, sys, urllib.request, zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
@@ -44,7 +44,7 @@ def runs(handle, today):
     out = []
     for p in sorted((ROOT / "accounts" / handle / "posts").glob("*/*/plan.json")):
         plan = json.loads(p.read_text(encoding="utf8"))
-        if D(plan["end"]) >= today and plan.get("format") != "top5":   # Top-5-Listen sind keine Events (eigene Kategorie folgt)
+        if D(plan["end"]) >= today and plan.get("format") != "top5":   # Top-5-Listen: eigener Bereich (top5_lists)
             out.append(plan)
     return out
 
@@ -153,6 +153,34 @@ def collect(handle, today, img_dir, download):
     return cats
 
 
+def slug(t):
+    t = t.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "liste"
+
+
+def top5_lists(handle, today, img_dir, download):
+    """Top-5-Listen (Carl, 17.12.2026): je Thema die neueste schon gepostete Liste (Datum <= heute), neueste zuerst.
+    Daten aus posts/top5/<datum>/spots.json; Links gehen auf die offizielle Website des Spots."""
+    by = {}
+    for p in sorted((ROOT / "accounts" / handle / "posts" / "top5").glob("*/spots.json")):
+        d = D(p.parent.name)
+        if d > today:
+            continue
+        data = json.loads(p.read_text(encoding="utf8"))
+        by[slug(data["thema"])] = (d, data)
+    out = []
+    for sl, (d, data) in sorted(by.items(), key=lambda x: x[1][0], reverse=True):
+        spots = []
+        for s in sorted(data["spots"], key=lambda x: x["rang"]):
+            web = s.get("website") or ""
+            spots.append({"rang": s["rang"], "name": s["name"], "meta": " · ".join(x for x in [s.get("stadtteil"), s.get("art")] if x),
+                          "adresse": s.get("adresse") or "", "chips": [v["text"] for v in s["vorteile"]],
+                          "url": web if web.startswith("https://") else None,
+                          "img": fetch_img(((s.get("fotos") or [{}])[0]).get("url"), img_dir, download)})
+        out.append({"slug": sl, "thema": data["thema"], "date": d, "spots": spots})
+    return out
+
+
 def rng(a, b):
     if a == b:
         return f"{WD[a.weekday()]}, {a.day}. {MON[a.month - 1]}"
@@ -198,6 +226,10 @@ a{color:inherit;text-decoration:none}
 .empty{text-align:center;color:var(--mute);margin-top:30px}
 .foot{text-align:center;color:var(--mute);font-size:13px;margin-top:28px;text-wrap:balance}
 .foot a{text-decoration:underline}
+.sec{font:%(dw)s %(ds)s 20px/1.2 DI,Impact,sans-serif;text-transform:%(tt)s;margin:30px 2px 0}
+.ev .ph .rk{background:var(--red);color:var(--hotfg);font:%(dw)s %(ds)s 20px/1 DI,Impact,sans-serif;padding:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
 """
 
 
@@ -241,7 +273,7 @@ def build(handle, out, today, download):
                      top=th.get("top", th["acc"]), top_fg=th["top_fg"], hot_fg=th["hot_fg"], radius=th["radius"], avatar=th["avatar"],
                      df=th["disp"][0], dw=th["disp"][1], ds=th["disp"][2], b1=th["body"][0], b2=th["body"][1],
                      tt="uppercase" if th["upper"] else "none", h1em=th["h1em"], h1max=th["h1max"])
-    for sub in ["heute", "morgen", "woche", "wochenende", "monat", "girlsnight", "studipartys", "feierabend", "img"]:
+    for sub in ["heute", "morgen", "woche", "wochenende", "monat", "girlsnight", "studipartys", "feierabend", "top5", "img"]:
         shutil.rmtree(out / sub, ignore_errors=True)
     (out / "assets").mkdir(parents=True, exist_ok=True)
     A = ROOT / "tools" / "linkpage_assets"     # Schriften + Logo liegen im Repo (efa/assets und .assets sind nicht eingecheckt)
@@ -266,8 +298,14 @@ def build(handle, out, today, download):
         cls = " zero" if not c["items"] else (" hot" if key == "heute" else "")
         tiles += (f'<a class="cat{cls}" href="{key}/"><span><b>{esc(name)}</b>'
                   f'<small>{esc(rng(*c["range"]))}</small></span><span class="n">{len(c["items"])}</span></a>')
+    lists = top5_lists(handle, today, out / "img", download)
+    t5 = ""
+    if lists:
+        t5 = '<h2 class="sec">Top-5-Listen</h2><nav class="cats t5">' + "".join(
+            f'<a class="cat" href="top5/{L["slug"]}/"><span><b>Top 5 {esc(L["thema"])}</b><small>in Frankfurt</small></span><span class="n">5</span></a>'
+            for L in lists) + "</nav>"
     body = head("", (th["title"], th["tagline"])) + \
-        f'<main class="wrap"><nav class="cats">{tiles or "<p class=empty>Gerade keine Events – schau bald wieder rein.</p>"}</nav>{foot}</main>'
+        f'<main class="wrap"><nav class="cats">{tiles or "<p class=empty>Gerade keine Events – schau bald wieder rein.</p>"}</nav>{t5}{foot}</main>'
     (out / "index.html").write_text(page(f"{th['title']} – Events in Frankfurt", body, "", f"Alle Events aus den Reels von @{handle}: heute, diese Woche, am Wochenende."), encoding="utf8")
 
     for key, name in CATS:
@@ -287,6 +325,22 @@ def build(handle, out, today, download):
         page.data = data(key)
         (out / key).mkdir(exist_ok=True)
         (out / key / "index.html").write_text(page(f"{name} · {th['title']}", body, "../", f"{name} in Frankfurt: {len(c['items'])} Events."), encoding="utf8")
+
+    for L in lists:
+        cards = ""
+        for it in L["spots"]:
+            ph = f'style="background-image:url(../../img/{esc(it["img"])})"' if it["img"] else ""
+            chips = "".join(f"<span>{esc(c)}</span>" for c in it["chips"])
+            btn = f'<a class="btn" href="{esc(it["url"])}" target="_blank" rel="noopener">Website →</a>' if it["url"] else ""
+            cards += (f'<article class="ev"><div class="ph{"" if it["img"] else " none"}" {ph}><span class="rk">#{it["rang"]}</span></div>'
+                      f'<div class="bd"><div class="wh">{esc(it["meta"])}</div><h2>{esc(it["name"])}</h2>'
+                      f'<div class="chips">{chips}</div><div class="mt">{esc(it["adresse"])}</div>{btn}</div></article>')
+        name = f"Top 5 {L['thema']}"
+        body = (f'<header class="top"><a class=back href="../../">← Alle Kategorien</a><br><img src="../../assets/logo.png?v={page.lv}" alt="{esc(th["title"])}" width="96" height="96">'
+                f'<h1>{esc(name)}</h1><p>in Frankfurt</p></header><main class="wrap"><section class="list">{cards}</section>{foot}</main>')
+        page.data = ""
+        (out / "top5" / L["slug"]).mkdir(parents=True, exist_ok=True)
+        (out / "top5" / L["slug"] / "index.html").write_text(page(f"{name} · {th['title']}", body, "../../", f"{name} in Frankfurt – die Liste aus unserem Reel."), encoding="utf8")
 
     (out / "events.json").write_text(json.dumps({"handle": handle, "built": today.isoformat(),
         "categories": {k: {"range": [v["range"][0].isoformat(), v["range"][1].isoformat()], "items": v["items"]} for k, v in cats.items()}},
