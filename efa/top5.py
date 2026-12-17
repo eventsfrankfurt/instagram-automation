@@ -170,7 +170,7 @@ def caption(data):
 def build(spots_file, out, date, silent=False, chrome=None):
     from .reel import dur, _frames, mux
     from .design import uri
-    out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); work = out / "work"; work.mkdir(exist_ok=True)
+    out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True); work = out / "work"; work.mkdir(exist_ok=True)
     data = json.loads(pathlib.Path(spots_file).read_text(encoding="utf8"))
     spots = data["spots"]; assert sorted(s["rang"] for s in spots) == [1, 2, 3, 4, 5], "genau Platz 1–5 nötig"
     for s in spots:
@@ -190,7 +190,13 @@ def build(spots_file, out, date, silent=False, chrome=None):
     else:
         from . import voice, short
         C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, TTS_TEMPO
-        files, model = voice.synthesize(lines, out / "voice")
+        vd, used = out / "voice", out / "voice" / "lines_used.txt"
+        old = sorted(vd.glob("l*.wav"), key=lambda f: int(f.stem[1:])) if vd.exists() else []
+        if used.exists() and used.read_text(encoding="utf8") == "\n".join(lines) and len(old) == len(lines):
+            files, model = old, (vd / "model.txt").read_text().strip()      # gleiche Sätze → Stimme wiederverwenden
+        else:
+            files, model = voice.synthesize(lines, vd)
+            used.write_text("\n".join(lines), encoding="utf8"); (vd / "model.txt").write_text(model)
     D = [dur(v) + GAP for v in files]
     D = [max(d, SPOT_MIN) if 1 <= i <= 5 else d for i, d in enumerate(D)]
     S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
@@ -230,7 +236,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
 
 
 def archive(out):
-    out = pathlib.Path(out); p = json.loads((out / "plan.json").read_text())
+    out = pathlib.Path(out).resolve(); p = json.loads((out / "plan.json").read_text())
     if "stumm" in p.get("voice_model", ""):
         raise SystemExit("Stummer Test – wird nicht abgelegt.")
     dst = C.posts_dir("top5", p["start"]); dst.mkdir(parents=True, exist_ok=True)

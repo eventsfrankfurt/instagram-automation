@@ -1,0 +1,207 @@
+{
+ "thema": "Date-Spots",
+ "thema_gesprochen": "Date-Spots",
+ "outro": "Speicher dir das für dein nächstes Date!",
+ "hashtags": "#datefrankfurt #dateideen #frankfurtdate #datespots",
+ "recherche": "17.12.2026: je Spot Was / Warum Date / Kosten, Preise von den aktuellen Karten (NFT Skybar: Karte Feb. 2025)",
+ "spots": [
+  {
+   "rang": 5,
+   "name": "Amélie's Wohnzimmer",
+   "name_gesprochen": "Amelies Wohnzimmer",
+   "art": "Café",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Affentorplatz 20, 60594 Frankfurt am Main",
+   "website": "https://www.amelies-wohnzimmer.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "☕ Café in Sachsenhausen",
+     "sprechen": "Ein kleines Café am Affentorplatz",
+     "quelle": "https://www.amelies-wohnzimmer.de/"
+    },
+    {
+     "frage": "warum",
+     "text": "🛋️ Wohnzimmer-Gefühl",
+     "sprechen": "Gemütlich wie im eigenen Wohnzimmer",
+     "quelle": "https://www.amelies-wohnzimmer.de/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🥐 Frühstück ab 9,90 €",
+     "sprechen": "Frühstück ab 9,90 Euro",
+     "quelle": "https://cdn.website-editor.net/s/49ca788be87f4e0cb791a49f5e893395/files/uploaded/Amely+speisekarte_01_2026_web.pdf"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://cdn.website-editor.net/49ca788be87f4e0cb791a49f5e893395/dms3rep/multi/e2830500-9885-4846-b2d3-b10c775b444b.jpg",
+     "quelle_seite": "https://www.amelies-wohnzimmer.de/"
+    },
+    {
+     "url": "https://cdn.website-editor.net/49ca788be87f4e0cb791a49f5e893395/dms3rep/multi/832f0ade-efe7-4b2c-8b40-2550dfa82a87.jpg",
+     "quelle_seite": "https://www.amelies-wohnzimmer.de/"
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "name": "Städel Museum",
+   "art": "Museum",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Schaumainkai 63, 60596 Frankfurt am Main",
+   "website": "https://www.staedelmuseum.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🖼️ 700 Jahre Kunst",
+     "sprechen": "Ein Museum mit 700 Jahren Kunst",
+     "quelle": "https://www.staedelmuseum.de/de/besuch (abgerufen 17.12.2026)"
+    },
+    {
+     "frage": "warum",
+     "text": "🌆 Skylineblick vom Dach",
+     "sprechen": "Vom Städel Dach siehst du die Skyline",
+     "quelle": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎟️ Eintritt 19 €",
+     "sprechen": "Eintritt 19 Euro",
+     "quelle": "https://www.staedelmuseum.de/de/besuch#ticketpreise (abgerufen 17.12.2026)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://newsroom.staedelmuseum.de/files/press/common/staedel-museum/st_presse_staedel_dach_ausblick.jpg",
+     "quelle_seite": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum"
+    },
+    {
+     "url": "https://newsroom.staedelmuseum.de/files/press/common/staedel-museum/st_presse_staedelmuseum_aussenansicht_13.jpg",
+     "quelle_seite": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum"
+    }
+   ],
+   "foto_freigabe": {
+    "seite": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum",
+    "zitat": "Sie sind Content Creator oder arbeiten für ein digitales Medium und möchten über das Städel Museum berichten? Hier finden Sie aktuelle Presseinformationen und Pressebilder, die Sie im Rahmen einer Berichterstattung verwenden können."
+   },
+   "foto_credit": "Städel Museum, Foto: Norbert Miguletz",
+   "hinweis": "Mo geschlossen, 24.12. und 31.12. geschlossen; Städel Dach witterungsabhängig."
+  },
+  {
+   "rang": 3,
+   "name": "NFT Skybar",
+   "name_gesprochen": "N F T Skybar",
+   "art": "Bar",
+   "stadtteil": "Europaviertel",
+   "adresse": "Brüsseler Straße 1-3, 60327 Frankfurt am Main",
+   "website": "https://www.nft-skybar.com/de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🍸 Skybar im 47. Stock",
+     "sprechen": "Eine Skybar im siebenundvierzigsten Stock",
+     "quelle": "https://www.nft-skybar.com/de/"
+    },
+    {
+     "frage": "warum",
+     "text": "🌃 185 m über der Stadt",
+     "sprechen": "Die ganze Skyline von 185 Metern",
+     "quelle": "https://www.nft-skybar.com/de/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍹 Cocktails ab 16 €",
+     "sprechen": "Cocktails ab 16 Euro",
+     "quelle": "https://www.nft-skybar.com/wp-content/uploads/2025/02/NFT_Drink_Menu_NEW_digital_Feb-2025.pdf"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.nft-skybar.com/wp-content/uploads/2022/11/GALLERY_Full_01.jpg",
+     "quelle_seite": "https://www.nft-skybar.com/de/gallery/"
+    },
+    {
+     "url": "https://www.nft-skybar.com/wp-content/uploads/2026/08/nhow_Frankfurt_Bar_Skybar_cocktail_strawberry_velvet.jpg",
+     "quelle_seite": "https://www.nft-skybar.com/de/gallery/"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "name": "Mon Amie Maxi",
+   "art": "Brasserie",
+   "stadtteil": "Westend",
+   "adresse": "Bockenheimer Landstraße 31, 60325 Frankfurt am Main",
+   "website": "https://www.mook-group.de/monamiemaxi/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🥂 Französische Brasserie",
+     "sprechen": "Eine französische Brasserie mit Austernbar",
+     "quelle": "https://www.mook-group.de/monamiemaxi/"
+    },
+    {
+     "frage": "warum",
+     "text": "🕯️ Kronleuchter-Glamour",
+     "sprechen": "Kronleuchter, Blumen, richtig glamourös",
+     "quelle": "https://www.mook-group.de/monamiemaxi/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍽️ Hauptgang ab 27,99 €",
+     "sprechen": "Hauptgerichte ab 27,99 Euro",
+     "quelle": "https://www.mook-group.de/monamiemaxi/menu/menu_13_10_2026.pdf"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.mook-group.de/monamiemaxi/images/gallery/large/IMG_2211.jpg",
+     "quelle_seite": "https://www.mook-group.de/monamiemaxi/"
+    },
+    {
+     "url": "https://www.mook-group.de/monamiemaxi/images/gallery/large/IMG_5020.jpg",
+     "quelle_seite": "https://www.mook-group.de/monamiemaxi/"
+    }
+   ]
+  },
+  {
+   "rang": 1,
+   "name": "Franziska im Henninger Turm",
+   "art": "Restaurant",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Hainer Weg 72, 60599 Frankfurt am Main",
+   "website": "https://www.mook-group.de/franziska/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🗼 Im Henninger Turm",
+     "sprechen": "Ein Restaurant ganz oben im Henninger Turm",
+     "quelle": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "frage": "warum",
+     "text": "🌆 360°-Skyline-Blick",
+     "sprechen": "Beim Essen die ganze Skyline im Blick",
+     "quelle": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍷 5 Gänge für 99,99 €",
+     "sprechen": "Fünf Gänge für 99,99 Euro",
+     "quelle": "https://www.mook-group.de/franziska/menu/menu_12_11_2026_1.pdf"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.mook-group.de/franziska/images/gallery/large/4S3A0067.jpg",
+     "quelle_seite": "https://www.mook-group.de/franziska/"
+    },
+    {
+     "url": "https://www.mook-group.de/franziska/images/gallery/large/4S3A9291.jpg",
+     "quelle_seite": "https://www.mook-group.de/franziska/"
+    }
+   ]
+  }
+ ]
+}

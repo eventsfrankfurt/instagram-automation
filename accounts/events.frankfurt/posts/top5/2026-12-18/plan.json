@@ -1,0 +1,78 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "top5",
+ "format": "top5",
+ "style": "top5",
+ "thema": "Date-Spots",
+ "start": "2026-12-18",
+ "end": "2026-12-18",
+ "spots_file": "spots/date-spots.json",
+ "voice_model": "gemini-2.5-flash-preview-tts",
+ "events": [
+  {
+   "id": "spot1",
+   "title": "Franziska im Henninger Turm",
+   "venue": "Sachsenhausen",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/1_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-18",
+   "multi": true,
+   "url": "https://www.mook-group.de/franziska/"
+  },
+  {
+   "id": "spot5",
+   "title": "Amélie's Wohnzimmer",
+   "venue": "Sachsenhausen",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/5_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-18",
+   "multi": true,
+   "url": "https://www.amelies-wohnzimmer.de/"
+  },
+  {
+   "id": "spot4",
+   "title": "Städel Museum",
+   "venue": "Sachsenhausen",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/4_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-18",
+   "multi": true,
+   "url": "https://www.staedelmuseum.de/"
+  },
+  {
+   "id": "spot3",
+   "title": "NFT Skybar",
+   "venue": "Europaviertel",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/3_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-18",
+   "multi": true,
+   "url": "https://www.nft-skybar.com/de/"
+  },
+  {
+   "id": "spot2",
+   "title": "Mon Amie Maxi",
+   "venue": "Westend",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/2_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-18",
+   "multi": true,
+   "url": "https://www.mook-group.de/monamiemaxi/"
+  }
+ ],
+ "cover": {
+  "photo_sha": "dfb6062da7b6469c6be740aa0a0967b2d1302ced",
+  "event": "spot1"
+ }
+}
