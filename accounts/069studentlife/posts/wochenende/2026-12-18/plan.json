@@ -1,0 +1,514 @@
+{
+ "account": "069studentlife",
+ "handle": "069studentlife",
+ "generator": "studi",
+ "style": null,
+ "hook": {
+  "spoken": "Du suchst noch nach einem Plan fürs Wochenende? Hier sind 6 Ideen für dein Wochenende in Frankfurt.",
+  "screen": "NOCH AUF DER SUCHE?",
+  "id": "pool:hart4",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "am Wochenende",
+   "fuer": "fürs Wochenende",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "wochenende",
+ "start": "2026-12-18",
+ "end": "2026-12-20",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/event_2add54d4d2.jpg",
+  "photo_aspect": 0.8,
+  "photo_bg": null,
+  "credit": "Sankt Bonifatius Frankfurt",
+  "sub": "18. – 20. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 18. – So 20. Dezember",
+ "events": [
+  {
+   "id": "evnt_gqyy6b4md4",
+   "name": "The Horst Sessions #89 - feat. Lorenzo Leone + Gabriel Schwarz",
+   "title": "The Horst Sessions #89",
+   "tag": "Jazz & Blues",
+   "when": "Fr 18.12.",
+   "info": "20:00 Uhr · Romanfabrik · ab 6 €",
+   "venue": "Romanfabrik",
+   "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/event_e255b6afe7.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/the-horst-sessions-89-feat-lorenzo-leone-gabriel-schwarz-evnt_gqyy6b4md4",
+   "main": "Konzerte & Festivals",
+   "spoken": "The Horst Sessions #89",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 6 €",
+   "time": "20:00",
+   "spoken_t": "The Horst Sessions #89",
+   "spoken_v": "Romanfabrik",
+   "kind": "Jazz & Blues",
+   "price_eur": 6.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/the-horst-sessions-89-feat-lorenzo-leone-gabriel-schwarz-evnt_gqyy6b4md4",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/the-horst-sessions-89-feat-lorenzo-leone-gabriel-schwarz-evnt_gqyy6b4md4",
+    "description": "Zur letzten Session des Jahres lädt Frederich Helbing (Gitarre, Bass) zwei Köpfe der \"No Sheet\" - Jam ein. Lorenzo Leone zwischen Bass und Flügel, sowie Gabriel Schwarz an den Drums. Eine Symbiose aus 2 Frankfurter Sessions, 3 Musikern und 4 Instrumenten. Jede Menge Impro, Kommunikation und Groove garantiert. \n\nKuratiert von Fabian Habicht und Frederich Helbing treffen bei den Horst Sessions Menschen aufeinander, die aller Wahrscheinlichkeit nach noch nie zusammengespielt haben. Die Idee dahinter ist, der Vielfältigkeit, der Kreativität und der Experimentierfreudigkeit der Rhein/Main-Musikszene eine Plattform zu bieten und diese live einem Publikum zu präsentieren. Ein Ort für Musiker*innen, für Musikliebhaber*innen, für Musikinteressierte, für offene Ohren und trockene Münder. Ein Ort des Austauschs, des Kennenlernens und der Inspiration. Nach einem kurzen Set der Openerband ist die Jam Session eröffnet und Mitmusiker*innen mit ihren eigenen mitgebrachten Instrumenten herzlich willkommen. Vor Ort sind Gitarren- und Bassverstärker, Keys, Mics sowie ein Schlagzeug.\n\nEintritt frei für Session-Teilnehmer*innen.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-the-horst-sessions-89-feat-lorenzo-leone--gabriel-schwarz-in-frankfurt-am-main-romanfabrik-am-18-12-2026/e2615116"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552450_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_xnxgsk5fku",
+   "name": "SOIL - neuer Boden für den NeoSoul presented by NI-KA & Jona Heckmann // The Music of Robert Glasper",
+   "title": "SOIL",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr 18.12.",
+   "info": "20:30 Uhr · Sankt Bonifatius Frankfurt · ab 17,50 €",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/event_2add54d4d2.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.8,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 25.0,
+   "share_url": "https://louco.app/events/soil-neuer-boden-fur-den-neosoul-presented-by-ni-ka-jona-heckmann-the-music-of-robert-glasper-evnt_xnxgsk5fku",
+   "main": "Freizeitaktivitäten",
+   "spoken": "SOIL",
+   "spoken_when": "Freitag, 20:30 Uhr",
+   "price": "ab 17,50 €",
+   "time": "20:30",
+   "spoken_t": "SOIL",
+   "spoken_v": "Sankt Bonifatius Frankfurt",
+   "kind": "Jazz",
+   "price_eur": 17.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/soil-neuer-boden-fur-den-neosoul-presented-by-ni-ka-jona-heckmann-the-music-of-robert-glasper-evnt_xnxgsk5fku",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/soil-neuer-boden-fur-den-neosoul-presented-by-ni-ka-jona-heckmann-the-music-of-robert-glasper-evnt_xnxgsk5fku",
+    "description": "‚Die Fabrik’ bringt zusammen mit Sängerin NI-KA und Pianist Jona Heckmann SOIL auf die Bühne - eine Konzertreihe für alle, die mehr wollen als Schema F.\r\nRegelmäßig verwandelt sich der hervorragend klingende Konzertsaal St. Bonifatius in einen Ort, wo sich Genregrenzen auflösen und gemeinsamer Puls entsteht, und das in einem intimen Setting auf Augenhöhe mit den Künstler:innen.\r\nJede Ausgabe von SOIL bringt neue Gastkünstler:innen auf die Bühne und verknüpft ihre Einflüsse mit der Energie der aufstrebenden Frankfurter Szene. Zwischen Neo-Soul, Hip-Hop, Jazz und experimenteller Musik bewegt sich der Sound von SOIL.\r\n\r\nNI-KA - vocals\r\nJona Heckmann - keys\r\nDaniel Orta - guitar\r\nBright Osei - bass\r\nMax Lange - drums\r\n\r\nNI-KA, die als spannendste Newcomerin ihres Genres gilt, verbindet in ihrer Musik elegante Soul-Melodien mit urbanem Tiefgang. Seit sechs Jahren lebt sie in Frankfurt, seit vier Jahren prägt sie deren Bühnenlandschaft mit ihrem unverwechselbaren Stil. U.a. mitlerweile mit ‚Pop Goes Big‘ einem eigenen Programm mit der heimischen HR-BigBand.\r\n\r\nInsta: @yoursisternika\r\n\r\n\r\nIhr musikalischer Weggefährte Jona Heckmann, Jazzpianist, Arrangeur und Komponist, ist u.a. Gründer von FÄZZ, und des Urban Art Orchestra – einer Formation aus Rhythmusgruppe, Bläsersatz und Streichquartett. Gemeinsam haben sie auf NI-KAs Debütalbum “Anni” einen eigenständigen Sound geschaffen, nun soll Neues entstehen.\r\n\r\nInsta: @jonaheckmann\r\n\r\n\r\nDaniel Orta, Gitarrist und Komponist, mitlerweile ",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-soil-neuer-boden-fuer-den-neosoul-presented-by-ni-ka--jona-heckmann-the-music-of-robert-glasper-in-frankfurt-am-main-sankt-bonifatius-konzertsaal-ug-am-18-12-2026/e2632171"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2632171_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_cac0b3a92c",
+   "name": "Flohmarkt am Osthafen",
+   "title": "Flohmarkt am Osthafen",
+   "tag": "Flohmarkt",
+   "when": "Sa 19.12.",
+   "info": "09:00 Uhr · Lindleystraße · Eintritt frei",
+   "venue": "Lindleystraße",
+   "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/event_99ce785e23.jpg",
+   "credit": "Bild: HFM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.39,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 815.0,
+   "share_url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "main": "Flohmarkt",
+   "spoken": "Flohmarkt am Osthafen",
+   "spoken_when": "Samstag, 09 Uhr",
+   "price": "Eintritt frei",
+   "time": "09:00",
+   "spoken_t": "Flohmarkt am Osthafen",
+   "spoken_v": "Lindleystraße",
+   "kind": "Flohmarkt",
+   "price_eur": 0.0,
+   "source": "HFM Frankfurt",
+   "extern": true,
+   "url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "photo_url": "https://www.hfm-frankfurt.de/fileadmin/mediapool/HFM/Markt/csm_Website_Startseite_Flohmarkt__d878c74d59_1.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_04f4057ed8",
+   "name": "Settka's Tanzclub – Classics bis Charts",
+   "title": "Settka's Tanzclub",
+   "tag": "Party",
+   "when": "Sa 19.12.",
+   "info": "21:00 Uhr · Nachtleben · ab 10 €",
+   "venue": "Nachtleben",
+   "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/settka_wide.jpg",
+   "credit": "Bild: Plakat Nachtleben",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.978,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 708.0,
+   "share_url": "https://www.batschkapp.net/events/settkas-tanzclub-frankfurt-nachtleben-2026-12-19-210000",
+   "main": "Party",
+   "spoken": "Settkas Tanzclub",
+   "spoken_when": "Samstag, 21 Uhr",
+   "price": "ab 10 €",
+   "time": "21:00",
+   "spoken_t": "Settkas Tanzclub",
+   "spoken_v": "Nachtleben",
+   "kind": "Party",
+   "price_eur": 10.0,
+   "source": "Batschkapp / Nachtleben",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/settkas-tanzclub-frankfurt-nachtleben-2026-12-19-210000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/c8c5ffef-3c66-4466-a3ac-bd9f1b774101",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_c4570643ca",
+   "name": "SLPFNK x Tokonoma",
+   "title": "SLPFNK x Tokonoma",
+   "tag": "Electronic",
+   "when": "Sa 19.12.",
+   "info": "23:00 Uhr · Tokonoma · ab 15 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/event_d10a453617.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/slpfnk-x-tokonoma/250370",
+   "main": "Electronic",
+   "spoken": "Slapfunk mal Tokonoma",
+   "spoken_when": "Samstag, 23 Uhr",
+   "price": "ab 15 €",
+   "time": "23:00",
+   "spoken_t": "Slapfunk mal Tokonoma",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 15.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/slpfnk-x-tokonoma/250370",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/689e0d2b0401330f0186ef9e_Rent%20our%20Space-100.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apjq9dq5rb",
+   "name": "Löwen Frankfurt vs. Grizzlys Wolfsburg",
+   "title": "Löwen Frankfurt vs. Grizzlys Wolfsburg",
+   "tag": "Sonstiger Sport",
+   "when": "So 20.12.",
+   "info": "19:00 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069studentlife/wochenende/img/loewen_heimspiel.jpg",
+   "credit": "Bild: Löwen Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-20",
+   "multi": false,
+   "score": 11.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-grizzlys-wolfsburg-evnt_apjq9dq5rb",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Grizzlys Wolfsburg",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "ab 9 €",
+   "time": "19:00",
+   "spoken_t": "Löwen Frankfurt gegen Grizzlys Wolfsburg",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-grizzlys-wolfsburg-evnt_apjq9dq5rb",
+   "photo_url": "https://www.loewen-frankfurt.de/fileadmin/media/season/news/2026/news/loewen-frankfurt-unterliegen-muenchen.jpg",
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-grizzlys-wolfsburg-evnt_apjq9dq5rb",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-grizzlys-wolfsburg-in-frankfurt-am-main-nix-eissporthalle-am-20-12-2026/e2593583",
+     "https://www.reservix.de/tickets-loewen-frankfurt-grizzlys-wolfsburg-in-frankfurt-am-main-nix-eissporthalle-am-20-12-2026/e2599814"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593583_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_cac0b3a92c",
+   "name": "Flohmarkt am Osthafen",
+   "date": "2026-12-19",
+   "venue": "Lindleystraße",
+   "score": 815.0,
+   "source": "HFM Frankfurt"
+  },
+  {
+   "id": "ext_c4570643ca",
+   "name": "SLPFNK x Tokonoma",
+   "date": "2026-12-19",
+   "venue": "Tokonoma",
+   "score": 803.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "ext_04f4057ed8",
+   "name": "Settka's Tanzclub – Classics bis Charts",
+   "date": "2026-12-19",
+   "venue": "Nachtleben",
+   "score": 708.0,
+   "source": "Batschkapp / Nachtleben"
+  },
+  {
+   "id": "evnt_xnxgsk5fku",
+   "name": "SOIL - neuer Boden für den NeoSoul presented by NI-KA & Jona Heckmann // The Music of Robert Glasper",
+   "date": "2026-12-18",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 25.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_gqyy6b4md4",
+   "name": "The Horst Sessions #89 - feat. Lorenzo Leone + Gabriel Schwarz",
+   "date": "2026-12-18",
+   "venue": "Romanfabrik",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjq9dq5rb",
+   "name": "Löwen Frankfurt vs. Grizzlys Wolfsburg",
+   "date": "2026-12-20",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyymlnyao",
+   "name": "Giulia Enders - Organisch",
+   "date": "2026-12-18",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkxp8v012s",
+   "name": "Freitag Abendveranstaltung 2026",
+   "date": "2026-12-18",
+   "venue": "Festhalle Messe Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8p9l7dgun",
+   "name": "In Stöckelschuhen durchs Himbeereis",
+   "date": "2026-12-18",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "84cb7d10a829735d6cd3a48f601e1838856b00f4",
+  "event": null
+ }
+}
