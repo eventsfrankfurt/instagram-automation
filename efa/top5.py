@@ -6,6 +6,10 @@ Eingabe: spots/<thema>.json (recherchiert, Vorteile mit Beleg, Fotos NUR von der
               "instagram": "@…", "vorteile": [{"text": "🍝 Pasta hausgemacht", "quelle": "https://…"}],
               "fotos": [{"url": "https://…", "quelle_seite": "https://…"}]}]}
 
+Je Spot genau 3 Punkte (Carl 17.12.2026), in dieser Reihenfolge, Stichpunkte etwa gleich lang (16–24 Zeichen):
+  frage "was" (Was ist das?) · "warum" (Warum ein guter Date-Spot?) · "kosten" (Was kostet das?);
+  "text" = Pille im Bild, "sprechen" = ganzer Satz für die Stimme (darf länger sein).
+
 Reel im Stil des Kurz-Reels: kein Intro-Bild, gesprochen nur „Top 5 Date-Spots in Frankfurt!“, Countdown #5 → #1,
 je Spot Foto randlos + Platz + Name + Stadtteil, die 3–4 Vorteile erscheinen als Chips, wenn die Stimme sie sagt.
 Kopfzeile „TOP 5 · <THEMA> · IN FRANKFURT“ immer sichtbar. Outro mit Speichern-Aufruf + Link in Bio. Musik-Drop auf Sekunde 0.
@@ -62,8 +66,10 @@ def lines_for(data):
     parts = []
     for s in sorted(data["spots"], key=lambda x: -x["rang"]):
         head = f"Platz {ZAHL[s['rang']]}: {spoken(s.get('name_gesprochen') or s['name'])}."   # Stadtteil nur im Bild (kürzer)
-        vs = [_say(v["text"]) for v in s["vorteile"][:4]]
-        lines.append(head + " " + ", ".join(vs) + ".")
+        # je Punkt ein ganzer gesprochener Satz („sprechen“), sonst der Stichpunkt (Carl 17.12.: Was? Warum Date? Was kostet's?)
+        vs = [(spoken(v["sprechen"]).rstrip(".!") if v.get("sprechen") else _say(v["text"])) for v in s["vorteile"][:4]]
+        sep = ". " if any(v.get("sprechen") for v in s["vorteile"]) else ", "
+        lines.append(head + " " + sep.join(vs) + ".")
         parts.append((head, vs))
     lines.append(f"{data.get('outro') or 'Speicher dir das!'} Alle Spots findest du über den Link in der Bio.")
     return lines, parts
@@ -167,6 +173,8 @@ def build(spots_file, out, date, silent=False, chrome=None):
     spots = data["spots"]; assert sorted(s["rang"] for s in spots) == [1, 2, 3, 4, 5], "genau Platz 1–5 nötig"
     for s in spots:
         assert 3 <= len(s["vorteile"]) <= 4, f"{s['name']}: 3–4 Vorteile nötig"
+        fr = [v.get("frage") for v in s["vorteile"]]
+        if any(fr): assert fr[:3] == ["was", "warum", "kosten"], f"{s['name']}: Reihenfolge Was / Warum / Kosten"
     order = sorted(spots, key=lambda x: -x["rang"])
     photos = fetch_photos(order, out / "img")
     lines, parts = lines_for(data)
