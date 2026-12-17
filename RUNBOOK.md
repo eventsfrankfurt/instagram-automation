@@ -72,6 +72,29 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
     sonst nichts committen und den Grund melden. Selbst nicht posten.
 11. Zusammenfassen: Account, Ordner, Events, gepostet ja/nein (Media-IDs), offene Punkte.
 
+## Top-5-Liste (events.frankfurt, Mo + Do bauen, Di + Fr posten)
+
+Für die geplante Claude-Aufgabe „events.frankfurt – Top 5“ (Mo und Do 09:23 Europe/Berlin). Posttag = nächster Tag (Di bzw. Fr).
+Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–11 Uhr (`tools/autopost.py` wartet bei `top5` auf `start` = heute).
+
+1. `git checkout main && git pull --rebase origin main`, `bash setup.sh`. Fehlt GEMINI_API_KEY: abbrechen und melden.
+2. Thema wählen: Reihenfolge in `spots/themen.json` → `reihenfolge`; nimm das erste Thema, das in den letzten 8 Wochen
+   nicht in `accounts/events.frankfurt/posts/top5/*/spots.json` vorkam. Gibt es `spots/<slug>.json` schon, aktualisieren statt neu.
+3. Recherche (5 Spots, ganzjährig oder mindestens bis 4 Wochen nach Posttag geöffnet, keine Ketten, max. 1 Spot je Gastro-Gruppe):
+   - Fakten nur von der offiziellen Website/Speisekarte (Datum der Karte in `quelle`), keine erfundenen Superlative.
+   - Je Spot genau 3 `vorteile` in der Reihenfolge `was` · `warum` (passt zum Thema) · `kosten` (konkreter Preis oder „Gratis“);
+     `text` = Emoji + 16–24 Zeichen, `sprechen` = höchstens 9 Wörter, Euro ausgeschrieben.
+   - Fotos: 2 je Spot, nur von der offiziellen Website oder dem Pressebereich des Spots; bei neuen Spots nur, wenn die Nutzung dort
+     ausdrücklich freigegeben ist (Zitat in `foto_freigabe`). Kein Google Maps, Tripadvisor, Yelp, Instagram, Stock.
+     Findest du keine freigegebenen Fotos, anderen Spot nehmen.
+   - Betriebsferien am Posttag prüfen; geschlossene Spots nicht nehmen.
+   - Format wie `spots/date-spots.json` (thema, thema_gesprochen, outro, hashtags, recherche, spots[rang 1–5]).
+4. Bauen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --date <Posttag>` (out vorher leeren).
+   Prüfen: Länge ≤ 60 s, lines.txt = Skript, 4 Frames ansehen (Spot 5, Spot 1, Outro), Cover `thumb_reel.png`.
+5. Ablegen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --archive`.
+6. `spots/<slug>.json` und `accounts/events.frankfurt/posts/top5/<Posttag>/` committen, direkt auf main pushen. Nicht selbst posten.
+7. Kurz zusammenfassen: Thema, Spots mit Quellen, Foto-Freigaben, Länge, offene Punkte.
+
 ## Tägliche Recherche (alle Accounts, Tages-Reels)
 
 Für die geplante Claude-Aufgabe „Tägliche Recherche“ (05:21 Europe/Berlin). Der GitHub-Workflow „Tages-Reels (alle Accounts)“

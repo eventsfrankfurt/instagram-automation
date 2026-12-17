@@ -53,8 +53,11 @@ def candidates(now):
             today = now.astimezone(TZ).date().isoformat()
             if plan.get("end", "9999") < today:          # Zeitraum schon vorbei → nie posten
                 continue
+            top5 = folder.parent.name == "top5"    # Top-5-Listen (Carl 17.12.2026): Mo/Do gebaut, erst am Posttag (Di/Fr) posten
+            if top5 and plan.get("start", "") != today:
+                continue
             t = committed_at(folder)
-            if t is None or (now - t).total_seconds() > MAX_AGE_H * 3600:
+            if t is None or (now - t).total_seconds() > MAX_AGE_H * (3 if top5 else 1) * 3600:
                 continue
             yield acc, folder
 

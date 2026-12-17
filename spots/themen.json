@@ -1,0 +1,30 @@
+{
+ "hinweis": "Reihenfolge der Top-5-Themen (Carl 15./17.12.2026). Lauf nimmt das erste, das in den letzten 8 Wochen nicht dran war.",
+ "reihenfolge": [
+  {
+   "slug": "date-spots",
+   "thema": "Date-Spots",
+   "warum": "Atmosphäre, Aussicht, romantisch"
+  },
+  {
+   "slug": "italiener",
+   "thema": "Italiener",
+   "warum": "Küche: hausgemachte Pasta, Pizza aus dem Holzofen o. Ä."
+  },
+  {
+   "slug": "mit-freunden",
+   "thema": "Spots mit Freunden",
+   "warum": "Gruppe/Spaß: große Tische, Spiele, Aktivitäten"
+  },
+  {
+   "slug": "gratis",
+   "thema": "Gratis-Spots",
+   "warum": "was man umsonst bekommt (freier Eintritt, Aussicht, Führung)"
+  },
+  {
+   "slug": "cafes",
+   "thema": "Cafés",
+   "warum": "Kaffee, Kuchen, zum Arbeiten/Verweilen"
+  }
+ ]
+}
