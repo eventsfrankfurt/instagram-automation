@@ -3,7 +3,7 @@
  "thema_gesprochen": "Date-Spots",
  "outro": "Speicher dir das für dein nächstes Date!",
  "hashtags": "#datefrankfurt #dateideen #frankfurtdate #datespots",
- "recherche": "16.12.2026, Inspiration: LemonSwan, gokonfetti, Merian, freizeitmonster, Prinz; Vorteile auf den offiziellen Seiten geprüft",
+ "recherche": "17.12.2026: je Spot Was / Warum Date / Kosten, Preise von den aktuellen Karten (NFT Skybar: Karte Feb. 2025)",
  "spots": [
   {
    "rang": 5,
@@ -15,16 +15,22 @@
    "website": "https://www.amelies-wohnzimmer.de/",
    "vorteile": [
     {
-     "text": "🥐 Frühstück bis 15 Uhr",
+     "frage": "was",
+     "text": "☕ Café in Sachsenhausen",
+     "sprechen": "Ein kleines Café am Affentorplatz",
      "quelle": "https://www.amelies-wohnzimmer.de/"
     },
     {
-     "text": "🍕 Flammkuchen & Wein",
+     "frage": "warum",
+     "text": "🛋️ Wohnzimmer-Gefühl",
+     "sprechen": "Gemütlich wie im eigenen Wohnzimmer",
      "quelle": "https://www.amelies-wohnzimmer.de/"
     },
     {
-     "text": "🌱 Vegan & vegetarisch",
-     "quelle": "https://www.amelies-wohnzimmer.de/"
+     "frage": "kosten",
+     "text": "🥐 Frühstück ab 9,90 €",
+     "sprechen": "Frühstück ab 9,90 Euro",
+     "quelle": "https://cdn.website-editor.net/s/49ca788be87f4e0cb791a49f5e893395/files/uploaded/Amely+speisekarte_01_2026_web.pdf"
     }
    ],
    "fotos": [
@@ -47,20 +53,22 @@
    "website": "https://www.palmengarten.de/",
    "vorteile": [
     {
-     "text": "✨ Rund 20 Installationen",
+     "frage": "was",
+     "text": "🌴 Leuchtender Rundweg",
+     "sprechen": "Ein leuchtender Rundweg durch den Palmengarten",
      "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
     },
     {
-     "text": "🐧 Leuchtende Polarwelt",
+     "frage": "warum",
+     "text": "✨ 20 Lichtinstallationen",
+     "sprechen": "Rund zwanzig Lichtinstallationen, perfekt zum Spazieren",
      "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
     },
     {
-     "text": "🎟️ Ticket 12 €, ermäßigt 5 €",
+     "frage": "kosten",
+     "text": "🎟️ Eintritt 12 Euro",
+     "sprechen": "12 Euro Eintritt, nur bis 10. Januar",
      "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
-    },
-    {
-     "text": "📅 Nur bis 10. Januar",
-     "quelle": "https://www.palmengarten.de/de/ihr-besuch/palmengarten.html"
     }
    ],
    "fotos": [
@@ -84,16 +92,22 @@
    "website": "https://www.nft-skybar.com/de/",
    "vorteile": [
     {
-     "text": "🌆 Skyline aus 185 Metern",
+     "frage": "was",
+     "text": "🍸 Skybar im 47. Stock",
+     "sprechen": "Eine Skybar im siebenundvierzigsten Stock",
      "quelle": "https://www.nft-skybar.com/de/"
     },
     {
-     "text": "🔭 360°-Blick im 47. Stock",
+     "frage": "warum",
+     "text": "🌃 185 m über der Stadt",
+     "sprechen": "Die ganze Skyline von 185 Metern",
      "quelle": "https://www.nft-skybar.com/de/"
     },
     {
-     "text": "🕐 Fr & Sa bis 2 Uhr",
-     "quelle": "https://www.nft-skybar.com/de/contact/"
+     "frage": "kosten",
+     "text": "🍹 Cocktails ab 16 €",
+     "sprechen": "Cocktails ab 16 Euro",
+     "quelle": "https://www.nft-skybar.com/wp-content/uploads/2025/02/NFT_Drink_Menu_NEW_digital_Feb-2025.pdf"
     }
    ],
    "fotos": [
@@ -116,16 +130,22 @@
    "website": "https://www.mook-group.de/monamiemaxi/",
    "vorteile": [
     {
-     "text": "🦪 Brasserie & Austernbar",
+     "frage": "was",
+     "text": "🥂 Französische Brasserie",
+     "sprechen": "Eine französische Brasserie mit Austernbar",
      "quelle": "https://www.mook-group.de/monamiemaxi/"
     },
     {
-     "text": "💎 Kronleuchter & Blumen",
+     "frage": "warum",
+     "text": "🕯️ Kronleuchter-Glamour",
+     "sprechen": "Kronleuchter, Blumen, richtig glamourös",
      "quelle": "https://www.mook-group.de/monamiemaxi/"
     },
     {
-     "text": "🏆 Designkonzept des Jahres",
-     "quelle": "https://www.mook-group.de/monamiemaxi/"
+     "frage": "kosten",
+     "text": "🍽️ Hauptgang ab 27,99 €",
+     "sprechen": "Hauptgerichte ab 27,99 Euro",
+     "quelle": "https://www.mook-group.de/monamiemaxi/menu/menu_13_10_2026.pdf"
     }
    ],
    "fotos": [
@@ -148,20 +168,22 @@
    "website": "https://www.mook-group.de/franziska/",
    "vorteile": [
     {
-     "text": "🌇 360°-Skyline-Blick",
+     "frage": "was",
+     "text": "🗼 Im Henninger Turm",
+     "sprechen": "Ein Restaurant ganz oben im Henninger Turm",
      "quelle": "https://www.mook-group.de/franziska/"
     },
     {
-     "text": "🏙️ Oben im Henninger Turm",
+     "frage": "warum",
+     "text": "🌆 360°-Skyline-Blick",
+     "sprechen": "Beim Essen die ganze Skyline im Blick",
      "quelle": "https://www.mook-group.de/franziska/"
     },
     {
-     "text": "🍸 Cocktail-Bar im Turmfass",
-     "quelle": "https://www.mook-group.de/franziska/"
-    },
-    {
-     "text": "🕐 Fr & Sa bis 1 Uhr",
-     "quelle": "https://www.mook-group.de/franziska/"
+     "frage": "kosten",
+     "text": "🍷 5 Gänge für 99,99 €",
+     "sprechen": "Fünf Gänge für 99,99 Euro",
+     "quelle": "https://www.mook-group.de/franziska/menu/menu_12_11_2026_1.pdf"
     }
    ],
    "fotos": [
