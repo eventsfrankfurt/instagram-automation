@@ -161,7 +161,8 @@ def caption(data):
     for s in sorted(data["spots"], key=lambda x: -x["rang"]):
         ig = f" {s['instagram']}" if s.get("instagram") else ""
         rows.append(f"#{s['rang']} {s['name']}{ig} – {s.get('stadtteil', '')}\n" + " · ".join(_emojiless(v["text"]) for v in s["vorteile"][:4])
-                    + (f"\n📍 {s['adresse']}" if s.get("adresse") else ""))
+                    + (f"\n📍 {s['adresse']}" if s.get("adresse") else "")
+                    + (f"\n📷 {s['foto_credit']}" if s.get("foto_credit") else ""))   # nur wenn die Pressefreigabe eine Nennung verlangt
     return (f"Top 5 {data['thema']} in {C.CITY} 📍 {data.get('outro') or 'Speicher dir das!'}\n\n" + "\n\n".join(rows)
             + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\n" + tags)
 

@@ -84,9 +84,10 @@ Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–1
    - Fakten nur von der offiziellen Website/Speisekarte (Datum der Karte in `quelle`), keine erfundenen Superlative.
    - Je Spot genau 3 `vorteile` in der Reihenfolge `was` · `warum` (passt zum Thema) · `kosten` (konkreter Preis oder „Gratis“);
      `text` = Emoji + 16–24 Zeichen, `sprechen` = höchstens 9 Wörter, Euro ausgeschrieben.
-   - Fotos: 2 je Spot, nur von der offiziellen Website oder dem Pressebereich des Spots; bei neuen Spots nur, wenn die Nutzung dort
-     ausdrücklich freigegeben ist (Zitat in `foto_freigabe`). Kein Google Maps, Tripadvisor, Yelp, Instagram, Stock.
-     Findest du keine freigegebenen Fotos, anderen Spot nehmen.
+   - Fotos: 2 je Spot, nur von der offiziellen Website oder dem Pressebereich des Spots (Carl: „öffentlich verfügbar, wir bewerben
+     den Spot“). Verbietet die Seite die Nutzung ausdrücklich (z. B. Impressum „nur privater Gebrauch“), Spot nicht nehmen.
+     Gibt es einen Pressebereich mit Bedingungen, Zitat in `foto_freigabe`; verlangt er eine Nennung → `foto_credit` (steht dann in der Caption).
+     Kein Google Maps, Tripadvisor, Yelp, Instagram, Stock.
    - Betriebsferien am Posttag prüfen; geschlossene Spots nicht nehmen.
    - Format wie `spots/date-spots.json` (thema, thema_gesprochen, outro, hashtags, recherche, spots[rang 1–5]).
 4. Bauen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --date <Posttag>` (out vorher leeren).

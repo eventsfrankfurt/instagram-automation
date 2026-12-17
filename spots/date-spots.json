@@ -46,41 +46,47 @@
   },
   {
    "rang": 4,
-   "name": "Palmengarten Winterlichter",
-   "art": "Lichterspaziergang",
-   "stadtteil": "Westend",
-   "adresse": "Siesmayerstraße 63, 60323 Frankfurt am Main",
-   "website": "https://www.palmengarten.de/",
+   "name": "Städel Museum",
+   "art": "Museum",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Schaumainkai 63, 60596 Frankfurt am Main",
+   "website": "https://www.staedelmuseum.de/",
    "vorteile": [
     {
      "frage": "was",
-     "text": "🌴 Leuchtender Rundweg",
-     "sprechen": "Ein leuchtender Rundweg durch den Palmengarten",
-     "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
+     "text": "🖼️ 700 Jahre Kunst",
+     "sprechen": "Ein Museum mit 700 Jahren Kunst",
+     "quelle": "https://www.staedelmuseum.de/de/besuch (abgerufen 17.12.2026)"
     },
     {
      "frage": "warum",
-     "text": "✨ 20 Lichtinstallationen",
-     "sprechen": "Rund zwanzig Lichtinstallationen, perfekt zum Spazieren",
-     "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
+     "text": "🌆 Skylineblick vom Dach",
+     "sprechen": "Vom Städel Dach siehst du die Skyline",
+     "quelle": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum"
     },
     {
      "frage": "kosten",
-     "text": "🎟️ Eintritt 12 Euro",
-     "sprechen": "12 Euro Eintritt, nur bis 10. Januar",
-     "quelle": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/PM_2026-12_Winterlichter.pdf"
+     "text": "🎟️ Eintritt 19 €",
+     "sprechen": "Eintritt 19 Euro",
+     "quelle": "https://www.staedelmuseum.de/de/besuch#ticketpreise (abgerufen 17.12.2026)"
     }
    ],
    "fotos": [
     {
-     "url": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/5_Winterlichter_Palmengarten.jpg",
-     "quelle_seite": "https://www.palmengarten.de/de/mediathek/presse.html"
+     "url": "https://newsroom.staedelmuseum.de/files/press/common/staedel-museum/st_presse_staedel_dach_ausblick.jpg",
+     "quelle_seite": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum"
     },
     {
-     "url": "https://www.palmengarten.de/fileadmin/user_upload/Bilder/Pressearchiv/261203_Winterlichter/4_Winterlichter_Palmengarten.jpg",
-     "quelle_seite": "https://www.palmengarten.de/de/mediathek/presse.html"
+     "url": "https://newsroom.staedelmuseum.de/files/press/common/staedel-museum/st_presse_staedelmuseum_aussenansicht_13.jpg",
+     "quelle_seite": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum"
     }
-   ]
+   ],
+   "foto_freigabe": {
+    "seite": "https://newsroom.staedelmuseum.de/de/themen/das-staedel-museum",
+    "zitat": "Sie sind Content Creator oder arbeiten für ein digitales Medium und möchten über das Städel Museum berichten? Hier finden Sie aktuelle Presseinformationen und Pressebilder, die Sie im Rahmen einer Berichterstattung verwenden können."
+   },
+   "foto_credit": "Städel Museum, Foto: Norbert Miguletz",
+   "hinweis": "Mo geschlossen, 24.12. und 31.12. geschlossen; Städel Dach witterungsabhängig."
   },
   {
    "rang": 3,
