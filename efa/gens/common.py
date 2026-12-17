@@ -93,13 +93,13 @@ def mix(voice_files, scenes, sfx, total, out_wav):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)], check=True)
 
 
-def add_music(reel, events_start):
+def add_music(reel, events_start, music=None):
     """Musik aus account.json → music unter das Reel legen (Carl, 07.12.2026, Lizenz liegt vor).
     music = {"file": "assets_music/….mp3", "volume": 0.5, "drop": 64.0}: der Drop (Sekunde im Song) fällt genau auf das
     erste Event; volume = Lautstärke relativ zur Stimme (0,5 = 6 dB leiser). Ohne music-Eintrag passiert nichts."""
     import math, json as _json, subprocess as sp
     from .. import config as C
-    m = (C.ACCOUNT_CFG or {}).get("music")
+    m = music or (C.ACCOUNT_CFG or {}).get("music")   # music: eigener Song je Format (z. B. music_top5)
     if not m:
         return False
     src = C.ROOT / m["file"]

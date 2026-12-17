@@ -206,7 +206,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
     mux(files, S, TOTAL, work, fr, out / "reel.mp4", cuts=range(2, len(S)))
     from .gens.common import ig_export, add_music
     if not silent:
-        add_music(out / "reel.mp4", 0.0)
+        add_music(out / "reel.mp4", 0.0, music=(C.ACCOUNT_CFG or {}).get("music_top5"))   # Carl 17.12.: eigener Song, Drop (2:09) auf Sekunde 0
     ig_export(out / "reel.mp4", out / "reel.mp4")
     # Plan (für Cover, Autopost, Link-Seite) + Caption
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],

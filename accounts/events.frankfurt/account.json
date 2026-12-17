@@ -128,5 +128,11 @@
     "woche",
     "wochenende",
     "monat"
-  ]
+  ],
+  "music_top5": {
+    "file": "assets_music/infraction_stylish_vlog_event_lofi.mp3",
+    "volume": 0.304,
+    "drop": 4.0,
+    "quelle": "Stylish Vlog Event Lo-Fi – Infraction (No Copyright Music), Ausschnitt ab 2:05 des Originals; Drop 2:09 = Sekunde 4 (Carl 17.12.2026)"
+  }
 }
