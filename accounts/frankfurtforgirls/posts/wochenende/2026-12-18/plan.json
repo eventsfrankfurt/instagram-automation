@@ -1,0 +1,612 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Konzert oder Party? Hier kommen 6 Pläne fürs Wochenende in Frankfurt.",
+  "screen": "Konzert oder Party?",
+  "id": "pool:teaser5",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "am Wochenende",
+   "fuer": "fürs Wochenende",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "wochenende",
+ "start": "2026-12-18",
+ "end": "2026-12-20",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_99ce785e23.jpg",
+  "photo_aspect": 1.39,
+  "photo_bg": null,
+  "credit": "Lindleystraße",
+  "sub": "18. – 20. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 18. – So 20. Dezember",
+ "events": [
+  {
+   "id": "evnt_sl1nzfhz9a",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "title": "Zauberdufft und Wonnegraus",
+   "tag": "Theater",
+   "when": "Fr 18.12.",
+   "info": "19:30 Uhr · Volksbühne im Großen Hirschgraben · ab 24 €",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_307b986f64.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": null,
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 11.0,
+   "share_url": "https://louco.app/events/zauberdufft-und-wonnegraus-goethes-urfaust-evnt_sl1nzfhz9a",
+   "main": "Kultur & Shows",
+   "spoken": "Zauberdufft und Wonnegraus",
+   "spoken_when": "Freitag, 19:30 Uhr",
+   "price": "ab 24 €",
+   "time": "19:30",
+   "spoken_t": "Zauberdufft und Wonnegraus",
+   "spoken_v": "Volksbühne im Großen Hirschgraben",
+   "kind": "Theater",
+   "price_eur": 24.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/zauberdufft-und-wonnegraus-goethes-urfaust-evnt_sl1nzfhz9a",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/zauberdufft-und-wonnegraus-goethes-urfaust-evnt_sl1nzfhz9a",
+    "description": "Zauberdufft und Wonnegraus - Goethes Urfaust\n\nIn Rufweite zum Ort, an dem Goethe ihn schrieb: der Urfaust is coming home! \nInspiriert von Wanderbühnen und Puppentheatern schrieb der junge Dichter im Großen Hirschgraben erste Szenen zum Teufelspakt und der Gretchentragödie, in unverkennbar frankfurterischem Zungenschlag und wie geschaffen für die Komödianten der Volksbühne. Im Unterschied zum späteren bekannten Faust I + II konzentriert sich der Urfaust auf die Liebesgeschichte des Dr. Heinrich Faust, der sein ganzes angehäuftes Wissen infrage stellt.\nHingerissen von einer jungen Frau – Gretchen – glaubt er, sie könne ihn aus seiner Lebenskrise herausführen. Stets an seiner Seite ist der teuflische Mephisto, den Faust als „Spottgeburt von Dreck und Feuer“ verachtet, dessen Hilfe er aber gerne in Anspruch nimmt, um das echte Leben kennenzulernen.\n\nFünf Schauspieler spielen 12 Rollen. Ein Spektakel mit Gesang und Zauberei, schrägen Typen und großen Gefühlen.\n\nEs spielen Eike Mathis Hackmann, Ulrike Kinbach, Michael Quast, Randi Rettel und Sascha Weitzel\nRegie und Bühne Michael Quast und Sarah Groß \nKostüme Sarah Groß / Musik Markus Neumeyer / Maskenbild Katja Reich \nRegieassistenz und Schatten Charlotte Henkel / Soufflage Jessica Pohl\n\nAufführungsdauer: ca. 2 Stunden, 20 Minuten inklusive Pause\n\nGefördert von: Cronstett- und Hynspergischen ev. Stiftung zu Frankfurt am Main und Ernst Max von Grunelius-Stiftung\n\nVeranstaltungsbild © Andreas Malkmus\n\nPressestimmen:\n»Ein lebensprall",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-zauberdufft-und-wonnegraus-goethes-urfaust-in-frankfurt-am-main-volksbuehne-im-grossen-hirschgraben-am-18-12-2026/e2569302"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539950_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_vl0txivvtx",
+   "name": "Die Acht Frauen - Eine musikalische Kriminalkomödie",
+   "title": "Die Acht Frauen",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr 18.12.",
+   "info": "20:00 Uhr · Kulturhaus Frankfurt · ab 25,40 €",
+   "venue": "Kulturhaus Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_352e0a320c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.833,
+   "photo_bg": {
+    "lr": "#003a4b",
+    "tb": "#003949"
+   },
+   "date": "2026-12-18",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/die-acht-frauen-eine-musikalische-kriminalkomodie-evnt_vl0txivvtx",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Die Acht Frauen",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 25,40 €",
+   "time": "20:00",
+   "spoken_t": "Die Acht Frauen",
+   "spoken_v": "Kulturhaus Frankfurt",
+   "kind": "Theater",
+   "price_eur": 25.4,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/die-acht-frauen-eine-musikalische-kriminalkomodie-evnt_vl0txivvtx",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/die-acht-frauen-eine-musikalische-kriminalkomodie-evnt_vl0txivvtx",
+    "description": "Eine musikalische Kriminalkomödie\r\nvon Robert Thomas mit Bühnenmusik von Franz Wittenbrink\r\nDeutsch von Franz Martin\r\nSongtexte von S. Lütje & Anne X. Weber\r\n\r\nEine abgelegene Villa, ein verschneiter französischer Ort. Weihnacht. Eine wohlhabende Familie kommt zusammen, um das Fest zu feiern. Sieben Frauen, die achte erscheint unerwartet, nachdem der Hausherr tot aufgefunden wird. Grausam ermordet, ein Messer steckt in seinem Rücken. Tot sind auch Telefon, Autos. Der Schnee liegt meterhoch, man ist von der Außenwelt abgeschnitten. Eine fatale Situation. Panik kommt auf. Ist der Mörder vielleicht noch im Haus?\r\nDazu Misstrauen, Verdächtigungen. Denn eines wird schnell klar: In diesem Fall muss der Mörder eine Mörderin sein! Keine der Damen hat ein Alibi, alle haben ein Motiv, jede ein Geheimnis, jede verstrickt sich im Lauf der aberwitzigen Geschichte mehr und mehr in einem Netz aus Lügen und Heimlichkeiten.\r\nAcht Leidenschaften mit ihren aufgestauten Lebensräumen, Frustrationen und Verletzungen prallen auf- und gegeneinander.\r\n\r\nDem französischen Autor Robert Thomas gelang 1961 mit seinen HUIT FEMMES ein großer Hit. Mit feiner Ironie karikiert er die bourgeoisen Verhältnisse der 50er Jahre und spielt lustvoll mit den Rollenbildern dieser Zeit. Den starken, machtvollen Patriarchen, verantwortlich für das materielle Wohl von Familie und Angestellten, nimmt der Autor aus dem Spiel und überlässt das Feld komplett den Frauen. Es beginnt ein pointiertes, geschickt gebautes kriminal",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-die-acht-frauen-eine-musikalische-kriminalkomoedie-in-frankfurt-am-main-kulturhaus-frankfurt-am-18-12-2026/e2616718"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_552858_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_cac0b3a92c",
+   "name": "Flohmarkt am Osthafen",
+   "title": "Flohmarkt am Osthafen",
+   "tag": "Vintage-Flohmarkt",
+   "when": "Sa 19.12.",
+   "info": "09:00 Uhr · Lindleystraße · Eintritt frei",
+   "venue": "Lindleystraße",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_99ce785e23.jpg",
+   "credit": "Bild: HFM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.39,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 818.0,
+   "share_url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "main": "Vintage-Flohmarkt",
+   "spoken": "Flohmarkt am Osthafen",
+   "spoken_when": "Samstag, 09 Uhr",
+   "price": "Eintritt frei",
+   "time": "09:00",
+   "spoken_t": "Flohmarkt am Osthafen",
+   "spoken_v": "Lindleystraße",
+   "kind": "Vintage-Flohmarkt",
+   "price_eur": 0.0,
+   "source": "HFM Frankfurt",
+   "extern": true,
+   "url": "https://www.hfm-frankfurt.de/flohmaerkte",
+   "photo_url": "https://www.hfm-frankfurt.de/fileadmin/mediapool/HFM/Markt/csm_Website_Startseite_Flohmarkt__d878c74d59_1.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_04f4057ed8",
+   "name": "Settka's Tanzclub – Classics bis Charts",
+   "title": "Settka's Tanzclub",
+   "tag": "Party",
+   "when": "Sa 19.12.",
+   "info": "21:00 Uhr · Nachtleben · ab 10 €",
+   "venue": "Nachtleben",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_ebf8dbcd6e.jpg",
+   "credit": "Bild: Plakat Nachtleben",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://www.batschkapp.net/events/settkas-tanzclub-frankfurt-nachtleben-2026-12-19-210000",
+   "main": "Party",
+   "spoken": "Settkas Tanzclub",
+   "spoken_when": "Samstag, 21 Uhr",
+   "price": "ab 10 €",
+   "time": "21:00",
+   "spoken_t": "Settkas Tanzclub",
+   "spoken_v": "Nachtleben",
+   "kind": "Party",
+   "price_eur": 10.0,
+   "source": "Batschkapp / Nachtleben",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/settkas-tanzclub-frankfurt-nachtleben-2026-12-19-210000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/c5f9d80e-e372-47bf-b06f-d1ce3d55680c",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_c4570643ca",
+   "name": "SLPFNK x Tokonoma",
+   "title": "SLPFNK x Tokonoma",
+   "tag": "Electronic",
+   "when": "Sa 19.12.",
+   "info": "23:00 Uhr · Tokonoma · ab 15 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_d10a453617.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-19",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/slpfnk-x-tokonoma/250370",
+   "main": "Electronic",
+   "spoken": "Slapfunk mal Tokonoma",
+   "spoken_when": "Samstag, 23 Uhr",
+   "price": "ab 15 €",
+   "time": "23:00",
+   "spoken_t": "Slapfunk mal Tokonoma",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 15.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/slpfnk-x-tokonoma/250370",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/689e0d2b0401330f0186ef9e_Rent%20our%20Space-100.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ml2ivlyshc",
+   "name": "ERDMÖBEL - Weihnachtstour 2026",
+   "title": "ERDMÖBEL - Weihnachtstour 2026",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "So 20.12.",
+   "info": "20:00 Uhr · Brotfabrik · ab 34,40 €",
+   "venue": "Brotfabrik",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_e4a4f5c1da.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-20",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/erdmobel-weihnachtstour-2026-evnt_ml2ivlyshc",
+   "main": "Freizeitaktivitäten",
+   "spoken": "ERDMÖBEL - Weihnachtstour 2026",
+   "spoken_when": "Sonntag, 20 Uhr",
+   "price": "ab 34,40 €",
+   "time": "20:00",
+   "spoken_t": "ERDMÖBEL - Weihnachtstour 2026",
+   "spoken_v": "Brotfabrik",
+   "kind": "Konzert",
+   "price_eur": 34.4,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/erdmobel-weihnachtstour-2026-evnt_ml2ivlyshc",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/erdmobel-weihnachtstour-2026-evnt_ml2ivlyshc",
+    "description": "Die Erdmöbel-Weihnachtstour\r\n\r\nWeihnachten kann kommen: Erdmöbel wieder auf Tour.\r\n\r\nAlle Jahre wieder veröffentlichen Erdmöbel traditionell kurz vor Weihnachten ein neues Erdmöbel-Jahresendlied, welches eine ganz eigene Sicht auf die Weihnachtszeit und das vergangene Jahr beinhaltet.\r\n\r\nMit „Weihnachten ist mir doch egal“, ihrer inzwischen legendären Version von Whams „Last Christmas“, begann es im Jahr 2006. Dann kam jedes Jahr mindestens ein Lied (mit Gästen wie Maren Eggert, Ulrich Matthes u.a.) dazu. Seither hat sich ein richtiger Kanon angesammelt und für nicht wenige sind Erdmöbel zu Weihnachten inzwischen unverzichtbarer als ein Tannenbaum. Alljährlich geht die Band mit ihrer ganz eigenen Weihnachts-Show sehr erfolgreich auf Tour.\r\n\r\nAuch dieses Jahr gibt es wieder diese großen, ganz speziellen Erdmöbel-Weihnachtsparties. Und Anfang Dezember kommt natürlich auch dieses Jahr ein neuer Song! Lassen wir uns überraschen.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-erdmoebel-weihnachtstour-2026-in-frankfurt-am-main-brotfabrik-am-20-12-2026/e2372463"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2372463_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_cac0b3a92c",
+   "name": "Flohmarkt am Osthafen",
+   "date": "2026-12-19",
+   "venue": "Lindleystraße",
+   "score": 818.0,
+   "source": "HFM Frankfurt"
+  },
+  {
+   "id": "ext_c4570643ca",
+   "name": "SLPFNK x Tokonoma",
+   "date": "2026-12-19",
+   "venue": "Tokonoma",
+   "score": 803.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "ext_04f4057ed8",
+   "name": "Settka's Tanzclub – Classics bis Charts",
+   "date": "2026-12-19",
+   "venue": "Nachtleben",
+   "score": 703.0,
+   "source": "Batschkapp / Nachtleben"
+  },
+  {
+   "id": "evnt_vl0txivvtx",
+   "name": "Die Acht Frauen - Eine musikalische Kriminalkomödie",
+   "date": "2026-12-18",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_xnxgsk5fku",
+   "name": "SOIL - neuer Boden für den NeoSoul presented by NI-KA & Jona Heckmann // The Music of Robert Glasper",
+   "date": "2026-12-18",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl1nzfhz9a",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-18",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m2h0sb00w",
+   "name": "Das Mixtape",
+   "date": "2026-12-18",
+   "venue": "Stalburg Theater",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml2ivlyshc",
+   "name": "ERDMÖBEL - Weihnachtstour 2026",
+   "date": "2026-12-20",
+   "venue": "Brotfabrik",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w8h81jibvu",
+   "name": "Rhapsody in Jazz",
+   "date": "2026-12-18",
+   "venue": "HR-Fernsehstudios",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyymlnyao",
+   "name": "Giulia Enders - Organisch",
+   "date": "2026-12-18",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkyktdgqw0",
+   "name": "TIR NAN OG - Born to Folk",
+   "date": "2026-12-18",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkycx9rk94",
+   "name": "ALEX IM WESTERLAND - 17 Jahre Alex im Westerland - Special Guests: Fries Against - Tribute to Rise Against  Roach Resort - Tribute to Papa Roach",
+   "date": "2026-12-18",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkxp8v012s",
+   "name": "Freitag Abendveranstaltung 2026",
+   "date": "2026-12-18",
+   "venue": "Festhalle Messe Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8p9l7dgun",
+   "name": "In Stöckelschuhen durchs Himbeereis",
+   "date": "2026-12-18",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml0xnohy0a",
+   "name": "Max Goldt",
+   "date": "2026-12-19",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mkzu7206jc",
+   "name": "Weimarer Kabarett - Pleiten, Pech und Tannen",
+   "date": "2026-12-19",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml290eswqs",
+   "name": "Die Affirmative - Dein 2026 – Der improvisierte Jahresrückblick",
+   "date": "2026-12-20",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml252dtlq2",
+   "name": "Liebling, wer hat mein Navi-Dad™ verstellt? - Unsere neue Weihnachtssatire!",
+   "date": "2026-12-20",
+   "venue": "Theater Alte Brücke",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4dsnatus5r",
+   "name": "Die Tage, die ich mit Gott verbrachte. Von Axel Hacke",
+   "date": "2026-12-20",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ftu01ry4ig",
+   "name": "SIGNIERSTUNDE: „Hoffnung schmeckt nach Apfelkuchen“",
+   "date": "2026-12-18",
+   "venue": "Hugendubel",
+   "score": 6.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_qybu1a1w68",
+   "name": "SIGNIERSTUNDE: \"Frankfurt - Szenen einer Stadt\"",
+   "date": "2026-12-19",
+   "venue": "Hugendubel",
+   "score": 6.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "0f2bed309efb46535e73f3e2eb29997322773ddb",
+  "event": "evnt_vl0txivvtx"
+ }
+}
