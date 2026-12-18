@@ -23,6 +23,8 @@ def head(fmt, start):
     """Großes Wort der Kopfzeile (darunter „in Frankfurt“)."""
     import datetime as dt
     start = dt.date.fromisoformat(str(start))
+    if fmt in ("heute", "morgen", "silvester") and (start.month, start.day) == (12, 31):
+        return "Silvester"                    # Silvester-Reel (Carl 18.12.2026) und Tages-Reels am 31.12.
     return {"heute": "Heute", "morgen": "Morgen", "woche": "Diese Woche", "wochenende": "Wochenende"}.get(fmt) or C.MONTHS[start.month - 1]
 
 

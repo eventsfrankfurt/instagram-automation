@@ -100,6 +100,8 @@ def texts(p):
     fmt, s, e = p["format"], dt.date.fromisoformat(p["start"]), dt.date.fromisoformat(p["end"])
     n = len(p.get("events", []))
     word = MONTHS[s.month - 1] if fmt == "monat" else WORD.get(fmt, fmt.title())
+    if fmt in ("heute", "morgen") and (s.month, s.day) == (12, 31):
+        word = "Silvester"
     if fmt in ("heute", "morgen"):
         when = f"{WD[s.weekday()]}, {s.day}. {MONTHS[s.month - 1]}"
     elif fmt == "monat":

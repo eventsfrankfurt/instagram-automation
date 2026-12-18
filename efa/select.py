@@ -187,9 +187,11 @@ def pick(events, fmt, start, end, n=None):
     louco_cap = n if not has_ext else math.floor(n * r.get("louco_share", 0.5))
     ext_cap = 0 if not has_ext else n - lo_min
     cnt = {"louco": 0, "ext": 0}
+    # Silvester (Carl 18.12.2026): an diesem Abend sind fast alles Partys → keine Grenze von 2 je Kategorie
+    tag_cap = n if (start.month, start.day) == (12, 31) and start == end else 2
 
     def ok(x):
-        if per_venue.get(x["venue"], 0) >= 1 or per_cat.get(x["tag"], 0) >= 2: return False
+        if per_venue.get(x["venue"], 0) >= 1 or per_cat.get(x["tag"], 0) >= tag_cap: return False
         if (x["multi"] or x.get("ongoing")) and multi >= 1: return False
         if fmt == "woche" and per_day.get(x["date"], 0) >= 2 and not x["multi"]: return False
         return True
