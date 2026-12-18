@@ -84,6 +84,8 @@ Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–1
    - Fakten nur von der offiziellen Website/Speisekarte (Datum der Karte in `quelle`), keine erfundenen Superlative.
    - Je Spot genau 3 `vorteile` in der Reihenfolge `was` · `warum` (passt zum Thema) · `kosten` (konkreter Preis oder „Gratis“);
      `text` = Emoji + 16–24 Zeichen, `sprechen` = höchstens 9 Wörter, Euro ausgeschrieben.
+   - Cover (Carl 18.12.2026): idealerweise ein Foto **mit Menschen** (Gäste, Paar, Gruppe – passend zum Thema), am liebsten bei Platz 1.
+     Solche Fotos in `fotos` mit `"menschen": true` markieren; das Cover nimmt das erste markierte (sonst prüft Gemini, sonst Platz 1).
    - Fotos: 2 je Spot, nur von der offiziellen Website oder dem Pressebereich des Spots (Carl: „öffentlich verfügbar, wir bewerben
      den Spot“). Verbietet die Seite die Nutzung ausdrücklich (z. B. Impressum „nur privater Gebrauch“), Spot nicht nehmen.
      Gibt es einen Pressebereich mit Bedingungen, Zitat in `foto_freigabe`; verlangt er eine Nennung → `foto_credit` (steht dann in der Caption).

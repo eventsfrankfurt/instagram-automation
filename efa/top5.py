@@ -54,6 +54,45 @@ def fetch_photos(spots, img):
     return out
 
 
+def _has_people(path):
+    """Gemini prüft, ob auf dem Foto Menschen zu sehen sind (für das Cover). None = unbekannt (kein Schlüssel/Fehler)."""
+    import base64, os
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    body = json.dumps({"contents": [{"parts": [
+        {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(pathlib.Path(path).read_bytes()).decode()}},
+        {"text": "Sind auf diesem Foto Menschen deutlich zu sehen (Gesicht oder Person im Vordergrund, nicht nur winzig im Hintergrund)? Antworte nur mit ja oder nein."}]}]}).encode()
+    err = None
+    for model in ("gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash-lite"):   # gemini-2.5-flash: 404 (18.12.2026)
+        try:
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            t = json.load(urllib.request.urlopen(req, timeout=60))["candidates"][0]["content"]["parts"][0]["text"]
+            return t.strip().lower().startswith("ja")
+        except Exception as e:
+            err = f"{model}: {e}"
+    print("Menschen-Prüfung übersprungen:", err)
+    return None
+
+
+def cover_photo(order, photos):
+    """Cover-Foto (Carl 18.12.2026: „mit Menschen idealerweise“): 1. ein Foto mit "menschen": true im JSON,
+    2. sonst ein Foto, auf dem Gemini Menschen erkennt (Platz 1 zuerst), 3. sonst das erste Foto von Platz 1."""
+    by_rank = sorted(range(len(order)), key=lambda i: order[i]["rang"])
+    for i in by_rank:
+        for k, f in enumerate(order[i].get("fotos", [])[:len(photos[i])]):
+            if f.get("menschen"):
+                return photos[i][k]
+    for i in by_rank:
+        for ph in photos[i]:
+            if _has_people(ph):
+                print("Cover: Foto mit Menschen –", order[i]["name"])
+                return ph
+    print("Cover: kein Foto mit Menschen gefunden – nehme Platz 1")
+    return photos[by_rank[0]][0]
+
+
 def _say(t):
     """Vorteil-Chip → gesprochener Text."""
     from .run import spoken
@@ -221,8 +260,9 @@ def build(spots_file, out, date, silent=False, chrome=None):
              events=[dict(id=f"spot{s['rang']}", title=s["name"], venue=s.get("stadtteil"), photo=str(photos[i][0]), real_photo=True,
                           photo_kind="event", credit=" ", date=date, multi=True, url=s.get("website"))
                      for i, s in enumerate(order)])
-    # Cover-Foto: #1 zuerst
+    # Cover-Foto: am liebsten mit Menschen, sonst #1 zuerst
     p["events"].sort(key=lambda e: e["id"] != "spot1")
+    p["thumb"] = dict(photo=str(cover_photo(order, photos)))
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "caption_reel.txt").write_text(caption(data), encoding="utf8")
     from . import cover
