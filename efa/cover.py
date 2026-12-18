@@ -144,6 +144,37 @@ def html(account, p, ph):
 </body></html>"""
 
 
+def html_top5(account, p, ph):
+    """Top-5-Cover (Carl 18.12.2026): eigener Look statt Event-Cover – Themenfoto randlos über die ganze Fläche,
+    großes Logo oben, „TOP 5“ (5 im roten Kreis), Thema groß, rote Pille „in Frankfurt“. Alles im 3:4-Profilraster (y 240–1680)."""
+    st = STYLE[account]
+    red, cream = "#E1251B", "#F4F1EA"
+    ext = ph["path"].suffix.lstrip(".").lower().replace("jpg", "jpeg")
+    src = f"data:image/{ext};base64,{_b64(ph['path'])}"
+    d, s = st["disp"], st["sub"]
+    thema = (p.get("thema") or "").upper()
+    logo = ""
+    if st.get("logo") and (LOGOS / st["logo"]).exists():
+        logo = (f"<img src='data:image/png;base64,{_b64(LOGOS / st['logo'])}' style='position:absolute;left:50%;top:300px;"
+                f"transform:translateX(-50%);width:230px;border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.55)'>")
+    return f"""<html><head><meta charset='utf-8'><style>
+@font-face{{font-family:D;src:url(data:font/woff2;base64,{_b64(d[0])}) format('woff2');font-weight:{d[1]};font-style:{d[2]}}}
+@font-face{{font-family:S;src:url(data:font/woff2;base64,{_b64(s[0])}) format('woff2');font-weight:{s[1]}}}
+*{{margin:0;padding:0;box-sizing:border-box}} body{{width:1080px;height:1920px;overflow:hidden;background:#111;position:relative}}
+.ph{{position:absolute;inset:0}} .ph img{{width:100%;height:100%;object-fit:cover;display:block}}
+.sh{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 32%,rgba(0,0,0,.15) 48%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.92) 100%)}}
+.tx{{position:absolute;left:70px;right:70px;top:980px;height:{SAFE - 980}px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}}
+.top{{display:flex;align-items:center;gap:28px;font-family:D;font-weight:{d[1]};font-size:270px;line-height:.85;letter-spacing:-6px}}
+.five{{width:290px;height:290px;border-radius:50%;background:{red};display:flex;align-items:center;justify-content:center;font-size:230px;letter-spacing:0;padding-top:12px;box-shadow:0 10px 40px rgba(0,0,0,.45)}}
+.w{{font-family:D;font-weight:{d[1]};font-size:150px;line-height:.95;letter-spacing:-3px;white-space:nowrap;width:100%;overflow:hidden;margin-top:34px;color:{cream}}}
+.pill{{margin-top:34px;background:{red};color:#fff;font-family:S;font-weight:{s[1]};font-size:46px;letter-spacing:3px;padding:16px 42px;border-radius:999px;text-transform:uppercase}}
+</style><script>function seek(){{}}</script></head><body>
+<div class='ph'><img src='{src}'></div><div class='sh'></div>{logo}
+<div class='tx'><div class='top'><span>TOP</span><span class='five'>5</span></div>
+<div class='w'>{H.escape(thema)}</div><div class='pill'>in Frankfurt</div></div>
+</body></html>"""
+
+
 async def _shot(page_html, png):
     from playwright.async_api import async_playwright
     chrome = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
@@ -167,7 +198,8 @@ def make(account, p, out):
     if not ph:
         return None
     png = out / "thumb_reel.png"
-    asyncio.run(_shot(html(account, p, ph), png))
+    page = html_top5(account, p, ph) if p.get("format") == "top5" else html(account, p, ph)
+    asyncio.run(_shot(page, png))
     p["cover"] = dict(photo_sha=ph["sha"], event=ph["event"], **({"reused": True} if ph.get("reused") else {}))
     pf = out / "plan.json"
     if pf.exists():
