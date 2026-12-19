@@ -1,0 +1,20 @@
+[
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "date": "2026-12-20",
+  "title": "The Jury Experience – Die Killer-KI",
+  "time": "19:00",
+  "venue": "ZOOM Frankfurt",
+  "category": "Show",
+  "price": "ab 16,80 €",
+  "url": "https://feverup.com/m/382154",
+  "source": "Fever / ZOOM",
+  "photo_url": "https://applications-media.feverup.com/image/upload/fever2/plan/photo/f9ecd48a-26d7-11f1-b81d-fa31ec36ed6c.jpg",
+  "credit": "Bild: The Jury Experience / Fever",
+  "popularity": 7,
+  "popularity_reason": "Interaktive Gerichtsshow, nur zwei Termine; Fever-Sessiondaten 19.12.: 16-Uhr-Show Zone D ausverkauft, 19 Uhr nur noch 2 Tickets in Zone D, Zone C 30 frei; InStock",
+  "spoken": "The Dschurie Experience – Die Killer-K-I",
+  "description": "Bei dieser interaktiven Show entscheidet das Publikum als Jury über einen Fall rund um eine künstliche Intelligenz."
+ }
+]
