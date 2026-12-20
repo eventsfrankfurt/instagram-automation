@@ -1,0 +1,20 @@
+[
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "date": "2026-12-21",
+  "title": "Comedy Nation – Stand-up",
+  "time": "21:00",
+  "venue": "Comedy Club Frankfurt",
+  "category": "Comedy",
+  "price": "ab 19,90 €",
+  "url": "https://www.comedyclubfrankfurt.de/shows/14066",
+  "source": "Comedy Club Frankfurt",
+  "photo_url": "https://yddipficdegaegdtsikf.supabase.co/storage/v1/object/public/assets/field/312/0.0t285gcxmgh.avif",
+  "credit": "Bild: Comedy Club Frankfurt",
+  "popularity": 7,
+  "popularity_reason": "Einzige Stand-up-Show am Montag, Profis und Newcomer im Comedy Club an der Weißfrauenstraße, auch bei prinz.de gelistet; Ticketseite: nicht ausverkauft, InStock, ab 19,90 €",
+  "spoken": "Comedy Näischen",
+  "description": "Live-Stand-up mit Profis und Newcomern der deutschen Comedy-Szene."
+ }
+]

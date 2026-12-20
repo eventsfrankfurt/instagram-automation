@@ -1,0 +1,38 @@
+[
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "date": "2026-12-21",
+  "title": "Candlelight: Weihnachtsklassiker",
+  "time": "20:30",
+  "venue": "Logenhaus zur Einigkeit",
+  "category": "Konzert",
+  "price": "ab 36 €",
+  "url": "https://feverup.com/m/712095",
+  "source": "Fever",
+  "photo_url": "https://applications-media.feverup.com/image/upload/fever2/plan/photo/fe5444ee-3f93-11f0-a5a4-6ee326aa2bcb.jpg",
+  "credit": "Bild: Fever / Candlelight",
+  "popularity": 8,
+  "popularity_reason": "Candlelight-Weihnachtskonzert, 4,6 Sterne aus 169 Bewertungen; 18:30-Vorstellung am 21.12. laut Fever ausverkauft, 20:30 noch Tickets (InStock, Zone C 36 €)",
+  "spoken": "Kändellait: Weihnachtsklassiker",
+  "description": "Ein Streichquartett spielt bei Kerzenschein die schönsten Weihnachtslieder im Logenhaus."
+ },
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "date": "2026-12-21",
+  "title": "Comedy Nation – Stand-up",
+  "time": "21:00",
+  "venue": "Comedy Club Frankfurt",
+  "category": "Comedy",
+  "price": "ab 19,90 €",
+  "url": "https://www.comedyclubfrankfurt.de/shows/14066",
+  "source": "Comedy Club Frankfurt",
+  "photo_url": "https://yddipficdegaegdtsikf.supabase.co/storage/v1/object/public/assets/field/312/0.0t285gcxmgh.avif",
+  "credit": "Bild: Comedy Club Frankfurt",
+  "popularity": 7,
+  "popularity_reason": "Einzige Stand-up-Show am Montag, Profis und Newcomer im Comedy Club an der Weißfrauenstraße, auch bei prinz.de gelistet; Ticketseite: nicht ausverkauft, InStock, ab 19,90 €",
+  "spoken": "Comedy Näischen",
+  "description": "Live-Stand-up mit Profis und Newcomern der deutschen Comedy-Szene."
+ }
+]
