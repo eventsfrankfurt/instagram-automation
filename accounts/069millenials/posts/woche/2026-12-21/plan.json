@@ -1,0 +1,764 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "style": null,
+ "hook": {
+  "spoken": "Das sind 8 Events für diese Woche in Frankfurt. Eins davon ist deins.",
+  "screen": "eins davon ist deins",
+  "id": "pool:teaser1",
+  "full": true,
+  "ctx": {
+   "n": 8,
+   "wann": "diese Woche",
+   "fuer": "für diese Woche",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "woche",
+ "start": "2026-12-21",
+ "end": "2026-12-27",
+ "teaser": false,
+ "thumb": {
+  "fmt": "woche",
+  "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_2dc9198923.jpg",
+  "photo_aspect": 1.501,
+  "photo_bg": null,
+  "credit": "Stalburg Theater",
+  "kw": 52,
+  "days": [
+   "Mo 21",
+   "Di 22",
+   "Mi 23",
+   "Do 24",
+   "Fr 25",
+   "Sa 26",
+   "So 27"
+  ],
+  "hot": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "sub": "21.12. – 27.12. · 8 Tipps"
+ },
+ "intro_title": "Was geht diese Woche?",
+ "intro_pill": "KW 52 · 21.12. – 27.12.",
+ "events": [
+  {
+   "id": "evnt_ml4a0kt79s",
+   "name": "Peter and the Test Tube Babies - 40 Years anniversary of Soberphobia Tour 2026",
+   "title": "Peter and the Test Tube Babies",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Mi 23.12.",
+   "info": "20:00 Uhr · Batschkapp · ab 37,55 €",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/evnt_ml4a0kt79s_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.3,
+   "photo_bg": null,
+   "date": "2026-12-23",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-evnt_ml4a0kt79s",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Peter and the Test Tube Babies",
+   "spoken_when": "Mittwoch, 20 Uhr",
+   "price": "ab 37,55 €",
+   "time": "20:00",
+   "spoken_t": "Peter and the Test Tube Babies",
+   "spoken_v": "Batschkapp",
+   "kind": "Konzert",
+   "price_eur": 37.55,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-evnt_ml4a0kt79s",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-evnt_ml4a0kt79s",
+    "description": "Special Guest: Kann Karate\r\n\r\nTo mark the 40th anniversary of the release of the band’s classic (best?) album, ‘Soberphobia’, Peter and the Test Tube Babies will embark on the ‘Soberphobia 2026 Tour’ in Germany this December. Similar to the ‘S.American Frogs Tour’ in 2023, this will be the first, and probably last time ever that the band will attempt to play every single song from the album. And it will ONLY be in Germany on this year’s Christmas tour.  Of course, all of the other classic songs that you know and love will still be in the set.\r\n\r\nDon’t worry if you are Allergic to Life and have a Ghost In Your Bedsit. Just get yourself a Key to The (German) City of your choice and make the most of this never to be repeated experience. Loiuse Wouldn’t Like It? – Nah, she’ll fucking love it!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-in-frankfurt-am-main-batschkapp-am-23-12-2026/e2560178"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ml4fxn27d0",
+   "name": "Internationale Varietérevue 2026/27",
+   "title": "Internationale Varietérevue 2026/27",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 24.12.",
+   "info": "22:00 Uhr · Tigerpalast · ab 105 €",
+   "venue": "Tigerpalast",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_04161cb5f6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.708,
+   "photo_bg": null,
+   "date": "2026-12-24",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_ml4fxn27d0",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Internationale Varietérevue 2026/27",
+   "spoken_when": "Donnerstag, 22 Uhr",
+   "price": "ab 105 €",
+   "time": "22:00",
+   "spoken_t": "Internationale Varietérevue 2026/27",
+   "spoken_v": "Tigerpalast",
+   "kind": "Event",
+   "price_eur": 105.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/internationale-varieterevue-202627-evnt_ml4fxn27d0",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_ml4fxn27d0",
+    "description": "Sie können selbstverständlich das Menü und das Show-Ticket unabhängig voneinander buchen. Bitte kontaktieren Sie bei nicht vorhandenen Preisstufen den Verkauf des Tigerpalastes unter 069 / 9200220.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-internationale-varieterevue-202627-in-frankfurt-am-main-tigerpalast-variete-theater-am-24-12-2026/e2535709"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_72897dcb1c",
+   "name": "BRAVE x Rambazamba – Weihnachts-Special",
+   "title": "BRAVE x Rambazamba",
+   "tag": "Party",
+   "when": "Fr 25.12.",
+   "info": "23:00 Uhr · MTW · ab 16 €",
+   "venue": "MTW",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/ext_72897dcb1c_pad.jpg",
+   "credit": "Bild: Plakat BRAVE x Rambazamba",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.911,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 907.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/brave-x-rambazamba-weihnachts-special/247539",
+   "main": "Party",
+   "spoken": "Brave mal Rambazamba",
+   "spoken_when": "Freitag, 23 Uhr",
+   "price": "ab 16 €",
+   "time": "23:00",
+   "spoken_t": "Brave mal Rambazamba",
+   "spoken_v": "MTW",
+   "kind": "Party",
+   "price_eur": 16.0,
+   "source": "XCEED",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/brave-x-rambazamba-weihnachts-special/247539",
+   "photo_url": "https://images.xceed.me/events/banners/brave-x-rambazamba-weihnachts-special-frankfurt-xceed-square-0c0e.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_26d5a3102b",
+   "name": "CIRCLE (Winter Bloom)",
+   "title": "CIRCLE (Winter Bloom)",
+   "tag": "Electronic",
+   "when": "Fr 25.12.",
+   "info": "23:59 Uhr · Tokonoma · ab 10 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_f36c164cce.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/circle-winter-bloom-1/253317",
+   "main": "Electronic",
+   "spoken": "Circle Winter Bloom",
+   "spoken_when": "Freitag, 23:59 Uhr",
+   "price": "ab 10 €",
+   "time": "23:59",
+   "spoken_t": "Circle Winter Bloom",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 10.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/circle-winter-bloom-1/253317",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/68fe7b8ae85a95d10a68aba9_TOKONOMA%20DRIFT%20WEBSITE-p-1600.jpeg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_4m294p06v8",
+   "name": "Misery. Nach dem Roman von Stephen King",
+   "title": "Misery. Nach dem Roman von Stephen King",
+   "tag": "Theater",
+   "when": "Sa 26.12.",
+   "info": "20:00 Uhr · Stalburg Theater · ab 29 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_2dc9198923.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/misery-nach-dem-roman-von-stephen-king-evnt_4m294p06v8",
+   "main": "Kultur & Shows",
+   "spoken": "Misery. Nach dem Roman von Stephen King",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 29 €",
+   "time": "20:00",
+   "spoken_t": "Misery. Nach dem Roman von Stephen King",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 29.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/misery-nach-dem-roman-von-stephen-king-evnt_4m294p06v8",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/misery-nach-dem-roman-von-stephen-king-evnt_4m294p06v8",
+    "description": "Als der Schriftsteller Paul Sheldon die Hauptfigur seiner erfolgreichen Romanserie „Misery“ sterben lässt, will er sich endlich anspruchsvollerer Literatur widmen. Doch kaum hat er ein neues, tiefgründigeres Buch fertiggestellt, verunglückt er auf schneeglatter Straße in den Bergen Colorados und wird in seinem Wagen eingeklemmt. Die Krankenschwester Annie findet ihn, befreit ihn schwer verletzt aus dem Wrack und nimmt ihn mit auf ihre abgelegene Farm, um ihn zu pflegen. \r\n\r\nEs stellt sich heraus, dass Annie Pauls größter Fan ist und die Romanfigur Misery über alles liebt. Dass diese nun im letzten Roman sterben musste, kann sie nicht verwinden und schmiedet einen Plan. Mit brutaler Gewalt zwingt sie den hilflosen Paul, eine weitere Folge zu schreiben und Misery wiederauferstehen zu lassen. Es entbrennt ein Spiel von gegenseitigen Abhängigkeiten, das sich immer mehr steigert. Paul wird klar, dass er seine bisher größte Geschichte planen muss: wie er mit seinem Leben davonkommt.\r\n\r\n1990 wurde Stephen Kings Bestseller „Misery“ mit Kathy Bates und James Caan erfolgreich verfilmt. Das Drehbuch schrieb Oscar-Preisträger William Goldman, der auch das Theaterstück verfasste. Es hatte im Jahre 2015 am Broadway Premiere.\r\n\r\n\"Laut wird es selten. Das ist feinstes Konversationstheater. Vorerst. Mag sein, dass vorher einige denken: Warum brauchten sie denn Katharina Wiedenhofer, um eine Kampfchoreografie einzustudieren? Nachher denkt man das nicht mehr. Katharina Wiedenhofer hat ganze Arb",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-misery-nach-dem-roman-von-stephen-king-in-frankfurt-am-main-stalburg-theater-am-26-12-2026/e2597714"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_f68b02be4d",
+   "name": "LAUT mit Karotte",
+   "title": "LAUT mit Karotte",
+   "tag": "Electronic",
+   "when": "Sa 26.12.",
+   "info": "22:00 Uhr · Adam Riese · ab 15 €",
+   "venue": "Adam Riese",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/ext_f68b02be4d_pad.jpg",
+   "credit": "Bild: Plakat LAUT / Adam Riese",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.91,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/laut-mit-karotte/252279",
+   "main": "Electronic",
+   "spoken": "Laut mit Karotte",
+   "spoken_when": "Samstag, 22 Uhr",
+   "price": "ab 15 €",
+   "time": "22:00",
+   "spoken_t": "Laut mit Karotte",
+   "spoken_v": "Adam Riese",
+   "kind": "Electronic",
+   "price_eur": 15.0,
+   "source": "XCEED",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/laut-mit-karotte/252279",
+   "photo_url": "https://images.xceed.me/events/banners/laut-mit-karotte-frankfurt-xceed-c2ee.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_82u7rfkhr5",
+   "name": "Wir haben Fragen - EMMVEE & SERDAR",
+   "title": "Wir haben Fragen - EMMVEE & SERDAR",
+   "tag": "Comedy-Shows",
+   "when": "So 27.12.",
+   "info": "19:00 Uhr · Jahrhunderthalle Frankfurt · ab 43,95 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/evnt_82u7rfkhr5_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.91,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/wir-haben-fragen-emmvee-serdar-evnt_82u7rfkhr5",
+   "main": "Kultur & Shows",
+   "spoken": "Wir haben Fragen",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "ab 43,95 €",
+   "time": "19:00",
+   "spoken_t": "Wir haben Fragen",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Comedy-Shows",
+   "price_eur": 43.95,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wir-haben-fragen-emmvee-serdar-evnt_82u7rfkhr5",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wir-haben-fragen-emmvee-serdar-evnt_82u7rfkhr5",
+    "description": "Tickets für EMMVEE & SERDAR Wir haben Fragen in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10230363473098&table=false&choiceSelectionDone=false&productId=10230363471381&tourId=10230363714143"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_w7fpnzqv6q",
+   "name": "Light it up! – Winterjam mit Banjoory, Cashma Hoody & Soundbwoys Destiny",
+   "title": "Light it up!",
+   "tag": "Rock & Pop",
+   "when": "So 27.12.",
+   "info": "20:00 Uhr · ZOOM Frankfurt · ab 24 €",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/evnt_w7fpnzqv6q_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.911,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/light-it-up-winterjam-mit-banjoory-cashma-hoody-soundbwoys-destiny-evnt_w7fpnzqv6q",
+   "main": "Konzerte & Festivals",
+   "spoken": "Light it up",
+   "spoken_when": "Sonntag, 20 Uhr",
+   "price": "ab 24 €",
+   "time": "20:00",
+   "spoken_t": "Light it up",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 24.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/light-it-up-winterjam-mit-banjoory-cashma-hoody-soundbwoys-destiny-evnt_w7fpnzqv6q",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/light-it-up-winterjam-mit-banjoory-cashma-hoody-soundbwoys-destiny-evnt_w7fpnzqv6q",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-light-it-up--winterjam-mit-banjoory-cashma-hoody--soundbwoys-destiny-in-frankfurt-zoom-kantine-am-27-12-2026/e2619849"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 5,
+  "ext": 3,
+  "louco_min": 3,
+  "louco_max": 4,
+  "andere_max": 5
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_72897dcb1c",
+   "name": "BRAVE x Rambazamba – Weihnachts-Special",
+   "date": "2026-12-25",
+   "venue": "MTW",
+   "score": 907.0,
+   "source": "XCEED"
+  },
+  {
+   "id": "ext_f68b02be4d",
+   "name": "LAUT mit Karotte",
+   "date": "2026-12-26",
+   "venue": "Adam Riese",
+   "score": 803.0,
+   "source": "XCEED"
+  },
+  {
+   "id": "ext_26d5a3102b",
+   "name": "CIRCLE (Winter Bloom)",
+   "date": "2026-12-25",
+   "venue": "Tokonoma",
+   "score": 703.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "evnt_82u7rfkhr5",
+   "name": "Wir haben Fragen - EMMVEE & SERDAR",
+   "date": "2026-12-27",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml5raffr5j",
+   "name": "RODGAU MONOTONES",
+   "date": "2026-12-26",
+   "venue": "Batschkapp",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml4a0kt79s",
+   "name": "Peter and the Test Tube Babies - 40 Years anniversary of Soberphobia Tour 2026",
+   "date": "2026-12-23",
+   "venue": "Batschkapp",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w7fpnzqv6q",
+   "name": "Light it up! – Winterjam mit Banjoory, Cashma Hoody & Soundbwoys Destiny",
+   "date": "2026-12-27",
+   "venue": "ZOOM Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_kno89vkri9",
+   "name": "Europa Tour - TAN TASCI",
+   "date": "2026-12-23",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml4fxn27d0",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-24",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_tfu241hpt0",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-25",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5xb4rz11dr",
+   "name": "Europe Tour 2026 - FARHAD DARYA",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5usamgc9v7",
+   "name": "Chris Hopkins´ SWINGING CHRISTMAS - Deutsche und internationale Weihnachtslieder im swingend-eleganten Gewand",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfvdfflwu",
+   "name": "King Georg On Tour - CHRIS HOPKINS´ SWINGING CHRISTMAS",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m294p06v8",
+   "name": "Misery. Nach dem Roman von Stephen King",
+   "date": "2026-12-26",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_fwm9je0nxt",
+   "name": "Corrupted Blood Records - Winter Tour 2026",
+   "date": "2026-12-27",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl3f4dnp1g",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-27",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml6muwody3",
+   "name": "Kunst - Komödie von Yasmina Reza",
+   "date": "2026-12-27",
+   "venue": "Theater Alte Brücke",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "d5e8a2e1761a28eea09893d19b75ea1d197b971f",
+  "event": null
+ }
+}
