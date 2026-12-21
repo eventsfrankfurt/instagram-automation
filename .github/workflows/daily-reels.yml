@@ -51,6 +51,7 @@ jobs:
           echo "FMT=$F" >> $GITHUB_ENV; D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Europe/Berlin date +%F); echo "DAY=$D" >> $GITHUB_ENV
       - name: Einrichten
         if: steps.sel.outputs.go == '1'
+        env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           bash setup.sh
