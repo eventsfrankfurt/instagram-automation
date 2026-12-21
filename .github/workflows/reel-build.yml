@@ -74,7 +74,7 @@ jobs:
             out/${{ inputs.account }}/${{ inputs.format }}/lines.txt
             out/${{ inputs.account }}/${{ inputs.format }}/plan.json
             out/${{ inputs.account }}/${{ inputs.format }}/voice/voice_check.txt
-          retention-days: 14
+          retention-days: 3
       - name: Upload-Ergebnis ins Repo
         if: ${{ always() && inputs.upload_test }}
         run: |

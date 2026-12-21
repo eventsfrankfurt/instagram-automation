@@ -6,14 +6,18 @@ name: Link-Seite aktualisieren
 on:
   push:
     branches: [main]
-    paths: ["accounts/*/posts/**", "tools/linkpage.py", ".github/workflows/linkpage.yml"]
+    paths: ["tools/linkpage.py", ".github/workflows/linkpage.yml"]
+  # Carl 21.12.2026: nicht mehr nach jedem Post-Push (spart Actions-Minuten), sondern 3× täglich nach den Bau-Läufen
   schedule:
     - cron: "11 3 * * *"
+    - cron: "40 6 * * *"     # nach Tages-Reels heute und den Wochen-/Wochenend-Läufen
+    - cron: "40 12 * * *"    # nach Tages-Reels morgen
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: linkpage
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest

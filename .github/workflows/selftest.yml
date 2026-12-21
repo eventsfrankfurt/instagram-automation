@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths: ["efa/**", "accounts/*/account.json", "tools/**", ".github/workflows/selftest.yml"]
   workflow_dispatch:
+concurrency:
+  group: selftest
+  cancel-in-progress: true   # bei mehreren Pushes kurz hintereinander nur den letzten testen
 jobs:
   test:
     runs-on: ubuntu-latest

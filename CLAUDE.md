@@ -213,6 +213,8 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 
 ## Offen
 
+0. **GitHub Actions gesperrt seit 18.12.2026** („recent account payments have failed or your spending limit needs to be increased“) – Carl muss unter github.com → Settings → Billing & plans prüfen. Privates Repo: Gratis-Kontingent (Free ≈ 2.000 Min., 500 MB). Sparmaßnahmen 21.12.: Artefakte nur bei Test-Läufen, Link-Seite 3× täglich, Selbsttest bricht ältere Läufe ab.
+
 1. Tokens mit den neuen Rechten neu erzeugen und Secrets aktualisieren, dann Workflow „Instagram-Verbindung prüfen“ starten.
 2. Öffentlicher Speicher für Karussell-Bilder (Karussells pausiert) – für Reels nicht nötig.
 3. Optional: Freigabe aus der Content-Zentrale vor das automatische Posten schalten (seit 07.12. postet der Workflow ohne Freigabe).
@@ -228,6 +230,6 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
 
 https://eventsfrankfurt.github.io/ (Repo `eventsfrankfurt/eventsfrankfurt.github.io`, öffentlich): Startseite mit Kategorien
 (Heute, Morgen, Dieses Wochenende, Diese Woche, Diesen Monat – immer sichtbar, nach Datum aus allen aktuellen Reels) und Event-Listen mit Ticket-/Info-Links, gebaut von `tools/linkpage.py` aus
-`accounts/events.frankfurt/posts/…`. Workflow **„Link-Seite aktualisieren“** (`.github/workflows/linkpage.yml`) nach jedem
-neuen Post und täglich 03:11 UTC; veröffentlicht nur mit Secret `PAGES_DEPLOY_KEY` (Deploy-Key mit Schreibrecht auf das
+`accounts/events.frankfurt/posts/…`. Workflow **„Link-Seite aktualisieren“** (`.github/workflows/linkpage.yml`) 3× täglich
+(03:11, 06:40, 12:40 UTC; seit 21.12.2026 nicht mehr nach jedem Post-Push, spart Actions-Minuten); veröffentlicht nur mit Secret `PAGES_DEPLOY_KEY` (Deploy-Key mit Schreibrecht auf das
 Pages-Repo, eingerichtet 07.12.2026). Heute/Morgen/Woche rechnet die Seite im Browser mit dem aktuellen Datum. **Eigene Seite je Account** (Carl, 08.12.2026) in dessen Farben, Schriften und Logo (`tools/linkpage.py` → `THEMES`): https://eventsfrankfurt.github.io/frankfurtforgirls/, …/069studentlife/, …/069millenials/. **Louco-Events verlinken immer auf die Louco-Seite** (Carl, 07.12.2026: Louco hat höchste Priorität, auch wenn Louco weiter zu einem Ticketshop führt – das sind Affiliate-Links); nur Events anderer Anbieter verlinken direkt. **Top-5-Listen** (Carl, 17.12.2026): eigener Bereich „Top-5-Listen“ unter den Kategorien, je Thema die neueste Liste ab ihrem Posttag (`posts/top5/<datum>/spots.json`), Seite `/top5/<thema>/` mit Foto, Rang, Chips, Adresse und Button zur offiziellen Website.

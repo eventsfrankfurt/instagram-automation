@@ -101,7 +101,8 @@ jobs:
           git commit -m "$ACC: Tages-Reel $FMT $DAY"
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 10 + 5)); done
       - name: Reel zum Download
-        if: steps.sel.outputs.go == '1' && always() && steps.plan.outputs.ok == '1'
+        # nur bei Test-Läufen von Hand (post = aus) – spart Speicher (Carl 21.12.2026)
+        if: steps.sel.outputs.go == '1' && always() && steps.plan.outputs.ok == '1' && github.event_name == 'workflow_dispatch' && !inputs.post
         uses: actions/upload-artifact@v4
         with:
           name: tages-reel-${{ matrix.acc }}-${{ env.FMT }}
@@ -110,7 +111,7 @@ jobs:
             out/${{ matrix.acc }}/${{ env.FMT }}/caption_reel.txt
             out/${{ matrix.acc }}/${{ env.FMT }}/voice/voice_check.txt
             out/${{ matrix.acc }}/${{ env.FMT }}/qa.json
-          retention-days: 7
+          retention-days: 2
   post:
     needs: build
     if: always() && (github.event_name == 'schedule' || inputs.post)
