@@ -1,0 +1,218 @@
+{
+ "thema": "Italiener",
+ "thema_gesprochen": "Italiener",
+ "outro": "Speicher dir das für deinen nächsten Pasta-Abend!",
+ "hashtags": "#italienerfrankfurt #pastafrankfurt #pizzafrankfurt #frankfurtfood",
+ "recherche": "21.12.2026 (überarbeitet): Preise/Fakten nur von den offiziellen Seiten. Carmelo Greco – 'Frankfurt geht aus 2026' zum 37. Mal Platz 1 'Italian Fine Dining', Falstaff 2027 91 Punkte, Michelin-Stern 2011–2025 (carmelo-greco.de/presse, top-magazin-frankfurt.de); Karte 'Culinary Moments' (ohne Datum); Weihnachten nur 24.–27.12. geschlossen. Pizzeria Giulio – Speisekarte (PDF 23.10.2026) mit Auszeichnung 'Frankfurt geht aus! Beste Pizzeria Ostend/Frankfurt', 4,9 Sterne bei ~2.300 Bewertungen (werkenntdenbesten.de); Mo–Fr geöffnet. Villa Lauda – seit über 30 Jahren, OpenTable 4,9 bei 163 Bewertungen, Schlemmer Atlas 1,5 Kochlöffel; Speisekarte als Bild 'Estate 2026' (Seite nennt sie 'aktuelle Herbstkarte'); Mo–Fr mittags+abends, Sa abends. VAIVAI – seit 2012, OpenTable 4,6 bei 800+ Bewertungen; Speisekarte-PDF 2026 (erstellt 10.12.2025); täglich geöffnet; schwächster Küchen-Bezug (viel Grill). Questione di Gusto – seit 2015 am Liebfrauenberg, täglich 11–22 Uhr, wirbt mit Weihnachtsfeiern; Beliebtheit nur schwach belegt (OpenTable 3,8 bei 3, speisekarte.de 4,5 bei 2 Bewertungen) – Ersatz für Rang 5, falls bessere Quelle gefunden. Keine Weihnachtsschließung für den 22.12. auf den Seiten von Giulio, Villa Lauda, VAIVAI, Questione di Gusto.",
+ "spots": [
+  {
+   "rang": 5,
+   "name": "Questione di Gusto",
+   "name_gesprochen": "Kwestione di Gusto",
+   "art": "Restaurant",
+   "stadtteil": "Altstadt",
+   "adresse": "Liebfrauenberg 37, 60313 Frankfurt am Main",
+   "website": "https://www.questionedigusto.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🍕 Mitten in der Altstadt",
+     "sprechen": "Italiener in der Altstadt, gegenüber der Kleinmarkthalle",
+     "quelle": "https://www.questionedigusto.de/"
+    },
+    {
+     "frage": "warum",
+     "text": "🔥 Pizza aus dem Steinofen",
+     "sprechen": "Knusprige Pizza direkt aus dem Steinofen",
+     "quelle": "https://www.questionedigusto.de/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍕 Marinara für 7,50 €",
+     "sprechen": "Pizza Marinara für 7,50 Euro",
+     "quelle": "https://www.questionedigusto.de/speisekarte (aktuelle Karte, ohne Datum)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/6adb18a02e126349af662e65/3e30e113-3ea5-4eb7-bdb0-f7111c18dc91/pizza-questione-di-gusto-frankfurt-2.jpg",
+     "quelle_seite": "https://www.questionedigusto.de/",
+     "menschen": true,
+     "beschreibung": "Hände reiben Käse über eine frische Steinofen-Pizza"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/6adb18a02e126349af662e65/10b98d90-ddc8-4b61-b2a4-1c2a00ad8631/francesco-questione-di-gusto.jpg",
+     "quelle_seite": "https://www.questionedigusto.de/",
+     "menschen": true,
+     "beschreibung": "Gastgeber Francesco (Service) lächelnd im Restaurant"
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "name": "VAIVAI",
+   "name_gesprochen": "Wai Wai",
+   "art": "Restaurant",
+   "stadtteil": "Westend",
+   "adresse": "Grüneburgweg 16, 60322 Frankfurt am Main",
+   "website": "https://vaivai.de/frankfurt",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🍷 Italian Grill & Bar",
+     "sprechen": "Italienischer Grill und Bar im Westend",
+     "quelle": "https://vaivai.de/frankfurt"
+    },
+    {
+     "frage": "warum",
+     "text": "🔥 Italienische Landküche",
+     "sprechen": "Italienische Landküche mit hausgemachter Pasta",
+     "quelle": "https://vaivai.de/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍝 Pasta-Gerichte ab 26 €",
+     "sprechen": "Pasta ab 26 Euro",
+     "quelle": "https://vaivai.de/frankfurt/wp-content/uploads/2026/02/VAIVAI-Speisekarte-2026.pdf (Speisekarte 2026; Veggie Lasagne / Strozzapreti 26 €)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://vaivai.de/frankfurt/wp-content/uploads/2026/02/2023-12-18-Frankfurt-am-Main-VAIVAI-Betriebsgesellschaft-Grueneburgweg-16-offenblende-RABR-0029.jpg",
+     "quelle_seite": "https://vaivai.de/frankfurt",
+     "menschen": true,
+     "beschreibung": "Hände eines Gastes schneiden ein Steak (nur Hände sichtbar)"
+    },
+    {
+     "url": "https://vaivai.de/frankfurt/wp-content/uploads/2026/02/16_2025_12_05_Weihnachtsfeier_VAIVAI.jpg",
+     "quelle_seite": "https://vaivai.de/frankfurt",
+     "beschreibung": "Reihen von Vorspeisen-Gläsern, warmes Licht"
+    }
+   ]
+  },
+  {
+   "rang": 3,
+   "name": "Ristorante Villa Lauda",
+   "name_gesprochen": "Ristorante Villa Lauda",
+   "art": "Restaurant",
+   "stadtteil": "Nordend",
+   "adresse": "Baustraße 16, 60322 Frankfurt am Main",
+   "website": "https://www.villalauda.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🏡 Seit über 30 Jahren",
+     "sprechen": "Seit über 30 Jahren ein Italiener im Nordend",
+     "quelle": "https://www.villalauda.de/"
+    },
+    {
+     "frage": "warum",
+     "text": "🍄 Trüffel als Leidenschaft",
+     "sprechen": "Hausgemachte Tagliatelle mit Trüffel",
+     "quelle": "https://www.villalauda.de/ (\"Trüffel sind unsere Leidenschaft\"); Speisekarte: Tagliatelle al Tartufo, hausgemacht, 32 €"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍝 Pasta ab 18,50 €",
+     "sprechen": "Pasta ab 18,50 Euro",
+     "quelle": "https://www.villalauda.de/wp-content/uploads/2026/08/compressO-WhatsApp-Image-2026-05-29-at-13.30.35-1.jpg (Speisekarte 'Estate 2026', verlinkt auf https://www.villalauda.de/speisekarte/; Penne all'Arrabbiata / Spaghetti Aglio e Olio 18,50 €)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.villalauda.de/wp-content/uploads/2015/11/Foto-29.05.15-20-10-31.jpg",
+     "quelle_seite": "https://www.villalauda.de/",
+     "beschreibung": "Tagliatelle mit Fleischragout im weißen Teller"
+    },
+    {
+     "url": "https://www.villalauda.de/wp-content/uploads/2015/11/Foto-15.06.15-14-57-40.jpg",
+     "quelle_seite": "https://www.villalauda.de/",
+     "beschreibung": "gedeckter Tisch auf der Terrasse mit Weingläsern"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "name": "Pizzeria Giulio",
+   "name_gesprochen": "Pizzeria Dschulio",
+   "art": "Pizzeria",
+   "stadtteil": "Ostend",
+   "adresse": "Intzestraße 3b, 60314 Frankfurt am Main",
+   "website": "https://www.pizzeriagiulio.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🍕 Pizzeria im Ostend",
+     "sprechen": "Eine kleine Pizzeria im Ostend",
+     "quelle": "https://www.pizzeriagiulio.de/"
+    },
+    {
+     "frage": "warum",
+     "text": "👨‍🍳 Pizzabäcker und Koch",
+     "sprechen": "Giulio ist Pizzabäcker und gelernter Koch",
+     "quelle": "https://www.pizzeriagiulio.de/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍕 Margherita für 10 €",
+     "sprechen": "Pizza Margherita für zehn Euro",
+     "quelle": "https://www.pizzeriagiulio.de/wp-content/uploads/G_Speisekarte_210x297_1023.pdf (Speisekarte, PDF vom 23.10.2026)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.pizzeriagiulio.de/wp-content/uploads/2021/02/DSCF4543-scaled.jpg",
+     "quelle_seite": "https://www.pizzeriagiulio.de/",
+     "beschreibung": "Spaghetti mit Venusmuscheln auf Holzbrett"
+    },
+    {
+     "url": "https://www.pizzeriagiulio.de/wp-content/uploads/2021/02/DSCF4396-scaled.jpg",
+     "quelle_seite": "https://www.pizzeriagiulio.de/",
+     "beschreibung": "Pasta-Teller mit Mozzarella und Sprossen"
+    }
+   ]
+  },
+  {
+   "rang": 1,
+   "name": "Ristorante Carmelo Greco",
+   "name_gesprochen": "Ristorante Karmelo Greko",
+   "art": "Restaurant",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Ziegelhüttenweg 1–3, 60598 Frankfurt am Main",
+   "website": "https://carmelo-greco.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "⭐ Italian Fine Dining",
+     "sprechen": "Italienische Spitzenküche in Sachsenhausen",
+     "quelle": "https://carmelo-greco.de/presse/"
+    },
+    {
+     "frage": "warum",
+     "text": "🍝 Hausgemachte Pasta",
+     "sprechen": "Hausgemachte Pasta wie Ravioli Carbonara",
+     "quelle": "https://carmelo-greco.de/cucina/"
+    },
+    {
+     "frage": "kosten",
+     "text": "💶 Gnocchetti für 29 €",
+     "sprechen": "Gnocchetti à la carte für 29 Euro",
+     "quelle": "https://carmelo-greco.de/culinarymoments/ (aktuelle Karte, ohne Datum; à la carte ab zwei Gängen)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://carmelo-greco.de/wp-content/uploads/2026/09/Carmelo-Greco-September-006-2048x1366.jpg",
+     "quelle_seite": "https://carmelo-greco.de/cucina/",
+     "menschen": true,
+     "beschreibung": "Koch Carmelo Greco richtet in der Küche einen Teller an"
+    },
+    {
+     "url": "https://carmelo-greco.de/wp-content/uploads/2026/08/Carbonara-MG-Stella-1-1920x1440.jpg",
+     "quelle_seite": "https://carmelo-greco.de/cucina/",
+     "beschreibung": "Ravioli Carbonara im weißen Teller auf Holztisch"
+    }
+   ]
+  }
+ ]
+}

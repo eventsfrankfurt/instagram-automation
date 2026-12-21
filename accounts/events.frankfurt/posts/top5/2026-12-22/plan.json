@@ -1,0 +1,81 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "top5",
+ "format": "top5",
+ "style": "top5",
+ "thema": "Italiener",
+ "start": "2026-12-22",
+ "end": "2026-12-22",
+ "spots_file": "spots/italiener.json",
+ "voice_model": "gemini-2.5-flash-preview-tts",
+ "events": [
+  {
+   "id": "spot1",
+   "title": "Ristorante Carmelo Greco",
+   "venue": "Sachsenhausen",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/1_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-22",
+   "multi": true,
+   "url": "https://carmelo-greco.de/"
+  },
+  {
+   "id": "spot5",
+   "title": "Questione di Gusto",
+   "venue": "Altstadt",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/5_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-22",
+   "multi": true,
+   "url": "https://www.questionedigusto.de/"
+  },
+  {
+   "id": "spot4",
+   "title": "VAIVAI",
+   "venue": "Westend",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/4_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-22",
+   "multi": true,
+   "url": "https://vaivai.de/frankfurt"
+  },
+  {
+   "id": "spot3",
+   "title": "Ristorante Villa Lauda",
+   "venue": "Nordend",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/3_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-22",
+   "multi": true,
+   "url": "https://www.villalauda.de/"
+  },
+  {
+   "id": "spot2",
+   "title": "Pizzeria Giulio",
+   "venue": "Ostend",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/2_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-22",
+   "multi": true,
+   "url": "https://www.pizzeriagiulio.de/"
+  }
+ ],
+ "thumb": {
+  "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/1_0.jpg"
+ },
+ "cover": {
+  "photo_sha": "8d3c38f20c6f48fc91a9b3d981fa3cc7ceda3ad2",
+  "event": null
+ }
+}
