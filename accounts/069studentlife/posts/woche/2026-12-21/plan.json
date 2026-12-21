@@ -1,0 +1,514 @@
+{
+ "account": "069studentlife",
+ "handle": "069studentlife",
+ "generator": "studi",
+ "style": null,
+ "hook": {
+  "spoken": "Konzert oder Party? Hier kommen 6 Events für diese Woche in Frankfurt.",
+  "screen": "Konzert oder Party?",
+  "id": "pool:teaser5",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "diese Woche",
+   "fuer": "für diese Woche",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "woche",
+ "start": "2026-12-21",
+ "end": "2026-12-27",
+ "teaser": false,
+ "thumb": {
+  "fmt": "woche",
+  "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/event_47f3a3fcba.jpg",
+  "photo_aspect": 0.775,
+  "photo_bg": null,
+  "credit": "Sankt Bonifatius Frankfurt",
+  "kw": 52,
+  "days": [
+   "Mo 21",
+   "Di 22",
+   "Mi 23",
+   "Do 24",
+   "Fr 25",
+   "Sa 26",
+   "So 27"
+  ],
+  "hot": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "sub": "21.12. – 27.12. · 6 Tipps"
+ },
+ "intro_title": "Was geht diese Woche?",
+ "intro_pill": "KW 52 · 21.12. – 27.12.",
+ "events": [
+  {
+   "id": "evnt_c7aod1b6bh",
+   "name": "HOLY BALLROOM - BEST OF PARTY TUNES - DIFFERENT STYLES",
+   "title": "HOLY BALLROOM",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 24.12.",
+   "info": "23:00 Uhr · Batschkapp · ab 18,80 €",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/event_264982a866.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.7,
+   "photo_bg": null,
+   "date": "2026-12-24",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/holy-ballroom-best-of-party-tunes-different-styles-evnt_c7aod1b6bh",
+   "main": "Freizeitaktivitäten",
+   "spoken": "HOLY BALLROOM",
+   "spoken_when": "Donnerstag, 23 Uhr",
+   "price": "ab 18,80 €",
+   "time": "23:00",
+   "spoken_t": "HOLY BALLROOM",
+   "spoken_v": "Batschkapp",
+   "kind": "Party",
+   "price_eur": 18.8,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/holy-ballroom-best-of-party-tunes-different-styles-evnt_c7aod1b6bh",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/holy-ballroom-best-of-party-tunes-different-styles-evnt_c7aod1b6bh",
+    "description": "ALLE JAHRE WIEDER!\r\nDie Party des Jahres, die Party der Stadt. Seit Generationen feiert Frankfurt in und vor der Batschkapp die Heilige Nacht! Wir freuen uns auch in diesem Jahr auf die längste Partyreihe der Stadt. Deshalb braucht es nicht viele Worte: Heiligabend, Batschkapp, Glühwein, Party! Damit ist genug gesagt über den Frankfurter Klassiker schlechthin.\r\nDie Batschkapp am Heiligen Abend... wir freuen uns riesig auf diese Nacht mit euch;\r\n \r\nMusic:\r\nBEST OF PARTY TUNES - DIFFERENT STYLES\r\n80s, 90s, 2000s, 2010s Party Hits Hits Hits\r\nmit dem THE ZOO DJ Team\r\n \r\nEinlass: 23 Uhr\r\n \r\nEintritt:\r\nEarly Bird: 11€ (zzgl. Gebühren) - bis 08.11.2026\r\nStandard: 13€ (zzgl. Gebühren) - bis 13.12.2026\r\nRest Tickets: 16€ (zzgl. Gebühren) - ab 14.12.2026",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-holy-ballroom-best-of-party-tunes-different-styles-in-frankfurt-am-main-batschkapp-am-24-12-2026/e2627540"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_72897dcb1c",
+   "name": "BRAVE x Rambazamba – Weihnachts-Special",
+   "title": "BRAVE x Rambazamba",
+   "tag": "Party",
+   "when": "Fr 25.12.",
+   "info": "23:00 Uhr · MTW · ab 16 €",
+   "venue": "MTW",
+   "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/brave_pad.jpg",
+   "credit": "Bild: Plakat BRAVE x Rambazamba",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.45,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 908.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/brave-x-rambazamba-weihnachts-special/247539",
+   "main": "Party",
+   "spoken": "Brave mal Rambazamba",
+   "spoken_when": "Freitag, 23 Uhr",
+   "price": "ab 16 €",
+   "time": "23:00",
+   "spoken_t": "Brave mal Rambazamba",
+   "spoken_v": "MTW",
+   "kind": "Party",
+   "price_eur": 16.0,
+   "source": "XCEED",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/brave-x-rambazamba-weihnachts-special/247539",
+   "photo_url": "https://images.xceed.me/events/banners/brave-x-rambazamba-weihnachts-special-frankfurt-xceed-square-0c0e.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_26d5a3102b",
+   "name": "CIRCLE (Winter Bloom)",
+   "title": "CIRCLE (Winter Bloom)",
+   "tag": "Electronic",
+   "when": "Fr 25.12.",
+   "info": "23:59 Uhr · Tokonoma · ab 10 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/event_f36c164cce.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/circle-winter-bloom-1/253317",
+   "main": "Electronic",
+   "spoken": "Circle Winter Bloom",
+   "spoken_when": "Freitag, 23:59 Uhr",
+   "price": "ab 10 €",
+   "time": "23:59",
+   "spoken_t": "Circle Winter Bloom",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 10.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/circle-winter-bloom-1/253317",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/68fe7b8ae85a95d10a68aba9_TOKONOMA%20DRIFT%20WEBSITE-p-1600.jpeg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_5k7trrm9ha",
+   "name": "The Hang Session #3 - Cooles Christmas Kenny Wheeler",
+   "title": "The Hang Session #3",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Sa 26.12.",
+   "info": "20:00 Uhr · Sankt Bonifatius Frankfurt · ab 15 €",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/event_47f3a3fcba.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.775,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 40.0,
+   "share_url": "https://louco.app/events/the-hang-session-3-cooles-christmas-kenny-wheeler-evnt_5k7trrm9ha",
+   "main": "Freizeitaktivitäten",
+   "spoken": "The Hang Session #3",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 15 €",
+   "time": "20:00",
+   "spoken_t": "The Hang Session #3",
+   "spoken_v": "Sankt Bonifatius Frankfurt",
+   "kind": "Impro",
+   "price_eur": 15.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/the-hang-session-3-cooles-christmas-kenny-wheeler-evnt_5k7trrm9ha",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/the-hang-session-3-cooles-christmas-kenny-wheeler-evnt_5k7trrm9ha",
+    "description": "Wie kann ein kanadischer Trompeter vier Jungs aus Baden-Württemberg, Frankfurt und der Pfalz dafür mitverantwortlich machen, dass sie zehn Jahre später nicht nur eng befreundet, sondern auch international als Musiker unterwegs sind? Kenny Wheeler hat seinen Anteil daran. In einem Hochschulensemble entdeckten Jojo, Jonas, Paul und Mario gemeinsam mit ihrem Professor Rainer Böhm die musikalische Tiefe und den besonderen Kosmos des kanadischen Trompeters. Aus gemeinsamer Begeisterung, dem Drang, musikalisch zu wachsen, und unzähligen gemeinsamen Stunden wurde eine Freundschaft, die bis heute trägt. Damals nannten sie ihr Ensemble „Cooles Kenny Wheeler“ – und an Weihnachten wird es Zeit für ein Wiedersehen: Cooles Christmas Kenny Wheeler.\n\nThe Hang ist eine neue Jazz Session im Rhein-Main-Gebiet — präsentiert von 'Die Fabrik' und Musiker:innen aus der Szene, offen für neugierige Improvisator:innen, Studierende, Profis und alle, die ernsthaft Lust auf Zusammenspiel und neue Begegnungen haben.\n\nNach dem Opening Set wird die Bühne geöffnet: für spontane Besetzungen, neue musikalische Verbindungen und den gemeinsamen Fokus auf Interaktion und Improvisation. Begleitet wird der Abend durch die Hosts, die Impulse setzen, den Musiker:innen die Bühne bereiten und bei Bedarf auch den einen oder anderen Tune im Gepäck haben.\n\nIm Mittelpunkt stehen moderner Jazz und improvisierte Musik in einem offenen Rahmen — nicht als klassische „Beginner Jam“, sondern als Raum für musikalischen Austausch",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-the-hang-session-3-cooles-christmas-kenny-wheeler-in-frankfurt-am-main-sankt-bonifatius-konzertsaal-ug-am-26-12-2026/e2641909"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_f68b02be4d",
+   "name": "LAUT mit Karotte",
+   "title": "LAUT mit Karotte",
+   "tag": "Electronic",
+   "when": "Sa 26.12.",
+   "info": "22:00 Uhr · Adam Riese · ab 15 €",
+   "venue": "Adam Riese",
+   "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/laut_pad.jpg",
+   "credit": "Bild: Plakat LAUT / Adam Riese",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.25,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/laut-mit-karotte/252279",
+   "main": "Electronic",
+   "spoken": "Laut mit Karotte",
+   "spoken_when": "Samstag, 22 Uhr",
+   "price": "ab 15 €",
+   "time": "22:00",
+   "spoken_t": "Laut mit Karotte",
+   "spoken_v": "Adam Riese",
+   "kind": "Electronic",
+   "price_eur": 15.0,
+   "source": "XCEED",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/laut-mit-karotte/252279",
+   "photo_url": "https://images.xceed.me/events/banners/laut-mit-karotte-frankfurt-xceed-c2ee.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apju7gfu1i",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "title": "Löwen Frankfurt vs. Kölner Haie",
+   "tag": "Sonstiger Sport",
+   "when": "So 27.12.",
+   "info": "19:00 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069studentlife/woche/img/loewen_heimspiel.jpg",
+   "credit": "Bild: Löwen Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "ab 9 €",
+   "time": "19:00",
+   "spoken_t": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-27-12-2026/e2593584",
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-27-12-2026/e2599815"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_72897dcb1c",
+   "name": "BRAVE x Rambazamba – Weihnachts-Special",
+   "date": "2026-12-25",
+   "venue": "MTW",
+   "score": 908.0,
+   "source": "XCEED"
+  },
+  {
+   "id": "ext_f68b02be4d",
+   "name": "LAUT mit Karotte",
+   "date": "2026-12-26",
+   "venue": "Adam Riese",
+   "score": 803.0,
+   "source": "XCEED"
+  },
+  {
+   "id": "ext_26d5a3102b",
+   "name": "CIRCLE (Winter Bloom)",
+   "date": "2026-12-25",
+   "venue": "Tokonoma",
+   "score": 703.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "evnt_5k7trrm9ha",
+   "name": "The Hang Session #3 - Cooles Christmas Kenny Wheeler",
+   "date": "2026-12-26",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 40.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c7aod1b6bh",
+   "name": "HOLY BALLROOM - BEST OF PARTY TUNES - DIFFERENT STYLES",
+   "date": "2026-12-24",
+   "venue": "Batschkapp",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfvdfflwu",
+   "name": "King Georg On Tour - CHRIS HOPKINS´ SWINGING CHRISTMAS",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apju7gfu1i",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "date": "2026-12-27",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "f1994b41fd3637e752ff47f4e8d779e913e5d2d7",
+  "event": null
+ }
+}
