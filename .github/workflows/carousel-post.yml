@@ -1,0 +1,69 @@
+name: Karussell posten
+# Postet fertige Karussells aus karussells/<handle>/<name>/ (01.jpg …, caption.txt, post.json = Freigabe), je Ordner nur einmal
+# (posted.json). Instagram braucht öffentliche Bild-URLs: die Bilder liegen dafür kurz im öffentlichen Pages-Repo unter /k/<name>/
+# und werden nach dem Posten wieder entfernt. Braucht die Secrets PAGES_DEPLOY_KEY und IG_TOKEN_<ACCOUNT>.
+on:
+  push:
+    branches: [main]
+    paths: ["karussells/**/post.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: carousel-post
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Offene Karussells
+        id: todo
+        run: |
+          T=""; for p in karussells/*/*/post.json; do d=$(dirname "$p"); [ -f "$d/posted.json" ] || T="$T $d"; done
+          echo "Offen:$T"; echo "dirs=$T" >> "$GITHUB_OUTPUT"
+      - name: Bilder öffentlich legen (GitHub Pages)
+        if: steps.todo.outputs.dirs != ''
+        env: {KEY: "${{ secrets.PAGES_DEPLOY_KEY }}"}
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/pages && chmod 600 ~/.ssh/pages
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/pages" git clone --depth 1 git@github.com:eventsfrankfurt/eventsfrankfurt.github.io.git site
+          for d in ${{ steps.todo.outputs.dirs }}; do n=$(basename "$d"); mkdir -p "site/k/$n"; cp "$d"/*.jpg "site/k/$n/"; done
+          cd site && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Karussell-Bilder (temporär)" && GIT_SSH_COMMAND="ssh -i ~/.ssh/pages" git push -q origin HEAD
+      - name: Warten, bis die Bilder erreichbar sind
+        if: steps.todo.outputs.dirs != ''
+        run: |
+          for d in ${{ steps.todo.outputs.dirs }}; do n=$(basename "$d"); u="https://eventsfrankfurt.github.io/k/$n/01.jpg"
+            for i in $(seq 1 60); do c=$(curl -s -o /dev/null -w '%{http_code}' "$u"); [ "$c" = 200 ] && echo "ok $u" && break; sleep 10; done
+            [ "$c" = 200 ] || { echo "::error::$u nicht erreichbar"; exit 1; }; done
+      - name: Posten
+        if: steps.todo.outputs.dirs != ''
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
+          IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
+          IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
+        run: |
+          rc=0
+          for d in ${{ steps.todo.outputs.dirs }}; do n=$(basename "$d")
+            python tools/post_carousel.py "$d" "https://eventsfrankfurt.github.io/k/$n" 2>&1 | tee "$d/post_log.txt" || true
+            [ -f "$d/posted.json" ] || rc=1; done
+          exit $rc
+      - name: Bilder wieder entfernen
+        if: always() && steps.todo.outputs.dirs != ''
+        run: |
+          [ -d site ] || exit 0; cd site
+          for d in ${{ steps.todo.outputs.dirs }}; do n=$(basename "$d"); [ -f "../$d/posted.json" ] && git rm -rq "k/$n" || true; done
+          git diff --cached --quiet || { git commit -qm "Karussell-Bilder entfernt (gepostet)"; GIT_SSH_COMMAND="ssh -i ~/.ssh/pages" git push -q origin HEAD; }
+      - name: Ergebnis ins Repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add karussells/*/*/posted.json karussells/*/*/post_log.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Karussell gepostet: posted.json"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
