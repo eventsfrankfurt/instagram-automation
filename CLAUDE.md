@@ -63,7 +63,7 @@ Account-Filter an; `render` nimmt den Generator aus `account.json` → `generato
 - Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
 - **Musik** (Carl, 09.12.2026): events.frankfurt nutzt „Upbeat Funk Retro Vlog“ von Infraction (`assets_music/infraction_upbeat_funk_retro_vlog.mp3`, erste 110 s der 5-Titel-Datei), `account.json` → `music` {file, volume 0.304 (Carl 14.12.: 20 % leiser), **drop 17.0**}. **Sekunde 17 im Song fällt immer genau auf das erste Event** (`efa/gens/common.add_music`): ist das Intro/der Hook kürzer, startet der Song mittendrin; ist es länger als 17 s, setzt der Song entsprechend später ein. Andere Accounts erst nach Carls OK (Musik hängt bisher nur am efa-Generator). Ohne `music` laufen Reels ohne Musik.
 - Test ohne Stimme: `render --silent` (stumme Schnipsel) – nur zum Prüfen, nie ablegen oder posten.
-- Studi-Sticker (Carls Bögen) liegen in efa/gens/studi/st und lib; Schriften für alle per `python3 -m efa.bootstrap_assets`.
+- Studi-Sticker (Carls Bögen, efa/gens/studi/st und lib) und Musik (`assets_music/`) liegen seit 21.12.2026 im **privaten Repo `eventsfrankfurt/instagram-assets`** (Lizenz: nicht weitergeben; dieses Repo ist öffentlich). `setup.sh` holt sie an dieselben Pfade – in Actions mit Secret `ASSETS_TOKEN` (Fine-grained Token, nur Lesen), in Claude-Sitzungen über den Git-Proxy (Repo muss der Sitzung hinzugefügt sein). Neue Musik/Sticker nur dort ablegen. Schriften für alle per `python3 -m efa.bootstrap_assets`.
 
 ## Hooks (Aufhänger der ersten 1–2 Sekunden)
 

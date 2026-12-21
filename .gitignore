@@ -3,3 +3,8 @@ __pycache__/
 efa/assets/
 accounts/*/.assets/
 out/
+
+# Lizenzierte Medien liegen im privaten Repo eventsfrankfurt/instagram-assets (setup.sh holt sie)
+assets_music/
+efa/gens/studi/st/
+efa/gens/studi/lib/
