@@ -1,0 +1,481 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "style": null,
+ "hook": {
+  "spoken": "Lachen statt Couch.",
+  "screen": "lachen statt couch",
+  "id": "data:lachen statt couch"
+ },
+ "format": "feierabend",
+ "start": "2026-12-21",
+ "end": "2026-12-24",
+ "teaser": false,
+ "thumb": {
+  "fmt": "feierabend",
+  "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_f38fc1ba66.jpg",
+  "photo_aspect": 1.0,
+  "photo_bg": null,
+  "credit": "Logenhaus zur Einigkeit",
+  "sub": "21. – 24. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 21. – So 24. Dezember",
+ "events": [
+  {
+   "id": "evnt_c3bqmi6b4e",
+   "name": "Wen Hui & Living Dance Studio - wir/us",
+   "title": "Wen Hui & Living Dance Studio",
+   "tag": "Ballett & Tanz",
+   "when": "Mo 21.12.",
+   "info": "20:00 Uhr · Künstler*innenhaus Mousonturm",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_c911668a35.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-21",
+   "multi": false,
+   "score": 8.0,
+   "share_url": "https://louco.app/events/wen-hui-living-dance-studio-wirus-evnt_c3bqmi6b4e",
+   "main": "Kultur & Shows",
+   "spoken": "Wen Hui & Living Dance Studio",
+   "spoken_when": "Montag, 20 Uhr",
+   "price": "",
+   "time": "20:00",
+   "spoken_t": "Wen Hui und Living Dance Studio",
+   "spoken_v": "Musonturm",
+   "kind": "Ballett & Tanz",
+   "price_eur": null,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wen-hui-living-dance-studio-wirus-evnt_c3bqmi6b4e",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wen-hui-living-dance-studio-wirus-evnt_c3bqmi6b4e",
+    "description": "2022 zog die Choreografin Wen Hui mit 62 Jahren von Peking nach Frankfurt am Main. Viele staunten. Denn die Jahre über sechzig werden allgemein als Endphase des Lebens bezeichnet. Wen Hui wagte jedoch einen radikalen Neuanfang – inspiriert von der chinesischen Vorstellung, dass mit dem sechzigsten Lebensjahr ein neuer Lebenszyklus beginnt. In „wir/us“ lädt die Choreografin sieben Frankfurterinnen über 60 ein, mit ihr die Bühne zu teilen und diese besondere Lebensphase zu erkunden. Alle bringen sehr individuelle Lebensgeschichten und Erfahrungen gesellschaftlicher Veränderungen ein, die sich in ihre Körper eingeschrieben haben. Während älter werdende Körper von Frauen im Alltag häufig unsichtbar gemacht werden, entdecken Wen Hui und ihre Mitstreiterinnen sie als kostbare Wissensspeicher, als Quelle der Komplizenschaft, der Widerständigkeit und des Aufbruchs. Und verwandeln die Bühne in einen Ort des Spielens, des Albernseins und des Feierns.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-wen-hui--living-dance-studio-wirus-in-frankfurt-am-main-mousonturm-saal-am-21-12-2026/e2631889"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_556542_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_142484ce3e",
+   "name": "Candlelight: Weihnachtsklassiker",
+   "title": "Candlelight: Weihnachtsklassiker",
+   "tag": "Konzert",
+   "when": "Mo 21.12.",
+   "info": "20:30 Uhr · Logenhaus zur Einigkeit · ab 36 €",
+   "venue": "Logenhaus zur Einigkeit",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/event_f38fc1ba66.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-21",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://feverup.com/m/712095",
+   "main": "Konzert",
+   "spoken": "Kändellait: Weihnachtsklassiker",
+   "spoken_when": "Montag, 20:30 Uhr",
+   "price": "ab 36 €",
+   "time": "20:30",
+   "spoken_t": "Kändellait: Weihnachtsklassiker",
+   "spoken_v": "Logenhaus zur Einigkeit",
+   "kind": "Konzert",
+   "price_eur": 36.0,
+   "source": "Fever",
+   "extern": true,
+   "url": "https://feverup.com/m/712095",
+   "photo_url": "https://applications-media.feverup.com/image/upload/fever2/plan/photo/fe5444ee-3f93-11f0-a5a4-6ee326aa2bcb.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_13a0c77360",
+   "name": "Comedy Nation – Stand-up",
+   "title": "Comedy Nation – Stand-up",
+   "tag": "Comedy",
+   "when": "Mo 21.12.",
+   "info": "21:00 Uhr · Comedy Club Frankfurt · ab 19,90 €",
+   "venue": "Comedy Club Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/ext_13a0c77360_pad.jpg",
+   "credit": "Bild: Comedy Club Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.149,
+   "photo_bg": null,
+   "date": "2026-12-21",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://www.comedyclubfrankfurt.de/shows/14066",
+   "main": "Comedy",
+   "spoken": "Comedy Näischen",
+   "spoken_when": "Montag, 21 Uhr",
+   "price": "ab 19,90 €",
+   "time": "21:00",
+   "spoken_t": "Comedy Näischen",
+   "spoken_v": "Comedy Club Frankfurt",
+   "kind": "Comedy",
+   "price_eur": 19.9,
+   "source": "Comedy Club Frankfurt",
+   "extern": true,
+   "url": "https://www.comedyclubfrankfurt.de/shows/14066",
+   "photo_url": "https://yddipficdegaegdtsikf.supabase.co/storage/v1/object/public/assets/field/312/0.0t285gcxmgh.avif",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_b54b4e423f",
+   "name": "SHOWTIME! Deutscher Comedy Cocktail",
+   "title": "SHOWTIME! Deutscher Comedy Cocktail",
+   "tag": "Comedy",
+   "when": "Di 22.12.",
+   "info": "19:30 Uhr · French Bento Bar · ab 11,83 €",
+   "venue": "French Bento Bar",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/ext_b54b4e423f_pad.jpg",
+   "credit": "Bild: The Comedy Community",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.401,
+   "photo_bg": null,
+   "date": "2026-12-22",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://www.eventbrite.de/e/showtime-deutscher-comedy-cocktail-in-der-french-bento-bar-tickets-1978798157557",
+   "main": "Comedy",
+   "spoken": "Showtime – Deutscher Comedy Cocktail",
+   "spoken_when": "Dienstag, 19:30 Uhr",
+   "price": "ab 11,83 €",
+   "time": "19:30",
+   "spoken_t": "Showtime – Deutscher Comedy Cocktail",
+   "spoken_v": "French Bento Bar",
+   "kind": "Comedy",
+   "price_eur": 11.83,
+   "source": "Eventbrite",
+   "extern": true,
+   "url": "https://www.eventbrite.de/e/showtime-deutscher-comedy-cocktail-in-der-french-bento-bar-tickets-1978798157557",
+   "photo_url": "https://cdn.evbuc.com/images/1194736588/574447759039/1/original.20260930-161204",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_kno89vkri9",
+   "name": "Europa Tour - TAN TASCI",
+   "title": "Europa Tour - TAN TASCI",
+   "tag": "Rock & Pop",
+   "when": "Mi 23.12.",
+   "info": "20:30 Uhr · Jahrhunderthalle Frankfurt · ab 70,25 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/venue_fc4ad990fd.jpg",
+   "credit": "Location: Jahrhunderthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 2.516,
+   "photo_bg": null,
+   "date": "2026-12-23",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/europa-tour-tan-tasci-evnt_kno89vkri9",
+   "main": "Konzerte & Festivals",
+   "spoken": "Europa Tour - TAN TASCI",
+   "spoken_when": "Mittwoch, 20:30 Uhr",
+   "price": "ab 70,25 €",
+   "time": "20:30",
+   "spoken_t": "Europa Tour - TAN TASCI",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 70.25,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/europa-tour-tan-tasci-evnt_kno89vkri9",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/europa-tour-tan-tasci-evnt_kno89vkri9",
+    "description": "Tickets für TAN TASCI Europa Tour in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10230404095964&table=false&choiceSelectionDone=false&productId=10230404105760&tourId=10230404094347"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_c7aod1b6bh",
+   "name": "HOLY BALLROOM - BEST OF PARTY TUNES - DIFFERENT STYLES",
+   "title": "HOLY BALLROOM",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 24.12.",
+   "info": "23:00 Uhr · Batschkapp · ab 18,80 €",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/feierabend/img/evnt_c7aod1b6bh_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-24",
+   "multi": false,
+   "score": 48.0,
+   "share_url": "https://louco.app/events/holy-ballroom-best-of-party-tunes-different-styles-evnt_c7aod1b6bh",
+   "main": "Freizeitaktivitäten",
+   "spoken": "HOLY BALLROOM",
+   "spoken_when": "Donnerstag, 23 Uhr",
+   "price": "ab 18,80 €",
+   "time": "23:00",
+   "spoken_t": "HOLY BALLROOM",
+   "spoken_v": "Batschkapp",
+   "kind": "Party",
+   "price_eur": 18.8,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/holy-ballroom-best-of-party-tunes-different-styles-evnt_c7aod1b6bh",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/holy-ballroom-best-of-party-tunes-different-styles-evnt_c7aod1b6bh",
+    "description": "ALLE JAHRE WIEDER!\r\nDie Party des Jahres, die Party der Stadt. Seit Generationen feiert Frankfurt in und vor der Batschkapp die Heilige Nacht! Wir freuen uns auch in diesem Jahr auf die längste Partyreihe der Stadt. Deshalb braucht es nicht viele Worte: Heiligabend, Batschkapp, Glühwein, Party! Damit ist genug gesagt über den Frankfurter Klassiker schlechthin.\r\nDie Batschkapp am Heiligen Abend... wir freuen uns riesig auf diese Nacht mit euch;\r\n \r\nMusic:\r\nBEST OF PARTY TUNES - DIFFERENT STYLES\r\n80s, 90s, 2000s, 2010s Party Hits Hits Hits\r\nmit dem THE ZOO DJ Team\r\n \r\nEinlass: 23 Uhr\r\n \r\nEintritt:\r\nEarly Bird: 11€ (zzgl. Gebühren) - bis 08.11.2026\r\nStandard: 13€ (zzgl. Gebühren) - bis 13.12.2026\r\nRest Tickets: 16€ (zzgl. Gebühren) - ab 14.12.2026",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-holy-ballroom-best-of-party-tunes-different-styles-in-frankfurt-am-main-batschkapp-am-24-12-2026/e2627540"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_555582_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_142484ce3e",
+   "name": "Candlelight: Weihnachtsklassiker",
+   "date": "2026-12-21",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 803.0,
+   "source": "Fever"
+  },
+  {
+   "id": "ext_13a0c77360",
+   "name": "Comedy Nation – Stand-up",
+   "date": "2026-12-21",
+   "venue": "Comedy Club Frankfurt",
+   "score": 703.0,
+   "source": "Comedy Club Frankfurt"
+  },
+  {
+   "id": "ext_b54b4e423f",
+   "name": "SHOWTIME! Deutscher Comedy Cocktail",
+   "date": "2026-12-22",
+   "venue": "French Bento Bar",
+   "score": 703.0,
+   "source": "Eventbrite"
+  },
+  {
+   "id": "evnt_c7aod1b6bh",
+   "name": "HOLY BALLROOM - BEST OF PARTY TUNES - DIFFERENT STYLES",
+   "date": "2026-12-24",
+   "venue": "Batschkapp",
+   "score": 48.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_kno89vkri9",
+   "name": "Europa Tour - TAN TASCI",
+   "date": "2026-12-23",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_c3bqmi6b4e",
+   "name": "Wen Hui & Living Dance Studio - wir/us",
+   "date": "2026-12-21",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 8.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "7a2204409d38bd1ce5dd1156d205de7c3cc473aa",
+  "event": null
+ }
+}
