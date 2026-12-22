@@ -1,9 +1,9 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-22",
  "profile": {
   "id": "17841463637452254",
   "followers_count": 4,
-  "media_count": 19,
+  "media_count": 20,
   "username": "069studentlife"
  },
  "account_last_7_days": {
@@ -39,6 +39,45 @@
   }
  },
  "media": [
+  {
+   "id": "18142277770656882",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-22T04:29:29+0000",
+   "permalink": "https://www.instagram.com/reel/DhPMjd3oV5Q/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Konzert oder Party?\nDeine Woche mit Studi-Budget 🎓💸\n21.–27. Dezember in Frankfur",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
   {
    "id": "18123987005324634",
    "media_type": "VIDEO",
