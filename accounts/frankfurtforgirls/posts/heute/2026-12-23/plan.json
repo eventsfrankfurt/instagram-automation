@@ -1,0 +1,333 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Stopp! Heute schon was vor? Hier sind 3 Ideen für euren Tag in Frankfurt.",
+  "screen": "stopp. schon was vor?",
+  "id": "pool:hart1",
+  "full": true,
+  "ctx": {
+   "n": 3,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Konzert",
+   "k2": "Weihnachtsmarkt"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-23",
+ "end": "2026-12-23",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_766373f48c.jpg",
+  "photo_aspect": 1.5,
+  "photo_bg": null,
+  "credit": "Carl-Theodor-Reiffenstein-Platz 5",
+  "day": "Mittwoch, 23. Dezember",
+  "word": "Heute",
+  "sub": "Mi 23. Dezember · 3 Tipps"
+ },
+ "intro_title": "Was geht heute?",
+ "intro_pill": "Mittwoch, 23. Dezember",
+ "events": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "title": "CityAlm Rooftop-Weihnachtsmarkt",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "ganztags",
+   "info": "Carl-Theodor-Reiffenstein-Platz 5 · Eintritt frei",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_766373f48c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.5,
+   "photo_bg": null,
+   "date": "2026-12-23",
+   "multi": true,
+   "score": 168.0,
+   "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "main": "Freizeitaktivitäten",
+   "spoken": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_when": "Den ganzen Tag",
+   "price": "Eintritt frei",
+   "time": "10:40",
+   "spoken_t": "CityAlm Rooftop-Weihnachtsmarkt",
+   "spoken_v": "über den Dächern Frankfurts",
+   "kind": "Weihnachtsmarkt",
+   "price_eur": 0.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/cityalm-rooftop-weihnachtsmarkt-evnt_nuyw984bxo",
+    "description": "Der CityAlm Rooftop-Weihnachtsmarkt bietet ein ganz besonderes Weihnachtserlebnis über den Dächern Frankfurts. Mit einem beeindruckenden Blick auf die Skyline, gemütlichen Almhütten und stimmungsvoller Beleuchtung entsteht eine einzigartige winterliche Atmosphäre. Bei heißem Glühwein, leckeren Spezialitäten und weihnachtlicher Musik lässt sich die Adventszeit in urigem Hüttenflair genießen.<br><br>📅 05.11.–23.12.2026<br>🕒 Montag–Freitag: 16–23 Uhr<br>🕒 Samstag: 14–23 Uhr<br>🕒 Sonntag: 14–21 Uhr<br>📍 Carl-Theodor-Reiffenstein-Platz 5, Frankfurt am Main",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/originals/44e811bc-6883-4c20-b99c-a6f6393f3264.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+     }
+    ],
+    "video_thumbnail": "https://api.louco.app/api/v1/files/developer-name/event-videos/4bf932f7-652c-42d5-afe4-8819c2ab4ba8/evnt_nuyw984bxo/595a58f2-6dad-402c-a1a3-3681a81f5ff7.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ml4a0kt79s",
+   "name": "Peter and the Test Tube Babies - 40 Years anniversary of Soberphobia Tour 2026",
+   "title": "Peter and the Test Tube Babies",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Batschkapp · ab 37,55 €",
+   "venue": "Batschkapp",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_f8fc350f89.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-23",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-evnt_ml4a0kt79s",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Peter and the Test Tube Babies",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 37,55 €",
+   "time": "20:00",
+   "spoken_t": "Peter and the Test Tube Babies",
+   "spoken_v": "Batschkapp",
+   "kind": "Konzert",
+   "price_eur": 37.55,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-evnt_ml4a0kt79s",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-evnt_ml4a0kt79s",
+    "description": "Special Guest: Kann Karate\n\nTo mark the 40th anniversary of the release of the band’s classic (best?) album, ‘Soberphobia’, Peter and the Test Tube Babies will embark on the ‘Soberphobia 2026 Tour’ in Germany this December. Similar to the ‘S.American Frogs Tour’ in 2023, this will be the first, and probably last time ever that the band will attempt to play every single song from the album. And it will ONLY be in Germany on this year’s Christmas tour.  Of course, all of the other classic songs that you know and love will still be in the set.\n\nDon’t worry if you are Allergic to Life and have a Ghost In Your Bedsit. Just get yourself a Key to The (German) City of your choice and make the most of this never to be repeated experience. Loiuse Wouldn’t Like It? – Nah, she’ll fucking love it!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-peter-and-the-test-tube-babies-40-years-anniversary-of-soberphobia-tour-2026-in-frankfurt-am-main-batschkapp-am-23-12-2026/e2560178"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_539115_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_kno89vkri9",
+   "name": "Europa Tour - TAN TASCI",
+   "title": "Europa Tour - TAN TASCI",
+   "tag": "Rock & Pop",
+   "when": "20:30 Uhr",
+   "info": "20:30 Uhr · Jahrhunderthalle Frankfurt · ab 70,25 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/venue_fc4ad990fd.jpg",
+   "credit": "Location: Jahrhunderthalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 2.516,
+   "photo_bg": null,
+   "date": "2026-12-23",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/europa-tour-tan-tasci-evnt_kno89vkri9",
+   "main": "Konzerte & Festivals",
+   "spoken": "Europa Tour - TAN TASCI",
+   "spoken_when": "Um 20 Uhr 30",
+   "price": "ab 70,25 €",
+   "time": "20:30",
+   "spoken_t": "Europa Tour - TAN TASCI",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 70.25,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/europa-tour-tan-tasci-evnt_kno89vkri9",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/europa-tour-tan-tasci-evnt_kno89vkri9",
+    "description": "Tickets für TAN TASCI Europa Tour in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10230404095964&table=false&choiceSelectionDone=false&productId=10230404105760&tourId=10230404094347"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/0bb0c687-eef7-45a3-bfc7-3404a6324dff.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 0,
+  "louco_min": 0,
+  "louco_max": 6,
+  "andere_max": 0
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 0,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "evnt_nuyw984bxo",
+   "name": "CityAlm Rooftop-Weihnachtsmarkt",
+   "date": "2026-12-23",
+   "venue": "Carl-Theodor-Reiffenstein-Platz 5",
+   "score": 168.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_kno89vkri9",
+   "name": "Europa Tour - TAN TASCI",
+   "date": "2026-12-23",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml4a0kt79s",
+   "name": "Peter and the Test Tube Babies - 40 Years anniversary of Soberphobia Tour 2026",
+   "date": "2026-12-23",
+   "venue": "Batschkapp",
+   "score": 14.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "78c92051ae59f2352a03bf0e16db8f3f877466e1",
+  "event": "evnt_kno89vkri9"
+ }
+}
