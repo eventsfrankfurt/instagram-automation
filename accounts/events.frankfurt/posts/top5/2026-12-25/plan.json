@@ -1,0 +1,81 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "top5",
+ "format": "top5",
+ "style": "top5",
+ "thema": "Spots mit Freunden",
+ "start": "2026-12-25",
+ "end": "2026-12-25",
+ "spots_file": "spots/mit-freunden.json",
+ "voice_model": "gemini-2.5-flash-preview-tts",
+ "events": [
+  {
+   "id": "spot1",
+   "title": "Schwarzlicht-Helden",
+   "venue": "Bornheim",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/1_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-25",
+   "multi": true,
+   "url": "https://www.schwarzlichthelden.de/"
+  },
+  {
+   "id": "spot5",
+   "title": "Titus Thermen",
+   "venue": "Nordweststadt",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/5_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-25",
+   "multi": true,
+   "url": "https://frankfurter-baeder.de/baeder/titus-thermen/"
+  },
+  {
+   "id": "spot4",
+   "title": "Eissporthalle Frankfurt",
+   "venue": "Bornheim",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/4_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-25",
+   "multi": true,
+   "url": "https://www.eissporthalle-ffm.de/de/eislaufen"
+  },
+  {
+   "id": "spot3",
+   "title": "Apfelwein Wagner",
+   "venue": "Sachsenhausen",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/3_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-25",
+   "multi": true,
+   "url": "https://www.apfelwein-wagner.com/"
+  },
+  {
+   "id": "spot2",
+   "title": "K4 Karaoke",
+   "venue": "Ostend",
+   "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/2_0.jpg",
+   "real_photo": true,
+   "photo_kind": "event",
+   "credit": " ",
+   "date": "2026-12-25",
+   "multi": true,
+   "url": "https://www.k4-frankfurt.de/"
+  }
+ ],
+ "thumb": {
+  "photo": "/home/user/instagram-automation/out/events.frankfurt/top5/img/1_0.jpg"
+ },
+ "cover": {
+  "photo_sha": "463cd96318442204b6cf602213712a9a7f108f4e",
+  "event": null
+ }
+}

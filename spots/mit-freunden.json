@@ -1,0 +1,224 @@
+{
+ "thema": "Spots mit Freunden",
+ "thema_gesprochen": "Spots mit Freunden",
+ "outro": "Schick das deiner Crew für den nächsten Abend!",
+ "hashtags": "#frankfurtmitfreunden #freizeitfrankfurt #frankfurtentdecken #wasmachenfrankfurt",
+ "recherche": "24.12.2026: Thema 'Spots mit Freunden' (Posttag Fr 25.12., 1. Weihnachtstag – nur Spots, die laut eigener Seite am 25.12. geöffnet sind). Schwarzlichthelden – Preise/Zeiten-Seite: Erwachsene 17 €, ab 15 Personen 16 €, 18 Bahnen, ca. 80 Min., '1. Weihnachtsfeiertag: 25.12.2026 / 12 – 22 Uhr', bis zu 75 Personen exklusiv; seit 2018 erstes Schwarzlicht-Minigolf dieser Art in Frankfurt (eigene Seite), gelistet bei visitfrankfurt.travel; Sitz der GmbH in Wiesbaden, einziger Standort Frankfurt. K4 Karaoke – private Räume Neptun (bis 10) ab 38 €/Std. … Mars (bis 50) ab 88 €/Std. (k4-frankfurt.de/api/room-types), 'Freitag bis Sonntag (Feiertag): 15:00 - 05:00', an Feiertagen Wochenend-/Feiertagspreise; Beliebtheit nur schwach belegt (Verzeichnis intravel.net 4,0 bei ~1.386 Bewertungen); Fotos ohne Menschen. Apfelwein Wagner – seit 1931 in Familienbesitz (Geschichte), Apfelwein 0,3 l 2,90 € (Getränkekarte), Wochenkarte 21.–27.12.2026 (KW52-PDF) = über Weihnachten geöffnet, täglich 11–24 Uhr, Gruppen bis 20 online buchbar. Eissporthalle Frankfurt – 'Am 25. Dezember und 1. Januar öffnet die Eissporthalle um 14:00 Uhr', Erwachsene 5 € (Vor-/Nachsaison) bzw. 7 € (Hauptsaison), Gruppe ab 10 4,50/6,30 €, Hauptsaison bis zu vier Eisflächen, nur Barzahlung. Titus Thermen (Frankfurter BäderBetriebe) – 25.12.2026 14–22 Uhr (Feiertagsseite), Erlebnisbad mit Rutsche, Whirlpools, Wellness; Feiertagstarif Erwachsene 6,00 € für 1,5 Std. Ausgeschlossen: LaserTag Frankfurt (KI-Bilder), FunZone/GlowZone/WoodCutter/O'Reilly's (Ketten), SOCCERBEAT (Feiertage geschlossen), Playce (24.–26.12. geschlossen), Secret Escape Game und Escape Adventures (Impressum: Bilder nur privat/mit Zustimmung). Keine Bild-Verbotsklausel in den Impressen der gewählten Spots (K4 nur Standard-Urheberrechtssatz; Eissporthalle-Impressum ohne Bildklausel lesbar).",
+ "spots": [
+  {
+   "rang": 5,
+   "name": "Titus Thermen",
+   "name_gesprochen": "Titus Thermen",
+   "art": "Erlebnisbad",
+   "stadtteil": "Nordweststadt",
+   "adresse": "Walter-Möller-Platz 2, 60439 Frankfurt am Main",
+   "website": "https://frankfurter-baeder.de/baeder/titus-thermen/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🌴 Erlebnisbad unter Glas",
+     "sprechen": "Erlebnisbad im Nordwestzentrum, auch an Feiertagen offen",
+     "quelle": "https://frankfurter-baeder.de/oeffnungszeiten-der-baeder-von-heiligabend-bis-neujahr-2027/ (25.12.2026 14–22 Uhr)"
+    },
+    {
+     "frage": "warum",
+     "text": "🛝 Rutsche und Whirlpools",
+     "sprechen": "Rutsche, Whirlpools und Wellness für die ganze Truppe",
+     "quelle": "https://frankfurter-baeder.de/baeder/titus-thermen/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎟️ 6 € für 1,5 Stunden",
+     "sprechen": "Anderthalb Stunden kosten am Feiertag sechs Euro",
+     "quelle": "https://frankfurter-baeder.de/baeder/titus-thermen/ (Tarif Sa/So/Feiertage)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://frankfurter-baeder.de/wp-content/uploads/2024/12/erlebnisbad-titus-thermen.webp",
+     "quelle_seite": "https://frankfurter-baeder.de/baeder/titus-thermen/",
+     "menschen": false,
+     "beschreibung": "Beleuchtetes Becken unter dem Glasdach"
+    },
+    {
+     "url": "https://frankfurter-baeder.de/wp-content/uploads/2024/12/erholungsbecken-titus-thermen.webp",
+     "quelle_seite": "https://frankfurter-baeder.de/baeder/titus-thermen/",
+     "menschen": false,
+     "beschreibung": "Becken mit Rutsche und Pflanzen"
+    }
+   ]
+  },
+  {
+   "rang": 4,
+   "name": "Eissporthalle Frankfurt",
+   "name_gesprochen": "Eissporthalle Frankfurt",
+   "art": "Eislaufen",
+   "stadtteil": "Bornheim",
+   "adresse": "Am Bornheimer Hang 4, 60386 Frankfurt am Main",
+   "website": "https://www.eissporthalle-ffm.de/de/eislaufen",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "⛸️ Bis zu vier Eisflächen",
+     "sprechen": "In der Hauptsaison bis zu vier Eisflächen",
+     "quelle": "https://www.eissporthalle-ffm.de/de/eislaufen"
+    },
+    {
+     "frage": "warum",
+     "text": "👥 Gruppentarif ab 10",
+     "sprechen": "Ab zehn Leuten gibt es den Gruppentarif",
+     "quelle": "https://www.eissporthalle-ffm.de/de/eislaufen"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎟️ Eintritt 5 bis 7 €",
+     "sprechen": "Eintritt je nach Saison fünf bis sieben Euro",
+     "quelle": "https://www.eissporthalle-ffm.de/de/eislaufen (Preise & Tickets)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.eissporthalle-ffm.de/media/pages/start/cf4a3da721-1674029546/01_startseite_slider_06_767x640px-x740.jpg",
+     "quelle_seite": "https://www.eissporthalle-ffm.de/",
+     "menschen": true,
+     "beschreibung": "Zwei Freundinnen beim Eislaufen in der Halle"
+    },
+    {
+     "url": "https://www.eissporthalle-ffm.de/media/pages/eislaufen/9ea08fac0f-1674052588/02_eislaufen_halleinnen_1060x660px.jpg",
+     "quelle_seite": "https://www.eissporthalle-ffm.de/de/eislaufen",
+     "menschen": true,
+     "beschreibung": "Volle Eisfläche in der großen Halle"
+    }
+   ]
+  },
+  {
+   "rang": 3,
+   "name": "Apfelwein Wagner",
+   "name_gesprochen": "Apfelwein Wagner",
+   "art": "Apfelweinwirtschaft",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Schweizer Straße 71, 60594 Frankfurt am Main",
+   "website": "https://www.apfelwein-wagner.com/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🍎 Apfelwein seit 1931",
+     "sprechen": "Seit 1931 Apfelweinwirtschaft in Sachsenhausen",
+     "quelle": "https://www.apfelwein-wagner.com/geschichte/"
+    },
+    {
+     "frage": "warum",
+     "text": "🪑 Bembel an langen Bänken",
+     "sprechen": "Bembel auf den Tisch und alle rücken zusammen",
+     "quelle": "https://www.apfelwein-wagner.com/ambiente/ ('Gemeinschaft, Holzbank und Stöffche'; Gruppen bis 20 online buchbar)"
+    },
+    {
+     "frage": "kosten",
+     "text": "🍏 Schoppen für 2,90 €",
+     "sprechen": "Ein Schoppen Apfelwein kostet 2,90 Euro",
+     "quelle": "https://www.apfelwein-wagner.com/getraenke/ (Apfelwein 0,3 l 2,90 €)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.apfelwein-wagner.com/wp-content/uploads/2025/07/adolf-wagner-bembel-stoeffche-frankfurter-gemuetlichkeit-gastraum.jpg",
+     "quelle_seite": "https://www.apfelwein-wagner.com/ambiente/",
+     "menschen": true,
+     "beschreibung": "Bembel und Glas vorn, voller Gastraum dahinter"
+    },
+    {
+     "url": "https://www.apfelwein-wagner.com/wp-content/uploads/2025/07/bembel-stoeffche-gastraum-adolf-wagner-vordergrund-hintergrundstimmung.jpg",
+     "quelle_seite": "https://www.apfelwein-wagner.com/ambiente/",
+     "menschen": true,
+     "beschreibung": "Bembel auf der Theke, Gäste im Hintergrund"
+    }
+   ]
+  },
+  {
+   "rang": 2,
+   "name": "K4 Karaoke",
+   "name_gesprochen": "K4 Karaoke",
+   "art": "Karaoke-Bar",
+   "stadtteil": "Ostend",
+   "adresse": "Friedberger Anlage 1-3, 60314 Frankfurt am Main",
+   "website": "https://www.k4-frankfurt.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🎤 Private Karaoke-Räume",
+     "sprechen": "Eigene Karaoke-Räume nur für eure Gruppe",
+     "quelle": "https://www.k4-frankfurt.de/"
+    },
+    {
+     "frage": "warum",
+     "text": "👯 Räume für 10 bis 50",
+     "sprechen": "Räume für zehn bis fünfzig Leute",
+     "quelle": "https://www.k4-frankfurt.de/api/room-types"
+    },
+    {
+     "frage": "kosten",
+     "text": "💸 Raum ab 38 € pro Std.",
+     "sprechen": "Ein Raum kostet ab 38 Euro pro Stunde",
+     "quelle": "https://www.k4-frankfurt.de/api/room-types (Startpreis; Wochenend-/Feiertagspreise gelten)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.k4-frankfurt.de/assets/venus1-BbW7kEvB.jpg",
+     "quelle_seite": "https://www.k4-frankfurt.de/",
+     "menschen": false,
+     "beschreibung": "Karaoke-Raum mit Neon und Bildschirm"
+    },
+    {
+     "url": "https://www.k4-frankfurt.de/assets/mars1-Bz8cDloJ.jpg",
+     "quelle_seite": "https://www.k4-frankfurt.de/",
+     "menschen": false,
+     "beschreibung": "VIP-Raum Mars mit Leinwand und Neon"
+    }
+   ]
+  },
+  {
+   "rang": 1,
+   "name": "Schwarzlicht-Helden",
+   "name_gesprochen": "Schwarzlicht-Helden",
+   "art": "Schwarzlicht-Minigolf",
+   "stadtteil": "Bornheim",
+   "adresse": "Berger Straße 138, 60385 Frankfurt am Main",
+   "website": "https://www.schwarzlichthelden.de/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "⛳ Minigolf im Schwarzlicht",
+     "sprechen": "3D-Minigolf im Schwarzlicht auf der Berger Straße",
+     "quelle": "https://www.schwarzlichthelden.de/schwarzlicht-minigolf-frankfurt/"
+    },
+    {
+     "frage": "warum",
+     "text": "🦸 18 Bahnen, bis 75 Leute",
+     "sprechen": "Achtzehn Bahnen, bis zu 75 Leute gleichzeitig",
+     "quelle": "https://www.schwarzlichthelden.de/preise-zeiten-frankfurt/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎟️ 17 € inkl. 3D-Brille",
+     "sprechen": "Siebzehn Euro pro Person, 3D-Brille inklusive",
+     "quelle": "https://www.schwarzlichthelden.de/preise-zeiten-frankfurt/ (Erwachsene 17 €, ab 15 Personen 16 €)"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.schwarzlichthelden.de/wp-content/uploads/2026/04/betriebsausflug-frankfurt.jpg",
+     "quelle_seite": "https://www.schwarzlichthelden.de/",
+     "menschen": true,
+     "beschreibung": "Spieler mit 3D-Brille vor Superhelden-Wand"
+    },
+    {
+     "url": "https://www.schwarzlichthelden.de/wp-content/uploads/2026/04/MG_8693.jpg",
+     "quelle_seite": "https://www.schwarzlichthelden.de/",
+     "menschen": true,
+     "beschreibung": "Zwei Spieler zwischen Neon-Graffiti"
+    }
+   ]
+  }
+ ]
+}
