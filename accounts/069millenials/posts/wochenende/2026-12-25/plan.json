@@ -1,0 +1,590 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "style": null,
+ "hook": {
+  "spoken": "Am Wochenende nichts vor? Hier kommen 7 Ideen. Die Couch ist keine davon.",
+  "screen": "am Wochenende nichts vor?",
+  "id": "pool:teaser3",
+  "full": true,
+  "ctx": {
+   "n": 7,
+   "wann": "am Wochenende",
+   "fuer": "fürs Wochenende",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "wochenende",
+ "start": "2026-12-25",
+ "end": "2026-12-27",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_b442bae092.jpg",
+  "photo_aspect": 0.665,
+  "photo_bg": null,
+  "credit": "Batschkapp",
+  "sub": "25. – 27. Dezember · 7 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 25. – So 27. Dezember",
+ "events": [
+  {
+   "id": "evnt_tfu241hpt0",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "title": "Wer kocht, schießt nicht",
+   "tag": "Theater",
+   "when": "Fr 25.12.",
+   "info": "20:00 Uhr · Stalburg Theater · ab 26 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/venue_31940ddb75.jpg",
+   "credit": "Location: Stalburg Theater",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 1.333,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu241hpt0",
+   "main": "Kultur & Shows",
+   "spoken": "Wer kocht, schießt nicht",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 26 €",
+   "time": "20:00",
+   "spoken_t": "Wer kocht, schießt nicht",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 26.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu241hpt0",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu241hpt0",
+    "description": "Eine Koch-Satire von Michael Herl\r\n\r\nDr. Kögel: Ilja Kamphues\r\nRegie: Manfred Roth\r\nBühnenbild/Licht: Herbert Huber\r\nFotos: Harald Schröder\r\n\r\nEine Produktion des Stalburg Theaters in Zusammenarbeit mit dem Hessischen Rundfunk\r\n\r\nUraufführung 26. September 2002 im Stalburg Theater",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-in-frankfurt-am-main-stalburg-theater-am-25-12-2026/e2604666"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_99b49e6848",
+   "name": "MOVE X-Mas Rave",
+   "title": "MOVE X-Mas Rave",
+   "tag": "Party",
+   "when": "Fr 25.12.",
+   "info": "22:00 Uhr · Tanzhaus West · ab 17,50 €",
+   "venue": "Tanzhaus West",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/ext_99b49e6848_pad.jpg",
+   "credit": "Bild: MOVE / Resident Advisor",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.3,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 807.0,
+   "share_url": "https://move-events.stgdts.com/events/move-x-mas-rave-25-12-2026-16-tanzhaus-west-20261225-rT5pF",
+   "main": "Party",
+   "spoken": "Muuv Ex-Mäs Reyv im Tanzhaus West",
+   "spoken_when": "Freitag, 22 Uhr",
+   "price": "ab 17,50 €",
+   "time": "22:00",
+   "spoken_t": "Muuv Ex-Mäs Reyv im Tanzhaus West",
+   "spoken_v": "Tanzhaus West",
+   "kind": "Party",
+   "price_eur": 17.5,
+   "source": "Tanzhaus West / stagedates",
+   "extern": true,
+   "url": "https://move-events.stgdts.com/events/move-x-mas-rave-25-12-2026-16-tanzhaus-west-20261225-rT5pF",
+   "photo_url": "https://images.ra.co/bc6676bc27ede776dcd79e7e60da5a14afcd8ce0.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_72897dcb1c",
+   "name": "BRAVE x Rambazamba – Weihnachts-Special",
+   "title": "BRAVE x Rambazamba",
+   "tag": "Party",
+   "when": "Fr 25.12.",
+   "info": "23:00 Uhr · MTW · ab 16 €",
+   "venue": "MTW",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/ext_72897dcb1c_pad.jpg",
+   "credit": "Bild: Plakat BRAVE x Rambazamba",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.3,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 907.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/brave-x-rambazamba-weihnachts-special/247539",
+   "main": "Party",
+   "spoken": "Brave mal Rambazamba",
+   "spoken_when": "Freitag, 23 Uhr",
+   "price": "ab 16 €",
+   "time": "23:00",
+   "spoken_t": "Brave mal Rambazamba",
+   "spoken_v": "MTW",
+   "kind": "Party",
+   "price_eur": 16.0,
+   "source": "XCEED",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/brave-x-rambazamba-weihnachts-special/247539",
+   "photo_url": "https://images.xceed.me/events/banners/brave-x-rambazamba-weihnachts-special-frankfurt-xceed-square-0c0e.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_26d5a3102b",
+   "name": "CIRCLE (Winter Bloom)",
+   "title": "CIRCLE (Winter Bloom)",
+   "tag": "Electronic",
+   "when": "Fr 25.12.",
+   "info": "23:59 Uhr · Tokonoma · ab 15 €",
+   "venue": "Tokonoma",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_f36c164cce.jpg",
+   "credit": "Bild: Tokonoma",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.668,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/circle-winter-bloom-1/253317",
+   "main": "Electronic",
+   "spoken": "Circle Winter Bloom",
+   "spoken_when": "Freitag, 23:59 Uhr",
+   "price": "ab 15 €",
+   "time": "23:59",
+   "spoken_t": "Circle Winter Bloom",
+   "spoken_v": "Tokonoma",
+   "kind": "Electronic",
+   "price_eur": 15.0,
+   "source": "XCEED / Tokonoma",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/circle-winter-bloom-1/253317",
+   "photo_url": "https://cdn.prod.website-files.com/67e13717b648a9728d06564c/68fe7b8ae85a95d10a68aba9_TOKONOMA%20DRIFT%20WEBSITE-p-1600.jpeg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ml5raffr5j",
+   "name": "RODGAU MONOTONES",
+   "title": "RODGAU MONOTONES",
+   "tag": "Rock & Pop",
+   "when": "Sa 26.12.",
+   "info": "20:00 Uhr · Batschkapp · ab 37,55 €",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/event_b442bae092.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.665,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/rodgau-monotones-evnt_ml5raffr5j",
+   "main": "Konzerte & Festivals",
+   "spoken": "RODGAU MONOTONES",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 37,55 €",
+   "time": "20:00",
+   "spoken_t": "RODGAU MONOTONES",
+   "spoken_v": "Batschkapp",
+   "kind": "Rock & Pop",
+   "price_eur": 37.55,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/rodgau-monotones-evnt_ml5raffr5j",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/rodgau-monotones-evnt_ml5raffr5j",
+    "description": "Fragt man die Musiker der Rodgau Monotones nach dem Status ihrer Band, hört man Sätze wie „Wir sind ein unzerstörbarer Anachronismus“. Da klingt ein wenig Selbstironie an, auch sympathisches Understatement, vor allem aber viel Selbstbewusstsein. Schließlich ist die Band aus dem hessischen Hinterland seit 1977 unterwegs. Und das im Kern mit der selben Besetzung. Denn Sänger Peter „Osti“ Osterwold, die Gitarristen Ali Neander und Raimund Salg sowie Bassist Joky Becker und Schlagzeuger Mob Böttcher sind Gündungsmitglieder der Monotones. Worum es ihnen ursprünglich ging, daraus machen die Herren keinen Hehl. „Unsere erste Probe war geil und laut, wir ham Bier getrunken, ZZ Top geklaut ...“ setzten sie ihren Anfängen später in zwei Songzeilen ein Denkmal. Blues, Boogie und markanten Rockriffs sind sie auch in eigenen Liedern bis zum heutigen Tag treu geblieben. Im typischen „Rodgau Style“ mit treibendem Schlagzeug, einem stoischen Bass, jeder Menge fetter Gitarren, ekstatischen Gesängen und scharfem Gebläse als Bonus. Dafür sind längst Sängerin Kerstin Pfau als zweite Stimme und Saxophonist Matthias Dörsam mitverantwortlich. \r\n\r\nWer die Rodgau Monotones aufgrund all der Hessizismen und unüberhörbarem Lokalkolorit in den Texten nach wie vor für ein regionales Phänomen begreift, schaue sich einmal die Geschichte der Rodgau Monotones im Zeitraffer hier im Anhang an. Da wird schnell deutlich, dass die Gruppe ein unverzichtbarer Teil der deutschen Rockgeschichte ist. Nur das muss man s",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-rodgau-monotones-in-frankfurt-am-main-batschkapp-am-26-12-2026/e2567523"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_f68b02be4d",
+   "name": "LAUT mit Karotte",
+   "title": "LAUT mit Karotte",
+   "tag": "Electronic",
+   "when": "Sa 26.12.",
+   "info": "22:00 Uhr · Adam Riese · ab 17 €",
+   "venue": "Adam Riese",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/ext_f68b02be4d_pad.jpg",
+   "credit": "Bild: Plakat LAUT / Adam Riese",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.301,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://xceed.me/en/frankfurt/event/laut-mit-karotte/252279",
+   "main": "Electronic",
+   "spoken": "Laut mit Karotte",
+   "spoken_when": "Samstag, 22 Uhr",
+   "price": "ab 17 €",
+   "time": "22:00",
+   "spoken_t": "Laut mit Karotte",
+   "spoken_v": "Adam Riese",
+   "kind": "Electronic",
+   "price_eur": 17.0,
+   "source": "XCEED",
+   "extern": true,
+   "url": "https://xceed.me/en/frankfurt/event/laut-mit-karotte/252279",
+   "photo_url": "https://images.xceed.me/events/banners/laut-mit-karotte-frankfurt-xceed-c2ee.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apju7gfu1i",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "title": "Löwen Frankfurt vs. Kölner Haie",
+   "tag": "Sonstiger Sport",
+   "when": "So 27.12.",
+   "info": "19:00 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/wochenende/img/loewen_spiel.jpg",
+   "credit": "Bild: Löwen Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "ab 9 €",
+   "time": "19:00",
+   "spoken_t": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+    "description": "Hier schlägt Hessens Eishockeyherz!\r\n\r\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\r\n\r\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\r\n\r\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\r\n\r\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\r\n\r\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\r\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-27-12-2026/e2593584",
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-27-12-2026/e2599815"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 4,
+  "louco_min": 3,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_72897dcb1c",
+   "name": "BRAVE x Rambazamba – Weihnachts-Special",
+   "date": "2026-12-25",
+   "venue": "MTW",
+   "score": 907.0,
+   "source": "XCEED"
+  },
+  {
+   "id": "ext_99b49e6848",
+   "name": "MOVE X-Mas Rave",
+   "date": "2026-12-25",
+   "venue": "Tanzhaus West",
+   "score": 807.0,
+   "source": "Tanzhaus West / stagedates"
+  },
+  {
+   "id": "ext_f68b02be4d",
+   "name": "LAUT mit Karotte",
+   "date": "2026-12-26",
+   "venue": "Adam Riese",
+   "score": 803.0,
+   "source": "XCEED"
+  },
+  {
+   "id": "ext_26d5a3102b",
+   "name": "CIRCLE (Winter Bloom)",
+   "date": "2026-12-25",
+   "venue": "Tokonoma",
+   "score": 703.0,
+   "source": "XCEED / Tokonoma"
+  },
+  {
+   "id": "evnt_ml5raffr5j",
+   "name": "RODGAU MONOTONES",
+   "date": "2026-12-26",
+   "venue": "Batschkapp",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apju7gfu1i",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "date": "2026-12-27",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_tfu241hpt0",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-25",
+   "venue": "Stalburg Theater",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5xb4rz11dr",
+   "name": "Europe Tour 2026 - FARHAD DARYA",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5usamgc9v7",
+   "name": "Chris Hopkins´ SWINGING CHRISTMAS - Deutsche und internationale Weihnachtslieder im swingend-eleganten Gewand",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfvdfflwu",
+   "name": "King Georg On Tour - CHRIS HOPKINS´ SWINGING CHRISTMAS",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml5radmyhn",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-26",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_fwm9je0nxt",
+   "name": "Corrupted Blood Records - Winter Tour 2026",
+   "date": "2026-12-27",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl3f4dnp1g",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-27",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "541fa9944d11474a1833ee5d8b9676da8122637a",
+  "event": null
+ }
+}
