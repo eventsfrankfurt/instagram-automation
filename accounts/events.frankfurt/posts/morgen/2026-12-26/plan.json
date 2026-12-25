@@ -1,0 +1,551 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "hook": {
+  "spoken": "Noch nichts vor? Hier kommen 6 Ideen für morgen.",
+  "screen": "Noch nichts vor?",
+  "id": "pool:hook5",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "morgen",
+   "fuer": "für morgen",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "morgen",
+ "start": "2026-12-26",
+ "end": "2026-12-26",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Samstag, 26. Dezember",
+  "word": "Morgen",
+  "sub": "Sa 26. Dezember · 6 Tipps"
+ },
+ "intro_title": "Noch nichts vor?",
+ "intro_pill": "Samstag, 26. Dezember",
+ "events": [
+  {
+   "id": "ext_15ede493eb",
+   "name": "Tigerpalast – Internationale Varietérevue",
+   "title": "Tigerpalast",
+   "tag": "Show",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Tigerpalast Varieté · ab 105 €",
+   "venue": "Tigerpalast Varieté",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_4430209f5a.jpg",
+   "credit": "Bild: Tigerpalast",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.498,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://www.tigerpalast.de/tickets-2/",
+   "main": "Show",
+   "spoken": "Varieté im Tigerpalast",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 105 €",
+   "time": "19:00",
+   "spoken_t": "Varieté im Tigerpalast",
+   "spoken_v": "Tigerpalast Varieté",
+   "kind": "Show",
+   "price_eur": 105.0,
+   "source": "Tigerpalast",
+   "extern": true,
+   "url": "https://www.tigerpalast.de/tickets-2/",
+   "photo_url": "https://www.tigerpalast.de/wp-content/uploads/2025/03/Tigerpalast-Premiere-46-scaled.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_68b679146d",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 806.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18795",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "19:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18795",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ml5raffr5j",
+   "name": "RODGAU MONOTONES",
+   "title": "RODGAU MONOTONES",
+   "tag": "Rock & Pop",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Batschkapp · ab 37,55 €",
+   "venue": "Batschkapp",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_b442bae092.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.665,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 21.0,
+   "share_url": "https://louco.app/events/rodgau-monotones-evnt_ml5raffr5j",
+   "main": "Konzerte & Festivals",
+   "spoken": "RODGAU MONOTONES",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 37,55 €",
+   "time": "20:00",
+   "spoken_t": "RODGAU MONOTONES",
+   "spoken_v": "Batschkapp",
+   "kind": "Rock & Pop",
+   "price_eur": 37.55,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/rodgau-monotones-evnt_ml5raffr5j",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/rodgau-monotones-evnt_ml5raffr5j",
+    "description": "Fragt man die Musiker der Rodgau Monotones nach dem Status ihrer Band, hört man Sätze wie „Wir sind ein unzerstörbarer Anachronismus“. Da klingt ein wenig Selbstironie an, auch sympathisches Understatement, vor allem aber viel Selbstbewusstsein. Schließlich ist die Band aus dem hessischen Hinterland seit 1977 unterwegs. Und das im Kern mit der selben Besetzung. Denn Sänger Peter „Osti“ Osterwold, die Gitarristen Ali Neander und Raimund Salg sowie Bassist Joky Becker und Schlagzeuger Mob Böttcher sind Gündungsmitglieder der Monotones. Worum es ihnen ursprünglich ging, daraus machen die Herren keinen Hehl. „Unsere erste Probe war geil und laut, wir ham Bier getrunken, ZZ Top geklaut ...“ setzten sie ihren Anfängen später in zwei Songzeilen ein Denkmal. Blues, Boogie und markanten Rockriffs sind sie auch in eigenen Liedern bis zum heutigen Tag treu geblieben. Im typischen „Rodgau Style“ mit treibendem Schlagzeug, einem stoischen Bass, jeder Menge fetter Gitarren, ekstatischen Gesängen und scharfem Gebläse als Bonus. Dafür sind längst Sängerin Kerstin Pfau als zweite Stimme und Saxophonist Matthias Dörsam mitverantwortlich. \r\n\r\nWer die Rodgau Monotones aufgrund all der Hessizismen und unüberhörbarem Lokalkolorit in den Texten nach wie vor für ein regionales Phänomen begreift, schaue sich einmal die Geschichte der Rodgau Monotones im Zeitraffer hier im Anhang an. Da wird schnell deutlich, dass die Gruppe ein unverzichtbarer Teil der deutschen Rockgeschichte ist. Nur das muss man s",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-rodgau-monotones-in-frankfurt-am-main-batschkapp-am-26-12-2026/e2567523"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_463870_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_5xb4rz11dr",
+   "name": "Europe Tour 2026 - FARHAD DARYA",
+   "title": "Europe  - FARHAD DARYA",
+   "tag": "Rock & Pop",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Jahrhunderthalle Frankfurt · ab 69,15 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_1f8c2f5031.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#b3a9aa",
+    "tb": null
+   },
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/europe-tour-2026-farhad-darya-evnt_5xb4rz11dr",
+   "main": "Konzerte & Festivals",
+   "spoken": "Europe Tour 2026",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 69,15 €",
+   "time": "20:00",
+   "spoken_t": "Europe Tour 2026",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 69.15,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/europe-tour-2026-farhad-darya-evnt_5xb4rz11dr",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/europe-tour-2026-farhad-darya-evnt_5xb4rz11dr",
+    "description": "Tickets für FARHAD DARYA Europe Tour 2026 in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229953553955&table=false&choiceSelectionDone=false&productId=10229953553246&tourId=10229953541833"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/bb9f8b29-1be9-47ca-8ec8-f1cf489493ee.png"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_5k7trrm9ha",
+   "name": "The Hang Session #3 - Cooles Christmas Kenny Wheeler",
+   "title": "The Hang Session #3",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Sankt Bonifatius Frankfurt · ab 15 €",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_47f3a3fcba.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.775,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 13.0,
+   "share_url": "https://louco.app/events/the-hang-session-3-cooles-christmas-kenny-wheeler-evnt_5k7trrm9ha",
+   "main": "Freizeitaktivitäten",
+   "spoken": "The Hang Session #3",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 15 €",
+   "time": "20:00",
+   "spoken_t": "The Hang Session #3",
+   "spoken_v": "Sankt Bonifatius Frankfurt",
+   "kind": "Impro",
+   "price_eur": 15.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/the-hang-session-3-cooles-christmas-kenny-wheeler-evnt_5k7trrm9ha",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/the-hang-session-3-cooles-christmas-kenny-wheeler-evnt_5k7trrm9ha",
+    "description": "Wie kann ein kanadischer Trompeter vier Jungs aus Baden-Württemberg, Frankfurt und der Pfalz dafür mitverantwortlich machen, dass sie zehn Jahre später nicht nur eng befreundet, sondern auch international als Musiker unterwegs sind? Kenny Wheeler hat seinen Anteil daran. In einem Hochschulensemble entdeckten Jojo, Jonas, Paul und Mario gemeinsam mit ihrem Professor Rainer Böhm die musikalische Tiefe und den besonderen Kosmos des kanadischen Trompeters. Aus gemeinsamer Begeisterung, dem Drang, musikalisch zu wachsen, und unzähligen gemeinsamen Stunden wurde eine Freundschaft, die bis heute trägt. Damals nannten sie ihr Ensemble „Cooles Kenny Wheeler“ – und an Weihnachten wird es Zeit für ein Wiedersehen: Cooles Christmas Kenny Wheeler.\r\n\r\nThe Hang ist eine neue Jazz Session im Rhein-Main-Gebiet — präsentiert von 'Die Fabrik' und Musiker:innen aus der Szene, offen für neugierige Improvisator:innen, Studierende, Profis und alle, die ernsthaft Lust auf Zusammenspiel und neue Begegnungen haben.\r\n\r\nNach dem Opening Set wird die Bühne geöffnet: für spontane Besetzungen, neue musikalische Verbindungen und den gemeinsamen Fokus auf Interaktion und Improvisation. Begleitet wird der Abend durch die Hosts, die Impulse setzen, den Musiker:innen die Bühne bereiten und bei Bedarf auch den einen oder anderen Tune im Gepäck haben.\r\n\r\nIm Mittelpunkt stehen moderner Jazz und improvisierte Musik in einem offenen Rahmen — nicht als klassische „Beginner Jam“, sondern als Raum für musikalischen Aus",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-the-hang-session-3-cooles-christmas-kenny-wheeler-in-frankfurt-am-main-sankt-bonifatius-konzertsaal-ug-am-26-12-2026/e2641909"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2641909_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_4m294p06v8",
+   "name": "Misery. Nach dem Roman von Stephen King",
+   "title": "Misery. Nach dem Roman von Stephen King",
+   "tag": "Theater",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Stalburg Theater · ab 29 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_2dc9198923.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": null,
+   "date": "2026-12-26",
+   "multi": false,
+   "score": 11.0,
+   "share_url": "https://louco.app/events/misery-nach-dem-roman-von-stephen-king-evnt_4m294p06v8",
+   "main": "Kultur & Shows",
+   "spoken": "Misery. Nach dem Roman von Stephen King",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 29 €",
+   "time": "20:00",
+   "spoken_t": "Misery. Nach dem Roman von Stephen King",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 29.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/misery-nach-dem-roman-von-stephen-king-evnt_4m294p06v8",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/misery-nach-dem-roman-von-stephen-king-evnt_4m294p06v8",
+    "description": "Als der Schriftsteller Paul Sheldon die Hauptfigur seiner erfolgreichen Romanserie „Misery“ sterben lässt, will er sich endlich anspruchsvollerer Literatur widmen. Doch kaum hat er ein neues, tiefgründigeres Buch fertiggestellt, verunglückt er auf schneeglatter Straße in den Bergen Colorados und wird in seinem Wagen eingeklemmt. Die Krankenschwester Annie findet ihn, befreit ihn schwer verletzt aus dem Wrack und nimmt ihn mit auf ihre abgelegene Farm, um ihn zu pflegen. \r\n\r\nEs stellt sich heraus, dass Annie Pauls größter Fan ist und die Romanfigur Misery über alles liebt. Dass diese nun im letzten Roman sterben musste, kann sie nicht verwinden und schmiedet einen Plan. Mit brutaler Gewalt zwingt sie den hilflosen Paul, eine weitere Folge zu schreiben und Misery wiederauferstehen zu lassen. Es entbrennt ein Spiel von gegenseitigen Abhängigkeiten, das sich immer mehr steigert. Paul wird klar, dass er seine bisher größte Geschichte planen muss: wie er mit seinem Leben davonkommt.\r\n\r\n1990 wurde Stephen Kings Bestseller „Misery“ mit Kathy Bates und James Caan erfolgreich verfilmt. Das Drehbuch schrieb Oscar-Preisträger William Goldman, der auch das Theaterstück verfasste. Es hatte im Jahre 2015 am Broadway Premiere.\r\n\r\n\"Laut wird es selten. Das ist feinstes Konversationstheater. Vorerst. Mag sein, dass vorher einige denken: Warum brauchten sie denn Katharina Wiedenhofer, um eine Kampfchoreografie einzustudieren? Nachher denkt man das nicht mehr. Katharina Wiedenhofer hat ganze Arb",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-misery-nach-dem-roman-von-stephen-king-in-frankfurt-am-main-stalburg-theater-am-26-12-2026/e2597714"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_472105_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_68b679146d",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-26",
+   "venue": "Alte Oper",
+   "score": 806.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "ext_15ede493eb",
+   "name": "Tigerpalast – Internationale Varietérevue",
+   "date": "2026-12-26",
+   "venue": "Tigerpalast Varieté",
+   "score": 703.0,
+   "source": "Tigerpalast"
+  },
+  {
+   "id": "evnt_ml5raffr5j",
+   "name": "RODGAU MONOTONES",
+   "date": "2026-12-26",
+   "venue": "Batschkapp",
+   "score": 21.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5xb4rz11dr",
+   "name": "Europe Tour 2026 - FARHAD DARYA",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_1qfvdfflwu",
+   "name": "King Georg On Tour - CHRIS HOPKINS´ SWINGING CHRISTMAS",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5k7trrm9ha",
+   "name": "The Hang Session #3 - Cooles Christmas Kenny Wheeler",
+   "date": "2026-12-26",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5usamgc9v7",
+   "name": "Chris Hopkins´ SWINGING CHRISTMAS - Deutsche und internationale Weihnachtslieder im swingend-eleganten Gewand",
+   "date": "2026-12-26",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_4m294p06v8",
+   "name": "Misery. Nach dem Roman von Stephen King",
+   "date": "2026-12-26",
+   "venue": "Stalburg Theater",
+   "score": 11.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "285221b7d42ef14f96a28a0438008a20b2a2bfd1",
+  "event": "ext_15ede493eb"
+ }
+}
