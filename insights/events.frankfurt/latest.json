@@ -1,44 +1,65 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "profile": {
   "id": "17841456557485017",
-  "followers_count": 124,
-  "media_count": 37,
+  "followers_count": 128,
+  "media_count": 38,
   "name": "Events in Frankfurt",
   "username": "events.frankfurt"
  },
  "account_last_7_days": {
-  "reach": 1284,
-  "views": 2213,
-  "accounts_engaged": 25,
-  "total_interactions": 77,
-  "likes": 66,
+  "reach": 1335,
+  "views": 2321,
+  "accounts_engaged": 24,
+  "total_interactions": 75,
+  "likes": 62,
   "comments": 0,
   "saves": 5,
-  "shares": 6,
+  "shares": 8,
   "follows_and_unfollows": null,
   "profile_links_taps": 0
  },
  "media": [
+  {
+   "id": "18020753672995187",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-24T05:31:28+0000",
+   "permalink": "https://www.instagram.com/reel/DhUdPowhbTr/",
+   "like_count": 3,
+   "comments_count": 0,
+   "caption_start": "Noch nichts vor? Hier kommen 8 Ideen fürs Wochenende. Was geht am Wochenende in ",
+   "insights": {
+    "views": 52,
+    "reach": 39,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 5361,
+    "ig_reels_video_view_total_time": 219819
+   }
+  },
   {
    "id": "18174190081433512",
    "media_type": "VIDEO",
    "media_product_type": "REELS",
    "timestamp": "2026-12-23T07:18:39+0000",
    "permalink": "https://www.instagram.com/reel/DhSEtwrzcVH/",
-   "like_count": 2,
+   "like_count": 3,
    "comments_count": 0,
    "caption_start": "Stopp! Heute schon was vor? Hier sind 3 Ideen für euren Tag in Frankfurt. Was ge",
    "insights": {
-    "views": 99,
-    "reach": 79,
+    "views": 104,
+    "reach": 82,
     "saved": 0,
     "shares": 0,
-    "likes": 2,
+    "likes": 3,
     "comments": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 5155,
-    "ig_reels_video_view_total_time": 412433
+    "total_interactions": 3,
+    "ig_reels_avg_watch_time": 4972,
+    "ig_reels_video_view_total_time": 417725
    }
   },
   {
@@ -51,15 +72,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für morgen noch keinen Plan? Hier kommen 3 Ideen. Was geht morgen in Fr",
    "insights": {
-    "views": 101,
-    "reach": 78,
+    "views": 102,
+    "reach": 79,
     "saved": 0,
     "shares": 0,
     "likes": 4,
     "comments": 0,
     "total_interactions": 4,
-    "ig_reels_avg_watch_time": 4536,
-    "ig_reels_video_view_total_time": 344776
+    "ig_reels_avg_watch_time": 4488,
+    "ig_reels_video_view_total_time": 345643
    }
   },
   {
@@ -114,13 +135,13 @@
    "comments_count": 0,
    "caption_start": "🎄 Weihnachten noch nix vor? Unsere Top 5 in Frankfurt – von Weihnachtsmarkt bis ",
    "insights": {
-    "views": 173,
-    "reach": 68,
+    "views": 184,
+    "reach": 75,
     "saved": 0,
-    "shares": 0,
+    "shares": 2,
     "likes": 3,
     "comments": 0,
-    "total_interactions": 3
+    "total_interactions": 5
    }
   },
   {
@@ -133,8 +154,8 @@
    "comments_count": 0,
    "caption_start": "🎆 Silvester noch nix vor? Unsere Top 5 Partys in Frankfurt für den 31.12.\n\n1. Ba",
    "insights": {
-    "views": 126,
-    "reach": 53,
+    "views": 131,
+    "reach": 56,
     "saved": 1,
     "shares": 1,
     "likes": 5,
@@ -518,27 +539,6 @@
     "total_interactions": 7,
     "ig_reels_avg_watch_time": 6978,
     "ig_reels_video_view_total_time": 272168
-   }
-  },
-  {
-   "id": "18161493178517258",
-   "media_type": "VIDEO",
-   "media_product_type": "REELS",
-   "timestamp": "2026-12-09T08:11:22+0000",
-   "permalink": "https://www.instagram.com/reel/DguHnnfpf4u/",
-   "like_count": 6,
-   "comments_count": 0,
-   "caption_start": "Heute Abend noch nichts vor? Was geht heute in Frankfurt? ⚡ 6 Tipps für Mittwoch",
-   "insights": {
-    "views": 89,
-    "reach": 65,
-    "saved": 1,
-    "shares": 1,
-    "likes": 6,
-    "comments": 0,
-    "total_interactions": 8,
-    "ig_reels_avg_watch_time": 5898,
-    "ig_reels_video_view_total_time": 430617
    }
   }
  ]

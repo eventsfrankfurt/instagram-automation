@@ -1,9 +1,9 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "profile": {
   "id": "17841463637452254",
   "followers_count": 5,
-  "media_count": 20,
+  "media_count": 21,
   "username": "069studentlife"
  },
  "account_last_7_days": {
@@ -39,6 +39,45 @@
   }
  },
  "media": [
+  {
+   "id": "18005402454046251",
+   "media_type": "VIDEO",
+   "media_product_type": "REELS",
+   "timestamp": "2026-12-24T06:23:25+0000",
+   "permalink": "https://www.instagram.com/reel/DhUjJ2kgzOL/",
+   "like_count": 0,
+   "comments_count": 0,
+   "caption_start": "Rave oder Eishockey?\nWochenende mit Studi-Budget 🎓💸\n25.–27. Dezember in Frankfur",
+   "insights": {
+    "views": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "reach": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "saved": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "shares": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "likes": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "comments": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "total_interactions": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_avg_watch_time": {
+     "error": "(#10) Application does not have permission for this action"
+    },
+    "ig_reels_video_view_total_time": {
+     "error": "(#10) Application does not have permission for this action"
+    }
+   }
+  },
   {
    "id": "18142277770656882",
    "media_type": "VIDEO",
