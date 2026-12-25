@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Romeo & Julia – Liebe ist alles",
+  "date": "2026-12-26",
+  "time": "19:30",
+  "venue": "Alte Oper",
+  "city": "Frankfurt am Main",
+  "category": "Musical",
+  "price": "ab 69,99 €",
+  "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18795",
+  "source": "Alte Oper Frankfurt",
+  "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+  "credit": "Bild: Imke Trapp / Alte Oper",
+  "popularity": 8,
+  "popularity_reason": "Laut Alte Oper 'eines der aktuell erfolgreichsten deutschsprachigen Musicals' (Peter Plate/Rosenstolz), nach umjubelten Serien in Berlin 2026 erstmals auf Tour; Großer Saal; kein Ausverkauft-Hinweis auf der Terminseite",
+  "tickets_available": true,
+  "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+  "description": "Das Pop-Musical von Peter Plate und Ulf Leo Sommer mit dem Rosenstolz-Hit 'Liebe ist alles' – erstmals auf Tour in Frankfurt."
+ },
+ {
+  "title": "Tigerpalast – Internationale Varietérevue",
+  "date": "2026-12-26",
+  "time": "19:00",
+  "venue": "Tigerpalast Varieté",
+  "city": "Frankfurt am Main",
+  "category": "Show",
+  "price": "ab 105 € (Weihnachten)",
+  "url": "https://www.tigerpalast.de/tickets-2/",
+  "source": "Tigerpalast",
+  "photo_url": "https://www.tigerpalast.de/wp-content/uploads/2025/03/Tigerpalast-Premiere-46-scaled.jpg",
+  "credit": "Bild: Tigerpalast",
+  "popularity": 7,
+  "popularity_reason": "Frankfurts bekanntes Varieté-Theater (Heiligkreuzgasse), Saison 2026/27 mit internationalen Artisten; Fr+Sa Shows 19 und 22 Uhr, eigene Weihnachtspreise 2026 (Show 105 €) laut offizieller Ticketseite; Buchung offen",
+  "tickets_available": true,
+  "spoken": "Varieté im Tigerpalast",
+  "description": "Internationale Artistik, Comedy und Musik in Frankfurts traditionsreichem Varieté – über Weihnachten mit Shows um 19 und 22 Uhr."
+ }
+]
