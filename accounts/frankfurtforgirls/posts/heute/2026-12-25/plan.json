@@ -1,0 +1,253 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Das sind 3 Pläne für heute in Frankfurt. Einer davon ist bestimmt eurer.",
+  "screen": "3 Pläne für euch",
+  "id": "pool:teaser1",
+  "full": true,
+  "ctx": {
+   "n": 3,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Musical",
+   "k2": "Theater"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-25",
+ "end": "2026-12-25",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Freitag, 25. Dezember",
+  "word": "Heute",
+  "sub": "Fr 25. Dezember · 3 Tipps"
+ },
+ "intro_title": "Was geht heute?",
+ "intro_pill": "Freitag, 25. Dezember",
+ "events": [
+  {
+   "id": "ext_7548a129b7",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "14:30 Uhr",
+   "info": "14:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18793",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 14 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "14:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18793",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_a7e29ee443",
+   "name": "Tigerpalast – Internationale Varietérevue",
+   "title": "Tigerpalast",
+   "tag": "Show",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Tigerpalast Varieté · ab 105 €",
+   "venue": "Tigerpalast Varieté",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_4430209f5a.jpg",
+   "credit": "Bild: Tigerpalast",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.498,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://www.tigerpalast.de/tickets-2/",
+   "main": "Show",
+   "spoken": "Varieté im Tigerpalast",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 105 €",
+   "time": "19:00",
+   "spoken_t": "Varieté im Tigerpalast",
+   "spoken_v": "Tigerpalast Varieté",
+   "kind": "Show",
+   "price_eur": 105.0,
+   "source": "Tigerpalast",
+   "extern": true,
+   "url": "https://www.tigerpalast.de/tickets-2/",
+   "photo_url": "https://www.tigerpalast.de/wp-content/uploads/2025/03/Tigerpalast-Premiere-46-scaled.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_tfu241hpt0",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "title": "Wer kocht, schießt nicht",
+   "tag": "Theater",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Stalburg Theater · ab 26 €",
+   "venue": "Stalburg Theater",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/venue_31940ddb75.jpg",
+   "credit": "Location: Stalburg Theater",
+   "real_photo": true,
+   "photo_kind": "venue",
+   "photo_aspect": 1.333,
+   "photo_bg": null,
+   "date": "2026-12-25",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu241hpt0",
+   "main": "Kultur & Shows",
+   "spoken": "Wer kocht, schießt nicht",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 26 €",
+   "time": "20:00",
+   "spoken_t": "Wer kocht, schießt nicht",
+   "spoken_v": "Stalburg Theater",
+   "kind": "Theater",
+   "price_eur": 26.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu241hpt0",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-evnt_tfu241hpt0",
+    "description": "Eine Koch-Satire von Michael Herl\r\n\r\nDr. Kögel: Ilja Kamphues\r\nRegie: Manfred Roth\r\nBühnenbild/Licht: Herbert Huber\r\nFotos: Harald Schröder\r\n\r\nEine Produktion des Stalburg Theaters in Zusammenarbeit mit dem Hessischen Rundfunk\r\n\r\nUraufführung 26. September 2002 im Stalburg Theater",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-wer-kocht-schiesst-nicht-eine-koch-satire-von-michael-herl-in-frankfurt-am-main-stalburg-theater-am-25-12-2026/e2604666"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_59255_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 1,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_7548a129b7",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-25",
+   "venue": "Alte Oper",
+   "score": 803.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "ext_a7e29ee443",
+   "name": "Tigerpalast – Internationale Varietérevue",
+   "date": "2026-12-25",
+   "venue": "Tigerpalast Varieté",
+   "score": 703.0,
+   "source": "Tigerpalast"
+  },
+  {
+   "id": "evnt_tfu241hpt0",
+   "name": "Wer kocht, schießt nicht - Eine Koch-Satire von Michael Herl",
+   "date": "2026-12-25",
+   "venue": "Stalburg Theater",
+   "score": 10.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "f45247f930fb4dd6a85f51203b45032d9c6b2044",
+  "event": null
+ }
+}
