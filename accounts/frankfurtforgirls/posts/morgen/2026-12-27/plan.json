@@ -1,0 +1,517 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Ihr habt für morgen noch keinen Plan? Hier kommen 6 Ideen für euch.",
+  "screen": "noch keinen Plan?",
+  "id": "pool:teaser4",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "morgen",
+   "fuer": "für morgen",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "morgen",
+ "start": "2026-12-27",
+ "end": "2026-12-27",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_ca33756929.jpg",
+  "photo_aspect": 1.905,
+  "photo_bg": null,
+  "credit": "Festhalle Frankfurt",
+  "day": "Sonntag, 27. Dezember",
+  "word": "Morgen",
+  "sub": "So 27. Dezember · 6 Tipps"
+ },
+ "intro_title": "Was geht morgen?",
+ "intro_pill": "Sonntag, 27. Dezember",
+ "events": [
+  {
+   "id": "ext_6ad4fee0cd",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "14:30 Uhr",
+   "info": "14:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18796",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 14 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "14:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18796",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_2d421c297a",
+   "name": "Ehrlich Brothers – Wonderworld",
+   "title": "Ehrlich Brothers – Wonderworld",
+   "tag": "Show",
+   "when": "15:00 Uhr",
+   "info": "15:00 Uhr · Festhalle Frankfurt · ab 55,95 €",
+   "venue": "Festhalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_ca33756929.jpg",
+   "credit": "Bild: Ehrlich Brothers",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.905,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 903.0,
+   "share_url": "https://www.ehrlich-brothers.com/tickets",
+   "main": "Show",
+   "spoken": "Ehrlich Brothers – Wonderworld",
+   "spoken_when": "Um 15 Uhr",
+   "price": "ab 55,95 €",
+   "time": "15:00",
+   "spoken_t": "Ehrlich Brothers – Wonderworld",
+   "spoken_v": "Festhalle Frankfurt",
+   "kind": "Show",
+   "price_eur": 55.95,
+   "source": "Ehrlich Brothers / Festhalle",
+   "extern": true,
+   "url": "https://www.ehrlich-brothers.com/tickets",
+   "photo_url": "https://www.ehrlich-brothers.com/fileadmin/images/opengraph/ehrlich-brothers-keyvisual-opengraph.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_82u7rfkhr5",
+   "name": "Wir haben Fragen - EMMVEE & SERDAR",
+   "title": "Wir haben Fragen - EMMVEE & SERDAR",
+   "tag": "Comedy-Shows",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Jahrhunderthalle Frankfurt · ab 43,95 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_4cfb20863a.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 20.0,
+   "share_url": "https://louco.app/events/wir-haben-fragen-emmvee-serdar-evnt_82u7rfkhr5",
+   "main": "Kultur & Shows",
+   "spoken": "Wir haben Fragen",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 43,95 €",
+   "time": "19:00",
+   "spoken_t": "Wir haben Fragen",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Comedy-Shows",
+   "price_eur": 43.95,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wir-haben-fragen-emmvee-serdar-evnt_82u7rfkhr5",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/wir-haben-fragen-emmvee-serdar-evnt_82u7rfkhr5",
+    "description": "Tickets für EMMVEE & SERDAR Wir haben Fragen in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10230363473098&table=false&choiceSelectionDone=false&productId=10230363471381&tourId=10230363714143"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/46865e15-3e3e-4b08-b83c-3c545a07f852.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apju7gfu1i",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "title": "Löwen Frankfurt vs. Kölner Haie",
+   "tag": "Sonstiger Sport",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_869b7dae86.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#ffffff",
+    "tb": "#ffffff"
+   },
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 9 €",
+   "time": "19:00",
+   "spoken_t": "Löwen Frankfurt gegen Kölner Haie",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-kolner-haie-evnt_apju7gfu1i",
+    "description": "Hier schlägt Hessens Eishockeyherz!\n\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\n\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\n\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\n\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\n\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-27-12-2026/e2593584",
+     "https://www.reservix.de/tickets-loewen-frankfurt-koelner-haie-in-frankfurt-am-main-nix-eissporthalle-am-27-12-2026/e2599815"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593584_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_fa904fe73d",
+   "name": "The Busters – Fette Fierzich",
+   "title": "The Busters – Fette Fierzich",
+   "tag": "Konzert",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Das Bett · ab 41 €",
+   "venue": "Das Bett",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_44e2d3be84.jpg",
+   "credit": "Bild: The Busters",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 2.0,
+   "photo_bg": {
+    "lr": "#010101",
+    "tb": "#040405"
+   },
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://headlinemusic.de/produkt/the-busters-frankfurt-2026/",
+   "main": "Konzert",
+   "spoken": "The Basters",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 41 €",
+   "time": "20:00",
+   "spoken_t": "The Basters",
+   "spoken_v": "Das Bett",
+   "kind": "Konzert",
+   "price_eur": 41.0,
+   "source": "The Busters / headlinemusic",
+   "extern": true,
+   "url": "https://headlinemusic.de/produkt/the-busters-frankfurt-2026/",
+   "photo_url": "https://www.thebusters.com/media/pages/home/7ee569b4b5-1794559232/the-busters-band-2026-1-1920x960-crop.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_w7fpnzqv6q",
+   "name": "Light it up! – Winterjam mit Banjoory, Cashma Hoody & Soundbwoys Destiny",
+   "title": "Light it up!",
+   "tag": "Rock & Pop",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · ZOOM Frankfurt · ab 24 €",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_0223e53e94.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#000000",
+    "tb": "#000000"
+   },
+   "date": "2026-12-27",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/light-it-up-winterjam-mit-banjoory-cashma-hoody-soundbwoys-destiny-evnt_w7fpnzqv6q",
+   "main": "Konzerte & Festivals",
+   "spoken": "Light it up",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 24 €",
+   "time": "20:00",
+   "spoken_t": "Light it up",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 24.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/light-it-up-winterjam-mit-banjoory-cashma-hoody-soundbwoys-destiny-evnt_w7fpnzqv6q",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/light-it-up-winterjam-mit-banjoory-cashma-hoody-soundbwoys-destiny-evnt_w7fpnzqv6q",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-light-it-up--winterjam-mit-banjoory-cashma-hoody--soundbwoys-destiny-in-frankfurt-zoom-kantine-am-27-12-2026/e2619849"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553731_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 3,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_2d421c297a",
+   "name": "Ehrlich Brothers – Wonderworld",
+   "date": "2026-12-27",
+   "venue": "Festhalle Frankfurt",
+   "score": 903.0,
+   "source": "Ehrlich Brothers / Festhalle"
+  },
+  {
+   "id": "ext_6ad4fee0cd",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-27",
+   "venue": "Alte Oper",
+   "score": 803.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "ext_fa904fe73d",
+   "name": "The Busters – Fette Fierzich",
+   "date": "2026-12-27",
+   "venue": "Das Bett",
+   "score": 703.0,
+   "source": "The Busters / headlinemusic"
+  },
+  {
+   "id": "evnt_82u7rfkhr5",
+   "name": "Wir haben Fragen - EMMVEE & SERDAR",
+   "date": "2026-12-27",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 20.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apju7gfu1i",
+   "name": "Löwen Frankfurt vs. Kölner Haie",
+   "date": "2026-12-27",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w7fpnzqv6q",
+   "name": "Light it up! – Winterjam mit Banjoory, Cashma Hoody & Soundbwoys Destiny",
+   "date": "2026-12-27",
+   "venue": "ZOOM Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_fwm9je0nxt",
+   "name": "Corrupted Blood Records - Winter Tour 2026",
+   "date": "2026-12-27",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl3f4dnp1g",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-27",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "4aa1a6899f4e37c55bdc219442de467ae8d57e2d",
+  "event": "evnt_apju7gfu1i"
+ }
+}
