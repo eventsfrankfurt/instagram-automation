@@ -1,0 +1,938 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "style": null,
+ "hook": {
+  "spoken": "Noch nichts im Kalender? Der Januar in Frankfurt, in 8 Nächten.",
+  "screen": "noch nichts im kalender?",
+  "id": "format:noch nichts im kalender?"
+ },
+ "format": "monat",
+ "start": "2027-01-01",
+ "end": "2027-01-31",
+ "teaser": false,
+ "thumb": {
+  "fmt": "monat",
+  "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_010e1a03f9.jpg",
+  "photo_aspect": 1.923,
+  "photo_bg": null,
+  "credit": "",
+  "month_name": "Januar",
+  "year": 2027,
+  "month": 1,
+  "marks": [
+   6,
+   8,
+   16,
+   21,
+   23,
+   28,
+   29
+  ],
+  "sub": "8 Highlights im Januar"
+ },
+ "intro_title": "Januar in Frankfurt",
+ "intro_pill": "8 Highlights",
+ "events": [
+  {
+   "id": "ext_01be832fb0",
+   "name": "Disney Der Glöckner von Notre Dame",
+   "title": "Disney Der Glöckner von Notre Dame",
+   "tag": "Musical",
+   "when": "Mi 6.1.",
+   "info": "19:30 Uhr · Alte Oper Frankfurt · ab 79,99 €",
+   "venue": "Alte Oper Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_df46509d90.jpg",
+   "credit": "Bild: Imke Trapp Fotografie / Alte Oper Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2027-01-06",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/disney-der-glockner-von-notre-dame/18904",
+   "main": "Musical",
+   "spoken": "Disneys Glöckner von Notre Dame in der Alten Oper",
+   "spoken_when": "Am sechsten",
+   "price": "ab 79,99 €",
+   "time": "19:30",
+   "spoken_t": "Disneys Glöckner von Notre Dame in der Alten Oper",
+   "spoken_v": "Alte Oper Frankfurt",
+   "kind": "Musical",
+   "price_eur": 79.99,
+   "source": "alteoper.de (offizielle Programmseite + shop.alteoper.de)",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/disney-der-glockner-von-notre-dame/18904",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/41/80/4180e643-2ab0-46e1-8a72-4312699ff86b/disney-dergloecknervonnotredame-foto01_cimke-trapp-fotografie.jpg__1620x892_q85_crop_subject_location-2343%2C1086_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mlef1aquhb",
+   "name": "BAROCK - The AC/DC Tribute Show - Power Surge Tour",
+   "title": "BAROCK",
+   "tag": "Rock & Pop",
+   "when": "Fr 8.1.",
+   "info": "20:00 Uhr · Batschkapp · ab 39,75 €",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_010e1a03f9.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.923,
+   "photo_bg": null,
+   "date": "2027-01-08",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/barock-the-acdc-tribute-show-power-surge-tour-evnt_mlef1aquhb",
+   "main": "Konzerte & Festivals",
+   "spoken": "BAROCK",
+   "spoken_when": "Am achten",
+   "price": "ab 39,75 €",
+   "time": "20:00",
+   "spoken_t": "BAROCK",
+   "spoken_v": "Batschkapp",
+   "kind": "Rock & Pop",
+   "price_eur": 39.75,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/barock-the-acdc-tribute-show-power-surge-tour-evnt_mlef1aquhb",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/barock-the-acdc-tribute-show-power-surge-tour-evnt_mlef1aquhb",
+    "description": "BAROCK steht seit Jahren für eine kompromisslose Classic-Rock-Show mit hoher Intensität, kraftvollem Sound und jener Direktheit, für die AC/DC weltweit bekannt geworden sind. Im Mittelpunkt steht dabei nicht bloß die musikalische Nähe zum Original, sondern vor allem das, was Rockfans live erleben wollen: Druck, Dynamik und eine spürbare Energie vom ersten bis zum letzten Song.\n\nMit ihrer massiven Live-Präsenz spricht die Band insbesondere ein Publikum zwischen 35 und 65 Jahren an, das große Rock-Abende nicht als nostalgisches Beiwerk versteht, sondern als echtes Konzerterlebnis. BAROCK setzt auf eine Show, die den Spirit einer großen Stadion-Rock-Produktion auf die Bühne bringt und dabei genau das liefert, was viele Fans vermissen: ein unmittelbares, ehrliches und mitreißendes Live-Gefühl.\n\n„BAROCK is World’s #1 AC/DC Tribute“, sagt Bandleader Eugen Torscher.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-barock-the-acdc-tribute-show-power-surge-tour-in-frankfurt-am-main-batschkapp-am-8-1-2027/e2549319"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2549319_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_w8llw11939",
+   "name": "Jazzfest HfMDK | Tribute to Jim McNeely",
+   "title": "Jazzfest HfMDK",
+   "tag": "Jazz & Blues",
+   "when": "Sa 16.1.",
+   "info": "20:00 Uhr · Hochschule für Musik und Darstellende Kunst · ab 29 €",
+   "venue": "Hochschule für Musik und Darstellende Kunst",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_fca7a09a8c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2027-01-16",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/jazzfest-hfmdk-tribute-to-jim-mcneely-evnt_w8llw11939",
+   "main": "Konzerte & Festivals",
+   "spoken": "Jazzfest HfMDK",
+   "spoken_when": "Am sechzehnten",
+   "price": "ab 29 €",
+   "time": "20:00",
+   "spoken_t": "Jazzfest HfMDK",
+   "spoken_v": "Hochschule für Musik und Darstellende Kunst",
+   "kind": "Jazz & Blues",
+   "price_eur": 29.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/jazzfest-hfmdk-tribute-to-jim-mcneely-evnt_w8llw11939",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/jazzfest-hfmdk-tribute-to-jim-mcneely-evnt_w8llw11939",
+    "description": "Jazzfest HfMdK\r\n\r\nTribute to Jim McNeely\r\n\r\nDavid Hveem | Leitung\r\n  \r\nDiesen Abend widmen wir einem, der die hr-Bigband geprägt hat: Jim McNeely war sechzehn Jahre lang an unserer Seite. Er war einer der profiliertesten Arrangeure und Bandleader der Gegenwart. Als er 2024 in den Ruhestand ging, ernannten wir Jim zum Ehrendirigenten der hr-Bigband. 2025 verstarb er. Einige der schönsten Stücke, die er mit uns erarbeitet und für uns geschrieben hat, geben wir noch einmal ihm zu Ehren zum Besten.\r\n\r\nJims Musik begeisterte Publikum wie Musiker gleichermaßen. Er schrieb faszinierende Stücke mit einer ganz eigenen Sprache und formte die hr-Bigband zu einem Ensemble, das über seine bisherigen Möglichkeiten hinauswuchs. Gefühlvoll erkannte und förderte er die spezifischen Talente der einzelnen Bandmitglieder, was man in den Solos, die er ihnen auf den Leib schrieb, heute noch hören kann. Sogar für einen Grammy waren wir gemeinsam nominiert: Mit dem Album „Barefoot Dances and Other Visions“. Der Norweger David Hveem wird an diesem Abend die Band durch Jims Arrangements und Kompositionen führen.\r\n\r\nKonzerteinführung: 19:30 Uhr\r\nKonzertdauer: ca. 120 Minuten  – inklusive Pause\r\n_________\r\n\r\nWe dedicate this evening to someone who left an indelible mark on the Frankfurt Radio Big Band: Jim McNeely was with us for sixteen years, first as principal conductor, then as composer in residence. He was one of the most distinguished arrangers and bandleaders of our time. When he retired in 2024,",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-jazzfest-hfmdk--tribute-to-jim-mcneely-in-frankfurt-am-main-musikhochschule-frankfurt-am-16-1-2027/e2566754"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2566754_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_cd4e031935",
+   "name": "Candlelight: 90er Jahre Unplugged",
+   "title": "Candlelight: 90er Jahre Unplugged",
+   "tag": "Konzert",
+   "when": "Sa 16.1.",
+   "info": "20:30 Uhr · Literaturhaus Frankfurt · ab 44 €",
+   "venue": "Literaturhaus Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_e15b587a07.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2027-01-16",
+   "multi": false,
+   "score": 813.0,
+   "share_url": "https://feverup.com/m/499462",
+   "main": "Konzert",
+   "spoken": "Candlelight, Neunziger unplugged",
+   "spoken_when": "Am sechzehnten",
+   "price": "ab 44 €",
+   "time": "20:30",
+   "spoken_t": "Candlelight, Neunziger unplugged",
+   "spoken_v": "Literaturhaus Frankfurt",
+   "kind": "Konzert",
+   "price_eur": 44.0,
+   "source": "feverup.com (offizielle Ticketseite)",
+   "extern": true,
+   "url": "https://feverup.com/m/499462",
+   "photo_url": "https://applications-media.feverup.com/image/upload/f_auto,w_1200,ar_16:9,c_fill/fever2/plan/photo/56f629e0-0f93-11f0-81a0-762b521a76e7.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mllvdgvm3d",
+   "name": "Macho Man - Komödie nach dem Romanbestseller von Moritz Netenjakob",
+   "title": "Macho Man",
+   "tag": "Theater",
+   "when": "Do 21.1.",
+   "info": "19:30 Uhr · Theater Alte Brücke · ab 21,80 €",
+   "venue": "Theater Alte Brücke",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_d57605b0e8.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.909,
+   "photo_bg": null,
+   "date": "2027-01-21",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/macho-man-komodie-nach-dem-romanbestseller-von-moritz-netenjakob-evnt_mllvdgvm3d",
+   "main": "Kultur & Shows",
+   "spoken": "Macho Man",
+   "spoken_when": "Am einundzwanzigsten",
+   "price": "ab 21,80 €",
+   "time": "19:30",
+   "spoken_t": "Macho Man",
+   "spoken_v": "Theater Alte Brücke",
+   "kind": "Theater",
+   "price_eur": 21.8,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/macho-man-komodie-nach-dem-romanbestseller-von-moritz-netenjakob-evnt_mllvdgvm3d",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/macho-man-komodie-nach-dem-romanbestseller-von-moritz-netenjakob-evnt_mllvdgvm3d",
+    "description": "DIE ANTWORT AUF \"WAS FRAUEN WIRKLICH WOLLEN...\"!\r\n\r\nInhalt:\r\n\"Wie überlebt ein Frauenversteher in einer Welt voller Machos? Von den 68ern erzogen, lebte er dreißig Jahre als Weichei. Er, Daniel, Anfang 30, ist gerade verlassen worden - obwohl er alles gemacht hat, was seine Freundin wollte. Schließlich haben ihm seine 68er-Eltern beigebracht, Frauen zu achten und zu respektieren. Das hat ihm als Jugendlicher auf Partys sehr geholfen: Während die Mädchen mit den anderen Jungs in der Ecke knutschten, hat er sie geachtet und respektiert. Und einer musste schließlich die ganzen Nudelsalate essen. Im Urlaub passiert das Wunder: Die bezaubernde Aylin, in die der ganze Club verliebt ist, interessiert sich für ihn. Er schwebt im siebten Himmel. Als beide zurück in Deutschland sind, lernt er Aylins türkische Großfamilie kennen. Und nun? Soll er nach dem Essen bei den Schwiegereltern in spe spülen helfen? Über Griechen-Witze lachen? Und was tun, als er vom zukünftigen Schwager in die türkische Disco eingeladen wird? Wie verhält man sich als Frauenversteher, wenn man sowohl seine Traumfrau respektvoll behandeln, als auch vor der türkischen Großfamilie nicht wie ein Waschlappen dastehen will? Eine wundervolle, interkulturelle Liebeskomödie mit Kultstatus - voller Schlagfertigkeit, Tempo und Witz.\"\r\n\r\nMoritz Netenjakob zündet ein Gagfeuerwerk ohnegleichen - kein Wunder, das Thema ist ein Kracher! Vom selben Team hinter \"Was Frauen wirklich wollen\" aus der Spielzeit 2023/24 & \"Zwei wie Bon",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-macho-man-komoedie-nach-dem-romanbestseller-von-moritz-netenjakob-in-frankfurt-am-main-theater-alte-bruecke-am-21-1-2027/e2553645"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mloc5vdeh1",
+   "name": "MainTallica",
+   "title": "MainTallica",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Sa 23.1.",
+   "info": "20:00 Uhr · DAS BETT · ab 26,30 €",
+   "venue": "DAS BETT",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_0a1b9084c3.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.512,
+   "photo_bg": null,
+   "date": "2027-01-23",
+   "multi": false,
+   "score": 26.0,
+   "share_url": "https://louco.app/events/maintallica-evnt_mloc5vdeh1",
+   "main": "Freizeitaktivitäten",
+   "spoken": "MainTallica",
+   "spoken_when": "Am dreiundzwanzigsten",
+   "price": "ab 26,30 €",
+   "time": "20:00",
+   "spoken_t": "MainTallica",
+   "spoken_v": "DAS BETT",
+   "kind": "Tribute-Konzert",
+   "price_eur": 26.3,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/maintallica-evnt_mloc5vdeh1",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/maintallica-evnt_mloc5vdeh1",
+    "description": "MainTallica ist eine der dienstältesten und besten oldschool Metallica Tribute Bands Deutschlands und ist mit einer neuen Show zurück.\r\n\r\nNoch näher am Original: Sound, Show, Bühnenoptik, Instrumente und vieles mehr, um für Fans der größten Metal Band aller Zeiten eine unvergeßliche Reise in die beste Phase von Metallica der 80er/90er Jahre zu liefern.\r\n\r\nBegebt Euch im 2 Std-Plus-Set auf eine Zeitreise von Kill em All bis 72 Seasons - mit Fokus auf die ganz großen Metallica Hits und Klassiker.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-maintallica-in-frankfurt-am-main-das-bett-am-23-1-2027/e2518073"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_529902_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_c758d4da02",
+   "name": "Cascada live",
+   "title": "Cascada live",
+   "tag": "Konzert",
+   "when": "Do 28.1.",
+   "info": "20:00 Uhr · ZOOM Frankfurt",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_162966d45a.jpg",
+   "credit": "Bild: ZOOM Frankfurt / Eventim",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2027-01-28",
+   "multi": false,
+   "score": 800.0,
+   "share_url": "https://zoomfrankfurt.com/programm/cascada-2027",
+   "main": "Konzert",
+   "spoken": "Cascada live im ZOOM",
+   "spoken_when": "Am achtundzwanzigsten",
+   "price": "",
+   "time": "20:00",
+   "spoken_t": "Cascada live im ZOOM",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Konzert",
+   "price_eur": null,
+   "source": "zoomfrankfurt.com (offizielles Programm, Tickets via Eventim)",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/cascada-2027",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/cascada-2027/27bfad82c5-1780389960/cascada-eventim-444x444.png",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mlrcom8zuk",
+   "name": "Generation XY: Die 80er, die 90er und das Leben heute - Die 80er, die 90er und das Leben heute-Die Comedy-Show von Olaf Bossi",
+   "title": "Generation XY",
+   "tag": "Kabarett",
+   "when": "Fr 29.1.",
+   "info": "20:00 Uhr · Kabarett Die Käs · ab 26,10 €",
+   "venue": "Kabarett Die Käs",
+   "photo": "/home/user/instagram-automation/out/069millenials/monat/img/event_e1f5ab1c05.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.75,
+   "photo_bg": {
+    "lr": "#c7c8c8",
+    "tb": null
+   },
+   "date": "2027-01-29",
+   "multi": false,
+   "score": 24.0,
+   "share_url": "https://louco.app/events/generation-xy-die-80er-die-90er-und-das-leben-heute-die-80er-die-90er-und-das-leben-heute-die-comedy-show-von-olaf-bossi-evnt_mlrcom8zuk",
+   "main": "Kultur & Shows",
+   "spoken": "Generation XY",
+   "spoken_when": "Am neunundzwanzigsten",
+   "price": "ab 26,10 €",
+   "time": "20:00",
+   "spoken_t": "Generation XY",
+   "spoken_v": "Kabarett Die Käs",
+   "kind": "Kabarett",
+   "price_eur": 26.1,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/generation-xy-die-80er-die-90er-und-das-leben-heute-die-80er-die-90er-und-das-leben-heute-die-comedy-show-von-olaf-bossi-evnt_mlrcom8zuk",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/generation-xy-die-80er-die-90er-und-das-leben-heute-die-80er-die-90er-und-das-leben-heute-die-comedy-show-von-olaf-bossi-evnt_mlrcom8zuk",
+    "description": "Generation XY: Die 80er, die 90er und das Leben heute\r\nDie Comedy-Show von Olaf Bossi\r\n\r\nNostalgie trifft Lachflash – und die ganz normale Lebenskrise ab 40!\r\n\r\nOlaf Bossi – preisgekrönter Comedian, Musiker („Das Modul“) und Familienmensch – nimmt dich mit auf eine rasante Zeitreise von Telefonzelle bis Sportuhr, von VHS bis WhatsApp, von Buffalos bis Bandscheibenvorfall. Erinnerst du dich noch an Dia-Abende, Bravo-Starschnitt und Viva TV? Klar! Aber heute geht’s auch um Schlafstörungen, Arzttermine, EMS-Training und das Gefühl, irgendwie nicht alt zu sein – obwohl der Hometrainer keine Pulsanzeige mehr hat.\r\n\r\nDiese Show ist keine reine Retro-Party – sie ist therapeutisches Gruppenkichern für alle über 40, die früher Nummern auswendig konnten und heute vergessen, warum sie ins Wohnzimmer gegangen sind. Mit viel Humor, Musik und Selbstironie zeigt Olaf: Unser Leben ist ein Greatest-Hits-Album mit Bonus-Tracks – manchmal laut, manchmal schräg, aber immer zum Lachen.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-generation-xy-die-80er-die-90er-und-das-leben-heute-die-80er-die-90er-und-das-leben-heute-die-comedy-show-von-olaf-bossi-in-frankfurt-die-kaes-am-29-1-2027/e2509335"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2509335_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 5,
+  "ext": 3,
+  "louco_min": 3,
+  "louco_max": 4,
+  "andere_max": 5
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_cd4e031935",
+   "name": "Candlelight: 90er Jahre Unplugged",
+   "date": "2027-01-16",
+   "venue": "Literaturhaus Frankfurt",
+   "score": 813.0,
+   "source": "feverup.com (offizielle Ticketseite)"
+  },
+  {
+   "id": "ext_01be832fb0",
+   "name": "Disney Der Glöckner von Notre Dame",
+   "date": "2027-01-06",
+   "venue": "Alte Oper Frankfurt",
+   "score": 803.0,
+   "source": "alteoper.de (offizielle Programmseite + shop.alteoper.de)"
+  },
+  {
+   "id": "ext_c758d4da02",
+   "name": "Cascada – Deutschland Tour 2027",
+   "date": "2027-01-28",
+   "venue": "ZOOM Frankfurt",
+   "score": 800.0,
+   "source": "zoomfrankfurt.com (offizielles Programm, Tickets via Eventim)"
+  },
+  {
+   "id": "evnt_mloc5vdeh1",
+   "name": "MainTallica",
+   "date": "2027-01-23",
+   "venue": "DAS BETT",
+   "score": 26.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlrcom8zuk",
+   "name": "Generation XY: Die 80er, die 90er und das Leben heute - Die 80er, die 90er und das Leben heute-Die Comedy-Show von Olaf Bossi",
+   "date": "2027-01-29",
+   "venue": "Kabarett Die Käs",
+   "score": 24.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mllvdgvm3d",
+   "name": "Macho Man - Komödie nach dem Romanbestseller von Moritz Netenjakob",
+   "date": "2027-01-21",
+   "venue": "Theater Alte Brücke",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlef1aquhb",
+   "name": "BAROCK - The AC/DC Tribute Show - Power Surge Tour",
+   "date": "2027-01-08",
+   "venue": "Batschkapp",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mle9489wh1",
+   "name": "Living Theory - Worldwide Tribute to Linkin Park",
+   "date": "2027-01-08",
+   "venue": "Haus Sindlingen",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_w8llw11939",
+   "name": "Jazzfest HfMDK | Tribute to Jim McNeely",
+   "date": "2027-01-16",
+   "venue": "Hochschule für Musik und Darstellende Kunst",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_2iwwx88xph",
+   "name": "Hendrik Bolz - Aus Ruinen. Junger Mann in Krisenzeiten",
+   "date": "2027-01-27",
+   "venue": "Romanfabrik",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlr8qjvxs3",
+   "name": "Bis dass Dein Tod uns scheidet - Eine rabenschwarze Komödie von Lars Lienen",
+   "date": "2027-01-29",
+   "venue": "Theater Alte Brücke",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_3ins1xb18t",
+   "name": "MIDNIGHT-RELEASE PARTY ACOTAR 7",
+   "date": "2027-01-11",
+   "venue": "Hugendubel",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b72c30m1sb",
+   "name": "TY FREEMAN",
+   "date": "2027-01-06",
+   "venue": "Ponyhof Club",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b27o7hj0xf",
+   "name": "Die hessische Weiberfastnacht 2027",
+   "date": "2027-01-21",
+   "venue": "HR-Fernsehstudios",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlp1tagei8",
+   "name": "THE BEST OF BLACK GOSPEL - „Joy to the World“ Tour",
+   "date": "2027-01-24",
+   "venue": "Evangelische Dreikönigskirche Frankfurt",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ot5dkpa7p9",
+   "name": "Mindestens haltbar bis - von und mit Melina Hepp",
+   "date": "2027-01-29",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_vr7ufr0how",
+   "name": "Stoltze für Alle! - Michael Quast liest und spielt Texte des Frankfurter Mundartdichters und Satirikers Friedrich Stoltze.",
+   "date": "2027-01-17",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_6xi2tpbqju",
+   "name": "GUDE, IHR LABBE!  - Lesung mit Peter Kunz",
+   "date": "2027-01-17",
+   "venue": "Darmstädter Hof / Restaurant Greta",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_rglkz7t5gp",
+   "name": "Christiane Hoffmann und  Katrin Eigendorf:  Über Russland, die Ukraine,  Versäumnisse und Verluste",
+   "date": "2027-01-25",
+   "venue": "Haus am Dom",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_8ob76dc2ux",
+   "name": "10. Jazzfestival: Moritz Stahl 'Transient Bodies'",
+   "date": "2027-01-28",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nuvl0bgxem",
+   "name": "The Zipheads",
+   "date": "2027-01-20",
+   "venue": "Dreikönigskeller",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ppupbmkd91",
+   "name": "\"Babba Hesselbach - Erinnerungen an Wolf Schmidt\" (Film) / Talkrunde / Lesung \"Sie und Er\"",
+   "date": "2027-01-22",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_vcrusde2us",
+   "name": "FÄZZ am Freitag 16.0 - Frankfurt Band Book",
+   "date": "2027-01-22",
+   "venue": "Romanfabrik",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s991pvirem",
+   "name": "GET WELL SOON - „SÉANCE“-TOUR 2027",
+   "date": "2027-01-25",
+   "venue": "ZOOM Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_je1ferin1t",
+   "name": "Szenenritter - Impro-Theater",
+   "date": "2027-01-29",
+   "venue": "Theater Die Schmiere",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5p52po3tdj",
+   "name": "Les Choses de la Vie - Chansons et petites histoires",
+   "date": "2027-01-31",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mcylvtjxqt",
+   "name": "Gaston Stabiszewski - Soft Ultra",
+   "date": "2027-01-31",
+   "venue": "Kabarett Die Käs",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_e61c4r6kwz",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "date": "2027-01-01",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_be20zxiiim",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2027-01-02",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t2la28jo",
+   "name": "Der Nussknacker - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlbuau7l4b",
+   "name": "WLADIMIR KAMINER - Müttertage",
+   "date": "2027-01-03",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjw6gnpld",
+   "name": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "date": "2027-01-03",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlef1aju2u",
+   "name": "ABBA GOLD - The Concert Show - #Emotion",
+   "date": "2027-01-08",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlfejtedg8",
+   "name": "Bernd Gieseking - Ab dafür!",
+   "date": "2027-01-09",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafeiobse",
+   "name": "Section 7 Tour - tAKiDA",
+   "date": "2027-01-10",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_fj2oacifp9",
+   "name": "Ulrike Sterblich - »Museum der Indizien«",
+   "date": "2027-01-12",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlgtun03wt",
+   "name": "U.D.O. - TRIPLE ANNIVERSARY TOUR 2027",
+   "date": "2027-01-12",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlgrvlvneq",
+   "name": "Django Asül - Rückspiegel 2026",
+   "date": "2027-01-12",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_rhfjr7cesx",
+   "name": "VON WELT - ADRENALIN TOUR 2027",
+   "date": "2027-01-13",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "3381c6c9cc940e2bb643e9529e3ccf1c78c72f2a",
+  "event": null
+ }
+}
