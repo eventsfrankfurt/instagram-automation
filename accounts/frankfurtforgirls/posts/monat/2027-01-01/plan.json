@@ -1,0 +1,934 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Noch nichts im Kalender? Hier kommen die schönsten Abende im Januar.",
+  "screen": "noch nichts geplant?",
+  "id": "format:noch nichts geplant?"
+ },
+ "format": "monat",
+ "start": "2027-01-01",
+ "end": "2027-01-31",
+ "teaser": false,
+ "thumb": {
+  "fmt": "monat",
+  "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/event_a73e5f262f.jpg",
+  "photo_aspect": 0.661,
+  "photo_bg": null,
+  "credit": "",
+  "month_name": "Januar",
+  "year": 2027,
+  "month": 1,
+  "marks": [
+   6,
+   8,
+   11,
+   21,
+   28,
+   29
+  ],
+  "sub": "8 Highlights im Januar"
+ },
+ "intro_title": "Januar in Frankfurt",
+ "intro_pill": "8 Highlights",
+ "events": [
+  {
+   "id": "ext_01be832fb0",
+   "name": "Disney Der Glöckner von Notre Dame",
+   "title": "Disney Der Glöckner von Notre Dame",
+   "tag": "Musical",
+   "when": "Mi 6.1.",
+   "info": "19:30 Uhr · Alte Oper Frankfurt · ab 79,99 €",
+   "venue": "Alte Oper Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/event_df46509d90.jpg",
+   "credit": "Bild: Imke Trapp Fotografie / Alte Oper Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2027-01-06",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/disney-der-glockner-von-notre-dame/18904",
+   "main": "Musical",
+   "spoken": "Disneys Glöckner von Notre Dame in der Alten Oper",
+   "spoken_when": "Am sechsten",
+   "price": "ab 79,99 €",
+   "time": "19:30",
+   "spoken_t": "Disneys Glöckner von Notre Dame in der Alten Oper",
+   "spoken_v": "Alte Oper Frankfurt",
+   "kind": "Musical",
+   "price_eur": 79.99,
+   "source": "alteoper.de (offizielle Programmseite + shop.alteoper.de)",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/disney-der-glockner-von-notre-dame/18904",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/41/80/4180e643-2ab0-46e1-8a72-4312699ff86b/disney-dergloecknervonnotredame-foto01_cimke-trapp-fotografie.jpg__1620x892_q85_crop_subject_location-2343%2C1086_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_b9fe6c1e69",
+   "name": "Blok3 – Live Europe 2027",
+   "title": "Blok3 – Live Europe 2027",
+   "tag": "Konzert",
+   "when": "Fr 8.1.",
+   "info": "20:00 Uhr · Festhalle Frankfurt",
+   "venue": "Festhalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/ext_b9fe6c1e69_pad.jpg",
+   "credit": "Bild: Tour-Keyvisual Blok3 / Festhalle Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.9,
+   "photo_bg": null,
+   "date": "2027-01-08",
+   "multi": false,
+   "score": 900.0,
+   "share_url": "https://festhalle.messefrankfurt.com/frankfurt/en/event-calendar/blok3.html",
+   "main": "Konzert",
+   "spoken": "Blok drei in der Festhalle",
+   "spoken_when": "Am achten",
+   "price": "",
+   "time": "20:00",
+   "spoken_t": "Blok drei in der Festhalle",
+   "spoken_v": "Festhalle Frankfurt",
+   "kind": "Konzert",
+   "price_eur": null,
+   "source": "festhalle.messefrankfurt.com (offizielle Veranstaltungsseite, Ticketlink Eventim)",
+   "extern": true,
+   "url": "https://festhalle.messefrankfurt.com/frankfurt/en/event-calendar/blok3.html",
+   "photo_url": "https://festhalle.messefrankfurt.com/content/dam/eventsearch/keyvisuals/10001258202701.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_ed830a8ebe",
+   "name": "POP GIRLY NIGHT",
+   "title": "POP GIRLY NIGHT",
+   "tag": "Party",
+   "when": "Fr 8.1.",
+   "info": "23:00 Uhr · ZOOM Frankfurt",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/ext_ed830a8ebe_pad.jpg",
+   "credit": "Bild: ZOOM Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.9,
+   "photo_bg": null,
+   "date": "2027-01-08",
+   "multi": false,
+   "score": 800.0,
+   "share_url": "https://zoomfrankfurt.com/programm/pop-girly-night-2027-01",
+   "main": "Party",
+   "spoken": "Pop Girly Night im ZOOM",
+   "spoken_when": "Am achten",
+   "price": "",
+   "time": "23:00",
+   "spoken_t": "Pop Girly Night im ZOOM",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Party",
+   "price_eur": null,
+   "source": "zoomfrankfurt.com (offizielles Programm, Tickets via Eventim)",
+   "extern": true,
+   "url": "https://zoomfrankfurt.com/programm/pop-girly-night-2027-01",
+   "photo_url": "https://zoomfrankfurt.com/media/pages/programm/pop-girly-night-2026-09/cd22fb522f-1786010895/whatsapp-image-2026-08-06-at-11.06.17.jpeg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_3ins1xb18t",
+   "name": "MIDNIGHT-RELEASE PARTY ACOTAR 7",
+   "title": "MIDNIGHT-RELEASE PARTY ACOTAR 7",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Mo 11.1.",
+   "info": "21:00 Uhr · Hugendubel",
+   "venue": "Hugendubel",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/evnt_3ins1xb18t_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.899,
+   "photo_bg": null,
+   "date": "2027-01-11",
+   "multi": false,
+   "score": 16.0,
+   "share_url": "https://louco.app/events/midnight-release-party-acotar-7-evnt_3ins1xb18t",
+   "main": "Freizeitaktivitäten",
+   "spoken": "MIDNIGHT-RELEASE PARTY ACOTAR 7",
+   "spoken_when": "Am elften",
+   "price": "",
+   "time": "21:00",
+   "spoken_t": "MIDNIGHT-RELEASE PARTY ACOTAR 7",
+   "spoken_v": "Hugendubel",
+   "kind": "Party",
+   "price_eur": null,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/midnight-release-party-acotar-7-evnt_3ins1xb18t",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/midnight-release-party-acotar-7-evnt_3ins1xb18t",
+    "description": "Prythian ruft! Bist du bereit?\n\nAm 11.01.2027 feiern wir mit euch gemeinsam den Release von ACOTAR 7 in unserer Buchhandlung Frankfurt am Steinweg!\n\nDas erwartet dich ab 21 Uhr: \n- ein kostenloser Welcomedrink zur Einstimmung\n- entspannte Atmosphäre in der Buchhandlung nach Ladenschluss, wo du nach Lust und Laune stöbern kannst!\n- eine Buch-Bedazzle-Station, wo du deine eigenen Bücher kreativ verzieren kannst\n- eine Stick-Station, an der du dir ein exklusives ACOTAR-Motiv auf deinen Hugendubel-Beutel sticken lassen kannst!\n- temporäre Tattoos aus der ACOTAR-Welt\n\nDer Laden gehört also dir: stöbern, quatschen, zur Ruhe kommen, bevor du dann ab 00:01 Uhr als eine der Ersten „A Court of Forgotten Melody“ in den Händen halten kannst. \n\nUnd natürlich freuen wir uns sehr, wenn du verkleidet vorbei kommst!! \n\nDer Einritt ist frei, sichere dir hier aber ein kostenloses Voranmeldungsticket!!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-midnight-release-party-acotar-7-in-frankfurt-am-main-hugendubel-frankfurt-steinweg-am-11-1-2027/e2656885"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_561890_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mllvdgvm3d",
+   "name": "Macho Man - Komödie nach dem Romanbestseller von Moritz Netenjakob",
+   "title": "Macho Man",
+   "tag": "Theater",
+   "when": "Do 21.1.",
+   "info": "19:30 Uhr · Theater Alte Brücke · ab 21,80 €",
+   "venue": "Theater Alte Brücke",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/event_d57605b0e8.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.909,
+   "photo_bg": null,
+   "date": "2027-01-21",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/macho-man-komodie-nach-dem-romanbestseller-von-moritz-netenjakob-evnt_mllvdgvm3d",
+   "main": "Kultur & Shows",
+   "spoken": "Macho Man",
+   "spoken_when": "Am einundzwanzigsten",
+   "price": "ab 21,80 €",
+   "time": "19:30",
+   "spoken_t": "Macho Man",
+   "spoken_v": "Theater Alte Brücke",
+   "kind": "Theater",
+   "price_eur": 21.8,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/macho-man-komodie-nach-dem-romanbestseller-von-moritz-netenjakob-evnt_mllvdgvm3d",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/macho-man-komodie-nach-dem-romanbestseller-von-moritz-netenjakob-evnt_mllvdgvm3d",
+    "description": "DIE ANTWORT AUF \"WAS FRAUEN WIRKLICH WOLLEN...\"!\r\n\r\nInhalt:\r\n\"Wie überlebt ein Frauenversteher in einer Welt voller Machos? Von den 68ern erzogen, lebte er dreißig Jahre als Weichei. Er, Daniel, Anfang 30, ist gerade verlassen worden - obwohl er alles gemacht hat, was seine Freundin wollte. Schließlich haben ihm seine 68er-Eltern beigebracht, Frauen zu achten und zu respektieren. Das hat ihm als Jugendlicher auf Partys sehr geholfen: Während die Mädchen mit den anderen Jungs in der Ecke knutschten, hat er sie geachtet und respektiert. Und einer musste schließlich die ganzen Nudelsalate essen. Im Urlaub passiert das Wunder: Die bezaubernde Aylin, in die der ganze Club verliebt ist, interessiert sich für ihn. Er schwebt im siebten Himmel. Als beide zurück in Deutschland sind, lernt er Aylins türkische Großfamilie kennen. Und nun? Soll er nach dem Essen bei den Schwiegereltern in spe spülen helfen? Über Griechen-Witze lachen? Und was tun, als er vom zukünftigen Schwager in die türkische Disco eingeladen wird? Wie verhält man sich als Frauenversteher, wenn man sowohl seine Traumfrau respektvoll behandeln, als auch vor der türkischen Großfamilie nicht wie ein Waschlappen dastehen will? Eine wundervolle, interkulturelle Liebeskomödie mit Kultstatus - voller Schlagfertigkeit, Tempo und Witz.\"\r\n\r\nMoritz Netenjakob zündet ein Gagfeuerwerk ohnegleichen - kein Wunder, das Thema ist ein Kracher! Vom selben Team hinter \"Was Frauen wirklich wollen\" aus der Spielzeit 2023/24 & \"Zwei wie Bon",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-macho-man-komoedie-nach-dem-romanbestseller-von-moritz-netenjakob-in-frankfurt-am-main-theater-alte-bruecke-am-21-1-2027/e2553645"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_465180_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b27o7hj0xf",
+   "name": "Die hessische Weiberfastnacht 2027",
+   "title": "Die hessische Weiberfastnacht 2027",
+   "tag": "Weitere Veranstaltungen",
+   "when": "Do 21.1.",
+   "info": "19:31 Uhr · HR-Fernsehstudios · ab 35 €",
+   "venue": "HR-Fernsehstudios",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/event_681ae33548.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2027-01-21",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/die-hessische-weiberfastnacht-2027-evnt_b27o7hj0xf",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Die hessische Weiberfastnacht 2027",
+   "spoken_when": "Am einundzwanzigsten",
+   "price": "ab 35 €",
+   "time": "19:31",
+   "spoken_t": "Die hessische Weiberfastnacht 2027",
+   "spoken_v": "HR-Fernsehstudios",
+   "kind": "Konzert",
+   "price_eur": 35.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/die-hessische-weiberfastnacht-2027-evnt_b27o7hj0xf",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/die-hessische-weiberfastnacht-2027-evnt_b27o7hj0xf",
+    "description": "Die hessische Weiberfastnacht\n \nSitzungspräsidentin: Michaela Hartnagel-Keil\n\nHelau, ihr närrischen Weiber! Es geht wieder hoch her bei der hessischen Weiberfastnacht mit ihrer Sitzungspräsidentin Michaela Hartnagel-Keil. Die gebürtige Hessin präsentiert aus den närrischen Hallen des Hessischen Rundfunks in Frankfurt eine Fastnachtsshow vom Feinsten. Dafür sorgen mit trockenem Humor und Wortwitz unter anderem Daphne de Luxe, Kättl Feierdach, La Signora, Frau Wäber sowie Elke Winter, während Schlagerstar Miguel Gaspar die Herzen der Weiber höher schlagen lassen wird.\n \nEinlass nur für Frauen – und natürlich für als Frauen verkleidete Männer!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-die-hessische-weiberfastnacht-2027-in-frankfurt-am-main-hr-sendesaal-am-21-1-2027/e2627152"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2627152_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_8ob76dc2ux",
+   "name": "10. Jazzfestival: Moritz Stahl 'Transient Bodies'",
+   "title": "10. Jazzfestival",
+   "tag": "Rock & Pop",
+   "when": "Do 28.1.",
+   "info": "20:00 Uhr · Sankt Bonifatius Frankfurt · ab 23 €",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/event_7c04d4dc49.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.666,
+   "photo_bg": null,
+   "date": "2027-01-28",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/10-jazzfestival-moritz-stahl-transient-bodies-evnt_8ob76dc2ux",
+   "main": "Konzerte & Festivals",
+   "spoken": "10. Jazzfestival",
+   "spoken_when": "Am achtundzwanzigsten",
+   "price": "ab 23 €",
+   "time": "20:00",
+   "spoken_t": "10. Jazzfestival",
+   "spoken_v": "Sankt Bonifatius Frankfurt",
+   "kind": "Rock & Pop",
+   "price_eur": 23.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/10-jazzfestival-moritz-stahl-transient-bodies-evnt_8ob76dc2ux",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/10-jazzfestival-moritz-stahl-transient-bodies-evnt_8ob76dc2ux",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-10-jazzfestival-moritz-stahl-transient-bodies-in-frankfurt-am-main-sankt-bonifatius-konzertsaal-ug-am-28-1-2027/e2624660"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2624660_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ot5dkpa7p9",
+   "name": "Mindestens haltbar bis - von und mit Melina Hepp",
+   "title": "Mindestens haltbar bis",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr 29.1.",
+   "info": "20:00 Uhr · Kulturhaus Frankfurt · ab 25,40 €",
+   "venue": "Kulturhaus Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/monat/img/event_a73e5f262f.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.661,
+   "photo_bg": null,
+   "date": "2027-01-29",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/mindestens-haltbar-bis-von-und-mit-melina-hepp-evnt_ot5dkpa7p9",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Mindestens haltbar bis",
+   "spoken_when": "Am neunundzwanzigsten",
+   "price": "ab 25,40 €",
+   "time": "20:00",
+   "spoken_t": "Mindestens haltbar bis",
+   "spoken_v": "Kulturhaus Frankfurt",
+   "kind": "Event",
+   "price_eur": 25.4,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/mindestens-haltbar-bis-von-und-mit-melina-hepp-evnt_ot5dkpa7p9",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/mindestens-haltbar-bis-von-und-mit-melina-hepp-evnt_ot5dkpa7p9",
+    "description": "Diese Soloperformance beschäftigt sich mit dem Lebensabschnitt  von Frauen ab dem 50. Lebensjahr – einer Phase, die gesellschaftlich oft marginalisiert oder auf stereotype Bilder wie die „Wechseljahre“ reduziert wird. Ziel ist es, diesen Lebensabschnitt differenziert, vielstimmig und jenseits gängiger Klischees sichtbar zu machen. Im Mittelpunkt steht das Spannungsfeld zwischen Loslassen und Festhalten – von Dingen, Ideen, Idealen und Träumen. Der Blick ist dabei nicht rückwärtsgewandt, sondern richtet sich auf den gegenwärtigen Zustand: auf Einsichten, Widersprüche und das persönliche wie gesellschaftliche Ringen einer Frau Mitte 50.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-mindestens-haltbar-bis-von-und-mit-melina-hepp-in-frankfurt-am-main-kulturhaus-frankfurt-am-29-1-2027/e2645654"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_542778_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 5,
+  "ext": 3,
+  "louco_min": 3,
+  "louco_max": 4,
+  "andere_max": 5
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 3,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_b9fe6c1e69",
+   "name": "Blok3 – Live Europe 2027",
+   "date": "2027-01-08",
+   "venue": "Festhalle Frankfurt",
+   "score": 900.0,
+   "source": "festhalle.messefrankfurt.com (offizielle Veranstaltungsseite, Ticketlink Eventim)"
+  },
+  {
+   "id": "ext_01be832fb0",
+   "name": "Disney Der Glöckner von Notre Dame",
+   "date": "2027-01-06",
+   "venue": "Alte Oper Frankfurt",
+   "score": 803.0,
+   "source": "alteoper.de (offizielle Programmseite + shop.alteoper.de)"
+  },
+  {
+   "id": "ext_ed830a8ebe",
+   "name": "POP GIRLY NIGHT",
+   "date": "2027-01-08",
+   "venue": "ZOOM Frankfurt",
+   "score": 800.0,
+   "source": "zoomfrankfurt.com (offizielles Programm, Tickets via Eventim)"
+  },
+  {
+   "id": "evnt_3ins1xb18t",
+   "name": "MIDNIGHT-RELEASE PARTY ACOTAR 7",
+   "date": "2027-01-11",
+   "venue": "Hugendubel",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b27o7hj0xf",
+   "name": "Die hessische Weiberfastnacht 2027",
+   "date": "2027-01-21",
+   "venue": "HR-Fernsehstudios",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mllvdgvm3d",
+   "name": "Macho Man - Komödie nach dem Romanbestseller von Moritz Netenjakob",
+   "date": "2027-01-21",
+   "venue": "Theater Alte Brücke",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ot5dkpa7p9",
+   "name": "Mindestens haltbar bis - von und mit Melina Hepp",
+   "date": "2027-01-29",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_8o6djp4p42",
+   "name": "BUCHPRÄSENTATION: Fall in Love with the Good Guys",
+   "date": "2027-01-14",
+   "venue": "Hugendubel",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlr8qjvxs3",
+   "name": "Bis dass Dein Tod uns scheidet - Eine rabenschwarze Komödie von Lars Lienen",
+   "date": "2027-01-29",
+   "venue": "Theater Alte Brücke",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_nuvl0bgxem",
+   "name": "The Zipheads",
+   "date": "2027-01-20",
+   "venue": "Dreikönigskeller",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_vcrusde2us",
+   "name": "FÄZZ am Freitag 16.0 - Frankfurt Band Book",
+   "date": "2027-01-22",
+   "venue": "Romanfabrik",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s991pvirem",
+   "name": "GET WELL SOON - „SÉANCE“-TOUR 2027",
+   "date": "2027-01-25",
+   "venue": "ZOOM Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_8ob76dc2ux",
+   "name": "10. Jazzfestival: Moritz Stahl 'Transient Bodies'",
+   "date": "2027-01-28",
+   "venue": "Sankt Bonifatius Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_je1ferin1t",
+   "name": "Szenenritter - Impro-Theater",
+   "date": "2027-01-29",
+   "venue": "Theater Die Schmiere",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_5p52po3tdj",
+   "name": "Les Choses de la Vie - Chansons et petites histoires",
+   "date": "2027-01-31",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mcylvtjxqt",
+   "name": "Gaston Stabiszewski - Soft Ultra",
+   "date": "2027-01-31",
+   "venue": "Kabarett Die Käs",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_e61c4r6kwz",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "date": "2027-01-01",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_be20zxiiim",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2027-01-02",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t2la28jo",
+   "name": "Der Nussknacker - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlbuau7l4b",
+   "name": "WLADIMIR KAMINER - Müttertage",
+   "date": "2027-01-03",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjw6gnpld",
+   "name": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "date": "2027-01-03",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlef1aju2u",
+   "name": "ABBA GOLD - The Concert Show - #Emotion",
+   "date": "2027-01-08",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mle9489wh1",
+   "name": "Living Theory - Worldwide Tribute to Linkin Park",
+   "date": "2027-01-08",
+   "venue": "Haus Sindlingen",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafeiobse",
+   "name": "Section 7 Tour - tAKiDA",
+   "date": "2027-01-10",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_fj2oacifp9",
+   "name": "Ulrike Sterblich - »Museum der Indizien«",
+   "date": "2027-01-12",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlgtun03wt",
+   "name": "U.D.O. - TRIPLE ANNIVERSARY TOUR 2027",
+   "date": "2027-01-12",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlgrvlvneq",
+   "name": "Django Asül - Rückspiegel 2026",
+   "date": "2027-01-12",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_rhfjr7cesx",
+   "name": "VON WELT - ADRENALIN TOUR 2027",
+   "date": "2027-01-13",
+   "venue": "Nachtleben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlh1qro0vm",
+   "name": "Ralf Senkel - Der hat gesessen!",
+   "date": "2027-01-13",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ltcepux153",
+   "name": "Eiskönigin 1 & 2 - Musik-Show auf Eis",
+   "date": "2027-01-13",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_lqyobokh13",
+   "name": "Dana Vowinckel - Anton und Alma",
+   "date": "2027-01-13",
+   "venue": "Restaurant Goldmund im Literaturhaus",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_qibcr3kbpf",
+   "name": "THE BLACK DAHLIA MURDER - Two Decades Of Nocturnal - Europe 2027",
+   "date": "2027-01-14",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlhng45c9a",
+   "name": "PLEWKA & SCHMEDTJE - Between the Lights",
+   "date": "2027-01-14",
+   "venue": "Brotfabrik",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlhlh309xd",
+   "name": "Katalyn Hühnerfeld - Agentin mit ScHerz - Frankfurt Premiere",
+   "date": "2027-01-14",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlhji1mani",
+   "name": "A LIFE DIVIDED + Special Guest - The Closing Tour 2027",
+   "date": "2027-01-14",
+   "venue": "DAS BETT",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b7c20qhfk2",
+   "name": "Sheena McGrandles - as long as you want",
+   "date": "2027-01-15",
+   "venue": "Künstler*innenhaus Mousonturm",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_je0804e7mn",
+   "name": "In Stöckelschuhen durchs Himbeereis",
+   "date": "2027-01-15",
+   "venue": "Theater Die Schmiere",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_vr7qhnnwah",
+   "name": "Schiller – Verrat, Verrat und hinten scheint die Sonne",
+   "date": "2027-01-15",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafejg2er",
+   "name": "Tilt! Der Jahresrückblick 2026 - URBAN PRIOL",
+   "date": "2027-01-15",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "40e78cb236942f39028de922d543ae6231342859",
+  "event": null
+ }
+}
