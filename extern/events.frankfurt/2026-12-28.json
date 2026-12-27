@@ -1,0 +1,20 @@
+[
+ {
+  "city": "Frankfurt am Main",
+  "tickets_available": true,
+  "title": "Ehrlich Brothers – Wonderworld",
+  "date": "2026-12-28",
+  "time": "19:00",
+  "venue": "Festhalle Frankfurt",
+  "category": "Show",
+  "price": "ab 55,95 €",
+  "url": "https://www.ehrlich-brothers.com/tickets",
+  "source": "Ehrlich Brothers / Festhalle",
+  "photo_url": "https://www.ehrlich-brothers.com/fileadmin/images/opengraph/ehrlich-brothers-keyvisual-opengraph.jpg",
+  "credit": "Bild: Ehrlich Brothers",
+  "popularity": 9,
+  "popularity_reason": "Größte Magie-Show Deutschlands, fünf Vorstellungen in der Festhalle am 27./28.12.; offizielle Tourseite: Frankfurt 'Tickets kaufen' (andere Städte teils ausverkauft); Festhalle bestätigt 27.12. 15 und 19 Uhr",
+  "spoken": "Ehrlich Brothers – Wonderworld",
+  "description": "Die Ehrlich Brothers zeigen in der Festhalle ihre neue Illusions-Show."
+ }
+]
