@@ -84,6 +84,10 @@ Schnabel folgt der Lautstärke der Stimme, Gesten kommen aus Stichwörtern (`GES
 „sieht aus wie ein Arm mit Federn“): eine Fläche ab der Schulter wie im Logo, Vorderkante läuft spitz aus, Deckfedern, zehn Schwingen mit schwarzen Spitzen, das Glas halten drei Federn; keine Hand, kein Unterarm.
 Haltungen (Ruhe, Winken, Brust, Zeigen, Runter, Prost) stehen in `avatar_2d.py` → `HALTUNG` und werden nach Geste gemischt. Die 3D-Figur behält ihre bisherigen Arme (Carl: „3D rauslassen“). Ergebnis je Stil: MP4 1080 x 1920 auf Rot
 und WebM mit transparentem Hintergrund zum Einblenden; Beispiele in `reden/`, dort auch `avatar_3d_reden.glb` (Skelett + Animation).
+**Mimik + Show** (Carl, 28.12.2026: „expressiver“): `avatar_2d.py` hat stufenlose Mimik-Regler in `RUHE` (weit, zorn, sorge, lach, herz, stern, rot, kalt, krone_h, nah, dehn, dreh …; alle 0 = Logo-Look)
+und zusätzliche Haltungen für beide Flügel (`HALTUNG`, `HALTUNG_R`). `avatar_show.py --skript reden/show_<…>.json --wav … --fotos DIR --out DIR` baut daraus ein Reel, in dem der Adler die Events eines Plans
+vorstellt: Regie-JSON (Sprechtext, je Zeile Mimik/Gesten an Wort-Ankern, Hintergrund, Effekt, Ausruf) → Stimme, Karten, Effekte, Musik mit Drop auf dem ersten Event, `ig_export`. Einzelbilder prüfen mit `--proben 3.5,7.2`; ganzer Film
+≈ 4 Min. auf 4 Kernen. Nur 2D. Beispiel: `reden/test_woche_2026-12-28.mp4` (Test, **nicht gepostet**, nicht in der Pipeline).
 Nur für events.frankfurt. Entwurf: noch nirgends eingebaut (Profilbild, Reels und Link-Seite nutzen weiter das Logo), bis Carl es freigibt.
 
 ## Werkzeuge
