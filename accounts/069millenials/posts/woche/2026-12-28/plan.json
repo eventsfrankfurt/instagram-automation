@@ -1,0 +1,755 @@
+{
+ "account": "069millenials",
+ "handle": "069millenials",
+ "generator": "millenials",
+ "style": null,
+ "hook": {
+  "spoken": "Du suchst noch einen Plan für diese Woche? Hier sind 8 Ideen. Die Couch ist nicht dabei.",
+  "screen": "noch auf der suche?",
+  "id": "pool:hart4",
+  "full": true,
+  "ctx": {
+   "n": 8,
+   "wann": "diese Woche",
+   "fuer": "für diese Woche",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "woche",
+ "start": "2026-12-28",
+ "end": "2027-01-03",
+ "teaser": false,
+ "thumb": {
+  "fmt": "woche",
+  "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_8914247a1a.jpg",
+  "photo_aspect": 0.8,
+  "photo_bg": null,
+  "credit": "",
+  "kw": 53,
+  "days": [
+   "Mo 28",
+   "Di 29",
+   "Mi 30",
+   "Do 31",
+   "Fr 1",
+   "Sa 2",
+   "So 3"
+  ],
+  "hot": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6
+  ],
+  "sub": "28.12. – 3.1. · 8 Tipps"
+ },
+ "intro_title": "Was geht diese Woche?",
+ "intro_pill": "KW 53 · 28.12. – 3.1.",
+ "events": [
+  {
+   "id": "ext_bf04ee1192",
+   "name": "Ehrlich Brothers – Wonderworld",
+   "title": "Ehrlich Brothers – Wonderworld",
+   "tag": "Show",
+   "when": "Mo 28.12.",
+   "info": "19:00 Uhr · Festhalle Frankfurt · ab 55,95 €",
+   "venue": "Festhalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/ext_bf04ee1192_pad.jpg",
+   "credit": "Bild: Ehrlich Brothers",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.301,
+   "photo_bg": null,
+   "date": "2026-12-28",
+   "multi": false,
+   "score": 903.0,
+   "share_url": "https://www.ehrlich-brothers.com/tickets",
+   "main": "Show",
+   "spoken": "Ehrlich Brothers – Wonderworld",
+   "spoken_when": "Montag, 19 Uhr",
+   "price": "ab 55,95 €",
+   "time": "19:00",
+   "spoken_t": "Ehrlich Brothers – Wonderworld",
+   "spoken_v": "Festhalle Frankfurt",
+   "kind": "Show",
+   "price_eur": 55.95,
+   "source": "Ehrlich Brothers / Festhalle",
+   "extern": true,
+   "url": "https://www.ehrlich-brothers.com/tickets",
+   "photo_url": "https://www.ehrlich-brothers.com/fileadmin/images/opengraph/ehrlich-brothers-keyvisual-opengraph.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_5f155a0e46",
+   "name": "Candlelight: Tribut an Linkin Park",
+   "title": "Candlelight: Tribut an Linkin Park",
+   "tag": "Konzert",
+   "when": "Mo 28.12.",
+   "info": "20:30 Uhr · Logenhaus zur Einigkeit · ab 33 €",
+   "venue": "Logenhaus zur Einigkeit",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_13544413ee.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": {
+    "lr": "#b0b0b0",
+    "tb": null
+   },
+   "date": "2026-12-28",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://feverup.com/m/197741",
+   "main": "Konzert",
+   "spoken": "Candlelight, Tribut an Linkin Park",
+   "spoken_when": "Montag, 20:30 Uhr",
+   "price": "ab 33 €",
+   "time": "20:30",
+   "spoken_t": "Candlelight, Tribut an Linkin Park",
+   "spoken_v": "Logenhaus zur Einigkeit",
+   "kind": "Konzert",
+   "price_eur": 33.0,
+   "source": "feverup.com (offizielle Ticketseite)",
+   "extern": true,
+   "url": "https://feverup.com/m/197741",
+   "photo_url": "https://applications-media.feverup.com/image/upload/f_auto,w_1200,ar_16:9,c_fill/fever2/plan/photo/173e5142-628b-11f0-8bf3-4ab424756c3b.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_b9926e4925",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "Di 29.12.",
+   "info": "19:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-29",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18798",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Dienstag, 19:30 Uhr",
+   "price": "ab 69,99 €",
+   "time": "19:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18798",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b5rhjkdbjo",
+   "name": "hart aber fake 2.0",
+   "title": "hart aber fake 2.0",
+   "tag": "Kabarett",
+   "when": "Mi 30.12.",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_b8a74073f9.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": {
+    "lr": "#040402",
+    "tb": null
+   },
+   "date": "2026-12-30",
+   "multi": false,
+   "score": 12.0,
+   "share_url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjkdbjo",
+   "main": "Kultur & Shows",
+   "spoken": "hart aber fake 2.0",
+   "spoken_when": "Mittwoch, 20 Uhr",
+   "price": "ab 19,50 €",
+   "time": "20:00",
+   "spoken_t": "hart aber fake 2.0",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Kabarett",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjkdbjo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjkdbjo",
+    "description": "Ein aktuelles Szenen-Kabarett-Programm der Schmiere mit Gabriele Meyer, Effi B. Rolfs und Jan-Markus Dieckmann.\r\nhart aber fake - fragen Sie ihren Algorythmus oder gehen Sie einfach in die Schmiere.\r\n20 Fakes und Fakten, Szenen und Momente.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-hart-aber-fake-20-in-frankfurt-am-main-die-schmiere-am-30-12-2026/e2598696"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mlab1ydpbm",
+   "name": "Monsieur Brezelberger - Kaninchen ohne Taille",
+   "title": "Monsieur Brezelberger",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Do 31.12.",
+   "info": "21:00 Uhr · Kabarett Die Käs · ab 30,60 €",
+   "venue": "Kabarett Die Käs",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/evnt_mlab1ydpbm_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.199,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/monsieur-brezelberger-kaninchen-ohne-taille-evnt_mlab1ydpbm",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Monsieur Brezelberger",
+   "spoken_when": "Donnerstag, 21 Uhr",
+   "price": "ab 30,60 €",
+   "time": "21:00",
+   "spoken_t": "Monsieur Brezelberger",
+   "spoken_v": "Kabarett Die Käs",
+   "kind": "Comedy",
+   "price_eur": 30.6,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/monsieur-brezelberger-kaninchen-ohne-taille-evnt_mlab1ydpbm",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/monsieur-brezelberger-kaninchen-ohne-taille-evnt_mlab1ydpbm",
+    "description": "Comedy Magic DeLuxe\r\n\r\nNein, es geht nicht um Adipositas bei Kaninchen. Es geht auch nicht um Ernährungsberatung bei Kleinsäugern.\r\nMonsieur Brezelberger (sprich: Bresselberschee), der einzige echt unechte Franzose unter den Zauberern, ist zurück. Zurück von einer Tour d´Horizon der Selbstfindung. Ob auf dem Jakobsweg, im brasilianischer Dschungel, seine Abenteuer in Lourdes, oder der Auftritt im buddhistischen Kloster....Brezelberger der manchmal nicht weiß was er tut, aber stets tut was er weiß, zaubert sich einen Ast, haut ein Wunder nach dem anderen raus, läßt am Ende sogar....nein, das wird jetzt nicht verraten. Jedenfalls Glitzerjacke sitzt, Frisur auch ; Bienvenue zur Maschick de Missjöh.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-monsieur-brezelberger-kaninchen-ohne-taille-in-frankfurt-die-kaes-am-31-12-2026/e2509343"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2509343_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "title": "Schwanensee",
+   "tag": "Ballett & Tanz",
+   "when": "Sa 2.1.",
+   "info": "20:00 Uhr · Messe Frankfurt / Congress Center · ab 19,95 €",
+   "venue": "Messe Frankfurt / Congress Center",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/evnt_88t4k9z3r6_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.199,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "main": "Kultur & Shows",
+   "spoken": "Schwanensee",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 19,95 €",
+   "time": "20:00",
+   "spoken_t": "Schwanensee",
+   "spoken_v": "Messe Frankfurt / Congress Center",
+   "kind": "Ballett & Tanz",
+   "price_eur": 19.95,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-in-frankfurt-messe-frankfurt-congress-center-am-2-1-2027/e2582558"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_bf6f7c5626",
+   "name": "GIBSON LOVES SATURDAYS",
+   "title": "GIBSON LOVES SATURDAYS",
+   "tag": "Party",
+   "when": "Sa 2.1.",
+   "info": "23:00 Uhr · Gibson Club · ab 18 €",
+   "venue": "Gibson Club",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/event_3ede2161b6.jpg",
+   "credit": "Bild: Gibson Club",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.059,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 707.0,
+   "share_url": "https://gibson-club.de/events/gibson-loves-saturdays/",
+   "main": "Party",
+   "spoken": "Gibson Loves Saturdays im Gibson",
+   "spoken_when": "Samstag, 23 Uhr",
+   "price": "ab 18 €",
+   "time": "23:00",
+   "spoken_t": "Gibson Loves Saturdays im Gibson",
+   "spoken_v": "Gibson Club",
+   "kind": "Party",
+   "price_eur": 18.0,
+   "source": "gibson-club.de (offizielle Eventseite)",
+   "extern": true,
+   "url": "https://gibson-club.de/events/gibson-loves-saturdays/",
+   "photo_url": "https://gibson-club.de/wp-content/uploads/Party-im-Gibson-Club-Frankfurt.webp",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apjw6gnpld",
+   "name": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "title": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "tag": "Sonstiger Sport",
+   "when": "So 3.1.",
+   "info": "16:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/069millenials/woche/img/loewen_spiel.jpg",
+   "credit": "Bild: Löwen Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2027-01-03",
+   "multi": false,
+   "score": 11.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-erc-ingolstadt-evnt_apjw6gnpld",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen ERC Ingolstadt",
+   "spoken_when": "Sonntag, 16:30 Uhr",
+   "price": "ab 9 €",
+   "time": "16:30",
+   "spoken_t": "Löwen Frankfurt gegen ERC Ingolstadt",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-erc-ingolstadt-evnt_apjw6gnpld",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-erc-ingolstadt-evnt_apjw6gnpld",
+    "description": "Hier schlägt Hessens Eishockeyherz!\n\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\n\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\n\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\n\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\n\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-erc-ingolstadt-in-frankfurt-am-main-nix-eissporthalle-am-3-1-2027/e2593585",
+     "https://www.reservix.de/tickets-loewen-frankfurt-erc-ingolstadt-in-frankfurt-am-main-nix-eissporthalle-am-3-1-2027/e2599816"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 4,
+  "louco_min": 3,
+  "louco_max": 4,
+  "andere_max": 5
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 4,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_bf04ee1192",
+   "name": "Ehrlich Brothers – Wonderworld",
+   "date": "2026-12-28",
+   "venue": "Festhalle Frankfurt",
+   "score": 903.0,
+   "source": "Ehrlich Brothers / Festhalle"
+  },
+  {
+   "id": "ext_b9926e4925",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-29",
+   "venue": "Alte Oper",
+   "score": 803.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "ext_5f155a0e46",
+   "name": "Candlelight: Tribut an Linkin Park",
+   "date": "2026-12-28",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 803.0,
+   "source": "feverup.com (offizielle Ticketseite)"
+  },
+  {
+   "id": "ext_bf6f7c5626",
+   "name": "GIBSON LOVES SATURDAYS",
+   "date": "2027-01-02",
+   "venue": "Gibson Club",
+   "score": 707.0,
+   "source": "gibson-club.de (offizielle Eventseite)"
+  },
+  {
+   "id": "evnt_ee2c6o47ie",
+   "name": "The Doors Tribute Band",
+   "date": "2026-12-28",
+   "venue": "Nachtleben",
+   "score": 21.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml7ehcj0e9",
+   "name": "VÖLKERBALL - „A tribute to Rammstein\" - Engel Tour 2026",
+   "date": "2026-12-28",
+   "venue": "Batschkapp",
+   "score": 21.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_82u7rfyey9",
+   "name": "Wir haben Fragen - EMMVEE & SERDAR",
+   "date": "2026-12-28",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 16.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_sl3n0itr18",
+   "name": "Zauberdufft und Wonnegraus -  Goethes Urfaust",
+   "date": "2026-12-28",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8qqv1jz7h",
+   "name": "Die Schwerdtfegers - Best off",
+   "date": "2026-12-29",
+   "venue": "Theater Die Schmiere",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b5rhjkdbjo",
+   "name": "hart aber fake 2.0",
+   "date": "2026-12-30",
+   "venue": "Theater Die Schmiere",
+   "score": 12.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjw6gnpld",
+   "name": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "date": "2027-01-03",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 11.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ml806o0r7d",
+   "name": "U-Bahn Kontrollöre in tiefgefrorenen Frauenkleidern",
+   "date": "2026-12-29",
+   "venue": "ZOOM Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafej9hb7",
+   "name": "Der Nussknacker - Der Nussknacker",
+   "date": "2026-12-29",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ls6opicvnw",
+   "name": "Im Weißen Rössl à trois",
+   "date": "2026-12-29",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_e61a5pir6v",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "date": "2026-12-30",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlab1ydpbm",
+   "name": "Monsieur Brezelberger - Kaninchen ohne Taille",
+   "date": "2026-12-31",
+   "venue": "Kabarett Die Käs",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafej2nil",
+   "name": "Die Originalproduktion von Sasson/Sautter - DAS PHANTOM DER OPER",
+   "date": "2026-12-31",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t2la28jo",
+   "name": "Der Nussknacker - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlbuau7l4b",
+   "name": "WLADIMIR KAMINER - Müttertage",
+   "date": "2027-01-03",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "9afa75729420ef0881ecb52ae88ccad945eb9a81",
+  "event": null
+ }
+}
