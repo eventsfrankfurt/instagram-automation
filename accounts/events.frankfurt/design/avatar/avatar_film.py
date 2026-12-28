@@ -4,6 +4,7 @@ python3 avatar_film.py --wav stimme.wav --stil 2d|3d --bilder DIR --out DIR [--p
 import argparse, json, os, pathlib, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from concurrent.futures import ProcessPoolExecutor
 import avatar_stimme as V
 
 W, H, FH = 1080, 1920, 1290          # Film und Höhe der Figur; Figur steht in der Reel-Sicherheitszone (y 220–1500 ist textfrei nutzbar)
@@ -19,7 +20,7 @@ def zeichne_2d(C, ziel, nur=None):
         b = p.chromium.launch(executable_path=exe); pg = b.new_page(viewport={"width": W, "height": FH})
         pg.set_content("<style>*{margin:0}svg{display:block}</style><div id=d></div>")
         for i in (nur or range(n)):
-            bild = f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{FH}' viewBox='-45 55 1243 1485'>{A.figure({k: float(v[i]) for k, v in C.items()})}</svg>"
+            bild = f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{FH}' viewBox='-72 55 1243 1485'>{A.figure({k: float(v[i]) for k, v in C.items()})}</svg>"
             pg.evaluate("h => { document.getElementById('d').innerHTML = h }", bild); pg.screenshot(path=str(ziel / f"{i + 1:04d}.png"), omit_background=True)
         b.close()
 
@@ -45,7 +46,7 @@ def hintergrund(stil):
     """Logo-Rot; in 3D mit weichem Lichtschein und Bodenschatten, in 2D flach mit ovalem Schatten"""
     yy, xx = np.mgrid[0:H, 0:W]; rot = np.array([225, 37, 27.]); bg = np.zeros((H, W, 3)) + rot
     if stil == "3d": bg += np.clip(1 - np.hypot((xx - 540) / 760, (yy - 860) / 900), 0, 1)[..., None] ** 1.3 * (np.array([247, 78, 62]) - rot)
-    y0 = OBEN + FH - (58 if stil == "3d" else 88); r = np.hypot((xx - 545) / 330, (yy - y0) / 42)
+    y0 = OBEN + FH - (58 if stil == "3d" else 44); r = np.hypot((xx - (545 if stil == "3d" else 584)) / 330, (yy - y0) / 42)
     s = np.clip(1.25 - r, 0, 1) ** 1.2 * .42 if stil == "3d" else (r < 1) * .16
     return Image.fromarray((bg * (1 - s[..., None])).round().astype(np.uint8))
 
@@ -70,7 +71,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--wav", required=True); p.add_argument("--stil", choices=["2d", "3d"], required=True); p.add_argument("--bilder", required=True); p.add_argument("--out", required=True); p.add_argument("--proben", default="")
     a = p.parse_args(); wav, d = pathlib.Path(a.wav), pathlib.Path(a.bilder); C, vor = V.kurven(wav, json.loads(wav.with_suffix(".json").read_text())["woerter"]); n = len(C["t"])
     if a.proben: zeichne_2d(C, d, [int(x) - 1 for x in a.proben.split(",")]); raise SystemExit
-    if a.stil == "2d": zeichne_2d(C, d)
+    if a.stil == "2d":
+        k = min(3, os.cpu_count() or 1)      # Bilder auf mehrere Browser verteilen
+        with ProcessPoolExecutor(k) as ex: list(ex.map(zeichne_2d, [C] * k, [d] * k, [list(range(j, n, k)) for j in range(k)]))
     fehlt = [i for i in range(1, n + 1) if not (d / f"{i:04d}.png").exists()]
     if fehlt: raise SystemExit(f"{len(fehlt)} Bilder fehlen in {d} (zuerst avatar_reden.py)")
     print(*film(a.stil, d, wav, pathlib.Path(a.out), vor, n))

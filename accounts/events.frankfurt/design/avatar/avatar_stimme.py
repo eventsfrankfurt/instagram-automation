@@ -63,6 +63,8 @@ def kurven(wav, W, vor=.4, nach=1.1):
     for a in starts: akz += np.exp(-((t - a - .1) / .16) ** 2)
     g = {k_: feder(np.convolve(v, np.ones(6) / 6, "same"), 2.4, .68) for k_, v in G.items()}      # weich anlaufen, leicht überschwingen
     C["wing"] = 62 * g["winken"] + 20 * feder(G["winken"] * s_(2.6), 5, .7) + 34 * g["zeigen"] - 16 * g["brust"] + 6 * g["runter"] + 40 * g["prost"] + 2.5 * s_(.42) + 5 * laut
+    for k_, v in g.items(): C["g_" + k_] = v                                 # Armhaltungen der 2D-Figur (HALTUNG in avatar_2d.py)
+    C["winkt"] = 17 * feder(G["winken"] * s_(2.6), 5, .7)
     C["wingvor"] = 46 * g["brust"] + 10 * g["runter"]                       # Flügel nach vorn vor den Bauch
     C["fan"] = 5 * g["winken"] + 7 * g["zeigen"] + 8 * g["prost"] - 7 * g["brust"] + 1.2 * s_(.42, .15)
     C["arm"] = 8 * g["prost"] - 7 * g["zeigen"] + 2.2 * s_(.5, .3) + 5 * feder(akz, 3, .6)
