@@ -1,0 +1,480 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Schick das an die Freundin, die für morgen noch keinen Plan hat. 5 Ideen für morgen in Frankfurt.",
+  "screen": "schick das deiner Freundin",
+  "id": "pool:hart5",
+  "full": true,
+  "ctx": {
+   "n": 5,
+   "wann": "morgen",
+   "fuer": "für morgen",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "morgen",
+ "start": "2026-12-29",
+ "end": "2026-12-29",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Dienstag, 29. Dezember",
+  "word": "Morgen",
+  "sub": "Di 29. Dezember · 5 Tipps"
+ },
+ "intro_title": "Was geht morgen?",
+ "intro_pill": "Dienstag, 29. Dezember",
+ "events": [
+  {
+   "id": "evnt_ml806o0r7d",
+   "name": "U-Bahn Kontrollöre in tiefgefrorenen Frauenkleidern",
+   "title": "U-Bahn Kontrollöre in…",
+   "tag": "Sonstige Konzerte & Festivals",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · ZOOM Frankfurt · ab 32,80 €",
+   "venue": "ZOOM Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_7530d9cfed.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.077,
+   "photo_bg": null,
+   "date": "2026-12-29",
+   "multi": false,
+   "score": 13.0,
+   "share_url": "https://louco.app/events/u-bahn-kontrollore-in-tiefgefrorenen-frauenkleidern-evnt_ml806o0r7d",
+   "main": "Konzerte & Festivals",
+   "spoken": "U-Bahn Kontrollöre in tiefgefrorenen Frauenkleidern",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 32,80 €",
+   "time": "19:00",
+   "spoken_t": "U-Bahn Kontrollöre in tiefgefrorenen Frauenkleidern",
+   "spoken_v": "ZOOM Frankfurt",
+   "kind": "Konzert",
+   "price_eur": 32.8,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/u-bahn-kontrollore-in-tiefgefrorenen-frauenkleidern-evnt_ml806o0r7d",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/u-bahn-kontrollore-in-tiefgefrorenen-frauenkleidern-evnt_ml806o0r7d",
+    "description": "Wer die fünf hochmusikalischen Verrückten einmal live erlebt hat, den lassen sie nicht mehr los. Auf der Bühne versprühen sie eine wahnsinnige Energie und sorgen für Begeisterungsstürme bei ihren Zuschauern, unabhängig von Alter und Musikgeschmack. Nun starten Harry, Olli, Seb, Filippo und Matthias mit großer Freude noch einmal durch und lassen am 29.12 im Zoom alte Erinnerungen wach werden (z.B. als das Zoom noch Sinkkasten hieß).\r\n\r\nFreut Euch auf eine mitreißende Mischung aus Live Konzert und Video-Höhepunkten der letzten 30 Jahre.\r\n\r\n!!Achtung! Kontrollöre Konzerte können sinneserweiternd und lebensverlängernd wirken.!!\r\n\r\n„Ausgezeichnet singen können sie sowieso…doch außerdem verfügen die fünf Kontrollöre über eine skurrilen, manchmal geradezu grotesken Humor“ (Frankfurter Allgemeine Zeitung)\r\n\r\n„Unermesslicher Blödsinn in vokaler Perfektion“ (Rheiner Voksblatt)\r\n\r\n„Kombination aus Musikalität und perfidem Wahnsinn“ (Offenbach Post)",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-u-bahn-kontrolloere-in-tiefgefrorenen-frauenkleidern-in-frankfurt-zoom-frankfurt-am-29-12-2026/e2519988"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_520884_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mgafej9hb7",
+   "name": "Der Nussknacker - Der Nussknacker",
+   "title": "Der Nussknacker - Der Nussknacker",
+   "tag": "Ballett & Tanz",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Jahrhunderthalle Frankfurt · ab 49,50 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_e0747cdd2c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-29",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/der-nussknacker-der-nussknacker-evnt_mgafej9hb7",
+   "main": "Kultur & Shows",
+   "spoken": "Der Nussknacker",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 49,50 €",
+   "time": "19:00",
+   "spoken_t": "Der Nussknacker",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Ballett & Tanz",
+   "price_eur": 49.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/der-nussknacker-der-nussknacker-evnt_mgafej9hb7",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/der-nussknacker-der-nussknacker-evnt_mgafej9hb7",
+    "description": "Tickets für Der Nussknacker Der Nussknacker in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229709176313&table=false&choiceSelectionDone=false&productId=10229709048178&tourId=10229381621352"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_b9926e4925",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-29",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18798",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "19:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18798",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_ls6opicvnw",
+   "name": "Im Weißen Rössl à trois",
+   "title": "Im Weißen Rössl à trois",
+   "tag": "Theater",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Volksbühne im Großen Hirschgraben · ab 24 €",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_a083065e19.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-29",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/im-weissen-rossl-a-trois-evnt_ls6opicvnw",
+   "main": "Kultur & Shows",
+   "spoken": "Im Weißen Rössl à trois",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 24 €",
+   "time": "19:30",
+   "spoken_t": "Im Weißen Rössl à trois",
+   "spoken_v": "Volksbühne im Großen Hirschgraben",
+   "kind": "Theater",
+   "price_eur": 24.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/im-weissen-rossl-a-trois-evnt_ls6opicvnw",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/im-weissen-rossl-a-trois-evnt_ls6opicvnw",
+    "description": "Singspiel in drei Akten von Hans Müller und Erik Charell; Gesangstexte von Robert Gilbert.\r\nMusik von Ralph Benatzky mit musikalischen Einlagen von Robert Stolz, Robert Gilbert und Bruno Granichstaedten und Hans Frankowski.\r\n\r\nEs spielen und singen Sabine Fischmann und Michael Quast \r\nAm Flügel Markus Neumeyer / Rhodri Britton\r\n\r\nEin konsequentes Sparkonzept, was den Personalaufwand betrifft! Und doch erwartet das Publikum eine pralle Komödie, die alles zu bieten hat, was das Weiße Rössl ausmacht: herzerweichende Liebesqual und quietschendes Liebesglück, augenzwinkernden Alpenkitsch und echte Sentimentalität.\r\n\r\n„Ungeheuer virtuos und witzig!“ (hr2 Frühkritik)\r\n\r\nEine Koproduktion mit der Staatsoperette Dresden. \r\n\r\nDauer etwa 2,5 Stunden inklusive Pause.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-im-weissen-roessl--trois-in-frankfurt-am-main-volksbuehne-im-grossen-hirschgraben-am-29-12-2026/e2596007"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_304106_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b8qqv1jz7h",
+   "name": "Die Schwerdtfegers - Best off",
+   "title": "Die Schwerdtfegers - Best off",
+   "tag": "Comedy-Shows",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/morgen/img/event_0240b80727.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.401,
+   "photo_bg": null,
+   "date": "2026-12-29",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/die-schwerdtfegers-best-off-evnt_b8qqv1jz7h",
+   "main": "Kultur & Shows",
+   "spoken": "Die Schwerdtfegers - Best off",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 19,50 €",
+   "time": "20:00",
+   "spoken_t": "Die Schwerdtfegers - Best off",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Comedy-Shows",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/die-schwerdtfegers-best-off-evnt_b8qqv1jz7h",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/die-schwerdtfegers-best-off-evnt_b8qqv1jz7h",
+    "description": "Schon über 25 Jahre sind Brigitte und Herbert Schwerdtfeger, gespielt von Gabriele Meyer und Jörg Zick das hessische Vorzeigeehepaar schlechthin und bieten hessische Comedy – hemmungslos, geschwätzig, zankend und philosophisch – so komisch, wie eine nachmittägliche Talkshow und so absurd wie Beckett. Zwei wie aus dem richtigen Leben, die weder miteinander noch ohneeinander auskommen können.\r\n\r\nBrigitte ist die Plappertante. Sie betreibt ein Nagelstübchen, nimmt das Leben locker, will vor allem ihren Spaß.\r\n\r\nFür Herbert ist das oft nicht ganz so spaßig, aber er ist die Gelassenheit in Person. Als langjähriger Sparkassenangestellter legt er Wert auf Ordnung und Sauberkeit und ist zudem sehr harmoniebedürftig.\r\n\r\nDas Ehepaar Schwerdtfeger ist ein Garant für beste Unterhaltung und der Beweis dafür, dass sich Gegensätze anziehen. Nach über 20 Jahren Bühnenehe lieben sie sich noch immer, auch wenn man das nicht immer merkt …",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-die-schwerdtfegers-best-off-in-frankfurt-am-main-die-schmiere-am-29-12-2026/e2598748"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_409359_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 1,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_b9926e4925",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-29",
+   "venue": "Alte Oper",
+   "score": 803.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "evnt_ml806o0r7d",
+   "name": "U-Bahn Kontrollöre in tiefgefrorenen Frauenkleidern",
+   "date": "2026-12-29",
+   "venue": "ZOOM Frankfurt",
+   "score": 13.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafej9hb7",
+   "name": "Der Nussknacker - Der Nussknacker",
+   "date": "2026-12-29",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_ls6opicvnw",
+   "name": "Im Weißen Rössl à trois",
+   "date": "2026-12-29",
+   "venue": "Volksbühne im Großen Hirschgraben",
+   "score": 10.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_b8qqv1jz7h",
+   "name": "Die Schwerdtfegers - Best off",
+   "date": "2026-12-29",
+   "venue": "Theater Die Schmiere",
+   "score": 10.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "36be2adf797ec17e483788b252c4d739ff455e6a",
+  "event": "evnt_mgafej9hb7"
+ }
+}
