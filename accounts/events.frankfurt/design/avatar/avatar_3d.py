@@ -279,10 +279,10 @@ def render(path, w, h):
     s.render.filepath = str(path); bpy.ops.render.render(write_still=True)
 
 
-def main():
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene
-    build()
-    s.render.engine = "CYCLES"; s.cycles.device = "CPU"; s.cycles.samples = 32 if PRE else 64; s.cycles.use_denoising = True
+def licht(samples):
+    """Render-Einstellungen, Welt und Lampen"""
+    s = bpy.context.scene
+    s.render.engine = "CYCLES"; s.cycles.device = "CPU"; s.cycles.samples = samples; s.cycles.use_denoising = True
     s.cycles.max_bounces = 12; s.cycles.transmission_bounces = 10; s.render.film_transparent = True; s.cycles.film_transparent_glass = True
     s.view_settings.view_transform = "Khronos PBR Neutral"; s.render.image_settings.file_format = "PNG"; s.render.image_settings.color_mode = "RGBA"
     w = bpy.data.worlds.new("Welt"); s.world = w; w.use_nodes = True
@@ -291,6 +291,12 @@ def main():
     area((-9, -13, 17), (0, 0, 7), 6, 2700, "#FFF3E2"); area((13, -9, 7), (0, 0, 6), 8, 420, "#E8EEFF")
     area((2, -24, 13), (0, 0, 9), 9, 900, "#FFFFFF")      # Spiegelung für die Krone
     area((-9, 10, 12), (0, 0, 7), 5, 1100, "#FFF1EC"); area((10, 9, 11), (0, 0, 7), 5, 1300, "#FFF1EC")
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene
+    build()
+    licht(32 if PRE else 64)
     tmp = OUT if not PRE else pathlib.Path(sys.argv[-1])
     if "--views" in sys.argv:
         for nm, loc in [("seite", (26, -9, 8)), ("hinten", (6, 28, 9))]: camera(loc, (0, 0, 6.3), 58); render(tmp / f"view_{nm}.png", 1200, 1500)

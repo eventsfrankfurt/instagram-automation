@@ -5,6 +5,7 @@ OUT = pathlib.Path(__file__).resolve().parent
 RED, WHITE, CREAM, INK = "#E1251B", "#FFFFFF", "#F4F1EA", "#1C1C1E"
 SHADE, GOLD, GOLD_D, GOLD_L, SEKT = "#DCD5C6", "#F2B632", "#CF8A17", "#FFDC7A", "#F6CF6B"
 CX, SW = 600, 15
+RUHE = dict(jaw=.43, wing=0, wingvor=0, fan=0, arm=0, hand=0, yaw=0, pitch=0, roll=0, hub=0, neig=0, brauL=0, brauR=0, blickx=0, blicky=0, lidL=0, lidR=0, krone_p=0, krone_r=0, t=None)      # Pose in Ruhe
 
 
 _n = [0]
@@ -31,9 +32,9 @@ def tail():
     return "".join(blade(CX + dx, 1130, a, L, 92, 0, .5) for dx, a, L in [(-60, 112, 255), (60, 68, 255), (0, 90, 285)])
 
 
-def wing_left():
-    s = "".join(blade(392, 905, a, L, 104, b) for a, L, b in
-                [(98, 330, .10), (116, 372, .08), (134, 392, .06), (152, 392, .03), (170, 372, 0)])
+def wing_left(fan=0):
+    s = "".join(blade(392, 905, a + fan * (i - 1.5) * .8, L, 104, b) for i, (a, L, b) in enumerate(
+                [(98, 330, .10), (116, 372, .08), (134, 392, .06), (152, 392, .03), (170, 372, 0)]))
     s += (f"<path d='M470 830 C400 800 300 835 262 905 C250 935 268 962 300 958 C296 990 322 1010 352 998 "
           f"C356 1030 392 1042 418 1020 C440 1040 470 1030 480 1005 Z' fill='{WHITE}' {st()}/>"
           f"<path d='M330 905 q18 26 46 14 M392 950 q16 24 42 12' fill='none' {st(10)}/>")
@@ -69,11 +70,18 @@ def arm_right():
             f"<path d='M868 950 q24 20 46 -4' fill='none' {st(10)}/>")
 
 
-def glass():
+def glass(t=None):
     g = "M924 416 L1052 416 C1062 535 1046 630 1000 672 L1000 846 C1006 862 1048 866 1058 884 L918 884 C928 866 970 862 976 846 L976 672 C930 630 914 535 924 416 Z"
     liq = "M933 486 C960 474 1016 496 1044 484 C1045 560 1030 615 988 650 C946 615 931 560 933 486 Z"
-    bub = "".join(f"<circle cx='{x}' cy='{y}' r='{r}' fill='{WHITE}'/>" for x, y, r in [(966, 536, 8), (1006, 552, 7), (982, 586, 7), (1002, 610, 6), (1018, 518, 6)])
-    top = "".join(f"<circle cx='{x}' cy='{y}' r='{r}' fill='{GOLD_L}' {st(9)}/>" for x, y, r in [(958, 366, 13), (1012, 346, 18), (978, 300, 11)])
+    P = [(966, 536, 8), (1006, 552, 7), (982, 586, 7), (1002, 610, 6), (1018, 518, 6)]; Q = [(958, 366, 13), (1012, 346, 18), (978, 300, 11)]
+    if t is not None:
+        def lauf(x, r, j, v, y0, h, m):
+            u = (t * v + j * .37) % 1; return x + m * math.sin(6 * u + 2 * j), y0 - h * u, r * min(1, 4 * u, 4 * (1 - u))
+        P = [lauf(988 + d * .8, r, j, .55 + .07 * j, 632, 128, 4) for j, (d, r) in enumerate([(-16, 8), (14, 7), (-4, 7), (12, 6), (-20, 6)])]
+        Q = [lauf(x, r, j, .45, 392, 110, 9) for j, (x, _, r) in enumerate(Q)]
+    P = [q for q in P if q[2] > .5]; Q = [q for q in Q if q[2] > 1]
+    bub = "".join(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{r:.1f}' fill='{WHITE}'/>" for x, y, r in P)
+    top = "".join(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='{r:.1f}' fill='{GOLD_L}' {st(9)}/>" for x, y, r in Q)
     return (f"<path d='{g}' fill='{CREAM}' {st()}/><path d='{liq}' fill='{SEKT}'/>{bub}"
             f"<path d='M947 446 C945 490 947 530 955 566' fill='none' stroke='{WHITE}' stroke-width='9' stroke-linecap='round'/>{top}")
 
@@ -102,7 +110,7 @@ def head():
             f"<path d='M392 690 q10 26 34 34 M448 760 q14 20 36 22 M808 690 q-10 26 -34 34 M752 760 q-14 20 -36 22' fill='none' {st(10)}/>")
 
 
-def eye(up=False):
+def eye(up=False, lid=0, brau=0, bx=0, by=0):
     """rechtes Auge: Lid schneidet die Pupille an – der Logo-Blick. up=True: hochgezogene Braue (frech statt böse)"""
     i = uid()
     if up:
@@ -113,25 +121,32 @@ def eye(up=False):
         e = "M650 594 C690 574 750 550 808 544 C812 600 776 644 724 644 C686 644 656 626 650 594 Z"
         brow = "M630 606 C642 572 666 546 702 528 C742 510 794 500 848 500 C836 536 812 558 776 564 C724 572 676 582 630 606 Z"
         cy = 594
+    y = 505 + 98 * lid      # Lidkante
+    deckel = f"<path d='M620 440 H850 V{y - 14:.1f} Q730 {y + 26 * lid:.1f} 620 {y + 2:.1f} Z' fill='#E9E3D6' {st(13)}/>" if lid > .03 else ""
+    if lid > .85: deckel = "<path d='M600 420 H870 V680 H600 Z' fill='#E9E3D6'/>" + deckel      # ganz zu: keine Iris unter der Kante
     return (f"<clipPath id='{i}'><path d='{e}'/></clipPath><path d='{e}' fill='{WHITE}' {st(11)}/>"
-            f"<g clip-path='url(#{i})'><circle cx='722' cy='{cy}' r='47' fill='{GOLD}'/><circle cx='720' cy='{cy}' r='33' fill='{INK}'/></g>"
-            f"<path d='{brow}' fill='{INK}' {st(5)}/>")
+            f"<g clip-path='url(#{i})'><circle cx='{722 + bx:.1f}' cy='{cy + by:.1f}' r='47' fill='{GOLD}'/><circle cx='{720 + bx:.1f}' cy='{cy + by:.1f}' r='33' fill='{INK}'/>"
+            f"{deckel}</g>"
+            f"<path d='{e}' fill='none' {st(11)}/><g transform='translate(0 {-17 * brau:.1f}) rotate({(-3 if up else 4) * brau:.1f} 740 500)'><path d='{brow}' fill='{INK}' {st(5)}/></g>"
+            + (f"<circle cx='{(735 if up else 705) + bx:.1f}' cy='{cy - (10 if up else 8) + by:.1f}' r='11' fill='{WHITE}'/>" if lid < .1 else ""))
 
 
-def eyes():
-    hi = f"<circle cx='735' cy='574' r='11' fill='{WHITE}'/><circle cx='495' cy='586' r='11' fill='{WHITE}'/>"
-    return eye(True) + mirror(eye()) + hi
+def eyes(c=RUHE):
+    x, y = 14 * c["blickx"], -10 * c["blicky"]
+    return eye(True, c["lidR"], c["brauR"], x, y) + mirror(eye(False, c["lidL"], c["brauL"], -x, y))
 
 
-def beak():
+def beak(jaw=.43):
     """Schnabel mit Grinsen: Unterschnabel und rote Zunge schauen links und rechts vom Haken hervor"""
     i, j = uid(), uid()
-    low = "M488 672 C500 760 548 822 600 822 C652 822 700 760 712 672 Z"
-    mouth = "M500 672 C516 742 556 792 600 792 C644 792 684 742 700 672 Z"
+    k = .82 + .18 * min(1, jaw / .43) + .42 * max(0, jaw - .43) / .57; f = lambda y: round(672 + (y - 672) * k, 1); b = 1 - .05 * (k - 1) / .4
+    X = lambda x: round(600 + (x - 600) * b, 1)      # weit offen: etwas schmaler
+    low = f"M{X(488)} 672 C{X(500)} {f(760)} {X(548)} {f(822)} 600 {f(822)} C{X(652)} {f(822)} {X(700)} {f(760)} {X(712)} 672 Z"
+    mouth = f"M{X(500)} 672 C{X(516)} {f(742)} {X(556)} {f(822) - 30} 600 {f(822) - 30} C{X(644)} {f(822) - 30} {X(684)} {f(742)} {X(700)} 672 Z"
     up = ("M600 562 C654 562 694 606 712 660 C718 684 704 700 684 698 C658 696 644 708 636 728 C628 754 616 770 600 784 "
           "C584 770 572 754 564 728 C556 708 542 696 516 698 C496 700 482 684 488 660 C506 606 546 562 600 562 Z")
     return (f"<path d='{low}' fill='{GOLD_D}' {st()}/><clipPath id='{j}'><path d='{mouth}'/></clipPath><path d='{mouth}' fill='{INK}'/>"
-            f"<ellipse cx='600' cy='800' rx='78' ry='52' fill='{RED}' clip-path='url(#{j})'/>"
+            f"<ellipse cx='600' cy='{f(822) - 20}' rx='78' ry='{44 + 14 * k:.0f}' fill='{RED}' clip-path='url(#{j})'/>"
             f"<clipPath id='{i}'><path d='{up}'/></clipPath><path d='{up}' fill='{GOLD}'/>"
             f"<g clip-path='url(#{i})'><path d='M470 550 L574 550 C530 630 540 710 600 800 L470 800 Z' fill='{GOLD_D}' fill-opacity='.75'/>"
             f"<path d='M624 590 C652 602 670 628 678 654' fill='none' stroke='{GOLD_L}' stroke-width='15' stroke-linecap='round'/></g>"
@@ -150,8 +165,20 @@ def crown():
             f"<circle cx='600' cy='330' r='13' fill='{RED}' {st(7)}/></g>")
 
 
-def figure():
-    return (tail() + mirror(foot()) + foot() + wing_left() + arm_right() + body() + shoulder() + glass() + fingers() + head() + beak() + eyes() + crown())
+def grp(inner, *tf): return f"<g transform='{' '.join(tf)}'>{inner}</g>"
+def rot(g, x, y): return f"rotate({g:.2f} {x} {y})"
+def tr(x, y): return f"translate({x:.2f} {y:.2f})"
+
+
+def figure(c=None):
+    """Figur in Ruhe oder in der Pose c (Kurven aus avatar_stimme.py, Winkel in Grad; + dreht im Bild gegen den Uhrzeiger)"""
+    c = {**RUHE, **(c or {})}; _n[0] = 0
+    arm = rot(-c["arm"], 815, 1000); hand = rot(1.2 * c["arm"] - c["hand"], 995, 800); y, p = c["yaw"], c["pitch"]
+    gesicht = tr(1.7 * y, 1.6 * p)      # Gesicht wandert stärker als der Kopf: wirkt wie eine Drehung
+    kopf = head() + grp(beak(c["jaw"]), tr(2.7 * y, 2.4 * p)) + grp(eyes(c), gesicht) + grp(crown(), tr(.5 * y, .5 * p + 2 * c["krone_p"]), rot(-c["krone_r"], 600, 340))
+    rumpf = (grp(wing_left(c["fan"]), rot(c["wing"] - .45 * c["wingvor"], 440, 890)) + grp(arm_right(), arm) + body() + shoulder()
+             + grp(grp(glass(c["t"]) + fingers(), hand), arm) + grp(kopf, tr(1.3 * y, 1.2 * p), rot(-c["roll"], 600, 840)))
+    return grp(tail(), rot(1.5 * c["neig"], 600, 1130)) + mirror(foot()) + foot() + grp(rumpf, tr(0, -100 * c["hub"]), rot(-c["neig"], 600, 1290))
 
 
 def shoulder():

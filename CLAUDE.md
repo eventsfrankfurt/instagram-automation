@@ -78,6 +78,10 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
 
 `accounts/events.frankfurt/design/avatar/`: der Logo-Adler als Figur (weiß wie im Stadtwappen, Gold-Krone, Sektglas, hochgezogene Braue), 2D (`avatar_2d.py`, SVG) und
 3D (`avatar_3d.py`, Blender per `pip install bpy scikit-image`, `avatar_3d.glb`). Je `_profil` (1080 x 1080, rund zuschneidbar) und `_figur` (transparent).
+**Bewegt und spricht:** `avatar_stimme.py "Text" stimme.wav` (Gemini, Puck, 1 Aufruf auf dem Ersatzmodell, damit das Kontingent der Tages-Reels frei bleibt; dazu Wortzeiten per Whisper) →
+`avatar_film.py --wav … --stil 2d` (≈ 1 Min.) bzw. für 3D erst `avatar_reden.py --teil 0/2` und `1/2` parallel (≈ 3,3 s je Bild, 12 s Film ≈ 20 Min. auf 4 Kernen), dann `avatar_film.py --stil 3d`.
+Schnabel folgt der Lautstärke der Stimme, Gesten kommen aus Stichwörtern (`GESTEN`: Hey → winken, Link/Bio → nicken, Prost → anstoßen + zwinkern …). Ergebnis je Stil: MP4 1080 x 1920 auf Rot
+und WebM mit transparentem Hintergrund zum Einblenden; Beispiele in `reden/`, dort auch `avatar_3d_reden.glb` (Skelett + Animation).
 Nur für events.frankfurt. Entwurf: noch nirgends eingebaut (Profilbild, Reels und Link-Seite nutzen weiter das Logo), bis Carl es freigibt.
 
 ## Werkzeuge
