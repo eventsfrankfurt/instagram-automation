@@ -49,126 +49,114 @@ def finger(x, y, ang, L, w, bend=0., offen=False):
     return f"M{f(K[0][0])} C{' '.join(map(f, K[0][1:]))} C{' '.join(map(f, K[1][1:]))}" + ("" if offen else " Z")
 
 
-def schlauch(S, E, H, r):
-    """Arm als ein Umriss: Schulter → Ellbogen (gerundet) → Handgelenk, r = halbe Dicken an fünf Stellen"""
-    L = lambda a, b, t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); a, b = L(S, E, .70), L(E, H, .30); Q = [L(S, a, t / 8) for t in range(8)]
-    Q += [L(L(a, E, t / 12), L(E, b, t / 12), t / 12) for t in range(13)] + [L(b, H, t / 8) for t in range(1, 9)]; n = len(Q); li, re_ = [], []
-    for i, q in enumerate(Q):
-        u, v = Q[max(0, i - 1)], Q[min(n - 1, i + 1)]; d = math.hypot(v[0] - u[0], v[1] - u[1]) or 1; nx, ny = -(v[1] - u[1]) / d, (v[0] - u[0]) / d
-        t = i / (n - 1) * (len(r) - 1); k = min(int(t), len(r) - 2); w = t - k; w = w * w * (3 - 2 * w); h = r[k] * (1 - w) + r[k + 1] * w
-        li.append((q[0] + nx * h, q[1] + ny * h)); re_.append((q[0] - nx * h, q[1] - ny * h))
-    g = lambda P: " ".join(f"{x:.1f} {y:.1f}" for x, y in P)
-    zu = f"M{g(li[:1])} L{g(li[1:])} A{r[-1]} {r[-1]} 0 0 0 {g(re_[-1:])} L{g(re_[-2::-1])} A{r[0]} {r[0]} 0 0 0 {g(li[:1])} Z"
-    ob = li if li[1][1] < re_[1][1] else re_; d = math.hypot(E[0] - S[0], E[1] - S[1])
-    v = 34 + 40 * abs(E[1] - S[1]) / d; ob[0] = (ob[0][0] - (E[0] - S[0]) / d * v, ob[0][1] - (E[1] - S[1]) / d * v); a0, b0 = (0, 1) if ob is li else (1, 0)      # obere Schulterlinie läuft unter den Kragen
-    offen = f"M{g(li[a0:a0 + 1])} L{g(li[a0 + 1:])} A{r[-1]} {r[-1]} 0 0 0 {g(re_[-1:])} L{g(re_[-2:(None if b0 == 0 else 0):-1])}"      # ohne Linie an der Schulter
-    return zu, offen
-
-
 def maske(paths, inhalt, rand=0):
     """Inhalt nur auf den Formen zeigen. Maske statt clipPath: Chromium verrechnet sich beim Vereinen vieler Clip-Formen gelegentlich"""
     i = uid(); q = "".join(f"<path d='{d}'/>" for d in paths)
     return f"<mask id='{i}' maskUnits='userSpaceOnUse' x='-300' y='0' width='1800' height='1700'><g fill='#fff' stroke='#fff' stroke-width='{rand}'>{q}</g></mask><g mask='url(#{i})'>{inhalt}</g>"
 
 
-RAND_ARM = 1.9 * SW      # Kontur liegt unter der Füllung, sichtbar ist die äußere Hälfte
+KANTE = 1.9 * SW      # Kontur liegt unter der Füllung, sichtbar ist die äußere Hälfte
 
 
-def form(paths, offen=None, licht=""):
+def form(paths, offen=None, licht="", lx=13):
     """mehrere Formen als eine Silhouette: gemeinsame Kontur, Schatten unten links. offen = Kontur der ersten Form, licht = immer helle Stellen"""
     alle = lambda f, P=paths: "".join(f"<path d='{q}' {f}/>" for q in P)
-    return (alle(f"fill='{INK}' {st(RAND_ARM)}", ([offen] if offen else paths[:1]) + paths[1:])
-            + maske(paths, alle(f"fill='{SHADE}'") + "<g transform='translate(13 -11)'>" + alle(f"fill='{WHITE}'") + f"</g>{licht}"))
+    return (alle(f"fill='{INK}' {st(KANTE)}", ([offen] if offen else paths[:1]) + paths[1:])
+            + maske(paths, alle(f"fill='{SHADE}'") + f"<g transform='translate({lx} -11)'>" + alle(f"fill='{WHITE}'") + f"</g>{licht}"))
 
 
-def lagen(F, hell):
-    """überlappende Finger: jeder wirft seine Kontur auf die vorigen; außen steht sie schon in form(). F = [(Form, offene Linie)], hell = Handfläche ohne Schatten"""
+S_LINKS = (446, 918)      # Schultergelenk; der rechte Flügel ist gespiegelt
+N_HAND = 4      # so viele Schwingen sitzen an der Flügelspitze und machen die Gesten
+
+
+# Haltungen des freien Flügels (Winkel im Bild: 0° rechts, 90° unten, 180° links, 270° oben):
+# ober, unter = Vorderkante Schulter → Bug → Spitze; th = Richtung der äußersten Schwinge; fan = Fächer bis zur innersten (negativ: Flügel vor dem Körper, von außen gesehen)
+# sp = Spitze gespreizt; zg = äußerste Schwinge zeigt, die nächsten sind kürzer
+HALTUNG = dict(
+    ruhe=dict(ober=190, unter=152, th=154, fan=66, sp=1.1, zg=0),
+    winken=dict(ober=190, unter=243, th=254, fan=124, sp=1.35, zg=0),
+    brust=dict(ober=138, unter=18, th=4, fan=-62, sp=1, zg=0),
+    zeigen=dict(ober=184, unter=216, th=214, fan=108, sp=1.2, zg=0),
+    runter=dict(ober=152, unter=108, th=101, fan=26, sp=1, zg=1),
+    prost=dict(ober=184, unter=226, th=230, fan=112, sp=1.3, zg=0))
+
+
+def schwinge(x, y, ang, L, w, vz):
+    """lange Schwungfeder wie im Logo: weiß mit schwarzem Schwung an der Hinterkante, Spitze schwarz. vz = Seite der Hinterkante (−1…1)"""
+    a = math.radians(ang); ux, uy = math.cos(a), math.sin(a); nx, ny = -uy, ux; z = 1 if vz >= 0 else -1
+    P = lambda t, q: f"{x + ux * L * t + nx * (q * w * z - .10 * vz * L * t * t):.1f} {y + uy * L * t + ny * (q * w * z - .10 * vz * L * t * t):.1f}"
+    rand = f"M{P(0, -.26)} C{P(.30, -.56)} {P(.80, -.54)} {P(1, -.10)} C{P(.96, .30)} {P(.62, .60)} {P(0, .26)} Z"
+    schwarz = f"M{P(.22, .75)} C{P(.32, .10)} {P(.62, -.04)} {P(1.02, -.24)} L{P(1.2, -.3)} L{P(1.2, .9)} Z"; i = uid()
+    return rand, (f"<clipPath id='{i}'><path d='{rand}'/></clipPath><path d='{rand}' fill='{WHITE}'/>"
+                  f"<path d='{schwarz}' fill='{INK}' clip-path='url(#{i})'/><path d='{rand}' fill='none' {st(8)}/>")
+
+
+MARKEN = [(.54, .55, -2), (.40, .70, 16), (.24, .84, 24), (.30, .75, -24)]      # Ort auf der Vorderkante, Fächer, Abstand
+
+
+def fluegel(h, S=S_LINKS, lo=118, lu=98, lx=13, laenge=.92, marken=MARKEN):
+    """Flügel als eine Fläche: Vorderkante, zwei Reihen Deckfedern, darunter lange Schwingen. Gibt Bild und Formen (für den Schlagschatten) zurück"""
+    E = P2(S, h["ober"], lo); H = P2(E, h["unter"], lu); th, fan = h["th"], h["fan"]; vz = -max(-1, min(1, fan / 24)); T = P2(H, th, 58)
+    misch = lambda a, b, t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    def ader(t):      # 0 = Schulter, 1 = Spitze der Vorderkante; Ecken gerundet
+        K = [S, misch(S, E, .55), E, misch(E, H, .5), H, T]
+        if t < .25: return misch(K[0], K[1], t / .25)
+        if t < .60: u = (t - .25) / .35; return misch(misch(K[1], K[2], u), misch(K[2], K[3], u), u)
+        u = (t - .60) / .40; return misch(misch(K[3], K[4], u), misch(K[4], K[5], u), u)
+    # Schwingen von außen nach innen: jede verdeckt die Hinterkante der vorigen, so wechseln sich weißer Rücken und schwarzer Schwung ab
+    G = [0, .085, .175, .275, .39, .51, .63, .75, .87, 1]; T_ = [.98, .92, .86, .80, .70, .60, .50, .40, .30, .17]; Ls = [236, 282, 304, 306, 300, 292, 282, 270, 256, 238]
+    zu = max(0, 1 - abs(fan) / 40); T_ = [t + (.80 - t) * .75 * zu if t < .80 else t for t in T_]      # zusammengeklappt rücken die inneren Schwingen zur Spitze
+    alle, bild = [], ""
+    for i in range(len(G)):
+        g = G[i] * (h["sp"] if i < N_HAND else 1) + (.275 * (h["sp"] - 1) * (1 - (i - 3) / 6) if i >= N_HAND else 0)
+        L = Ls[i] * laenge * (1 + h["zg"] * (.22 if i == 0 else -.20 if i < N_HAND else 0)); d, b = schwinge(*ader(T_[i]), th - fan * g, L, 88, vz); alle.append(d); bild += b
+    # Vorderkante: breit an der Schulter, läuft spitz auf dem Rücken der äußersten Schwinge aus
+    n = 60; spitze = P2(P2(H, th, 150 * laenge), th + 90 * vz, -30); ab = P2(H, th + 90 * vz, -14)
+    def kante(t): u = max(0, (t - .55) / .45); m = ader(min(t, .55) / .55 * .80); return m if not u else misch(misch(m, ab, u), misch(ab, spitze, u), u)
+    M = [kante(k / n) for k in range(n + 1)]; R = [78 * (1 - k / n) ** 1.05 + 1 for k in range(n + 1)]; li, re_ = [], []
+    for k, m in enumerate(M):
+        u, v = M[max(0, k - 1)], M[min(n, k + 1)]; q = math.hypot(v[0] - u[0], v[1] - u[1]) or 1; nx, ny = -(v[1] - u[1]) / q, (v[0] - u[0]) / q; r = R[k]
+        for Z, z in ((li, 1), (re_, -1)):
+            a = (m[0] + z * nx * r, m[1] + z * ny * r)
+            if all(math.dist(a, b) > .975 * r_ for b, r_ in zip(M, R)): Z.append(a)      # an der Innenseite der Beuge keine Schlaufe
+    g_ = lambda P: " ".join(f"{x:.1f} {y:.1f}" for x, y in P)
+    kern = f"M{g_(li[:1])} L{g_(li[1:])} L{g_(re_[::-1])} A79 79 0 0 0 {g_(li[:1])} Z"
+    k = P2(li[0], h["ober"] + 180, 40 + 40 * abs(math.sin(math.radians(h["ober"])))); vorn = f"M{g_([k] + li + re_[:14:-1])}"      # beginnt unter dem Kragen, an der Achsel offen
+    # Deckfedern, jede mit eigener feiner Linie; die Vorderkante deckt ihre Ansätze zu
+    reihe = lambda P, w: [[finger(*P2(ader(t), th + 90 * vz, max(0, 26 * (t - .72) / .23)), th - fan * g, L * laenge, w, -.06 * vz, o) for o in (False, True)] for t, g, L in P]
+    gross = reihe([(.95, .05, 150), (.86, .17, 160), (.75, .30, 164), (.63, .44, 160), (.50, .59, 154), (.36, .75, 146), (.21, .92, 134)], 86)
+    lage = lambda F, w: "".join(f"<path d='{d}' fill='{WHITE}'/><path d='{o}' fill='none' {st(w)}/>" for d, o in F)
+    decke = [q[0] for q in gross] + [kern]
+    unten = "".join(f"<path d='{q}' fill='{INK}' {st(KANTE)}/>" for q in alle + decke[:-1]) + f"<path d='{vorn}' fill='none' {st(KANTE)}/>"      # kräftige Kontur nur außen herum
+    schatten = "<g style='mix-blend-mode:multiply'>" + "".join(f"<path d='{q}' fill='{SHADE}' transform='translate({-lx} 20)'/>" for q in decke) + "</g>"
+    bild = unten + bild + maske(alle, schatten).replace("<g mask=", "<g style='mix-blend-mode:multiply' mask=") + lage(gross, 9) + f"<path d='{kern}' fill='{WHITE}'/>"
+    da = []
+    for t, g, q in marken:      # Federbögen wie auf der Brust; in der Beuge rücken sie zusammen, dann entfallen welche
+        m = P2(ader(t), th - fan * g, q)
+        if all(math.dist(m, o) > 40 for o in da): da.append(m); bild += f"<path d='M-19 -9 Q0 21 19 -9' fill='none' {st(10)} transform='translate({m[0]:.1f} {m[1]:.1f}) rotate({th - fan * g - 90:.1f})'/>"
+    return bild, alle + decke, H
+
+
+def greifen(vorn):
+    """Flügelspitze am Glas (Koordinaten des Glases, Stiel bei x = 988): drei Schwingen legen sich von vorn um den Stiel"""
+    if not vorn: return ""
     out = ""
-    for k, (d, o) in enumerate(F):
-        if k: out += maske([q[0] for q in F[:k]], f"<path d='{o}' fill='none' {st(RAND_ARM)}/>", 4)      # etwas größer, damit an der Kontur keine Naht bleibt
-        out += maske([d], f"<path d='{d}' fill='{SHADE}'/><path d='{d}' fill='{WHITE}' transform='translate(10 -9)'/>{hell}")
+    for x, y, a, L, w, b in [(1094, 842, 192, 166, 60, -.07), (1104, 796, 187, 194, 62, -.05), (1096, 748, 181, 190, 62, -.02)]:
+        d, i, q = finger(x, y, a, L, w, b), uid(), [P2(P2((x, y), a, L * t), a + 90, n) for t, n in [(.60, -60), (.70, -8), (.60, 60), (1.2, 60), (1.2, -60)]]
+        out += (f"<path d='{d}' fill='{WHITE}'/><clipPath id='{i}'><path d='{d}'/></clipPath><path d='M{' L'.join(f'{u:.1f} {v:.1f}' for u, v in q)} Z' fill='{INK}' clip-path='url(#{i})'/>"
+                f"<path d='{finger(x, y, a, L, w, b, offen=True)}' fill='none' {st(13)}/>")
     return out
 
 
-def schwingen(E, H, richt, fan, n=5, L=(216, 236, 230, 206, 174)):
-    """Armschwingen: schwarz mit weißen Trennlinien wie im Logo; dazu Deckfedern, die mit dem Arm zu einer Silhouette verschmelzen"""
-    q = lambda t: (E[0] + (H[0] - E[0]) * t, E[1] + (H[1] - E[1]) * t); z = .05 if fan > 0 else -.05
-    F = [[finger(*q(-.10 + .20 * i), richt + (i - 1.6) * fan, L[i], 80, z, o) for o in (False, True)] for i in range(n)][::-1]
-    deck = [finger(*q(t), richt + (i - 1.4) * fan, l, 72) for i, (t, l) in enumerate([(-.14, 98), (.10, 108), (.36, 106), (.62, 94), (.86, 76)])]
-    out = "".join(f"<path d='{d}' fill='{INK}' {st(10)}/>" for d, _ in F)
-    for k in range(1, n):      # Linie der oberen Feder, sichtbar nur auf der darunter
-        j = uid(); out += f"<clipPath id='{j}'><path d='{F[k - 1][0]}'/></clipPath><path d='{F[k][0]}' fill='{INK}'/><path d='{F[k][1]}' fill='none' {st(7).replace(INK, WHITE)} clip-path='url(#{j})'/>"
-    return out, deck
-
-
-# Haltungen des freien Arms (Winkel im Bild: 0° rechts, 90° unten, 180° links, 270° oben):
-# ober, unter, hand = Richtung von Oberarm, Unterarm, Hand; fr = Richtung der Schwingen; ff = deren Fächer; sp = Finger gespreizt; dw/dl = Daumen Winkel/Länge; zg = Zeigefinger, lg = Fingerlänge
-HALTUNG = dict(
-    huefte=dict(ober=150, unter=41, hand=68, fr=176, ff=-13, sp=10, dw=-62, dl=0, zg=0, lg=.80),
-    winken=dict(ober=176, unter=250, hand=255, fr=128, ff=13, sp=17, dw=64, dl=1, zg=0, lg=1),
-    brust=dict(ober=137, unter=9, hand=2, fr=172, ff=-12, sp=9, dw=-58, dl=0, zg=0, lg=1),
-    zeigen=dict(ober=138, unter=224, hand=214, fr=122, ff=11, sp=15, dw=58, dl=1, zg=0, lg=1),
-    runter=dict(ober=150, unter=108, hand=100, fr=176, ff=-10, sp=9, dw=-52, dl=.9, zg=1, lg=1),
-    prost=dict(ober=166, unter=236, hand=234, fr=124, ff=12, sp=17, dw=62, dl=1, zg=0, lg=1))
-
-
-def hand(x, y, h):
-    """offene Hand oder Zeigefinger aus Federfingern; gibt Formen für die Silhouette und die Linien darüber zurück"""
-    a = h["hand"]; m = P2((x, y), a, 30); F = []; vz = 1 if h["dw"] > 0 else -1      # Seite des Daumens: der Zeigefinger liegt daneben
-    fi = lambda *q: [finger(*q, offen=o) for o in (False, True)]
-    for k, L in [(-1.05, 128), (0, 150), (1.05, 134)]:
-        zeig = (k * vz > .5); q = h["lg"] * (1 - h["zg"] * (0 if zeig else .52)); b = P2(P2(m, a, 14), a + 90, k * 28)
-        F.append((zeig, fi(*b, a + k * h["sp"] * (1 - .5 * h["zg"]), (L + 8 + 20 * h["zg"] * zeig) * q, 54, .05 * k)))
-    F.sort(key=lambda q: q[0]); F = [q[1] for q in F]
-    ball = lambda p, r: f"M{p[0] - r:.1f} {p[1]:.1f} a{r} {r} 0 1 0 {2 * r} 0 a{r} {r} 0 1 0 {-2 * r} 0 Z"
-    if h["dl"] > .05: F.append(fi(*P2(m, a + h["dw"], 6), a + h["dw"] * .9, 58 + 58 * h["dl"], 50, -.14 * vz))
-    return [q[0] for q in F], ball(m, 50), lagen(F, f"<path d='{ball(P2(m, a, -6), 52)}' fill='{WHITE}'/>")
-
-
-LO, LU, DICK = 184, 166, (68, 64, 50, 50, 40)      # Längen Ober-/Unterarm, halbe Dicken
-RAND = 10      # weiter links darf keine Fingerspitze liegen
-
-
-def kerben(S, ober, vz):
-    """zwei Federstriche auf dem Oberarm"""
-    m = P2(S, ober, 96); return f"<g transform='rotate({ober - 90:.1f} {m[0]:.1f} {m[1]:.1f})'><path d='M{m[0] - 20 * vz - 12:.1f} {m[1] - 8:.1f} q12 19 24 0 M{m[0] + 6 * vz - 12:.1f} {m[1] + 26:.1f} q12 19 24 0' fill='none' {st(10)}/></g>"
-
-
-def arm_links(h, fan=0):
-    S = (440, 926); weit = lambda f: P2(P2(P2(S, h["ober"], LO * f), h["unter"], LU * f), h["hand"], 215 * h["lg"])[0]
-    f = 1 if weit(1) >= RAND else max(.6, (RAND - weit(0)) / (weit(1) - weit(0)))      # gestreckter Arm: verkürzt, damit die Hand im Bild bleibt
-    E_ = P2(S, h["ober"], LO * f); H = P2(E_, h["unter"], LU * f); T, o = schlauch(S, E_, H, DICK)
-    federn, deck = schwingen(E_, H, h["fr"], h["ff"] + (.5 * fan if h["ff"] > 0 else -.5 * fan)); fi, flaeche, linien = hand(*H, h)
-    return federn, form([T] + deck + [flaeche] + fi, o, schulter(S)) + kerben(S, h["ober"], 1) + linien, [T, flaeche] + fi
-
-
-def schulter(S): return f"<circle cx='{S[0]}' cy='{S[1]}' r='{DICK[0] + 12}' fill='{WHITE}'/>"
-
-
-def arm_rechts(ober, unter):
-    """Arm mit dem Glas; gibt auch das Handgelenk zurück"""
-    S = (760, 926); E_ = P2(S, ober, LO); H = P2(E_, unter, LU); T, o = schlauch(S, E_, H, DICK); federn, deck = schwingen(E_, H, 52, -12)
-    return federn, form([T] + deck, o, schulter(S)) + kerben(S, ober, -1), H, [T]
-
-
-def greifhand(vorn):
-    """Hand am Glas (Koordinaten des Glases, Stiel bei x = 988): Handfläche und Daumen dahinter, drei Federfinger davor"""
-    if not vorn:
-        return form([finger(1036, 716, -80, 124, 50, -.12), "M962 768 C956 712 990 676 1034 678 C1080 680 1102 722 1096 774 C1090 826 1052 852 1010 846 C976 842 966 810 962 768 Z"])
-    F = [(1070, 814, 187, 134, 46, -.05), (1078, 772, 184, 164, 49, -.04), (1072, 726, 180, 168, 50, -.03)]
-    return "".join(f"<path d='{finger(*q)}' fill='{WHITE}'/><path d='{finger(*q, offen=True)}' fill='none' {st(13)}/>" for q in F)
-
-
-def body(schatten=()):
-    """breite Brust, schmale Taille, Federhosen mit Zackenrand; schatten = Formen der Arme, die einen Schlagschatten werfen"""
+def body(wurf=""):
+    """breite Brust, schmale Taille, Federhosen mit Zackenrand; wurf = Schlagschatten der Flügel"""
     half = [(700, 800), (792, 838), (822, 908), (850, 972), (842, 1052), (812, 1112), (794, 1150), (790, 1172), (798, 1200), (820, 1246), (812, 1300), (774, 1346)]
     zick = [(757, 1330), (742, 1368), (722, 1336), (702, 1368), (688, 1330), (668, 1346)]; schritt = [(650, 1312), (640, 1284), (600, 1274)]
     g = lambda P: " ".join(f"{x} {y}" for x, y in P); m = lambda P: [(2 * CX - x, y) for x, y in P]
     d = (f"M600 800 C{g(half)} L{g(zick)} C{g(schritt)} C{g(m(schritt[:2][::-1]) + m(zick[-1:]))} L{g(m(zick[:-1][::-1]) + m(half[-1:]))} "
          f"C{g(m((half[:-1])[::-1]) + [(600, 800)])} Z")
     i = uid(); sc = "".join(f"<path d='M{x-22} {y} q22 31 44 0' fill='none' {st(10)}/>" for x, y in [(600, 948), (556, 996), (644, 996), (600, 1044), (556, 1092), (644, 1092)])
-    wurf = "".join(f"<path d='{q}' fill='{SHADE}' stroke='{SHADE}' stroke-width='16' transform='translate(4 30)'/>" for q in schatten)
-    if wurf: wurf += "".join(f"<circle cx='{x}' cy='936' r='102' fill='{WHITE}'/>" for x in (482, 718))      # an der Schulter kein Schatten: Arm und Brust gehen ineinander über
+    if wurf: wurf += "".join(f"<circle cx='{x}' cy='926' r='108' fill='{WHITE}'/>" for x in (482, 718))      # an der Schulter kein Schatten: Flügel und Brust gehen ineinander über
     return (f"<clipPath id='{i}'><path d='{d}'/></clipPath><path d='{d}' fill='{WHITE}'/><g clip-path='url(#{i})'>"
             f"<path d='M340 780 H500 C420 900 412 1020 456 1110 C474 1160 436 1190 442 1250 C450 1300 474 1330 500 1390 H340 Z M600 1272 C646 1276 664 1312 690 1352 L640 1400 H590 Z' fill='{SHADE}'/>{wurf}</g>"
             f"<path d='{d}' fill='none' {st()}/>{sc}")
@@ -280,17 +268,19 @@ def tr(x, y): return f"translate({x:.2f} {y:.2f})"
 def figure(c=None):
     """Figur in Ruhe oder in der Pose c (Kurven aus avatar_stimme.py, Winkel in Grad; + dreht im Bild gegen den Uhrzeiger)"""
     c = {**RUHE, **(c or {})}; _n[0] = 0; y, p = c["yaw"], c["pitch"]
-    # freier Arm: Haltungen nach Gewicht der Gesten mischen, dazu Winken und leichtes Atmen
-    g = {k: c.get("g_" + k, 0) for k in HALTUNG if k != "huefte"}; su = sum(max(0, v) for v in g.values()); g["huefte"] = 1 - sum(g.values()) if su <= 1 else 0
+    # freier Flügel: Haltungen nach Gewicht der Gesten mischen, dazu Winken und leichtes Atmen
+    g = {k: c.get("g_" + k, 0) for k in HALTUNG if k != "ruhe"}; su = sum(max(0, v) for v in g.values()); g["ruhe"] = 1 - sum(g.values()) if su <= 1 else 0
     if su > 1: g = {k: v / su for k, v in g.items()}
-    h = {k: sum(g[q] * HALTUNG[q][k] for q in HALTUNG) for k in HALTUNG["huefte"]}; h["dl"] = max(0, min(1, h["dl"])); h["zg"] = max(0, min(1, h["zg"]))
-    w = c.get("winkt", 0); h["ober"] += .25 * w + c["atem"]; h["unter"] += w - c["atem"]; h["hand"] += 1.35 * w; h["fr"] -= .25 * w
-    aus = max(0, min(50, 1.3 * y - 6.1 * c["roll"]))      # Kopf kommt nach rechts: Glas weicht aus
-    fr, ar, H, sr = arm_rechts(40 - .7 * c["arm"] - .25 * aus, -70 - .25 * c["arm"] + .14 * aus); hg = [tr(H[0] - 994, H[1] - 872), rot(-.7 * c["hand"], 994, 872)]
-    fl, al, sl = arm_links(h, c["fan"])
+    h = {k: sum(g[q] * HALTUNG[q][k] for q in HALTUNG) for k in HALTUNG["ruhe"]}; h["zg"] = max(0, min(1, h["zg"]))
+    w = c.get("winkt", 0); h["ober"] += .3 * w + c["atem"]; h["unter"] += .8 * w - c["atem"]; h["th"] += 1.1 * w; h["fan"] += .5 * w + c["fan"]
+    fl, sl, _ = fluegel(h)
+    # Flügel mit dem Glas (gespiegelt gerechnet); kommt der Kopf nach rechts, weicht das Glas aus
+    aus = max(0, min(50, 1.3 * y - 6.1 * c["roll"])); r = dict(ober=145 + .5 * c["arm"] + .2 * aus, unter=236 + .3 * c["arm"] - .15 * aus, th=206 + .3 * c["arm"] + c["atem"], fan=112, sp=1, zg=0)
+    fr, sr, H = fluegel(r, lo=150, lu=214, lx=-13, laenge=.76, marken=[(.36, .78, 46), (.25, .88, 4)]); H = (2 * CX - H[0], H[1]); hg = [tr(H[0] - 1040, H[1] - 780), rot(-.7 * c["hand"], 1040, 780)]
+    schatten = lambda F: "".join(f"<path d='{q}' fill='{SHADE}' stroke='{SHADE}' stroke-width='16' transform='translate(4 30)'/>" for q in F)
     gesicht = tr(1.7 * y, 1.6 * p)      # Gesicht wandert stärker als der Kopf: wirkt wie eine Drehung
     kopf = head() + grp(beak(c["jaw"]), tr(2.7 * y, 2.4 * p)) + grp(eyes(c), gesicht) + grp(crown(), tr(.5 * y, .5 * p + 2 * c["krone_p"]), rot(-c["krone_r"], 600, 340))
-    rumpf = (fr + fl + body(sl + sr) + ar + al + shoulder() + grp(greifhand(False) + glass(c["t"]) + greifhand(True), *hg)
+    rumpf = (body(schatten(sl) + mirror(schatten(sr))) + mirror(fr) + fl + shoulder() + grp(greifen(False) + glass(c["t"]) + greifen(True), *hg)
              + grp(kopf, tr(1.3 * y, 1.2 * p), rot(-c["roll"], 600, 840), "translate(48 69.4) scale(.92)"))
     return grp(tail(), rot(1.5 * c["neig"], 600, 1130)) + mirror(foot()) + foot() + grp(rumpf, tr(0, -100 * c["hub"]), rot(-c["neig"], 600, 1330))
 
@@ -323,10 +313,10 @@ def shoot(jobs):
 
 if __name__ == "__main__":
     # Profil: Kreis-Ausschnitt um (cx,cy) mit Radius r
-    cx, cy, r = 640, 622, 488
+    cx, cy, r = 684, 640, 530
     x0, y0 = cx - r, cy - r
     bg = f"<rect x='{x0}' y='{y0}' width='{2*r}' height='{2*r}' fill='{RED}'/>"
     prof = svg(1080, 1080, f"{x0} {y0} {2*r} {2*r}", bg, (cx, cy, r * .945))
-    full = svg(1200, 1500, "0 60 1200 1500")
+    full = svg(1500, 1500, "-141 70 1500 1500")
     (OUT / "avatar_2d_profil.svg").write_text(prof); (OUT / "avatar_2d_figur.svg").write_text(full)
-    shoot([(prof, OUT / "avatar_2d_profil.png", 1080, 1080), (full, OUT / "avatar_2d_figur.png", 1200, 1500)])
+    shoot([(prof, OUT / "avatar_2d_profil.png", 1080, 1080), (full, OUT / "avatar_2d_figur.png", 1500, 1500)])

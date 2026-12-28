@@ -20,7 +20,7 @@ def zeichne_2d(C, ziel, nur=None):
         b = p.chromium.launch(executable_path=exe); pg = b.new_page(viewport={"width": W, "height": FH})
         pg.set_content("<style>*{margin:0}svg{display:block}</style><div id=d></div>")
         for i in (nur or range(n)):
-            bild = f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{FH}' viewBox='-72 55 1243 1485'>{A.figure({k: float(v[i]) for k, v in C.items()})}</svg>"
+            bild = f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{FH}' viewBox='-112 -136 1410 1684'>{A.figure({k: float(v[i]) for k, v in C.items()})}</svg>"
             pg.evaluate("h => { document.getElementById('d').innerHTML = h }", bild); pg.screenshot(path=str(ziel / f"{i + 1:04d}.png"), omit_background=True)
         b.close()
 
@@ -46,7 +46,7 @@ def hintergrund(stil):
     """Logo-Rot; in 3D mit weichem Lichtschein und Bodenschatten, in 2D flach mit ovalem Schatten"""
     yy, xx = np.mgrid[0:H, 0:W]; rot = np.array([225, 37, 27.]); bg = np.zeros((H, W, 3)) + rot
     if stil == "3d": bg += np.clip(1 - np.hypot((xx - 540) / 760, (yy - 860) / 900), 0, 1)[..., None] ** 1.3 * (np.array([247, 78, 62]) - rot)
-    y0 = OBEN + FH - (58 if stil == "3d" else 44); r = np.hypot((xx - (545 if stil == "3d" else 584)) / 330, (yy - y0) / 42)
+    y0 = OBEN + FH - (58 if stil == "3d" else 44); r = np.hypot((xx - 545) / (330 if stil == "3d" else 290), (yy - y0) / 42)
     s = np.clip(1.25 - r, 0, 1) ** 1.2 * .42 if stil == "3d" else (r < 1) * .16
     return Image.fromarray((bg * (1 - s[..., None])).round().astype(np.uint8))
 

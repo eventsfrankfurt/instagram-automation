@@ -80,8 +80,9 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
 3D (`avatar_3d.py`, Blender per `pip install bpy scikit-image`, `avatar_3d.glb`). Je `_profil` (1080 x 1080, rund zuschneidbar) und `_figur` (transparent).
 **Bewegt und spricht:** `avatar_stimme.py "Text" stimme.wav` (Gemini, Puck, 1 Aufruf auf dem Ersatzmodell, damit das Kontingent der Tages-Reels frei bleibt; dazu Wortzeiten per Whisper) →
 `avatar_film.py --wav … --stil 2d` (≈ 1 Min.) bzw. für 3D erst `avatar_reden.py --teil 0/2` und `1/2` parallel (≈ 3,3 s je Bild, 12 s Film ≈ 20 Min. auf 4 Kernen), dann `avatar_film.py --stil 3d`.
-Schnabel folgt der Lautstärke der Stimme, Gesten kommen aus Stichwörtern (`GESTEN`: Hey → winken, Link/Bio → nicken, Prost → anstoßen + zwinkern …). Die 2D-Figur hat Arme mit Schulter,
-Ellbogen und Hand aus Federfingern; Haltungen (Hüfte, Winken, Brust, Zeigen, Runter, Prost) stehen in `avatar_2d.py` → `HALTUNG` und werden nach Geste gemischt. Ergebnis je Stil: MP4 1080 x 1920 auf Rot
+Schnabel folgt der Lautstärke der Stimme, Gesten kommen aus Stichwörtern (`GESTEN`: Hey → winken, Link/Bio → nicken, Prost → anstoßen + zwinkern …). Die 2D-Figur hat **echte Flügel statt Arme** (Carl, 28.12.2026:
+„sieht aus wie ein Arm mit Federn“): eine Fläche ab der Schulter wie im Logo, Vorderkante läuft spitz aus, Deckfedern, zehn Schwingen mit schwarzen Spitzen, das Glas halten drei Federn; keine Hand, kein Unterarm.
+Haltungen (Ruhe, Winken, Brust, Zeigen, Runter, Prost) stehen in `avatar_2d.py` → `HALTUNG` und werden nach Geste gemischt. Die 3D-Figur behält ihre bisherigen Arme (Carl: „3D rauslassen“). Ergebnis je Stil: MP4 1080 x 1920 auf Rot
 und WebM mit transparentem Hintergrund zum Einblenden; Beispiele in `reden/`, dort auch `avatar_3d_reden.glb` (Skelett + Animation).
 Nur für events.frankfurt. Entwurf: noch nirgends eingebaut (Profilbild, Reels und Link-Seite nutzen weiter das Logo), bis Carl es freigibt.
 
