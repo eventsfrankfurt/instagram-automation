@@ -74,6 +74,12 @@ sonst Format-Hooks. Rotation nach Kalenderwoche (gerade Woche: Datenhook, wenn v
 keine Markennamen. Gewählter Hook steht in plan.json → `hook` und in der ersten Caption-Zeile; im Lauf prüfen und bei
 Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
 
+## Avatar events.frankfurt (28.12.2026)
+
+`accounts/events.frankfurt/design/avatar/`: der Logo-Adler als Figur (weiß wie im Stadtwappen, Gold-Krone, Sektglas, hochgezogene Braue), 2D (`avatar_2d.py`, SVG) und
+3D (`avatar_3d.py`, Blender per `pip install bpy scikit-image`, `avatar_3d.glb`). Je `_profil` (1080 x 1080, rund zuschneidbar) und `_figur` (transparent).
+Nur für events.frankfurt. Entwurf: noch nirgends eingebaut (Profilbild, Reels und Link-Seite nutzen weiter das Logo), bis Carl es freigibt.
+
 ## Werkzeuge
 
 - `efa/instagram.py` – posten pro Account (`check`, `reel`, `carousel`, `auto`). Liest `user_id`/`token_env` aus
