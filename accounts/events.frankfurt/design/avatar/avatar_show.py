@@ -2,6 +2,7 @@
 python3 avatar_show.py --skript reden/show_….json --wav show.wav --fotos DIR --out DIR [--proben 1.0,4.5]
 Fehlt die WAV, wird sie erzeugt (ein Gemini-Aufruf auf dem Ersatzmodell, danach Pausen gekürzt); fehlende Fotos kommen von Louco bzw. der Bildadresse im Plan (0.jpg, 1.jpg …).
 Regie je Zeile: Liste aus [Anker, Mimik, linker Flügel, Glas-Flügel, {Extras}], gilt jeweils bis zum nächsten Eintrag. Anker = Wortanfang, „^“ Zeilenbeginn, „$“ Zeilenende, auch mit Versatz („wow+0.2“).
+„staerke“ im Skript dämpft alles gemeinsam (1 = Zeichentrick mit vollem Schwung, 0.5 = ruhiger Moderator ohne Strahlen und Hüpfer).
 Extras: kam Kamera (0.66 normal), sprung, winkt, zit Zittern, beben, dreh Pirouette, sowie jeder Kurvenname der Figur (roll, pitch, krone_h …)."""
 import argparse, base64, io, json, math, os, pathlib, random, re, subprocess, sys
 import numpy as np
@@ -17,7 +18,7 @@ KARTE_ENDE = 1078           # Unterkante der Event-Karte
 
 freundlich = dict(offL=1, sorge=.55)
 MIMIK = dict(
-    frech={}, freude=dict(**freundlich, brauhoch=.55, lidU=.4, rot=.5), staunen=dict(offL=1, weit=1, brauhoch=.7, pup=-.3, maul=.75),
+    frech={}, nett=dict(offL=1, sorge=.5, lidU=.35, brauhoch=.3), freude=dict(**freundlich, brauhoch=.55, lidU=.4, rot=.5), staunen=dict(offL=1, weit=1, brauhoch=.7, pup=-.3, maul=.75),
     sterne=dict(offL=1, weit=1, stern=1, brauhoch=.7, maul=.85, rot=.4), verliebt=dict(offL=1, weit=.75, herz=1, sorge=.6, rot=1, maul=.4),
     schmacht=dict(offL=1, sorge=.85, lid=.42, rot=.8, brauhoch=.3), frieren=dict(offL=1, sorge=1, lidU=.4, lid=.32, kalt=1, maul=.2),
     lachen=dict(offL=1, sorge=.2, lach=1, rot=.8, brauhoch=.6, maul=.7), skepsis=dict(zorn=0, brauhoch=-.1, lid=.3, brauR=1.4, pup=-.15),
@@ -55,7 +56,7 @@ def pausen(roh, W, Z, wav, tempo=1.10, innen=.13, zwischen=.30):
 def stimme(sk, wav):
     roh = wav.with_name(wav.stem + "_roh.wav"); Z = sk["zeilen"]; T = [z["text"] for z in Z]
     if not roh.exists(): V.STIL = sk["stil"]; V.sprechen("\n\n".join(T), roh)
-    W = pausen(roh, V.woerter(roh, " ".join(T)), Z, wav); wav.with_suffix(".json").write_text(json.dumps(dict(text=T, woerter=W), ensure_ascii=False, indent=1))
+    W = pausen(roh, V.woerter(roh, " ".join(T)), Z, wav, sk.get("tempo", 1.10)); wav.with_suffix(".json").write_text(json.dumps(dict(text=T, woerter=W), ensure_ascii=False, indent=1))
 
 
 def hole_fotos(plan, d):
@@ -70,11 +71,11 @@ def hole_fotos(plan, d):
 
 
 # ---------- Regie → Kurven ----------
-def ablauf(skript, woerter):
+def ablauf(skript, woerter, q=1.):
     """Zeiten der Zeilen und Regie-Einträge mit absoluten Sekunden"""
     Z = skript["zeilen"]; grenz = np.cumsum([len(norm(z["text"])) for z in Z]); n = 0; je = [[] for _ in Z]
     for w in woerter: je[min(len(Z) - 1, int(np.searchsorted(grenz, n, side="right")))].append(w); n += len(norm(w["w"]))
-    for z, q in zip(Z, je): z["a"], z["e"] = q[0]["a"] + VOR, q[-1]["e"] + VOR
+    for z, wz in zip(Z, je): z["a"], z["e"] = wz[0]["a"] + VOR, wz[-1]["e"] + VOR
     def zeit(z, q, anker):
         m = re.match(r"(\^|\$|[^+\-]+)([+\-][\d.]+)?$", anker); wo, d = m[1], float(m[2] or 0)
         if wo == "^": return z["a"] + d
@@ -83,48 +84,51 @@ def ablauf(skript, woerter):
             if norm(w["w"]).startswith(norm(wo)): return w["a"] + VOR + d
         raise SystemExit(f"Anker „{wo}“ fehlt in: {z['text']}")
     E = []; X = []
-    for i, (z, q) in enumerate(zip(Z, je)):
+    for i, (z, wz) in enumerate(zip(Z, je)):
         z["x"] = 0. if i == 0 else z["a"] - .20; X.append(z["x"])      # Szenenwechsel kurz vor dem ersten Wort
-        if z.get("event") is not None:      # Karte hereinwischen: ausholen, wischen, hinschauen, dann zurück in die Kamera
+        if z.get("event") is not None and q < .75:      # ruhig: Karte mit dem Flügel anzeigen, kurz hinschauen, zurück
+            E += [(z["x"] - .04, "nett", "zeigen", "ruhe", dict(blicky=1.3, blickx=-.4, yaw=-6, pitch=-6)), (z["x"] + .62, "nett", "ruhe", "ruhe", {})]
+        elif z.get("event") is not None:      # Karte hereinwischen: ausholen, wischen, hinschauen, dann zurück in die Kamera
             E += [(z["x"] - .20, "frech", "brust", "ruhe", dict(dehn=-.03)), (z["x"] - .01, "freude", "zeigen", "ruhe", dict(blicky=1.5, blickx=-.5, yaw=-7, pitch=-8, neig=3)),
                   (z["x"] + .38, "freude", "praes", "ruhe", dict(blicky=1.2, yaw=-3, pitch=-5))]
-        E += [(zeit(z, q, r[0]), r[1], r[2], r[3], r[4] if len(r) > 4 else {}) for r in z["regie"]]
-        if z.get("wort"): z["wt"] = zeit(z, q, z["wort"][1])
+        E += [(zeit(z, wz, r[0]), r[1], r[2], r[3], r[4] if len(r) > 4 else {}) for r in z["regie"]]
+        if z.get("wort"): z["wt"] = zeit(z, wz, z["wort"][1])
     E.sort(key=lambda r: r[0]); return Z, E
 
 
-def kurven(wav, woerter, E):
+def kurven(wav, woerter, E, q=1.):
+    ganz = {"offL", "lid", "lidL", "blickx", "blicky", "lidU"}; fest = lambda d: min(.95, d + .5 * (1 - q)); tr = .7 + .3 * q      # was der Regler nicht schwächt; ruhiger = weniger Überschwingen, langsamer
     V.GESTEN = []; C, _ = V.kurven(wav, woerter, VOR, NACH); t = C["t"]; n = len(t)
     wer = np.searchsorted([r[0] for r in E], t + 1e-6, side="right") - 1; wer = np.clip(wer, 0, None)
     def spur(f): return np.array([f(E[k]) for k in range(len(E))], float)[wer]
-    ziel = lambda r: {**MIMIK[r[1]], **r[4]}
-    def zieh(name, hz=5.5, d=.62, null=0.): return V.feder(spur(lambda r: ziel(r).get(name, null)), hz, d)
+    ziel = lambda r: {k: v * (1 if k in ganz else max(0, 2 * q - 1) if k == "maul" else q) for k, v in {**MIMIK[r[1]], **r[4]}.items()}
+    def zieh(name, hz=5.5, d=.62, null=0.): return V.feder(spur(lambda r: ziel(r).get(name, null)), hz * tr, fest(d))
     for k in ("offL", "weit", "zorn", "sorge", "lidU", "rot", "pup", "brauhoch", "herz", "stern"): C[k] = zieh(k)
     C["lach"] = zieh("lach", 7, .9); C["kalt"] = zieh("kalt", 2.6, .9); C["krone_h"] = np.maximum(0, zieh("krone_h", 3.2, .42)); C["nah"] = zieh("nah", 3.2, .55); C["fuss"] = zieh("fuss", 3, .7); C["dehn"] = zieh("dehn", 4.5, .45)
-    for k in ("brauL", "brauR"): C[k] = np.clip(C[k], -.4, .8) + zieh(k)
-    for k in ("yaw", "pitch", "roll", "neig"): C[k] = C[k] * .9 + zieh(k, 2.8, .55)
+    for k in ("brauL", "brauR"): C[k] = np.clip(C[k], -.4, .8) * (.4 + .6 * q) + zieh(k)
+    for k in ("yaw", "pitch", "roll", "neig"): C[k] = C[k] * (.4 + .5 * q) + zieh(k, 2.8, .55)
     C["blickx"], C["blicky"] = zieh("blickx", 7, .9), zieh("blicky", 7, .9)
     lid = zieh("lid", 6, .85); C["lidL"] = np.clip(np.maximum.reduce([C["lidL"] * (lid < .5), lid, zieh("lidL", 7, .85)]), 0, 1); C["lidR"] = np.clip(np.maximum(C["lidR"] * (lid < .5), lid), 0, 1)
     for k in A.HALTUNG:
-        if k != "ruhe": C["g_" + k] = V.feder(np.convolve(spur(lambda r: r[2] == k), np.ones(3) / 3, "same"), 3.1, .60)
+        if k != "ruhe": C["g_" + k] = V.feder(np.convolve(spur(lambda r: r[2] == k), np.ones(3) / 3, "same"), 3.1 * tr, fest(.60)) * (.5 + .5 * q)
     for k in A.HALTUNG_R:
-        if k != "ruhe": C["r_" + k] = V.feder(np.convolve(spur(lambda r: r[3] == k), np.ones(3) / 3, "same"), 2.7, .58)
+        if k != "ruhe": C["r_" + k] = V.feder(np.convolve(spur(lambda r: r[3] == k), np.ones(3) / 3, "same"), 2.7 * tr, fest(.58)) * (.5 + .5 * q)
     s_ = lambda f, p=0.: np.sin(2 * math.pi * (f * t + p)); C["winkt"] = 18 * V.feder(spur(lambda r: r[4].get("winkt", 0)) * s_(2.7), 5, .7); C["fan"] = 6 * V.feder(spur(lambda r: r[2] in ("hoch", "zuck", "zeigen")), 3, .5) + 1.5 * s_(.42)
-    C["jaw"] = np.clip(np.maximum(C["jaw"] * (1.12 + .25 * (spur(lambda r: r[1] in ("kampf", "sterne", "staunen", "singen")))), zieh("maul", 6, .7) * (.92 + .08 * s_(1.3))), 0, 1.32)
+    C["jaw"] = np.clip(np.maximum(C["jaw"] * (.62 + .50 * q + .25 * q * (spur(lambda r: r[1] in ("kampf", "sterne", "staunen", "singen")))), zieh("maul", 6, .7) * (.92 + .08 * s_(1.3))), 0, 1.32)
     zit = zieh("zit", 5, .9); C["zit"] = 8 * zit * s_(13); C["jaw"] = np.clip(C["jaw"] + .16 * zit * (s_(10) > 0), 0, 1.32); C["roll"] += 1.4 * zit * s_(11, .2)
     lw = zieh("lachen", 5, .8); C["hub"] += .10 * lw * np.abs(s_(2.9)); C["pitch"] += 4 * lw * s_(5.8); C["roll"] += 5 * zieh("wieg", 2, .8) * s_(1.05); C["neig"] += 5 * zieh("wieg", 2, .8) * s_(1.05, -.06)
     C["arm"] += 7 * lw * s_(2.9); C["hand"] += zieh("hand", 3, .5); C["dreh"] = np.zeros(n); C["beben"] = zieh("beben", 6, .9)
     akz = np.zeros(n)      # betonte Wörter: Nicken, Brauen, kleiner Hüpfer, Glas wippt mit
     for w in woerter:
         if len(norm(w["w"])) >= 5: akz += np.exp(-((t - w["a"] - VOR - .10) / .085) ** 2)
-    akz = V.feder(np.clip(akz, 0, 1), 4.6, .5); C["pitch"] += 6 * akz; C["hub"] += .075 * akz; C["brauhoch"] += .45 * akz; C["arm"] += 5 * akz; C["dehn"] += .018 * akz; C["krone_h"] += 9 * np.maximum(0, akz)
+    akz = V.feder(np.clip(akz, 0, 1), 4.6, fest(.5)) * q ** 1.5; C["hub"] *= q; C["pitch"] += 6 * akz; C["hub"] += .075 * akz; C["brauhoch"] += .45 * akz; C["arm"] += 5 * akz; C["dehn"] += .018 * akz; C["krone_h"] += 9 * np.maximum(0, akz)
     for r in E:
         a = r[0]; u = t - a
         if r[4].get("sprung"):      # ausholen, hoch, landen
-            g = r[4]["sprung"]; C["hub"] += g * 1.25 * np.where((u > .06) & (u < .46), np.sin(np.pi * np.clip((u - .06) / .40, 0, 1)), 0)
+            g = r[4]["sprung"] * q; C["hub"] += g * 1.25 * np.where((u > .06) & (u < .46), np.sin(np.pi * np.clip((u - .06) / .40, 0, 1)), 0)
             C["dehn"] += g * np.interp(u, [-.10, 0, .06, .16, .40, .48, .58, .75], [0, -.10, -.04, .09, .04, -.09, .02, 0], 0, 0); C["krone_h"] += g * 60 * np.where((u > .16) & (u < .62), np.sin(np.pi * np.clip((u - .16) / .46, 0, 1)), 0)
         if r[4].get("dreh"): C["dreh"] += np.where((u > 0) & (u < r[4].get("dauer", .8)), r[4]["dreh"] * np.array([weich(q / r[4].get("dauer", .8)) for q in u]), 0)
-    C["kam"] = V.feder(spur(lambda r: r[4].get("kam", KAM)), 2.6, .62); return C
+    C["kam"] = V.feder(spur(lambda r: r[4].get("kam", KAM)), 2.6, .62); C["q"] = np.full(n, q); return C
 
 
 # ---------- Effekte (reines SVG, aus der Zeit berechnet) ----------
@@ -213,7 +217,7 @@ for(const e of document.querySelectorAll('.txt')){{const q=e.querySelector('.tit
  const k=document.getElementById('karte'+e.id.slice(1)),oben=272+e.offsetHeight+26,hoch={KARTE_ENDE}-oben-50,a=+k.dataset.asp;let w=Math.min(906,hoch*a);k.style.width=(w+28)+'px';k.querySelector('img').style.height=(w/a)+'px';k.style.left=({W}/2-(w+28)/2)+'px';k.style.top=(oben+(hoch-w/a)*.4)+'px'}}
 const $=i=>document.getElementById(i);
 window.bild=s=>{{for(const e of document.querySelectorAll('.grund,.txt,.karte,.mini,#auf,#aus,#kopf'))e.style.display='none';
- for(const [k,r,w] of s.g){{const e=$('g'+k);e.style.display='block';e.style.clipPath=r>2400?'none':`circle(${{r}}px at {GX}px {GY}px)`;e.style.backgroundImage=`repeating-conic-gradient(from ${{w}}deg at {GX}px {GY}px, ${{e.dataset.a}} 0deg 11.9deg, ${{e.dataset.b}} 12deg 23.9deg, ${{e.dataset.a}} 24deg)`}}
+ for(const [k,r,w] of s.g){{const e=$('g'+k);e.style.display='block';e.style.clipPath=r>2400?'none':`circle(${{r}}px at {GX}px {GY}px)`;e.style.backgroundImage=w===null?'none':`repeating-conic-gradient(from ${{w}}deg at {GX}px {GY}px, ${{e.dataset.a}} 0deg 11.9deg, ${{e.dataset.b}} 12deg 23.9deg, ${{e.dataset.a}} 24deg)`}}
  for(const [k,L] of s.t){{const e=$('t'+k);e.style.display='block';L.forEach((m,j)=>{{e.children[j].style.transform=m[0];e.children[j].style.opacity=m[1]}})}}
  for(const [i,m] of s.k){{const e=$(i);e.style.display='block';e.style.transform=m}}
  if(s.auf){{$('auf').style.display='block';$('auf').style.transform=s.auf}} if(s.aus){{$('aus').style.display='block';s.aus.forEach((m,j)=>$('aus').children[j].style.transform=m)}}
@@ -235,22 +239,22 @@ def comic(wort, x, y, rot, gr, u):
 
 def zustand(i, C, Z, T):
     """alles, was im Bild i zu sehen ist"""
-    t = float(C["t"][i]); k = max(j for j, z in enumerate(Z) if t >= z["x"] - 1e-6); z = Z[k]; u = t - z["x"]; r = lambda v: round(float(v), 3); S = dict(g=[], t=[], k=[])
-    if k and u < .5: S["g"].append((k - 1, 9999, r(9 * t)))
-    S["g"].append((k, r(60 + 2400 * weich(u / .42)) if k else 9999, r(9 * t)))
+    t = float(C["t"][i]); k = max(j for j, z in enumerate(Z) if t >= z["x"] - 1e-6); z = Z[k]; u = t - z["x"]; r = lambda v: round(float(v), 3); S = dict(g=[], t=[], k=[]); q_ = float(C["q"][i]); w9 = r(9 * t) if q_ >= .75 else None      # None = Fläche ohne Strahlen
+    if k and u < .5: S["g"].append((k - 1, 9999, w9))
+    S["g"].append((k, r(60 + 2400 * weich(u / .42)) if k else 9999, w9))
     n_ev = [j for j, q in enumerate(Z) if q.get("event") is not None]; naechste = Z[k + 1]["x"] if k + 1 < len(Z) else T
     if z.get("event") is not None:
-        S["t"].append((k, [(f"translateX({r(-1100 * (1 - back((u - .06 * j - .16 * (k == 1)) / .36, 1.1)))}px) scale({r(1 + .10 * math.exp(-((u - .42 - .06 * j) / .07) ** 2))})", 1) for j in range(3)]))
-        q = back((u - .03) / .46, 1.5); kipp = (-2.6, 2.2)[k % 2]
-        S["k"].append((f"karte{k}", f"translate({r(1250 * (1 - q))}px,{r(-260 * (1 - q) + 5 * math.sin(2.1 * t))}px) rotate({r(kipp + 26 * (1 - q) + .5 * math.sin(1.7 * t))}deg) scale({r(1 + .012 * u)})"))
+        S["t"].append((k, [(f"translateX({r(-1100 * (1 - back((u - .06 * j - .16 * (k == 1)) / .36, 1.1 * max(0, 2 * q_ - 1))))}px) scale({r(1 + .10 * max(0, 2 * q_ - 1) * math.exp(-((u - .42 - .06 * j) / .07) ** 2))})", 1) for j in range(3)]))
+        q = back((u - .03) / .46, 1.5 * max(0, 2 * q_ - 1)); kipp = (-2.6, 2.2)[k % 2] * q_
+        S["k"].append((f"karte{k}", f"translate({r(1250 * (1 - q))}px,{r(-260 * (1 - q) + 5 * q_ * math.sin(2.1 * t))}px) rotate({r(kipp + 26 * q_ * (1 - q) + .5 * q_ * math.sin(1.7 * t))}deg) scale({r(1 + .012 * u)})"))
         if k != 1 or u > .34: S["p"] = (n_ev.index(k), r(min(1, u / (naechste - z["x"]))), GRUND[z["grund"]][2])
     if k and Z[k - 1].get("event") is not None and u < .34:      # alte Karte und Schrift fliegen mit dem Flügelschlag nach links weg
-        v = u / .34; S["k"].insert(0, (f"karte{k - 1}", f"translate({r(-1500 * v ** 1.7)}px,{r(-90 * v)}px) rotate({r((-2.6, 2.2)[(k - 1) % 2] - 34 * v)}deg)"))
+        v = u / .34; S["k"].insert(0, (f"karte{k - 1}", f"translate({r(-1500 * v ** 1.7)}px,{r(-90 * v)}px) rotate({r(q_ * ((-2.6, 2.2)[(k - 1) % 2] - 34 * v))}deg)"))
     if k == 0 or (k == 1 and u < .40):      # Auftakt: Fotowand mit allen Events, wird weggefegt
-        v = 0 if k == 0 else u / .40; S["auf"] = f"translate({r(-2600 * v ** 1.2)}px,0) scale({r(1 + .03 * math.sin(5 * t))})"
+        v = 0 if k == 0 else u / .40; S["auf"] = f"translate({r(-2600 * v ** 1.2)}px,0) scale({r(1 + .03 * max(0, 2 * q_ - 1) * math.sin(5 * t))})"
         for j in range(8):
-            q = random.Random(j); S["k"].append((f"m{j}", f"translate({r(62 + (j % 4) * 243 - 1500 * v ** 1.5)}px,{r(486 + (j // 4) * 246 + 7 * math.sin(3 * t + j) - 200 * v * q.random())}px) rotate({r(q.uniform(-6, 6) - 60 * v * q.random())}deg)"))
-    if z.get("ende"): S["aus"] = [f"translateX({r(-1100 * (1 - back(u / .4, 1.2)))}px)", f"scale({r(back((u - .45) / .3, 2) * (1 + .035 * math.sin(7 * t)))}) rotate({r(-2 + 1.5 * math.sin(3.5 * t))}deg)"]
+            q = random.Random(j); S["k"].append((f"m{j}", f"translate({r(62 + (j % 4) * 243 - 1500 * v ** 1.5)}px,{r(486 + (j // 4) * 246 + 7 * q_ * math.sin(3 * t + j) - 200 * v * q.random())}px) rotate({r(q.uniform(-6, 6) - 60 * v * q.random())}deg)"))
+    if z.get("ende"): S["aus"] = [f"translateX({r(-1100 * (1 - back(u / .4, 1.2)))}px)", f"scale({r(back((u - .45) / .3, 2) * (1 + .035 * q_ * math.sin(7 * t)))}) rotate({r(q_ * (-2 + 1.5 * math.sin(3.5 * t)))}deg)"]
     hinten = vorn = ""
     for q in ([Z[k - 1]] if k and u < .5 else []) + [z]:
         if q.get("fx"):
@@ -273,11 +277,11 @@ def zeichne(html, C, Z, T, ziel, nummern):
         b.close()
 
 
-def ton(wav, Z, T, out, musik=True):
+def ton(wav, Z, T, out, musik=True, q=1.):
     """Stimme + Effekte + Musik des Accounts; der Drop fällt auf das erste Event"""
     sys.path.insert(0, str(ROOT)); from efa.gens import common as G; from efa import config
     config.load("events.frankfurt", need_assets=False); X = [z["x"] for z in Z]
-    fx = [(x - .06, ("whoosh_2", "whoosh_3")[j % 2], .55) for j, x in enumerate(X[1:])] + [(z["wt"] - .02, "pop_1", .5) for z in Z if z.get("wort")] + [(z["wt"], "ding_2", .5) for z in Z if z.get("fx") in ("magie", "turnen")] + [(0.02, "pop_2", .5)]
+    fx = [(x - .06, ("whoosh_2", "whoosh_3")[j % 2], .55 * q) for j, x in enumerate(X[1:])] + [(z["wt"] - .02, "pop_1", .5) for z in Z if z.get("wort")] + [(z["wt"], "ding_2", .5) for z in Z if z.get("fx") in ("magie", "turnen")] + [(0.02, "pop_2", .5 * q)]
     G.mix([wav], [("alles", VOR - G.VOFF, T)], fx, T, out / "mix.wav"); roh = out / "roh.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(out / "bilder" / "%04d.jpg"), "-i", str(out / "mix.wav"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{T:.3f}", str(roh)], check=True)
     if musik: G.add_music(roh, X[1])
@@ -289,9 +293,9 @@ if __name__ == "__main__":
     out = pathlib.Path(a.out); d = out / "bilder"; d.mkdir(parents=True, exist_ok=True); sk = json.loads(pathlib.Path(a.skript).read_text()); wav = pathlib.Path(a.wav); plan = json.loads((ROOT / sk["plan"]).read_text())
     if not wav.exists(): stimme(sk, wav)
     hole_fotos(plan, pathlib.Path(a.fotos)); woerter = json.loads(wav.with_suffix(".json").read_text())["woerter"]
-    Z, E = ablauf(sk, woerter); C = kurven(wav, woerter, E); n = len(C["t"]); T = n / FPS; html = out / "show.html"; html.write_text(seite(sk, plan, a.fotos))
+    q = float(sk.get("staerke", 1)); Z, E = ablauf(sk, woerter, q); C = kurven(wav, woerter, E, q); n = len(C["t"]); T = n / FPS; html = out / "show.html"; html.write_text(seite(sk, plan, a.fotos))
     if a.proben: zeichne(html, C, Z, T, d, [min(n - 1, round(float(x) * FPS)) for x in a.proben.split(",")]); print([(round(z["x"], 2), round(z.get("wt", 0), 2)) for z in Z], T); raise SystemExit
     for f in d.glob("*.jpg"): f.unlink()
     k = min(3, os.cpu_count() or 1)
     with ProcessPoolExecutor(k) as ex: list(ex.map(zeichne, [html] * k, [C] * k, [Z] * k, [T] * k, [d] * k, [list(range(j, n, k)) for j in range(k)]))
-    print(ton(wav, Z, T, out, not a.ohne_musik), f"{T:.1f} s")
+    print(ton(wav, Z, T, out, not a.ohne_musik, q), f"{T:.1f} s")

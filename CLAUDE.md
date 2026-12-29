@@ -87,7 +87,8 @@ und WebM mit transparentem Hintergrund zum Einblenden; Beispiele in `reden/`, do
 **Mimik + Show** (Carl, 28.12.2026: „expressiver“): `avatar_2d.py` hat stufenlose Mimik-Regler in `RUHE` (weit, zorn, sorge, lach, herz, stern, rot, kalt, krone_h, nah, dehn, dreh …; alle 0 = Logo-Look)
 und zusätzliche Haltungen für beide Flügel (`HALTUNG`, `HALTUNG_R`). `avatar_show.py --skript reden/show_<…>.json --wav … --fotos DIR --out DIR` baut daraus ein Reel, in dem der Adler die Events eines Plans
 vorstellt: Regie-JSON (Sprechtext, je Zeile Mimik/Gesten an Wort-Ankern, Hintergrund, Effekt, Ausruf) → Stimme, Karten, Effekte, Musik mit Drop auf dem ersten Event, `ig_export`. Einzelbilder prüfen mit `--proben 3.5,7.2`; ganzer Film
-≈ 4 Min. auf 4 Kernen. Nur 2D. Beispiel: `reden/test_woche_2026-12-28.mp4` (Test, **nicht gepostet**, nicht in der Pipeline).
+≈ 4 Min. auf 4 Kernen. Nur 2D. **Ton (Carl, 29.12.2026: „weniger übertrieben“): ruhiger Moderator** – `"staerke": 0.5` im Skript (dämpft Mimik, Gesten, Kartenflug, Geräusche; keine Strahlen), Stimme „locker, leichtes Schmunzeln, ohne Rufen“,
+`"tempo": 1.0`, höchstens 1–2 trockene Kommentare je Reel, keine Ausruf-Schriftzüge, keine Effekte, keine Stern-/Herzaugen. Beispiel: `reden/test_woche_2026-12-28.mp4` (Test, **nicht gepostet**, nicht in der Pipeline).
 Nur für events.frankfurt. Entwurf: noch nirgends eingebaut (Profilbild, Reels und Link-Seite nutzen weiter das Logo), bis Carl es freigibt.
 
 ## Werkzeuge
