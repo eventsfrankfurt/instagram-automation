@@ -10,7 +10,8 @@ const ACC = col(CFG.accent || '#E1251B');
 const COMMON = `
 precision highp float;
 uniform float uT; uniform vec3 uCam; uniform vec4 uV; uniform vec3 uAcc; uniform vec2 uWest;
-uniform float uFog; uniform vec4 uB[8]; uniform int uBn; uniform float uBs;   // Einschläge im Einstieg: x, y, Sekunden seit Einschlag, Stärke
+uniform float uFog; uniform float uNight; uniform vec3 uGlow; uniform vec4 uF[6]; uniform vec3 uFc[6]; uniform int uFn;   // Silvester: Nacht, Himmelsleuchten, Licht der Raketen
+uniform vec4 uB[8]; uniform int uBn; uniform float uBs;   // Einschläge im Einstieg: x, y, Sekunden seit Einschlag, Stärke
 float sq(float x){return x*x;}
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -20,7 +21,8 @@ vec3 sky(vec3 d){
   vec3 hor=mix(vec3(.060,.085,.230),vec3(.62,.235,.115),pow(w,2.2)*.85);
   vec3 mid=mix(vec3(.030,.048,.155),vec3(.135,.075,.170),pow(w,1.5)*.8);
   vec3 top=vec3(.008,.014,.055);
-  vec3 c=mix(hor,mid,smoothstep(0.,.13,e)); return mix(c,top,smoothstep(.10,.62,e));
+  if(uNight>0.){ hor=mix(hor,vec3(.030,.034,.085)+vec3(.075,.034,.030)*pow(w,1.6),uNight); mid=mix(mid,vec3(.012,.017,.055),uNight); top=mix(top,vec3(.003,.005,.020),uNight); }
+  vec3 c=mix(hor,mid,smoothstep(0.,.13,e)); return mix(c,top,smoothstep(.10,.62,e))+uGlow*exp(-e*5.);
 }
 vec4 finish(vec3 c,vec3 w){
   vec3 r=w-uCam; float d=length(r); vec3 v=r/d;
@@ -32,13 +34,15 @@ vec3 venueLight(vec3 w,vec3 n){ // rotes Licht der markierten Venue auf Straßen
   vec3 s=vec3(0.);
   for(int i=0;i<8;i++){ if(i>=uBn) break; vec4 b=uB[i]; float d=length(w.xy-b.xy)/uBs, q=min(b.z/1.1,1.);
     s+=uAcc*b.w*(.55+.45*n.z)*(.95*exp(-d*d*1.6)*(1.+2.*exp(-b.z*7.))+1.5*exp(-sq((d-.3-4.2*q)/(.22+.3*q)))*(1.-q)*(1.-q)); }
+  for(int i=0;i<6;i++){ if(i>=uFn) break; vec3 q=uF[i].xyz-w; float d=length(q); s+=uFc[i]*(.35+.65*max(dot(n,q/d),0.))/(1.+sq(d/uF[i].w)*2.2); }
   if(uV.w<=0.) return s;
   vec3 r=vec3(uV.xy-w.xy,12.-w.z); float d=length(r);
   float k=max(dot(n,r/d)*.6+.4,0.); k*=exp(-max(w.z-20.,0.)/45.); return s+uAcc*uV.w*k*(.55*exp(-d*d/(uV.z*uV.z*3.2))+.16*exp(-d/(uV.z*2.2)));
 }`;
 const U = { uT: { value: 0 }, uCam: { value: new THREE.Vector3() }, uV: { value: new THREE.Vector4(0, 0, 100, 0) }, uAcc: { value: new THREE.Vector3(ACC.r, ACC.g, ACC.b) },
             uWest: { value: new THREE.Vector2(-.88, -.47).normalize() },
-            uB: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uBn: { value: 0 }, uFog: { value: 1 }, uBs: { value: CFG.wave || 150 } };
+            uB: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uBn: { value: 0 }, uFog: { value: 1 }, uNight: { value: CFG.night || 0 }, uGlow: { value: new THREE.Vector3() }, uFn: { value: 0 },
+            uF: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 1)) }, uFc: { value: Array.from({ length: 6 }, () => new THREE.Vector3()) }, uBs: { value: CFG.wave || 150 } };
 const mat = (vs, fs, extra = {}, opt = {}) => new THREE.ShaderMaterial({ uniforms: { ...U, ...extra }, vertexShader: vs, fragmentShader: COMMON + fs, ...opt });
 const ADD = { transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false };
 
@@ -51,7 +55,7 @@ void main(){
   float s=vI.x, us=vI.y; vec3 c;
   vec3 amb=vec3(.036,.052,.125)*(.55+.45*n.z);
   float west=max(dot(n.xy,uWest),0.)*(1.-abs(n.z)*.4);
-  vec3 lightc=amb+vec3(.30,.125,.075)*west*.55;
+  vec3 lightc=amb*(1.-.35*uNight)+vec3(.30,.125,.075)*west*.55*(1.-.85*uNight);
   if(abs(n.z)>.35){                                        // Dach
     vec3 alb=us<.5?mix(vec3(.62,.36,.30),vec3(.42,.44,.52),step(.45,fract(s*7.3))):mix(vec3(.50,.53,.60),vec3(.70,.70,.72),fract(s*5.1));
     float g=noise(vW.xy*.35)*.25+.85; c=alb*lightc*1.5*g;
@@ -170,6 +174,55 @@ varying vec3 vW; varying vec2 vP; uniform vec4 uC; void main(){ float r=length(v
 const lampMat = mat(`attribute float r; uniform float uS; varying float vR; void main(){ vR=r; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); gl_PointSize=clamp(uS*5200./gl_Position.w,2.,20.); }`,
   `varying float vR; void main(){ float d=length(gl_PointCoord-.5)*2.; float b=.35+.65*smoothstep(.2,1.,sin(uT*3.6+vR*6.283)); gl_FragColor=vec4(vec3(2.6,.12,.07)*exp(-d*d*5.)*b,1.); }`, { uS: { value: 1 } }, ADD);
 
+// Feuerwerk: jeder Funke ist ein Lichtstrich von seiner Stelle jetzt bis kurz davor; alles nur aus uT berechnet
+const FIRE_VS = `attribute vec2 k; attribute vec4 c; attribute vec4 d; attribute vec4 q; attribute vec4 m; varying vec3 vC; varying vec2 vK; varying float vI; varying float vT;
+float sq(float x){return x*x;} uniform float uT; uniform vec2 uPx; float hh(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
+// c: Zündort + Zeit, d: Richtung/Versatz + Art (0 Funke, 1 Steigen, 2 Blitz), q: Farbe + Radius, m: Lebensdauer, Fall, Schweif, Zufall
+vec3 at(float a){ float s=1.-exp(-a*3.4); return c.xyz+d.xyz*q.w*s-vec3(0.,0.,m.y*q.w*a*a); }
+void main(){
+  float a=uT-c.w; vK=k; vC=q.rgb; vI=0.; vT=0.; gl_Position=vec4(2.,2.,2.,1.);
+  if(d.w>1.5){                                              // Blitz und leuchtender Rauch
+    if(a<0.||a>1.6) return; vec4 p=projectionMatrix*viewMatrix*vec4(c.xyz,1.); if(p.w<30.) return;
+    float r=q.w*(.55+.6*min(a*3.,1.)); p.xy+=k*r*vec2(projectionMatrix[0][0],projectionMatrix[1][1]); gl_Position=p; vI=1.35*exp(-a*9.)+.18*exp(-a*1.9); vT=2.; return; }
+  vec3 A,B;
+  if(d.w>.5){ float s=1.+a/m.x; if(s<0.||s>1.) return; float s0=max(0.,s-.16); vec3 g=vec3(c.xy+d.xy,0.);   // Rakete steigt
+    A=mix(g,c.xyz,1.-sq(1.-s)); B=mix(g,c.xyz,1.-sq(1.-s0)); vI=1.1; vC=vec3(1.,.66,.30); }
+  else { if(a<0.||a>m.x) return; A=at(a); B=at(max(0.,a-m.z)); float u=a/m.x; vI=(1.-smoothstep(.55,1.,u))*(2.6*exp(-a*2.2)+1.25);
+    vC=mix(vec3(1.,.95,.85)*1.25,q.rgb,smoothstep(0.,.22,a)); if(m.w>1.) vI*=mix(1.,q.w<1.5?.65+.7*hh(m.w+floor(uT*15.)):step(.45,hh(m.w+floor(uT*24.)))*1.9,smoothstep(.25,.5,u)); }
+  vec4 P=projectionMatrix*viewMatrix*vec4(A,1.),Q=projectionMatrix*viewMatrix*vec4(B,1.); if(min(P.w,Q.w)<25.){ vI=0.; return; }
+  vec2 dir=(P.xy/P.w-Q.xy/Q.w)*uPx; float L=length(dir); dir=L>1e-3?dir/L:vec2(0.,1.); float wd=max(2.3,(d.w>.5?1.6:1.15)*2059./P.w)*(.35+.65*k.x); if(q.w<1.5&&d.w<.5){ wd=5.2; vI*=1.35; }   // q.w = 1: Funken der Jahreszahl, dicker
+  vec4 r=mix(Q,P,k.x); r.xy+=(vec2(-dir.y,dir.x)*k.y+dir*(k.x*2.-1.)*.6)*wd/uPx*2.*r.w; gl_Position=r; vI*=min(1.,3000./P.w+.35); }`;
+const fireMat = mat(FIRE_VS, `varying vec3 vC; varying vec2 vK; varying float vI; varying float vT;
+void main(){ if(vT>1.){ float r=length(vK); gl_FragColor=vec4(vC*vI*sq(max(0.,1.-r))*1.3,1.); return; } float s=1.-abs(vK.y); gl_FragColor=vec4(vC*vI*2.1*s*(.10+.90*vK.x*vK.x),1.); }`,
+  { uPx: { value: new THREE.Vector2(W, H) } }, { ...ADD, side: THREE.DoubleSide });
+function fireworks(list) {
+  const N = list.reduce((s, r) => s + r.n + 2, 0), K = [[0, -1], [0, 1], [1, -1], [1, -1], [0, 1], [1, 1]];
+  const at = { k: [2], c: [4], d: [4], q: [4], m: [4] }; for (const n in at) at[n].push(new Float32Array(N * 6 * at[n][0])); let i = 0;
+  const put = (c, d, q, m, corners) => { for (let j = 0; j < 6; j++, i++) { at.k[1].set(corners ? [K[j][0] * 2 - 1, K[j][1]] : K[j], i * 2); at.c[1].set(c, i * 4); at.d[1].set(d, i * 4); at.q[1].set(q, i * 4); at.m[1].set(m, i * 4); } };
+  for (const r of list) {
+    let z = r.s; const rnd = () => { z = (z + 0x6D2B79F5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const c = [...r.p, r.t], big = r.r > 70 || r.k === 'digit', R = r.k === 'digit' ? 70 : r.r;
+    put(c, [0, 0, 0, 2], [...r.c, R * 1.5], [1.6, 0, 0, 0], true);
+    put(c, [(rnd() - .5) * 40, (rnd() - .5) * 40, 0, 1], [1, .7, .3, 1], [r.up, 0, 0, 0]);
+    const ax = [rnd() - .5, rnd() - .5, rnd() * .6 + .3], al = Math.hypot(...ax), u = ax.map(v => v / al), e1 = [u[1], -u[0], 0], l1 = Math.hypot(...e1) || 1; e1.forEach((v, j) => e1[j] = v / l1);
+    const e2 = [u[1] * e1[2] - u[2] * e1[1], u[2] * e1[0] - u[0] * e1[2], u[0] * e1[1] - u[1] * e1[0]];
+    for (let j = 0; j < r.n; j++) {
+      let d, q = [...r.c, r.r], m = [big ? 1.5 + rnd() * .5 : .9 + rnd() * .4, .085, big ? .16 : .10, 0];
+      if (r.k === 'digit') { d = r.g[j]; q = [...r.c, 1]; m = [r.l * (1 + rnd() * .1), 1.2, .05, 2 + rnd() * 900]; }
+      else {
+        const y = 1 - 2 * (j + .5) / r.n, a = j * 2.39996 + rnd() * .35, h = Math.sqrt(1 - y * y), v = .93 + rnd() * .14; d = [h * Math.cos(a) * v, h * Math.sin(a) * v, y * v];
+        if (r.k === 'ring') { const b = j / r.n * 6.2832; d = u.map((_, x) => e1[x] * Math.cos(b) + e2[x] * Math.sin(b)); }
+        if (r.k === 'willow') { m = [2.3 + rnd() * .7, .15, .50, 0]; d = d.map(x => x * (.55 + rnd() * .4)); }
+        if (r.k === 'chrys') { m[2] = .34; if (j % 3 === 0) { q = [...r.c2, r.r]; d = d.map(x => x * .52); } }
+        if (r.k === 'crackle') m[3] = 2 + rnd() * 900;
+      }
+      put(c, [...d, 0], q, m);
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(i * 3), 3)); for (const n in at) g.setAttribute(n, new THREE.BufferAttribute(at[n][1], at[n][0]));
+  for (const s of [scene, scR]) { const q = new THREE.Mesh(g, fireMat); q.frustumCulled = false; q.renderOrder = 8; s.add(q); }
+}
+
 // ---------- Nachbearbeitung ----------
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); fsq.frustumCulled = false;
 const FS_VS = `varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`;
@@ -244,6 +297,7 @@ async function load() {
     return { ...v, grp, ring, beam, uH };
   });
   const lp = new THREE.BufferGeometry(); lp.setAttribute('position', new THREE.Float32BufferAttribute(CFG.lamps.flat(), 3)); lp.setAttribute('r', new THREE.Float32BufferAttribute(CFG.lamps.map((_, i) => (i * .37) % 1), 1));
+  if (CFG.fire) fireworks(CFG.fire);
   const pts = new THREE.Points(lp, lampMat); pts.frustumCulled = false; pts.renderOrder = 6; scene.add(pts);
 }
 
@@ -275,6 +329,13 @@ window.cityRender = function (t) {
     const on = Math.min(1, Math.max(0, (t - act.t0) / act.rise)), off = Math.min(1, Math.max(0, (act.t1 - t) / .3)), e = 1 - Math.pow(1 - on, 3);
     U.uV.value.set(act.x, act.y, Math.max(26, act.r), e * off * 1.0); ringMat.uniforms.uC.value.set(act.x, act.y, Math.max(16, act.r), t - act.t0);
   } else U.uV.value.w = 0;
+  if (CFG.fire) {                                           // die hellsten Raketen beleuchten Stadt und Himmel
+    const L = []; let g = [0, 0, 0];
+    for (const r of CFG.fire) { const a = t - r.t; if (a < 0 || a > 2.2) continue; const R = r.k === 'digit' ? 90 : r.r, d = Math.hypot(r.p[0] - cam.position.x, r.p[1] - cam.position.y, r.p[2] - cam.position.z), e = (1.5 * Math.exp(-a * 6) + .75 * Math.exp(-a * 1.7)) * Math.min(1, R / 90);
+      L.push([e / (1 + (d / 2500) ** 2), r, e, R]); for (let j = 0; j < 3; j++) g[j] += r.c[j] * e * .010 / (1 + (d / 3000) ** 2); }
+    L.sort((a, b) => b[0] - a[0]); U.uFn.value = Math.min(6, L.length); L.slice(0, 6).forEach(([, r, e, R], i) => { U.uF.value[i].set(...r.p, Math.max(120, R * 1.7)); U.uFc.value[i].set(...r.c.map(v => v * e * .55)); });
+    U.uGlow.value.set(...g.map(v => Math.min(v, .10)));
+  }
   // Fernstufen
   for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.geometry.setDrawRange(0, d < 1500 ? ti.i : d < 3600 ? ti.lod[1] : ti.lod[2]); m.visible = m.geometry.drawRange.count > 0 && d < 16000; m2.visible = d < 6000; }
   for (const [q, cx, cy, n] of trees) { const d = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350; q.visible = d < 1500; q.geometry.instanceCount = d < 700 ? n : Math.round(n * .55); }

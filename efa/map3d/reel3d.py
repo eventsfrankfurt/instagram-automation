@@ -5,12 +5,13 @@ Einstieg (Carl, 29.12.2026): Zur ersten Zeile sieht man die Stadt von oben, an j
 mit Pin ein (im Takt der Musik, die erste Venue zuletzt), dann stürzt die Kamera zum ersten Event – genau dort fällt der Drop.
 Je Event leuchtet die Venue im Stadtmodell rot, ein Strich führt vom Dach nach oben zur gerahmten Karte mit Event-Bild, Zeit und
 Titel; am Gebäude steht der Name der Location. Die Strahlen der noch kommenden Venues bleiben als Wegweiser stehen.
+Am 31.12. (Kopfzeile „Silvester“) ist es Nacht, über der Stadt läuft ein Feuerwerk mit Ton und im Schlussbild steht das neue Jahr am Himmel (feuerwerk.py).
 """
 import asyncio, functools, http.server, json, math, os, pathlib, re, subprocess, threading, time
 from .. import config as C
 from ..design import b64, uri, LOGO_W
 from ..reel import a, words, dur, mux
-from . import flug
+from . import feuerwerk, flug
 
 RED, WHITE, INK = C.RED, C.WHITE, C.INK
 W, H, FPS = 1080, 1920, 30
@@ -23,17 +24,17 @@ POP = "cubic-bezier(.3,1.4,.5,1)"
 
 
 def card_photo(src, dst, w=CARD_W - 16, h=PHOTO_H):
-    """Querformat füllt den Rahmen; Plakate und quadratische Bilder ganz zeigen, dahinter dasselbe Bild unscharf."""
+    """Querformat füllt den Rahmen; Plakate, quadratische und sehr breite Bilder ganz zeigen (nichts abgeschnitten), dahinter dasselbe Bild unscharf."""
     from PIL import Image, ImageEnhance, ImageFilter
     im = Image.open(src).convert("RGB"); asp = im.width / im.height
     def cover(q):
         r = max(w / q.width, h / q.height); q = q.resize((round(q.width * r) + 1, round(q.height * r) + 1), Image.LANCZOS)
         l, t = (q.width - w) // 2, int((q.height - h) * .4); return q.crop((l, t, l + w, t + h))
-    if asp >= 1.2:
+    if 1.2 <= asp <= w / h * 1.04:
         out = cover(im)
     else:
         out = ImageEnhance.Brightness(cover(im).filter(ImageFilter.GaussianBlur(26))).enhance(.55)
-        r = h / im.height; fg = im.resize((round(im.width * r), h), Image.LANCZOS); out.paste(fg, ((w - fg.width) // 2, 0))
+        r = min(w / im.width, h / im.height); fg = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS); out.paste(fg, ((w - fg.width) // 2, (h - fg.height) // 2))
     out.save(dst, quality=92); return uri(dst)
 
 
@@ -99,7 +100,7 @@ def fly(city, shots, bounds, total):
     return P, [flug.flight(shots[i - 1], shots[i]) for i in range(1, len(shots))] + [1.6]
 
 
-def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, fmt, day, px, start):
+def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, fmt, day, px, start, fire=None):
     from ..short import head
     n, word = len(events), head(fmt, start); html, E = [], []
     for i, (e, v) in enumerate(zip(events, vs)):
@@ -133,7 +134,9 @@ def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, fmt, day, px, s
       <img id='logo' src='{LOGO_W}' style='{a('pop', .6, s + .7, POP)}'><div id='osm' style='{a('in', .3, s + .3)}'>3D-Karte: © OpenStreetMap · Geobasis Hessen</div>""")
     cfg = dict(accent=RED, fov=flug.FOV, shift=flug.SHIFT, fps=FPS, fall=FALL, ovEnd=round(fs + .3, 3), beamH=3200, wave=round(ov["d"] * .034), path=[[round(float(x), 2) for x in r] for r in P], lamps=lamps,
                venues=[{k: v[k] for k in ("x", "y", "h", "r", "ax", "ay", "parts", "box", "t0", "t1", "rise", "tb") if k in v} if not v.get("none") else dict(x=v["x"], y=v["y"], h=2, r=18, parts=[], box=None, t0=-2, t1=-1, rise=1) for v in vs])
+    if fire: cfg.update(night=1, fire=fire)
     F = C.ASSETS / "fonts"
+    dy = 250 if fire else 0                                    # Silvester: oben steht die Jahreszahl aus Funken
     css = f"""@font-face{{font-family:'AB';src:url(data:font/woff2;base64,{b64(F/'archivo-black-latin-400-normal.woff2')}) format('woff2');}}
 @font-face{{font-family:'SG';font-weight:500;src:url(data:font/woff2;base64,{b64(F/'space-grotesk-latin-500-normal.woff2')}) format('woff2');}}
 @font-face{{font-family:'SG';font-weight:700;src:url(data:font/woff2;base64,{b64(F/'space-grotesk-latin-700-normal.woff2')}) format('woff2');}}
@@ -150,7 +153,7 @@ def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, fmt, day, px, s
 .meta{{color:rgba(255,255,255,.88);font-weight:700;font-size:31px;line-height:1.15}} .ti{{font-family:'AB';text-transform:uppercase;color:#fff;font-size:62px;line-height:.98;letter-spacing:-1px;overflow-wrap:break-word}}
 #word{{transform-origin:0 0}} #t2{{position:absolute;left:80px;text-shadow:0 4px 26px rgba(0,0,0,.6)}} .mk{{position:absolute;left:-48px;top:-92px;width:96px;height:96px;visibility:hidden;transform-origin:50% 96%}} .mk svg{{width:96px;height:96px;filter:drop-shadow(0 0 16px rgba(225,37,27,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
 .pin{{position:absolute;left:0;top:0;visibility:hidden}} .pin>div{{display:flex;align-items:center;gap:10px;background:{RED};color:#fff;font-weight:700;font-size:36px;padding:12px 26px 12px 18px;border-radius:999px;white-space:nowrap;max-width:900px;box-shadow:0 8px 30px rgba(0,0,0,.45);transform-origin:50% 0}}
-#outro{{position:absolute;left:80px;top:300px;right:60px}} #logo{{position:absolute;right:70px;top:560px;height:330px}} #osm{{position:absolute;left:84px;top:790px;font-size:23px;color:rgba(255,255,255,.8)}}
+#outro{{position:absolute;left:80px;top:{300 + dy}px;right:60px}} #logo{{position:absolute;right:70px;top:{560 + dy}px;height:330px}} #osm{{position:absolute;left:84px;top:{790 + dy}px;font-size:23px;color:rgba(255,255,255,.8){';background:rgba(6,9,24,.72);padding:7px 14px;border-radius:9px;margin:4px 0 0 -4px' if fire else ''}}}
 @keyframes up{{from{{transform:translateY(110%)}}to{{transform:none}}}} @keyframes pop{{0%{{transform:scale(0)}}100%{{transform:scale(1)}}}} @keyframes unfold{{0%{{transform:scale(.05,.02);opacity:0}}30%{{opacity:1}}100%{{transform:none;opacity:1}}}}
 @keyframes fadeUp{{from{{transform:translateY(30px);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}} @keyframes kb{{from{{transform:scale(1.01)}}to{{transform:scale(1.07)}}}}
 @keyframes shrink{{from{{transform:translateY(74px) scale(var(--k))}}to{{transform:none}}}} @keyframes up2{{from{{transform:none;opacity:1}}to{{transform:translateY(-70px);opacity:0}}}}
@@ -216,6 +219,7 @@ async def _frames(url, fr, frames, workers):
 
 def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     """only: Liste von Sekunden → nur diese Bilder (Vorschau), sonst das ganze Reel mit Ton."""
+    from ..short import head
     work = pathlib.Path(work); fr = work / "frames"; fr.mkdir(parents=True, exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
     n = len(events); city, vs, shots, order = places(events)
@@ -223,8 +227,11 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     for i, tb in zip(order, hits): vs[i]["tb"] = round(tb, 3)
     bounds = [(S[i + 1], S[i + 2]) for i in range(n)]
     P, lead = fly(city, shots, bounds, total)
+    fire = None
+    if head(fmt, start) == "Silvester":
+        fire = feuerwerk.plan(P, vs, hits, drop, bounds, S[n + 1], total, int(str(start)[:4]) + 1); print(f"3D: Silvester, {len(fire)} Raketen")
     px = [card_photo(e["photo"], work / f"card{i}.jpg") for i, e in enumerate(events)]
-    (work / "reel.html").write_text(build_html(events, vs, shots[0], P, city.lamps(), lead, S, bounds, total, fmt, day, px, start), encoding="utf8")
+    (work / "reel.html").write_text(build_html(events, vs, shots[0], P, city.lamps(), lead, S, bounds, total, fmt, day, px, start, fire), encoding="utf8")
     srv = _Server(work / "reel.html"); t0 = time.time()
     frames = [int(t * FPS) for t in only] if only else list(range(int(total * FPS)))
     asyncio.run(_frames(srv.url, fr, frames, WORKERS)); srv.close()
@@ -232,5 +239,6 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     info = dict(S=S, D=D, TOTAL=total, style="3d", drop=round(drop, 3), hits=[round(h, 3) for h in hits])
     if only: return info
     snd = strike(work / "strike.wav")
-    mux(voice_files, S, total, work, fr, out_mp4, cuts=range(1, len(S)), fx=[(snd, h - FALL, .62 if k == len(hits) - 1 else .42) for k, h in enumerate(hits)])
+    mux(voice_files, S, total, work, fr, out_mp4, cuts=range(1, len(S)), fx=[(snd, h - FALL, .62 if k == len(hits) - 1 else .42) for k, h in enumerate(hits)],
+        bed=(feuerwerk.sound(fire, P, total, work / "feuerwerk.wav"), .55) if fire else None)
     return info

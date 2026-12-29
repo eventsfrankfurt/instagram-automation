@@ -21,6 +21,17 @@ Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "mor
 Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
 (Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard 2).
 
+## Silvester (Feuerwerk)
+
+Steht in der Kopfzeile „Silvester“ (`efa/short.py:head`, Start 31.12.), schaltet `reel3d.render` von selbst um – alle anderen Tage bleiben unverändert:
+
+- `feuerwerk.plan()` legt alle Raketen fest: beim Einstieg zu jedem Lichtstrahl eine, eine Salve auf dem Drop, dann über und neben den Event-Karten
+  (nie davor: die Karte liegt über der Stadt), viele kleine überall in der Stadt, im Schlussbild das Finale über der Skyline und die neue Jahreszahl aus Funken.
+- `city.js` (`CFG.night`, `CFG.fire`) macht den Himmel dunkel, zeichnet die Funken, beleuchtet Dächer und Straßen und spiegelt alles im Main.
+- `feuerwerk.sound()` erzeugt Knall, Prasseln und Pfeifen selbst (keine Lizenz nötig); unter der Stimme wird die Spur automatisch leiser (`reel.mux(bed=…)`).
+
+Entwurf für den 31.12.2026 (Plan, Sprechtext, Caption; Tickets geprüft am 29.12.): `silvester-2026/` – nicht gepostet, Bilder müssen neu geladen werden.
+
 ## Daten und Lizenzen
 
 - **Gebäude, Brücken, Türme:** 3D-Gebäudemodelle LoD2 der Hessischen Verwaltung für Bodenmanagement und Geoinformation, Stand 29.06.2026

@@ -169,9 +169,10 @@ def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_p
     mux(voice_files, S, TOTAL, work, fr, out_mp4)
     return dict(S=S, D=D, TOTAL=TOTAL)
 
-def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None, fx=()):
+def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None, fx=(), bed=None):
     """Ton: Stimme + Whoosh bei jedem Szenenwechsel (cuts, Standard: jeder Satz), Effekte unter der Stimme leiser; dann Bilder + Ton → mp4.
-    fx: Akzente [(Datei, Sekunde, Lautstärke)], die neben der Stimme hörbar bleiben (nicht abgesenkt)."""
+    fx: Akzente [(Datei, Sekunde, Lautstärke)], die neben der Stimme hörbar bleiben (nicht abgesenkt).
+    bed: (Datei, Lautstärke) durchgehende Geräusch-Spur (z. B. Feuerwerk), unter der Stimme leiser."""
     work = pathlib.Path(work)
     inputs, filt, k, vl, sl = [], [], 0, [], []
     for i, v in enumerate(voice_files):
@@ -180,6 +181,8 @@ def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None, fx=()):
     for i in (cuts if cuts is not None else range(1, len(S))):
         inputs += ["-i", str(C.ASSETS / "whoosh.wav")]
         filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.5,adelay={int(max(S[i]-0.96,0)*1000)}:all=1[s{k}]"); sl.append(f"[s{k}]"); k += 1
+    if bed:
+        inputs += ["-i", str(bed[0])]; filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume={bed[1]}[s{k}]"); sl.append(f"[s{k}]"); k += 1
     xl = []
     for f, t, v in fx:
         inputs += ["-i", str(f)]
