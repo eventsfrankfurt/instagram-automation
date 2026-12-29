@@ -1,6 +1,7 @@
 # Frankfurt in 3D
 
-Kamerafahrt durch das 3D-Stadtmodell: Je Event fliegt die Kamera zur Location, das Gebäude leuchtet rot, ein Strich führt vom Dach
+Kamerafahrt durch das 3D-Stadtmodell. **Einstieg (≈ 2,5 s):** Stadt von oben mit großem Titel („MORGEN in Frankfurt“), an den Locations schlagen
+nacheinander Lichtstrahlen mit Pin ein, dann stürzt die Kamera auf den Strahl des ersten Events zu. **Danach:** Je Event fliegt die Kamera zur Location, das Gebäude leuchtet rot, ein Strich führt vom Dach
 zur gerahmten Karte mit Event-Bild, Zeit und Titel. Ohne Grafikkarte lauffähig (Chrome + SwiftShader).
 
 | Datei | Aufgabe |
@@ -13,6 +14,9 @@ zur gerahmten Karte mit Event-Bild, Zeit und Titel. Ohne Grafikkarte lauffähig 
 | `build_city.py`, `build_ground.py` | Daten neu bauen (nur bei neuen Gebäuden nötig, z. B. 1× im Jahr) |
 
 Testen: `python3 -m efa.run render --account events.frankfurt --format heute --map3d [--reuse-voice | --silent]`.
+**Einstieg, Takt:** Die Einschläge liegen auf den Achteln vor dem Drop (ab 6 Strahlen Sechzehntel), Karte 1 klappt genau auf dem Drop auf
+(`account.json` → `music.drop`, `music.bpm`; ohne `bpm` 120). `flug.overview` wählt den Blick: Skyline groß, Venue 1 und möglichst viele weitere im Bild;
+Orte außerhalb des Bildes bekommen keinen Einschlag. Der Ton des Einschlags wird erzeugt (`reel3d.strike`, keine Lizenz nötig).
 Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "morgen"]`). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel.
 Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
 (Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard 2).

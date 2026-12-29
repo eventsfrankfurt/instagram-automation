@@ -120,7 +120,8 @@
   "music": {
     "file": "assets_music/infraction_upbeat_funk_retro_vlog.mp3",
     "volume": 0.304,
-    "drop": 17.0
+    "drop": 17.0,
+    "bpm": 115
   },
   "short_formats": [
     "heute",

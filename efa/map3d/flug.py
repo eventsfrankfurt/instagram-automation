@@ -125,24 +125,52 @@ def cam_pos(s, th=None):
     return np.array([s["x"] - s["d"] * math.cos(p) * math.cos(th), s["y"] - s["d"] * math.cos(p) * math.sin(th), s["z"] + s["d"] * math.sin(p)])
 
 
-def shot(city, v):
-    """Beste Kamera für eine Venue: freie Sicht zuerst, dann Skyline bzw. Abendrot im Hintergrund."""
+def shot(city, v, come=None):
+    """Beste Kamera für eine Venue: freie Sicht zuerst, dann Skyline bzw. Abendrot im Hintergrund. come: Kamera kommt von dort → Blick in Flugrichtung."""
     d = float(np.clip(max(v["r"] * 7.0, v["h"] * 3.6), 300, 1050)); best = None
     to = np.array(SKYLINE) - [v["x"], v["y"]]; far = np.linalg.norm(to); to = to / max(far, 1)
+    way = None if come is None else (np.array([v["x"], v["y"]]) - come[:2]) / max(np.linalg.norm(np.array([v["x"], v["y"]]) - come[:2]), 1)
     for deg in range(0, 360, 10):
         th = math.radians(deg); u = np.array([math.cos(th), math.sin(th)])
         for pit in (24, 30, 37, 46):
             s = dict(x=v["x"], y=v["y"], z=min(v["h"] * .5, 60.0), d=d, th=th, pitch=math.radians(pit))
             vis = min(city.visible(v, cam_pos(s, th + o)) for o in (-.12, .12)); c = cam_pos(s)
             free = c[2] > float(city.height(c[0], c[1])) + 25
-            sc = 4 * vis + (1.5 * float(u @ to) if far > 700 else 0) + .8 * float(u @ WEST) - (pit - 24) * .035 - (0 if free else 5)
+            sc = 4 * vis + (1.5 * float(u @ to) if far > 700 else 0) + .8 * float(u @ WEST) - (pit - 24) * .035 - (0 if free else 5) + (0 if way is None else 2.6 * float(u @ way))
             if best is None or sc > best[0]: best = (sc, s, vis)
     best[1]["vis"] = best[2]
     return best[1]
 
 
+def project(s, pts):
+    """Bildpunkte (x, y in Pixeln) und Tiefe von Weltpunkten für die Einstellung s."""
+    c = cam_pos(s); f = np.array([s["x"], s["y"], s["z"]]) - c; f /= np.linalg.norm(f)
+    r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); u = np.cross(r, f); q = np.asarray(pts, float) - c; z = np.maximum(q @ f, 1.0); k = 1 / math.tan(math.radians(FOV) / 2)
+    return np.stack([540 + 960 * k * (q @ r) / z, 960 - 960 * (k * (q @ u) / z - SHIFT), z], 1)
+
+
+def overview(vs):
+    """Einstieg: Stadt von oben. Die Skyline steht groß im Bild, darunter möglichst viele Venues (Venue 1 ist Ziel des Sturzflugs), gern gegen das Abendrot."""
+    I = [i for i, v in enumerate(vs) if not v.get("none")]; P = np.array([[vs[i]["x"], vs[i]["y"], vs[i]["h"]] for i in I] or [[*SKYLINE, 100.0]]); sky = np.array([[*SKYLINE, 0.0], [*SKYLINE, 230.0]]); best = None
+    mid = P[:, :2].mean(0)
+    for cx, cy in {tuple(np.round(q)) for q in (mid, (P[:, :2].min(0) + P[:, :2].max(0)) / 2, np.array(SKYLINE), (mid + SKYLINE) / 2, *(P[:, :2] * .5 + mid * .5))}:
+        for deg in range(0, 360, 12):
+            th = math.radians(deg); west = math.cos(th) * WEST[0] + math.sin(th) * WEST[1]
+            for pit in (11, 14, 18, 23):
+                for d in (1500, 1800, 2200, 2700, 3300, 4000):
+                    s = dict(x=float(cx), y=float(cy), z=60.0, d=float(d), th=th, pitch=math.radians(pit), ov=True); q = project(s, P); k = project(s, sky)
+                    ok = (q[:, 0] > 110) & (q[:, 0] < 960) & (q[:, 1] > 690) & (q[:, 1] < 1580) & (q[:, 2] > 400)
+                    gap = min([1.0] + [math.hypot(*(q[i, :2] - q[j, :2])) / 150 for i in range(len(q)) for j in range(i) if math.hypot(*(P[i, :2] - P[j, :2])) > 40])
+                    town = 200 < k[0, 0] < 880 and 640 < k[1, 1] < 1300 and k[0, 2] > 1100
+                    sc = 7 * ok.mean() + 4 * ok[0] + 3.0 * town + 1.0 * gap + .7 * west - 2.0 * math.log(max(k[0, 2], 1500) / 1500) - (4 if k[0, 2] < 900 else 0) - max(0, pit - 14) * .05
+                    if best is None or sc > best[0]: best = (sc, s, ok)
+    best[1]["seen"] = [i for i, o in zip(I, best[2]) if o]            # Nummern der Venues, die im Bild sind
+    return best[1]
+
+
 def flight(a, b):
     """Flugdauer zwischen zwei Einstellungen in Sekunden (nah ≈ 1,0 s, quer durch die Stadt 1,75 s)."""
+    if a.get("ov"): return 1.7            # vom Überblick hinunter zur ersten Venue
     return float(np.clip(.95 + math.hypot(a["x"] - b["x"], a["y"] - b["y"]) / 9000, 1.0, 1.75))
 
 
@@ -150,26 +178,31 @@ def _ease(u): u = np.clip(u, 0, 1); return u * u * u * (u * (u * 6 - 15) + 10)
 
 
 def path(city, shots, bounds, total, fps=FPS):
-    """bounds: [(Start, Ende)] je Venue; danach Schlussbild (Skyline). Liefert je Bild [x, y, z, zx, zy, zz]."""
+    """bounds: [(Start, Ende)] je Einstellung (Überblick, Venues); danach Schlussbild (Skyline). Liefert je Bild [x, y, z, zx, zy, zz]."""
     outro = dict(x=-520.0, y=-230.0, z=80.0, d=1900.0, th=math.radians(170), pitch=math.radians(6.5))     # vom Osthafen über den Main auf die Skyline
     sh = shots + [outro]; T0 = [b[0] for b in bounds] + [bounds[-1][1]]; T1 = [b[1] for b in bounds] + [total]
     # Blickrichtung ohne unnötige Drehung (kürzester Weg), leichtes Kreisen in Flugrichtung
     for i in range(1, len(sh)):
         a, b = sh[i - 1]["th"], sh[i]["th"]; sh[i]["th"] = a + (b - a + math.pi) % (2 * math.pi) - math.pi
     def state(i, t):
-        s, m = sh[i], (T0[i] + T1[i]) / 2; sg = 1 if i % 2 == 0 else -1; k = t - m; last = i == len(sh) - 1
+        s, m = sh[i], (T0[i] + T1[i]) / 2; sg = 1 if i % 2 == 0 else -1; k = t - m; last = i == len(sh) - 1 or bool(s.get("ov"))
         return np.array([s["x"], s["y"], s["z"], math.log(s["d"]) - (.012 if last else .030) * k, s["th"] + sg * math.radians(1.6 if last else 4.2) * k, s["pitch"]])
     cam = []
     for f in range(int(math.ceil(total * fps)) + 2):
-        t = f / fps; i = max(j for j in range(len(sh)) if t >= T0[j] or j == 0); q = state(i, t)
+        t = f / fps; i = max(j for j in range(len(sh)) if t >= T0[j] or j == 0); q = state(i, t); dive = None
         for j in range(1, len(sh)):                      # Übergang j−1 → j um den Szenenwechsel herum
             a, b = sh[j - 1], sh[j]; far = math.hypot(a["x"] - b["x"], a["y"] - b["y"]); L = flight(a, b)
             u = (t - (T0[j] - L * .50)) / L
             if 0 < u < 1:
-                e = float(_ease(u)); q = state(j - 1, t) * (1 - e) + state(j, t) * e; hump = math.sin(math.pi * e) ** 2
+                e = float(_ease(u)); qa, qb = state(j - 1, t), state(j, t); q = qa * (1 - e) + qb * e; hump = math.sin(math.pi * e) ** 2
+                if a.get("ov"): dive = (qa, qb, 1 - (1 - e) ** 2, float(_ease(u * 1.5)))
                 peak = float(np.clip(far * .30, 0, 1300)); q[3] = math.log(math.exp(q[3]) + peak * hump); q[5] += math.radians(min(7, far / 300)) * hump
-        if t < 1.1: q[3] += .55 * (1 - float(_ease(t / 1.1)))   # Einstieg: schneller Schub auf die erste Venue
-        s = dict(x=q[0], y=q[1], z=q[2], d=math.exp(q[3]), th=q[4], pitch=q[5]); c = cam_pos(s); cam.append([*c, q[0], q[1], q[2]])
+        if t < 1.4: q[3] += .30 * (1 - float(_ease(t / 2.8 + .5))) * 2   # Einstieg: Schub auf die Stadt, sofort in Bewegung
+        s = dict(x=q[0], y=q[1], z=q[2], d=math.exp(q[3]), th=q[4], pitch=q[5]); c = cam_pos(s)
+        if dive:                                         # Sturzflug vom Überblick: geradeaus auf den Strahl zu, erst das Ziel in die Mitte holen
+            ca, cb = (cam_pos(dict(x=k[0], y=k[1], z=k[2], d=math.exp(k[3]), th=k[4], pitch=k[5])) for k in dive[:2]); e, w = dive[2:]
+            c = ca * (1 - e) + cb * e; q[:3] = dive[0][:3] * (1 - w) + dive[1][:3] * w
+        cam.append([*c, q[0], q[1], q[2]])
     P = np.array(cam)
     # nicht durch Hochhäuser fliegen: Kamera anheben, geglättet
     need = np.zeros(len(P))

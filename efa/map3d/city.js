@@ -10,6 +10,7 @@ const ACC = col(CFG.accent || '#E1251B');
 const COMMON = `
 precision highp float;
 uniform float uT; uniform vec3 uCam; uniform vec4 uV; uniform vec3 uAcc; uniform vec2 uWest;
+uniform float uFog; uniform vec4 uB[8]; uniform int uBn; uniform float uBs;   // Einschläge im Einstieg: x, y, Sekunden seit Einschlag, Stärke
 float sq(float x){return x*x;}
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -23,16 +24,21 @@ vec3 sky(vec3 d){
 }
 vec4 finish(vec3 c,vec3 w){
   vec3 r=w-uCam; float d=length(r); vec3 v=r/d;
-  float f=1.-exp(-pow(max(d-500.,0.)/6900.,1.5)); f*=exp(-max(w.z,0.)/900.);
+  float f=1.-exp(-pow(max(d-500.,0.)/(6900.*uFog),1.5)); f*=exp(-max(w.z,0.)/900.);
   c=clamp(c,0.,40.); if(!(c.r+c.g+c.b<130.)) c=vec3(0.);
   return vec4(mix(c,sky(normalize(vec3(v.xy,.015))),clamp(f,0.,1.)),d/${FAR.toFixed(1)});
 }
 vec3 venueLight(vec3 w,vec3 n){ // rotes Licht der markierten Venue auf Straßen und Nachbarhäusern
-  vec3 r=vec3(uV.xy-w.xy,12.-w.z); float d=length(r); if(uV.w<=0.) return vec3(0.);
-  float k=max(dot(n,r/d)*.6+.4,0.); k*=exp(-max(w.z-20.,0.)/45.); return uAcc*uV.w*k*(.55*exp(-d*d/(uV.z*uV.z*3.2))+.16*exp(-d/(uV.z*2.2)));
+  vec3 s=vec3(0.);
+  for(int i=0;i<8;i++){ if(i>=uBn) break; vec4 b=uB[i]; float d=length(w.xy-b.xy)/uBs, q=min(b.z/1.1,1.);
+    s+=uAcc*b.w*(.55+.45*n.z)*(.95*exp(-d*d*1.6)*(1.+2.*exp(-b.z*7.))+1.5*exp(-sq((d-.3-4.2*q)/(.22+.3*q)))*(1.-q)*(1.-q)); }
+  if(uV.w<=0.) return s;
+  vec3 r=vec3(uV.xy-w.xy,12.-w.z); float d=length(r);
+  float k=max(dot(n,r/d)*.6+.4,0.); k*=exp(-max(w.z-20.,0.)/45.); return s+uAcc*uV.w*k*(.55*exp(-d*d/(uV.z*uV.z*3.2))+.16*exp(-d/(uV.z*2.2)));
 }`;
 const U = { uT: { value: 0 }, uCam: { value: new THREE.Vector3() }, uV: { value: new THREE.Vector4(0, 0, 100, 0) }, uAcc: { value: new THREE.Vector3(ACC.r, ACC.g, ACC.b) },
-            uWest: { value: new THREE.Vector2(-.88, -.47).normalize() } };
+            uWest: { value: new THREE.Vector2(-.88, -.47).normalize() },
+            uB: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uBn: { value: 0 }, uFog: { value: 1 }, uBs: { value: CFG.wave || 150 } };
 const mat = (vs, fs, extra = {}, opt = {}) => new THREE.ShaderMaterial({ uniforms: { ...U, ...extra }, vertexShader: vs, fragmentShader: COMMON + fs, ...opt });
 const ADD = { transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false };
 
@@ -125,8 +131,8 @@ const treeMat = mat(`attribute vec3 tr; varying vec3 vW; varying vec3 vN; varyin
 varying vec3 vW; varying vec3 vN; varying float vS; void main(){ vec3 n=normalize(vN); float g=noise(vW.xy*1.3+vW.z)*.6+.6; vec3 alb=mix(vec3(.10,.16,.10),vec3(.17,.17,.09),vS)*g;
   vec3 c=alb*(vec3(.036,.052,.125)*(1.1+.9*n.z)+vec3(.30,.125,.075)*max(dot(n.xy,uWest),0.)*.8)+alb*vec3(1.,.50,.19)*exp(-vW.z/5.)*.55; c+=venueLight(vW,n)*.35; gl_FragColor=finish(c,vW); }`);
 // markierte Venue
-const venueMat = mat(`varying vec3 vW; void main(){ vW=position; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); gl_Position.z-=.00002*gl_Position.w; }`, `
-varying vec3 vW; uniform vec4 uH; // x Höhe, y Fortschritt (0..1), z Puls
+const mkVenue = uH => mat(`varying vec3 vW; void main(){ vW=position; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); gl_Position.z-=.00002*gl_Position.w; }`, `
+varying vec3 vW; uniform vec4 uH; // x Höhe, y Fortschritt (0..1), z Puls, w Ferne (0 nah, 1 weit weg: ohne grelle Fenster und Kanten)
 void main(){
   vec3 n=normalize(cross(dFdx(vW),dFdy(vW))); if(dot(n,uCam-vW)<0.) n=-n;
   float z=vW.z/max(uH.x,1.), lim=uH.y*1.5; float on=step(z,lim);
@@ -135,16 +141,27 @@ void main(){
   vec3 c=(uAcc*(abs(n.z)>.35?1.55:1.0)+vec3(.05,.0,.0))*side*(1.+.20*uH.z);
   if(abs(n.z)<.35){ vec2 tg=normalize(vec2(-n.y,n.x)); vec2 q=vec2(dot(vW.xy,tg)/3.4,(vW.z-.5)/3.6), f=fract(q), fw=max(fwidth(q),1e-4);
     float a=(smoothstep(.2,.2+fw.x,f.x)-smoothstep(.8,.8+fw.x,f.x))*(smoothstep(.22,.22+fw.y,f.y)-smoothstep(.75,.75+fw.y,f.y));
-    a=mix(a,.32,smoothstep(.4,1.,max(fw.x,fw.y))); c=mix(c,vec3(2.2,1.35,.85),a*step(h21(floor(q)),.55)*.85); }
+    a=mix(a,.32,smoothstep(.4,1.,max(fw.x,fw.y))); c=mix(c,vec3(2.2,1.35,.85),a*step(h21(floor(q)),.55)*.85*(1.-.85*uH.w)); }
   c=mix(vec3(.03,.035,.07),c,on)+(uAcc*2.+.8)*scan;
   gl_FragColor=finish(c,vW);
-}`, { uH: { value: new THREE.Vector4(10, 0, 0, 0) } }, { side: THREE.DoubleSide });
+}`, { uH }, { side: THREE.DoubleSide });
 const EDGE_VS = `attribute vec3 b; attribute vec2 k; uniform vec2 uPx; uniform float uWd; varying float vZ; varying vec3 vW;
 void main(){ vW=mix(position,b,k.x); vZ=vW.z; vec4 A=projectionMatrix*viewMatrix*vec4(position,1.),B=projectionMatrix*viewMatrix*vec4(b,1.);
   vec2 d=normalize((B.xy/B.w-A.xy/A.w)*uPx+1e-6); gl_Position=mix(A,B,k.x); gl_Position.xy+=vec2(-d.y,d.x)*k.y*uWd/uPx*2.*gl_Position.w*.5; gl_Position.z-=.0002*gl_Position.w; }`;
-const edge = (o) => mat(EDGE_VS, `varying float vZ; varying vec3 vW; uniform vec4 uH; uniform float uAl; void main(){ float on=step(vZ/max(uH.x,1.),uH.y*1.5); gl_FragColor=vec4((vec3(1.,.62,.50)*1.5+uAcc)*on*uAl,1.); }`,
-  { uH: venueMat.uniforms.uH, uPx: { value: new THREE.Vector2(W, H) }, uWd: { value: 3.0 }, uAl: { value: o.al } }, { ...ADD, side: THREE.DoubleSide, depthTest: o.dt });
-const edgeMat = edge({ al: .75, dt: true }), xrayMat = edge({ al: .05, dt: false });
+const edge = (uH, o) => mat(EDGE_VS, `varying float vZ; varying vec3 vW; uniform vec4 uH; uniform float uAl; void main(){ float on=step(vZ/max(uH.x,1.),uH.y*1.5); gl_FragColor=vec4((vec3(1.,.62,.50)*1.5+uAcc)*on*uAl*(1.-.85*uH.w),1.); }`,
+  { uH, uPx: { value: new THREE.Vector2(W, H) }, uWd: { value: 3.0 }, uAl: { value: o.al } }, { ...ADD, side: THREE.DoubleSide, depthTest: o.dt });
+// Lichtstrahl: schießt vom Himmel auf die Venue, bleibt als Säule stehen (immer mindestens ein paar Pixel breit)
+const mkBeam = un => mat(`attribute vec2 k; uniform vec4 uP; varying vec2 vK; varying float vZ;
+void main(){ vK=k; vZ=k.y*uP.z; vec3 w=vec3(uP.xy,vZ); vec3 q=vec3(cameraPosition.xy-uP.xy,0.); vec3 r=normalize(vec3(-q.y,q.x,0.)); float d=-(viewMatrix*vec4(w,1.)).z;
+  w+=r*k.x*max(18.,34.*d/2059.); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`, `
+varying vec2 vK; varying float vZ; uniform vec4 uP; uniform vec2 uL; // uP.w Fall 0..1, uL.x Helligkeit, uL.y Blitz
+void main(){ float s=vK.x, H=uP.z, q=uP.w, zh=H*(1.-q)*(1.-q), up=1.-vK.y;
+  float core=exp(-sq(s*9.)), glow=exp(-sq(s*3.0))*(1.-abs(s)), on=smoothstep(zh-H*.004,zh+H*.004,vZ);
+  float flow=.78+.22*noise(vec2(vZ/(H*.035)-uT*5.,3.)), fall=q<1.?exp(-(vZ-zh)/(H*.30)):1.;
+  vec3 c=(vec3(1.7,1.25,1.1)*core*(.75+uL.y)+uAcc*1.9*glow*(1.+uL.y*.8))*pow(up,1.25)*flow*on*fall;
+  if(q<1.) c+=vec3(3.,2.,1.6)*exp(-sq((vZ-zh)/(H*.018)))*exp(-sq(s*4.));
+  gl_FragColor=vec4(c*uL.x,1.); }`, un, { ...ADD, side: THREE.DoubleSide });
+const beamGeo = new THREE.BufferGeometry(); beamGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(18), 3)); beamGeo.setAttribute('k', new THREE.Float32BufferAttribute([-1, 0, 1, 0, 1, 1, -1, 0, 1, 1, -1, 1], 2));
 const ringMat = mat(`varying vec3 vW; varying vec2 vP; uniform vec4 uC; void main(){ vP=position.xy; vW=vec3(uC.xy+position.xy*uC.z*6.,.5); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`, `
 varying vec3 vW; varying vec2 vP; uniform vec4 uC; void main(){ float r=length(vP)*6., t=uC.w; vec3 c=vec3(0.);
   for(int i=0;i<3;i++){ float q=fract(t*.55+float(i)/3.); float R=1.+q*3.2; c+=uAcc*exp(-sq((r-R)/.055))*(1.-q)*(1.-q)*1.1; }
@@ -213,16 +230,18 @@ async function load() {
     const pos = []; for (const [ti, i0, n] of v.parts) { const { t } = tiles[ti], P = new Int16Array(cb, t.o, t.v * 4), I = new Uint32Array(cb, t.o + t.v * 8, t.i);
       for (let k = i0; k < i0 + n; k++) { const j = I[k] * 4; pos.push(P[j] * .1 + t.x, P[j + 1] * .1 + t.y, P[j + 2] * .1); } }
     const grp = new THREE.Group(); grp.visible = false; scene.add(grp);
+    const uH = { value: new THREE.Vector4(v.h, 0, 0, 0) };
     const ring = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), ringMat); ring.frustumCulled = false; ring.renderOrder = 3; grp.add(ring);
+    let beam = null; if (v.tb != null) { const un = { uP: { value: new THREE.Vector4(v.ax ?? v.x, v.ay ?? v.y, CFG.beamH || 2500, 0) }, uL: { value: new THREE.Vector2() } }; beam = new THREE.Mesh(beamGeo, mkBeam(un)); beam.userData.un = un; beam.visible = false; beam.frustumCulled = false; beam.renderOrder = 7; scene.add(beam); }
     if (pos.length) {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      const mm = new THREE.Mesh(g, venueMat); mm.frustumCulled = false; mm.renderOrder = 2; grp.add(mm);
+      const mm = new THREE.Mesh(g, mkVenue(uH)); mm.frustumCulled = false; mm.renderOrder = 2; grp.add(mm);
       const e = new THREE.EdgesGeometry(g, 28).attributes.position.array, A = [], B = [], K = [];
       for (let i = 0; i < e.length; i += 6) for (const [x, y] of [[0, -1], [0, 1], [1, -1], [1, -1], [0, 1], [1, 1]]) { A.push(e[i], e[i + 1], e[i + 2]); B.push(e[i + 3], e[i + 4], e[i + 5]); K.push(x, y); }
       const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); eg.setAttribute('b', new THREE.Float32BufferAttribute(B, 3)); eg.setAttribute('k', new THREE.Float32BufferAttribute(K, 2));
-      for (const mt of [edgeMat, xrayMat]) { const q = new THREE.Mesh(eg, mt); q.frustumCulled = false; q.renderOrder = 5; grp.add(q); }
+      for (const mt of [edge(uH, { al: .75, dt: true }), edge(uH, { al: .05, dt: false })]) { const q = new THREE.Mesh(eg, mt); q.frustumCulled = false; q.renderOrder = 5; grp.add(q); }
     }
-    return { ...v, grp };
+    return { ...v, grp, ring, beam, uH };
   });
   const lp = new THREE.BufferGeometry(); lp.setAttribute('position', new THREE.Float32BufferAttribute(CFG.lamps.flat(), 3)); lp.setAttribute('r', new THREE.Float32BufferAttribute(CFG.lamps.map((_, i) => (i * .37) % 1), 1));
   const pts = new THREE.Points(lp, lampMat); pts.frustumCulled = false; pts.renderOrder = 6; scene.add(pts);
@@ -242,10 +261,18 @@ window.cityStats = {};
 window.cityRender = function (t) {
   const tg = camAt(t, cam); U.uT.value = t; U.uCam.value.copy(cam.position);
   // aktive Venue
-  let act = null; for (const v of venues) { v.grp.visible = t >= v.t0 && t < v.t1; if (v.grp.visible) act = v; }
+  const c01 = x => Math.min(1, Math.max(0, x)), sm = (a, b, x) => { const q = c01((x - a) / (b - a)); return q * q * (3 - 2 * q); };
+  let act = null, nb = 0; for (const v of venues) {
+    const here = t >= v.t0 && t < v.t1, lit = v.tb != null && t >= v.tb && t < v.t1; v.grp.visible = here || lit; v.ring.visible = here; if (here) act = v;
+    const on = lit ? c01((t - v.tb) / .3) : c01((t - v.t0) / v.rise); v.uH.value.set(v.h, 1 - Math.pow(1 - on, 3), .5 + .5 * Math.sin((t - v.t0) * 5), sm(900, 2200, Math.hypot(v.x - cam.position.x, v.y - cam.position.y, cam.position.z)));
+    if (!v.beam) continue;                                  // Einschlag; danach leiser als Wegweiser, bis die Kamera ankommt
+    const s = t - v.tb, gone = sm(v.t0 - .25, v.t0 + .25, t), L = (1 + 1.6 * Math.exp(-Math.max(s, 0) * 6)) * (1 - .62 * sm(CFG.ovEnd, CFG.ovEnd + .9, t)) * (1 - gone);
+    v.beam.visible = s > -CFG.fall && gone < 1; v.beam.userData.un.uP.value.w = c01(1 + s / CFG.fall); v.beam.userData.un.uL.value.set(L, s > 0 ? Math.exp(-s * 7) : 0);
+    const wl = s > 0 ? 1 - sm(CFG.ovEnd, CFG.ovEnd + .8, t) : 0; if (wl > 0 && nb < 8) U.uB.value[nb++].set(v.x, v.y, s, wl);
+  }
+  U.uBn.value = nb; U.uFog.value = 1 + 2.2 * (1 - sm(CFG.ovEnd - .2, CFG.ovEnd + .8, t));   // Überblick: klare Luft
   if (act) {
     const on = Math.min(1, Math.max(0, (t - act.t0) / act.rise)), off = Math.min(1, Math.max(0, (act.t1 - t) / .3)), e = 1 - Math.pow(1 - on, 3);
-    venueMat.uniforms.uH.value.set(act.h, e, .5 + .5 * Math.sin((t - act.t0) * 5), 0);
     U.uV.value.set(act.x, act.y, Math.max(26, act.r), e * off * 1.0); ringMat.uniforms.uC.value.set(act.x, act.y, Math.max(16, act.r), t - act.t0);
   } else U.uV.value.w = 0;
   // Fernstufen

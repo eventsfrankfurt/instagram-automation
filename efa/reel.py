@@ -169,8 +169,9 @@ def render(events, voice_files, out_mp4, work, fmt, teaser, intro_title, intro_p
     mux(voice_files, S, TOTAL, work, fr, out_mp4)
     return dict(S=S, D=D, TOTAL=TOTAL)
 
-def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None):
-    """Ton: Stimme + Whoosh bei jedem Szenenwechsel (cuts, Standard: jeder Satz), Effekte unter der Stimme leiser; dann Bilder + Ton → mp4."""
+def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None, fx=()):
+    """Ton: Stimme + Whoosh bei jedem Szenenwechsel (cuts, Standard: jeder Satz), Effekte unter der Stimme leiser; dann Bilder + Ton → mp4.
+    fx: Akzente [(Datei, Sekunde, Lautstärke)], die neben der Stimme hörbar bleiben (nicht abgesenkt)."""
     work = pathlib.Path(work)
     inputs, filt, k, vl, sl = [], [], 0, [], []
     for i, v in enumerate(voice_files):
@@ -179,10 +180,14 @@ def mux(voice_files, S, TOTAL, work, fr, out_mp4, cuts=None):
     for i in (cuts if cuts is not None else range(1, len(S))):
         inputs += ["-i", str(C.ASSETS / "whoosh.wav")]
         filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.5,adelay={int(max(S[i]-0.96,0)*1000)}:all=1[s{k}]"); sl.append(f"[s{k}]"); k += 1
+    xl = []
+    for f, t, v in fx:
+        inputs += ["-i", str(f)]
+        filt.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume={v},adelay={int(max(t,0)*1000)}:all=1[x{k}]"); xl.append(f"[x{k}]"); k += 1
     filt += ["".join(vl) + f"amix=inputs={len(vl)}:normalize=0,apad=whole_dur={TOTAL:.2f}[voice]",
              "".join(sl) + f"amix=inputs={len(sl)}:normalize=0,apad=whole_dur={TOTAL:.2f}[fx]",
              "[voice]asplit[vm][vk]", "[fx][vk]sidechaincompress=threshold=0.03:ratio=6:attack=5:release=250[fxd]",
-             f"[vm][fxd]amix=inputs=2:normalize=0,atrim=0:{TOTAL:.2f},loudnorm=I=-14:TP=-1.5[out]"]
+             f"[vm][fxd]{''.join(xl)}amix=inputs={2 + len(xl)}:normalize=0,atrim=0:{TOTAL:.2f},loudnorm=I=-14:TP=-1.5[out]"]
     subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "44100", "-ac", "2", str(work / "mix.wav")], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(fr / "f%05d.jpg"), "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out_mp4)], check=True)

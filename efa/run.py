@@ -227,7 +227,7 @@ def render(out, with_reel=True, reuse_voice=False, silent=False, map3d=None):
         reel_info["voice_model"] = model
         from .gens.common import ig_export, add_music
         if not silent:
-            add_music(out / "reel.mp4", 0.0 if p.get("style") == "kurz" else reel_info["S"][1])      # Drop des Songs auf das erste Event
+            add_music(out / "reel.mp4", reel_info.get("drop", 0.0 if p.get("style") == "kurz" else reel_info["S"][1]))      # Drop des Songs auf das erste Event
         ig_export(out / "reel.mp4", out / "reel.mp4")   # Instagram-taugliche Endkodierung (auch für events.frankfurt)
     with zipfile.ZipFile(out / zip_name(p), "w") as z:
         for f in sorted(car.glob("*.png")): z.write(f, f"karussell/{f.name}")
