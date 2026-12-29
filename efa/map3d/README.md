@@ -1,0 +1,34 @@
+# Frankfurt in 3D
+
+Kamerafahrt durch das 3D-Stadtmodell: Je Event fliegt die Kamera zur Location, das Gebäude leuchtet rot, ein Strich führt vom Dach
+zur gerahmten Karte mit Event-Bild, Zeit und Titel. Ohne Grafikkarte lauffähig (Chrome + SwiftShader).
+
+| Datei | Aufgabe |
+|---|---|
+| `reel3d.py` | Reel bauen (gleiche Sprachzeilen wie `efa/short.py`): Karten, Strich, Kopfzeile, Bilder, Ton |
+| `flug.py` | Location → Gebäude, freie Kameraposition (Sichttest gegen die Höhenkarte), Flugbahn, kein Flug durch Hochhäuser |
+| `city.js` | Engine (three.js): Fenster, Straßen, Autos, Main-Spiegelung, Abendhimmel, Markierung, Bewegungsunschärfe |
+| `venues.json` | Koordinaten bekannter Locations (Schlüssel = `flug.norm(Name)`); Louco-Events bringen ihre Koordinaten mit (`plan.json` → `geo`) |
+| `data/` | Stadtmodell, gepackt (`*.xz`, werden beim ersten Lauf entpackt) |
+| `build_city.py`, `build_ground.py` | Daten neu bauen (nur bei neuen Gebäuden nötig, z. B. 1× im Jahr) |
+
+Testen: `python3 -m efa.run render --account events.frankfurt --format heute --map3d [--reuse-voice | --silent]`.
+Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "morgen"]`). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel.
+Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
+(Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard 2).
+
+## Daten und Lizenzen
+
+- **Gebäude, Brücken, Türme:** 3D-Gebäudemodelle LoD2 der Hessischen Verwaltung für Bodenmanagement und Geoinformation, Stand 29.06.2026
+  (gds.hessen.de → Downloadcenter → 3D-Daten). Laut Nutzungsbedingungen ist „jede Nutzung dieser Daten ohne Einschränkung oder Bedingung erlaubt“.
+  Der Europaturm ist nachmodelliert (LoD2 enthält nur den Sockel).
+- **Main, Straßen, Schienen, Parks:** © OpenStreetMap-Mitwirkende, **ODbL** – `data/ground.bin.xz` und `data/trees.bin.xz` sind daraus abgeleitet und stehen
+  ebenfalls unter ODbL. Nennung „© OpenStreetMap“ ist Pflicht: steht im Outro-Bild jedes 3D-Reels – nicht entfernen.
+- three.js: MIT, kommt per `efa.bootstrap_assets`.
+
+## Daten neu bauen
+
+1. Alle `…-LoD2.zip` der „Kreisfreien Stadt Frankfurt“ und das ZIP „… - BW“ (ALKIS-ATKIS-übergreifender Grunddatenbestand) in einen Ordner laden.
+2. Overpass-Abfragen (bbox 50.045,8.47,50.20,8.80, `out geom`) als `water.json`, `green.json`, `roads.json`, `rail.json` in einen zweiten Ordner.
+3. `pip install shapely mapbox_earcut pyproj lxml`, dann `python3 -m efa.map3d.build_city --lod2 ORDNER --osm ORDNER --out efa/map3d/data` (≈ 2 min).
+4. `xz -6` für `city.bin`, `ground.bin`, `buildings.npy`, `trees.bin`; nur die `.xz` committen.

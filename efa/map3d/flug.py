@@ -1,0 +1,182 @@
+"""Kamerafahrt: Venue → Gebäude im Stadtmodell → freie Kameraposition → Flug von Venue zu Venue (je Bild Position + Ziel)."""
+import json, lzma, math, os, pathlib, re, unicodedata
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+DATA = pathlib.Path(os.environ.get("CITY_DATA") or HERE / "data")
+ORIGIN = (476900.0, 5551200.0)
+FOV, SHIFT, FPS = 50.0, 0.42, 30       # SHIFT: die Venue liegt im Bild bei y ≈ 1363 (Platz für die Karte darüber)
+SKYLINE = (-620.0, -230.0)             # Mitte Bankenviertel
+WEST = np.array([-.88, -.47]) / math.hypot(.88, .47)   # Abendrot
+
+
+def unpack():
+    """*.xz im Datenordner einmalig entpacken."""
+    for n in ("city.bin", "ground.bin", "trees.bin", "buildings.npy"):
+        p, x = DATA / n, DATA / (n + ".xz")
+        if not p.exists() and x.exists():
+            tmp = p.with_suffix(".tmp"); tmp.write_bytes(lzma.decompress(x.read_bytes())); os.replace(tmp, p)
+    if not (DATA / "city.bin").exists():
+        raise SystemExit(f"Stadtmodell fehlt in {DATA} (siehe efa/map3d/README.md)")
+
+
+def local(lat, lon):
+    """WGS84 → UTM32 → Meter relativ zur Innenstadt (Krüger-Reihe, < 1 cm)."""
+    a, f, k0 = 6378137.0, 1 / 298.257222101, .9996
+    n = f / (2 - f); A = a / (1 + n) * (1 + n ** 2 / 4 + n ** 4 / 64)
+    al = [n / 2 - 2 * n ** 2 / 3 + 5 * n ** 3 / 16, 13 * n ** 2 / 48 - 3 * n ** 3 / 5, 61 * n ** 3 / 240]
+    p, l = math.radians(lat), math.radians(lon - 9); e = 2 * math.sqrt(n) / (1 + n)
+    t = math.sinh(math.atanh(math.sin(p)) - e * math.atanh(e * math.sin(p)))
+    xi, eta = math.atan2(t, math.cos(l)), math.atanh(math.sin(l) / math.hypot(1, t))
+    E = 500000 + k0 * A * (eta + sum(c * math.cos(2 * (j + 1) * xi) * math.sinh(2 * (j + 1) * eta) for j, c in enumerate(al)))
+    N = k0 * A * (xi + sum(c * math.sin(2 * (j + 1) * xi) * math.cosh(2 * (j + 1) * eta) for j, c in enumerate(al)))
+    return E - ORIGIN[0], N - ORIGIN[1]
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", re.sub(r"\s*\(.*?\)", "", str(s or "")).replace("ß", "ss")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def geocode(venue):
+    """Venue-Name → (lat, lon, genau). Erst venues.json, dann OpenStreetMap-Suche (nur Frankfurt), sonst None.
+    genau = 0: nur Stadtteil oder Straße bekannt → Flächen-Ring, kein einzelnes Gebäude markieren."""
+    tab = json.loads((HERE / "venues.json").read_text(encoding="utf8")) if (HERE / "venues.json").exists() else {}
+    k = norm(venue); short = re.sub(r"\b(frankfurt|am main|club)\b", "", k).strip()
+    for q in (k, re.sub(r"\s+", " ", short)):
+        if q and tab.get(q): return (*tab[q][:2], tab[q][2] if len(tab[q]) > 2 else 1)
+    import urllib.parse, urllib.request
+    try:
+        u = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(dict(q=f"{venue}, Frankfurt am Main", format="json", limit=1, viewbox="8.47,50.23,8.81,50.01", bounded=1))
+        r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "event-map-render/1.0"}), timeout=20))
+        return (float(r[0]["lat"]), float(r[0]["lon"]), int(r[0].get("class") not in ("place", "boundary", "highway", "landuse", "natural", "railway") or r[0].get("type") == "house")) if r else None
+    except Exception:
+        return None
+
+
+class City:
+    def __init__(self):
+        unpack()
+        from PIL import Image
+        self.b = np.load(DATA / "buildings.npy"); self.tiles = json.loads((DATA / "city.json").read_text())["tiles"]
+        self.raw = np.memmap(DATA / "city.bin", dtype=np.uint8, mode="r")
+        m = json.loads((DATA / "heights.json").read_text()); self.hm = np.asarray(Image.open(DATA / "heights.png")).astype(np.float32) * m["scale"]; self.m = m
+
+    def height(self, x, y):
+        i = ((np.asarray(x) - self.m["x0"]) / self.m["step"]).astype(int); j = ((np.asarray(y) - self.m["y0"]) / self.m["step"]).astype(int)
+        ok = (i >= 0) & (j >= 0) & (i < self.m["w"]) & (j < self.m["h"])
+        return np.where(ok, self.hm[np.clip(j, 0, self.m["h"] - 1), np.clip(i, 0, self.m["w"] - 1)], 0.0)
+
+    def tris(self, k):
+        ti, i0, n = self.b[k, :3]; t = self.tiles[ti]
+        I = np.frombuffer(self.raw, "<u4", t["i"], t["o"] + t["v"] * 8)[i0:i0 + n]
+        V = np.frombuffer(self.raw, "<i2", t["v"] * 4, t["o"]).reshape(-1, 4)[I, :3].astype(np.float32) / 10 + [t["x"], t["y"], 0]
+        return V.reshape(-1, 3, 3)
+
+    def building(self, x, y, reach=45.0):
+        """Index des Gebäudes an der Stelle (bzw. des nächsten im Umkreis), sonst None."""
+        b = self.b; X, Y = x * 10, y * 10; r = reach * 10
+        c = np.nonzero((b[:, 3] - r <= X) & (b[:, 5] + r >= X) & (b[:, 4] - r <= Y) & (b[:, 6] + r >= Y))[0]
+        best = None; P = np.array([x, y])
+        for k in c:
+            t = self.tris(k)[:, :, :2]; a, u, v = t[:, 0], t[:, 1], t[:, 2]
+            def cr(p, q): return (q[:, 0] - p[:, 0]) * (P[1] - p[:, 1]) - (q[:, 1] - p[:, 1]) * (P[0] - p[:, 0])
+            s = np.stack([cr(a, u), cr(u, v), cr(v, a)]); inside = ((s > 0).all(0) | (s < 0).all(0)).any()
+            if inside: d = 0.0
+            else:
+                p, q = np.concatenate([a, u, v]), np.concatenate([u, v, a]); e = q - p; w = np.clip(((P - p) * e).sum(1) / np.maximum((e * e).sum(1), 1e-6), 0, 1)
+                d = float(np.sqrt(((p + e * w[:, None] - P) ** 2).sum(1)).min())
+            area = float((b[k, 5] - b[k, 3]) * (b[k, 6] - b[k, 4])) / 100
+            key = (round(d / 6), -area * float(b[k, 7]))          # fast gleich nah → das größere Gebäude
+            if d <= reach and (best is None or key < best[0]): best = (key, int(k))
+        return best[1] if best else None
+
+    def venue(self, lat, lon, exact=1):
+        x, y = local(lat, lon); k = self.building(x, y) if exact else None
+        if not exact:
+            return dict(x=x, y=y, h=2.0, r=130.0, parts=[], box=None)
+        if k is None:
+            return dict(x=x, y=y, h=2.0, r=18.0, parts=[], box=None)
+        t = self.tris(k).reshape(-1, 3); lo, hi = t.min(0), t.max(0); c = (lo + hi) / 2
+        top = t[t[:, 2] > hi[2] - max(1.0, .08 * hi[2])].mean(0)      # Strich setzt am höchsten Bauteil auf (Kuppel, First, Turm)
+        return dict(x=float(c[0]), y=float(c[1]), h=float(hi[2]), ax=float(top[0]), ay=float(top[1]), r=float(math.hypot(*(hi[:2] - lo[:2])) / 2),
+                    parts=[[int(v) for v in self.b[k, :3]]], box=[float(v) for v in (lo[0], lo[1], hi[0], hi[1])])
+
+    def lamps(self, hmin=125.0):
+        b = self.b[self.b[:, 7] > hmin * 10]
+        out = [[float(q[3] + q[5]) / 20, float(q[4] + q[6]) / 20, float(q[7]) / 10 + 2.0] for q in b]
+        return out
+
+    def visible(self, v, cam):
+        """Anteil der Venue, der von cam aus frei zu sehen ist (Strahlen gegen die Höhenkarte)."""
+        bx = v["box"] or [v["x"] - 8, v["y"] - 8, v["x"] + 8, v["y"] + 8]; pts = []
+        for fx in (.12, .5, .88):
+            for fy in (.12, .5, .88): pts.append((bx[0] + (bx[2] - bx[0]) * fx, bx[1] + (bx[3] - bx[1]) * fy, v["h"] * .85 + 1))
+        ok = 0
+        for p in pts:
+            s = np.linspace(0, 1, 160)[1:-1]; x, y, z = (p[k] + (cam[k] - p[k]) * s for k in range(3))
+            out = (x < bx[0] - 6) | (x > bx[2] + 6) | (y < bx[1] - 6) | (y > bx[3] + 6)
+            ok += not (out & (self.height(x, y) > z)).any()
+        return ok / len(pts)
+
+
+def cam_pos(s, th=None):
+    th = s["th"] if th is None else th; p = s["pitch"]
+    return np.array([s["x"] - s["d"] * math.cos(p) * math.cos(th), s["y"] - s["d"] * math.cos(p) * math.sin(th), s["z"] + s["d"] * math.sin(p)])
+
+
+def shot(city, v):
+    """Beste Kamera für eine Venue: freie Sicht zuerst, dann Skyline bzw. Abendrot im Hintergrund."""
+    d = float(np.clip(max(v["r"] * 7.0, v["h"] * 3.6), 300, 1050)); best = None
+    to = np.array(SKYLINE) - [v["x"], v["y"]]; far = np.linalg.norm(to); to = to / max(far, 1)
+    for deg in range(0, 360, 10):
+        th = math.radians(deg); u = np.array([math.cos(th), math.sin(th)])
+        for pit in (24, 30, 37, 46):
+            s = dict(x=v["x"], y=v["y"], z=min(v["h"] * .5, 60.0), d=d, th=th, pitch=math.radians(pit))
+            vis = min(city.visible(v, cam_pos(s, th + o)) for o in (-.12, .12)); c = cam_pos(s)
+            free = c[2] > float(city.height(c[0], c[1])) + 25
+            sc = 4 * vis + (1.5 * float(u @ to) if far > 700 else 0) + .8 * float(u @ WEST) - (pit - 24) * .035 - (0 if free else 5)
+            if best is None or sc > best[0]: best = (sc, s, vis)
+    best[1]["vis"] = best[2]
+    return best[1]
+
+
+def flight(a, b):
+    """Flugdauer zwischen zwei Einstellungen in Sekunden (nah ≈ 1,0 s, quer durch die Stadt 1,75 s)."""
+    return float(np.clip(.95 + math.hypot(a["x"] - b["x"], a["y"] - b["y"]) / 9000, 1.0, 1.75))
+
+
+def _ease(u): u = np.clip(u, 0, 1); return u * u * u * (u * (u * 6 - 15) + 10)
+
+
+def path(city, shots, bounds, total, fps=FPS):
+    """bounds: [(Start, Ende)] je Venue; danach Schlussbild (Skyline). Liefert je Bild [x, y, z, zx, zy, zz]."""
+    outro = dict(x=-520.0, y=-230.0, z=80.0, d=1900.0, th=math.radians(170), pitch=math.radians(6.5))     # vom Osthafen über den Main auf die Skyline
+    sh = shots + [outro]; T0 = [b[0] for b in bounds] + [bounds[-1][1]]; T1 = [b[1] for b in bounds] + [total]
+    # Blickrichtung ohne unnötige Drehung (kürzester Weg), leichtes Kreisen in Flugrichtung
+    for i in range(1, len(sh)):
+        a, b = sh[i - 1]["th"], sh[i]["th"]; sh[i]["th"] = a + (b - a + math.pi) % (2 * math.pi) - math.pi
+    def state(i, t):
+        s, m = sh[i], (T0[i] + T1[i]) / 2; sg = 1 if i % 2 == 0 else -1; k = t - m; last = i == len(sh) - 1
+        return np.array([s["x"], s["y"], s["z"], math.log(s["d"]) - (.012 if last else .030) * k, s["th"] + sg * math.radians(1.6 if last else 4.2) * k, s["pitch"]])
+    cam = []
+    for f in range(int(math.ceil(total * fps)) + 2):
+        t = f / fps; i = max(j for j in range(len(sh)) if t >= T0[j] or j == 0); q = state(i, t)
+        for j in range(1, len(sh)):                      # Übergang j−1 → j um den Szenenwechsel herum
+            a, b = sh[j - 1], sh[j]; far = math.hypot(a["x"] - b["x"], a["y"] - b["y"]); L = flight(a, b)
+            u = (t - (T0[j] - L * .50)) / L
+            if 0 < u < 1:
+                e = float(_ease(u)); q = state(j - 1, t) * (1 - e) + state(j, t) * e; hump = math.sin(math.pi * e) ** 2
+                peak = float(np.clip(far * .30, 0, 1300)); q[3] = math.log(math.exp(q[3]) + peak * hump); q[5] += math.radians(min(7, far / 300)) * hump
+        if t < 1.1: q[3] += .55 * (1 - float(_ease(t / 1.1)))   # Einstieg: schneller Schub auf die erste Venue
+        s = dict(x=q[0], y=q[1], z=q[2], d=math.exp(q[3]), th=q[4], pitch=q[5]); c = cam_pos(s); cam.append([*c, q[0], q[1], q[2]])
+    P = np.array(cam)
+    # nicht durch Hochhäuser fliegen: Kamera anheben, geglättet
+    need = np.zeros(len(P))
+    for ox in range(-40, 41, 10):
+        for oy in range(-40, 41, 10): need = np.maximum(need, city.height(P[:, 0] + ox, P[:, 1] + oy) + 18 - P[:, 2])
+    need = np.maximum(need, 0)
+    if need.max() > 0:
+        k = 14; m = np.array([need[max(0, i - k):i + k + 1].max() for i in range(len(need))]); w = np.hanning(2 * k + 1); w /= w.sum()
+        P[:, 2] += np.convolve(np.pad(m, k, mode="edge"), w, "valid")
+    return P

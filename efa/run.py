@@ -32,6 +32,11 @@ def spoken(text):
     for k, v in C.PRONOUNCE.items(): text = text.replace(k, v)
     return text.replace("&", "und").replace(" x ", " mal ")
 
+def _geo(raw):
+    """[Breite, Länge] der Location aus Louco (für die 3D-Karte), sonst None → efa/map3d sucht den Ort selbst."""
+    v = raw.get("venue") or {}
+    return [v["latitude"], v["longitude"]] if v.get("latitude") and v.get("longitude") else None
+
 def plan(fmt, date, out, kurz=None):
     out = pathlib.Path(out); (out / "img").mkdir(parents=True, exist_ok=True)
     start, end = sel.period(fmt, date)
@@ -71,7 +76,7 @@ def plan(fmt, date, out, kurz=None):
                           price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
-                          photo_url=(x["raw"].get("extern") or {}).get("photo_url")))
+                          photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"])))
     n = len(items)      # Kurz-Reel zeigt wieder alle ausgewählten Events (Carl 16.12.2026: nicht nur 3)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
@@ -119,7 +124,7 @@ def plan(fmt, date, out, kurz=None):
     if gen == "efa":
         lines.append("Mehr Events und Tickets: Link in der Bio!" if kurz else
                      f"Speicher dir das. Alle Infos und Tickets findest du über den Link in der Bio. Und folg {C.HANDLE_SPOKEN}!")
-    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, style="kurz" if kurz else None, hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
+    p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator=gen, style="kurz" if kurz else None, map3d=kurz and fmt in (C.ACCOUNT_CFG.get("map3d_formats") or []), hook=hook, format=fmt, start=start.isoformat(), end=end.isoformat(), teaser=teaser, thumb=t, intro_title=intro_title,
              intro_pill=intro_pill, events=items, mix=getattr(sel.pick, "mix", None), extern_report=ext_report, candidates=[dict(id=c["id"], name=c["name"], date=c["date"], venue=c["venue"], score=c["score"], source=c.get("source", "Louco")) for c in cands[:40]])
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
@@ -176,8 +181,9 @@ def enrich(out):
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     print(f"Angereichert: {len(p['events'])} Events → {out / 'plan.json'}")
 
-def render(out, with_reel=True, reuse_voice=False, silent=False):
+def render(out, with_reel=True, reuse_voice=False, silent=False, map3d=None):
     out = pathlib.Path(out); p = read_plan(out)
+    map3d = p.get("map3d") if map3d is None else map3d
     gen = p.get("generator", "efa")
     if gen != "efa":
         return render_gen(p, out, gen, with_reel, reuse_voice, silent)
@@ -208,7 +214,14 @@ def render(out, with_reel=True, reuse_voice=False, silent=False):
             files, model = voice.synthesize(lines, out / "voice")
         if p.get("style") == "kurz":
             from . import short
-            reel_info = short.render(items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"], p["start"])
+            args = (items, files, out / "reel.mp4", out / "work", p["format"], p["intro_pill"], p["start"])
+            if map3d:      # Kamerafahrt durch das 3D-Frankfurt; klappt sie nicht, normales Kurz-Reel (Post fällt nie aus)
+                try:
+                    from .map3d import reel3d
+                    reel_info = reel3d.render(*args)
+                except (Exception, SystemExit) as e:
+                    print(f"WARNUNG: 3D-Reel fehlgeschlagen ({e!r}) – normales Kurz-Reel")
+            reel_info = reel_info or short.render(*args)
         else:
             reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
         reel_info["voice_model"] = model
@@ -277,6 +290,7 @@ if __name__ == "__main__":
     ap.add_argument("--silent", action="store_true", help="Test ohne Stimme (stumme Schnipsel), nie posten")
     ap.add_argument("--reuse-voice", action="store_true", help="vorhandene Sprachaufnahme neu schneiden statt neu erzeugen")
     ap.add_argument("--notes", help="Notizdatei für archive (Standard: <out>/NOTES.md)")
+    ap.add_argument("--map3d", action="store_true", default=None, help="3D-Kamerafahrt durch Frankfurt statt Foto-Vollbild (nur Kurz-Reel)")
     ap.add_argument("--kurz", action="store_true", default=None, help="Kurz-Reel (3 Events, ohne Intro-Bild)")
     a = ap.parse_args()
     C.load(a.account, need_assets=None)
@@ -287,5 +301,5 @@ if __name__ == "__main__":
         if not a.format: ap.error("plan braucht --format")
         plan(a.format, a.date, a.out, a.kurz)
     if a.cmd in ("enrich", "all"): enrich(a.out)
-    if a.cmd in ("render", "all"): render(a.out, not a.no_reel, a.reuse_voice, a.silent)
+    if a.cmd in ("render", "all"): render(a.out, not a.no_reel, a.reuse_voice, a.silent, a.map3d)
     if a.cmd in ("archive", "all"): archive(a.out, a.notes)

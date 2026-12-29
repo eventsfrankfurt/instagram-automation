@@ -26,6 +26,8 @@ FONTS = [("@fontsource/archivo-black", "archivo-black-latin-400-normal.woff2"),
          ("@fontsource/anton", "anton-latin-400-normal.woff2"), ("@fontsource/space-mono", "space-mono-latin-400-normal.woff2"),
          ("@fontsource/space-mono", "space-mono-latin-700-normal.woff2"), ("@fontsource/rock-salt", "rock-salt-latin-400-normal.woff2")]
 
+THREE = "three@0.188.0"      # 3D-Engine für efa/map3d (MIT)
+
 def main():
     (A / "fonts").mkdir(parents=True, exist_ok=True); (A / "stock").mkdir(exist_ok=True)
     # Logo je Account: dunkle Version + weiße Version
@@ -47,6 +49,11 @@ def main():
                 for p, f in FONTS:
                     if p == pkg:
                         (A / "fonts" / f).write_bytes(tf.extractfile(f"package/files/{f}").read())
+        (A / "three").mkdir(exist_ok=True)
+        tgz = subprocess.check_output(["npm", "pack", THREE, "--silent"], cwd=tmp).decode().strip().splitlines()[-1]
+        with tarfile.open(pathlib.Path(tmp) / tgz) as tf:
+            for f in ("three.module.js", "three.core.js"):
+                (A / "three" / f).write_bytes(tf.extractfile(f"package/build/{f}").read())
     # Symbolbilder
     for k, pid in STOCK.items():
         dst = A / "stock" / f"{k}.jpg"

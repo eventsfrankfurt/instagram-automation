@@ -8,3 +8,7 @@ out/
 assets_music/
 efa/gens/studi/st/
 efa/gens/studi/lib/
+
+# 3D-Stadtmodell: entpackte Daten (liegen als .xz im Repo)
+efa/map3d/data/*.bin
+efa/map3d/data/*.npy
