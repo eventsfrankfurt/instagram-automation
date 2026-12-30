@@ -10,13 +10,14 @@ Sicherungen, damit nie aus Versehen ein normales Reel daraus wird:
   3. Ein Ordner wird nur einmal als Trial gepostet (status/trial/<handle>.json).
 Ergebnis (ohne Token) in status/trial/<handle>.json.
 """
-import datetime, json, os, pathlib, sys, tempfile, time, zipfile
+import datetime, json, os, pathlib, sys, tempfile, time, urllib.error, urllib.request, zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import igapi
 
 ROOT = igapi.ROOT
 sys.path.insert(0, str(ROOT))
+PAUSE = 15                   # Sekunden vor einem neuen Upload-Versuch
 UNKNOWN_STRATEGY = 2207075   # „Unbekannte Abschlussstrategie für Test-Reels“ – Meldungstext kommt übersetzt, der Code nicht
 
 
@@ -32,7 +33,20 @@ def container(token, uid, **params):
     return igapi.call(token, f"{uid}/media", method="POST", media_type="REELS", upload_type="resumable", **params)
 
 
-def wait(token, cid, limit=900):
+def upload(token, c, video):
+    """Ein einziger Versuch: igapi.rupload wiederholt auf demselben Container und verdeckt damit die eigentliche Ursache."""
+    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{igapi.VERSION}/{c['id']}"
+    req = urllib.request.Request(uri, data=video, method="POST", headers={
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(video))})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=300))
+    except urllib.error.HTTPError as e:
+        raise igapi.ApiError(e.code, e.read().decode(errors="replace")[:1000].replace(token, "***"))
+    except OSError as e:
+        raise igapi.ApiError(0, f"Verbindung abgebrochen: {e}")
+
+
+def wait(token, cid, limit=300):
     t0 = time.time()
     while time.time() - t0 < limit:
         st = igapi.call(token, cid, fields="status_code,status")
@@ -42,6 +56,15 @@ def wait(token, cid, limit=900):
             raise RuntimeError(f"Verarbeitung fehlgeschlagen: {st}")
         time.sleep(5)
     raise RuntimeError("Instagram-Verarbeitung dauert zu lange")
+
+
+def compare(token, uid, caption, video, step):
+    """Fehlersuche: dasselbe Video in einen normalen Container laden – wird NIE veröffentlicht, verfällt nach 24 h."""
+    try:
+        c = container(token, uid, caption=caption, thumb_offset="0")
+        step("vergleich_ohne_trial", ergebnis="Upload angenommen", container_id=c["id"], antwort=upload(token, c, video))
+    except igapi.ApiError as e:
+        step("vergleich_ohne_trial", ergebnis="Upload ebenfalls abgelehnt", code=e.code, antwort=e.body)
 
 
 def run(acc, folder, token, res):
@@ -80,16 +103,25 @@ def run(acc, folder, token, res):
     step("video_bereit", bytes=len(video))
 
     params = dict(caption=caption, thumb_offset="0", **instagram._location(), **trial("MANUAL"))
-    try:
-        c = container(token, uid, **params)
-    except igapi.ApiError as e:
-        if "location_id" not in params or "location" not in json.dumps(e.body).lower():
-            raise
-        step("standort_abgelehnt", antwort=e.body); params.pop("location_id")
-        c = container(token, uid, **params)
-    cid = res["container_id"] = c["id"]
-    step("trial_container_angelegt", container_id=cid)
-    igapi.rupload(token, c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{igapi.VERSION}/{cid}", video)
+    for attempt in range(1, 4):   # je Versuch ein frischer Container; hier wird noch nichts veröffentlicht
+        try:
+            c = container(token, uid, **params)
+        except igapi.ApiError as e:
+            if "location_id" not in params or "location" not in json.dumps(e.body).lower():
+                raise
+            step("standort_abgelehnt", antwort=e.body); params.pop("location_id")
+            c = container(token, uid, **params)
+        cid = res["container_id"] = c["id"]
+        step("trial_container_angelegt", container_id=cid, versuch=attempt)
+        try:
+            step("video_hochgeladen", antwort=upload(token, c, video)); break
+        except igapi.ApiError as e:
+            step("upload_fehler", versuch=attempt, code=e.code, antwort=e.body)
+            step("container_status", **igapi.call(token, cid, fields="status_code,status"))
+            if attempt == 3:
+                compare(token, uid, caption, video, step)
+                raise
+            time.sleep(PAUSE)
     wait(token, cid)
     step("video_verarbeitet")
 
