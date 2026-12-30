@@ -12,7 +12,6 @@ Ein/aus: account.json → "trials": Anzahl Versionen je Reel (0 = aus).
 """
 import argparse, asyncio, json, pathlib, re, subprocess, tarfile, tempfile
 from . import config as C
-from .map3d import flug
 
 KIT = "trial_kit.tar"
 MAX_SIDE = 2000
@@ -63,6 +62,13 @@ def _pack(out, dst):
     return dst / KIT
 
 
+def _apart(o, ids, before=None):
+    """Nie zweimal dieselbe Adresse hintereinander (Carl, 30.12.2026)."""
+    if not ids: return o
+    from .map3d import flug      # erst hier: tools/trials.py pending läuft auf GitHub ohne numpy
+    return [o[k] for k in flug.spread([ids[i] for i in o], None if before is None else ids[before])]
+
+
 def order(n, version, score=None, cover=None, ids=None):
     """Neue Reihenfolge (Indizes). Vorne steht je Version ein anderes starkes Event, nie das erste des normalen Reels und
     möglichst nicht das vom normalen Titelbild; der Rest läuft rückwärts (Version 1, 3 …) bzw. verschränkt (2, 4 …)."""
@@ -71,13 +77,13 @@ def order(n, version, score=None, cover=None, ids=None):
     lead = leads[(version - 1) % len(leads)]
     rest = [i for i in range(n) if i != lead]
     rest = rest[::-1] if version % 2 else rest[1::2] + rest[0::2]
-    return [lead] + ([rest[k] for k in flug.spread([ids[i] for i in rest], ids[lead])] if ids else rest)      # nie zweimal dieselbe Adresse hintereinander
+    return [lead] + _apart(rest, ids, lead)
 
 
 def order_top5(version, ids=None):
     """Plätze behalten ihre Nummer: Version 1 von Platz 1 bis 5, Version 2 startet mit Platz 3 (3, 5, 4, 2, 1)."""
     o = [4, 3, 2, 1, 0] if version % 2 else [2, 0, 1, 3, 4]
-    return [o[k] for k in flug.spread([ids[i] for i in o])] if ids else o
+    return _apart(o, ids)
 
 
 def cover_choice(orders, fotos, normal):
@@ -109,6 +115,7 @@ def variant(folder, version, out):
     """Version bauen → out/reel.mp4, thumb_reel.png, caption_reel.txt. Gibt Infos zurück."""
     from PIL import Image
     from . import cover, reel
+    from .map3d import flug
     from .gens.common import add_music, ig_export
     folder, out = pathlib.Path(folder).resolve(), pathlib.Path(out).resolve(); work = out / "work"; work.mkdir(parents=True, exist_ok=True)
     p = json.loads((folder / "plan.json").read_text(encoding="utf8")); C.check_plan(p)
@@ -125,7 +132,7 @@ def variant(folder, version, out):
     else:
         ids = flug.place_ids(p["events"])
         orders = [order(n, v, [e["score"] for e in p["events"]], normal[0] if normal else None, ids) for v in range(1, version + 1)]
-    o = orders[-1]; ci, ck = cover_choice(orders, kit["fotos"], normal)[-1]
+    o = orders[-1]; ci, ck = (kit.get("titelbild") or cover_choice(orders, kit["fotos"], normal))[version - 1]      # kit.json "titelbild": [[Event, Foto], …] = von Hand gewählt
     voice = [work / "kit" / f"l{i}.flac" for i in [1] + [x + 2 for x in o] + [n + 2]]
     photo = lambda i, k=0: work / "kit" / kit["fotos"][i][k]
     if top5:

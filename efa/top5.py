@@ -21,7 +21,6 @@ Kopfzeile „TOP 5 · <THEMA> · IN FRANKFURT“ immer sichtbar. Outro mit Speic
 """
 import argparse, asyncio, datetime as dt, html as H, json, os, pathlib, re, shutil, urllib.request, zipfile
 from . import config as C
-from .map3d import flug
 
 W, H_ = 1080, 1920
 ZAHL = {1: "eins", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}
@@ -208,7 +207,10 @@ def caption(data):
             + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\n" + tags)
 
 
-def place_ids(order): return flug.place_ids([dict(address=s.get("adresse")) for s in order])      # nur gleiche Straße + Nummer, nicht „in der Nähe“
+def place_ids(order):
+    """Nummer der Adresse je Spot: nur gleiche Straße + Nummer, nicht „in der Nähe“."""
+    from .map3d import flug
+    return flug.place_ids([dict(address=s.get("adresse")) for s in order])
 
 
 def map_events(order, photos, parts):
@@ -271,6 +273,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
                 raise SystemExit(f"{s['name']}: Satz zu lang (max. 9 Wörter): {v['sprechen']}")
     order = sorted(spots, key=lambda x: -x["rang"])
     if any(not s.get("adresse") for s in spots): raise SystemExit("Jeder Spot braucht eine adresse (Straße + Hausnummer) für die 3D-Karte")
+    from .map3d import flug
     if double := flug.doubles(place_ids(order)):      # Carl, 30.12.2026: nie zweimal dieselbe Adresse hintereinander
         raise SystemExit(f"{order[double[0] - 1]['name']} und {order[double[0]]['name']} haben dieselbe Adresse – Plätze tauschen, dass ein anderer Spot dazwischen liegt")
     photos = fetch_photos(order, out / "img")
