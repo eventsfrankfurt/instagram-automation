@@ -73,6 +73,116 @@
         "code": 400,
         "body": "Upload bei Byte 0/21951515: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
       }
+    },
+    {
+      "account": "events.frankfurt",
+      "ordner": "accounts/events.frankfurt/posts/top5/2026-12-18",
+      "at": "2026-12-30T12:45:31+00:00",
+      "published": true,
+      "steps": [
+        {
+          "step": "token_ok",
+          "at": "2026-12-30T12:45:31+00:00",
+          "follower": 221
+        },
+        {
+          "step": "probe_abgelehnt",
+          "at": "2026-12-30T12:45:31+00:00",
+          "code": 400,
+          "antwort": {
+            "message": "Invalid parameter",
+            "code": 100,
+            "type": "OAuthException",
+            "error_subcode": 2207075,
+            "is_transient": false,
+            "error_user_msg": "Die in den Konfigurationsparametern des Test-Reels angegebene Abschlussstrategie „UNGUELTIG“ ist unbekannt.",
+            "error_user_title": "Unbekannte Abschlussstrategie für Test-Reels",
+            "fbtrace_id": "ADV0Ve-pnmJC3fzhBPLieDU"
+          }
+        },
+        {
+          "step": "video_bereit",
+          "at": "2026-12-30T12:46:20+00:00",
+          "bytes": 21962901
+        },
+        {
+          "step": "trial_container_angelegt",
+          "at": "2026-12-30T12:46:21+00:00",
+          "container_id": "18002646779885250",
+          "versuch": 1
+        },
+        {
+          "step": "upload_fehler",
+          "at": "2026-12-30T12:46:59+00:00",
+          "versuch": 1,
+          "code": 400,
+          "antwort": "{\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+        },
+        {
+          "step": "container_status",
+          "at": "2026-12-30T12:46:59+00:00",
+          "id": "18002646779885250",
+          "status": "In Progress: Media is still being processed.",
+          "status_code": "IN_PROGRESS"
+        },
+        {
+          "step": "trial_container_angelegt",
+          "at": "2026-12-30T12:47:15+00:00",
+          "container_id": "18002646923885250",
+          "versuch": 2
+        },
+        {
+          "step": "upload_fehler",
+          "at": "2026-12-30T12:47:51+00:00",
+          "versuch": 2,
+          "code": 400,
+          "antwort": "{\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+        },
+        {
+          "step": "container_status",
+          "at": "2026-12-30T12:47:51+00:00",
+          "id": "18002646923885250",
+          "status": "In Progress: Media is still being processed.",
+          "status_code": "IN_PROGRESS"
+        },
+        {
+          "step": "trial_container_angelegt",
+          "at": "2026-12-30T12:48:06+00:00",
+          "container_id": "18002647040885250",
+          "versuch": 3
+        },
+        {
+          "step": "video_hochgeladen",
+          "at": "2026-12-30T12:48:34+00:00",
+          "antwort": {
+            "success": true,
+            "message": "Upload Successful."
+          }
+        },
+        {
+          "step": "video_verarbeitet",
+          "at": "2026-12-30T12:48:34+00:00"
+        },
+        {
+          "step": "veroeffentlicht",
+          "at": "2026-12-30T12:48:44+00:00",
+          "media_id": "17997922608095831"
+        },
+        {
+          "step": "info",
+          "at": "2026-12-30T12:48:44+00:00",
+          "id": "17997922608095831",
+          "is_shared_to_feed": true,
+          "media_product_type": "REELS",
+          "permalink": "https://www.instagram.com/reel/DhksCkkqP-F/",
+          "timestamp": "2026-12-30T12:48:37+0000"
+        }
+      ],
+      "follower": 221,
+      "container_id": "18002647040885250",
+      "publish_versucht": true,
+      "media_id": "17997922608095831",
+      "permalink": "https://www.instagram.com/reel/DhksCkkqP-F/"
     }
   ]
 }
