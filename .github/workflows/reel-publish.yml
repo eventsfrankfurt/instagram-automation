@@ -1,11 +1,13 @@
 name: Reel veröffentlichen
 # Veröffentlicht den zuletzt hochgeladenen, FERTIG verarbeiteten Reel-Container eines Accounts (aus „Reel bauen“ /
 # status/upload_test/<handle>.json). Nur nach Carls Freigabe starten. Container verfallen 24 h nach dem Upload.
+# Mit trial_ordner statt container_id: lädt das fertige Reel aus diesem Post-Ordner als Trial Reel hoch (tools/ig_trial.py).
 on:
   workflow_dispatch:
     inputs:
       account: {description: "Instagram-Handle", required: true}
-      container_id: {description: "Container-ID aus status/upload_test/<handle>.json (zur Kontrolle)", required: true}
+      container_id: {description: "Container-ID aus status/upload_test/<handle>.json (zur Kontrolle)", default: ""}
+      trial_ordner: {description: "Statt Container: Post-Ordner als Trial Reel hochladen (accounts/<handle>/posts/…)", default: ""}
       freigabe: {description: "Zur Bestätigung FREIGEGEBEN eintippen", required: true}
 permissions:
   contents: write
@@ -14,11 +16,14 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: ffmpeg (Cover-Einzelbild vor dem Trial Reel)
+        if: ${{ inputs.freigabe == 'FREIGEGEBEN' && inputs.trial_ordner }}
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Veröffentlichen
         if: ${{ inputs.freigabe == 'FREIGEGEBEN' }}
         env:
@@ -26,7 +31,11 @@ jobs:
           IG_TOKEN_FRANKFURTFORGIRLS: ${{ secrets.IG_TOKEN_FRANKFURTFORGIRLS }}
           IG_TOKEN_069STUDENTLIFE: ${{ secrets.IG_TOKEN_069STUDENTLIFE }}
           IG_TOKEN_069MILLENIALS: ${{ secrets.IG_TOKEN_069MILLENIALS }}
-        run: python tools/ig_publish.py "${{ inputs.account }}" "${{ inputs.container_id }}"
+          ACCOUNT: ${{ inputs.account }}
+          CONTAINER_ID: ${{ inputs.container_id }}
+          TRIAL_ORDNER: ${{ inputs.trial_ordner }}
+        run: |
+          if [ -n "$TRIAL_ORDNER" ]; then python tools/ig_trial.py "$ACCOUNT" "$TRIAL_ORDNER"; else python tools/ig_publish.py "$ACCOUNT" "$CONTAINER_ID"; fi
       - name: Ohne Freigabe abbrechen
         if: ${{ inputs.freigabe != 'FREIGEGEBEN' }}
         run: echo "Keine Freigabe – nichts veröffentlicht" && exit 1
@@ -35,6 +44,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status/published 2>/dev/null || true
+          for d in status/published status/trial; do [ -d $d ] && git add $d; done
           git diff --cached --quiet || git commit -m "Reel veröffentlicht: ${{ inputs.account }}"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
