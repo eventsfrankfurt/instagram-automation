@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T16:23:17Z",
+ "checked_at": "2026-12-30T16:35:45Z",
  "api_version": "v25.0",
  "accounts": {
   "events.frankfurt": {
@@ -40,13 +40,13 @@
        "title": "Erreichte Konten",
        "description": "So viele individuelle Konten haben deinen Content, auch in Werbeanzeigen, mindestens einmal gesehen. Dazu zählen Beiträge, Stories, Reels, Videos und Live-Videos. Reichweite unterscheidet sich von Impressionen, denn Letztere können auch mehrfache Aufrufe deines Contents durch dieselben Konten umfassen. Diese Kennzahl ist ein Schätzwert und noch in Entwicklung.",
        "total_value": {
-        "value": 4105
+        "value": 4120
        }
       }
      ],
      "paging": {
-      "previous": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798302198&until=1798474998",
-      "next": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798647800&until=1798820600"
+      "previous": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798302945&until=1798475745",
+      "next": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798648547&until=1798821347"
      }
     }
    },
@@ -174,7 +174,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AbkOYlmX_Bw57np3V2OXq00"
+     "fbtrace_id": "AU5ZMGxBydWjr3Tp9zLSLQQ"
     }
    },
    "recent_media": {
@@ -284,7 +284,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AmdCSRlPgkJJx9syiCDD_Nx"
+     "fbtrace_id": "Azt5k8MVL0WQFW4YHG5g9-N"
     }
    },
    "recent_media": {
@@ -394,7 +394,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AaXW_ygceZYKWkV7kAt6aSX"
+     "fbtrace_id": "AwshZ9m5oQGk5Y6MMAUtHo_"
     }
    },
    "recent_media": {
@@ -488,7 +488,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841401336517286",
-    "followers_count": 681569,
+    "followers_count": 681568,
     "name": "EHRLICH BROTHERS",
     "username": "ehrlichbrothers"
    }
@@ -498,7 +498,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400900276626",
-    "followers_count": 1351499,
+    "followers_count": 1351502,
     "name": "Eintracht Frankfurt Official",
     "username": "eintrachtfrankfurt"
    }
@@ -508,7 +508,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841403275266251",
-    "followers_count": 26394,
+    "followers_count": 26395,
     "name": "Feuerwerk der Turnkunst",
     "username": "feuerwerkderturnkunst"
    }
@@ -518,7 +518,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400279970022",
-    "followers_count": 49145,
+    "followers_count": 49144,
     "name": "Löwen Frankfurt",
     "username": "loewenfrankfurt"
    }
@@ -528,7 +528,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841405551513950",
-    "followers_count": 16074,
+    "followers_count": 16073,
     "name": "Romeo & Julia - Liebe ist alles - Das Musical",
     "username": "romeoundjuliaunddieamme"
    }
@@ -538,7 +538,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400483741671",
-    "followers_count": 26170,
+    "followers_count": 26171,
     "name": "SKYLINERS Frankfurt",
     "username": "skyliners_frankfurt"
    }
@@ -568,7 +568,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841402173120455",
-    "followers_count": 238467,
+    "followers_count": 238468,
     "name": "Unheilig",
     "username": "unheilig_official"
    }
@@ -596,7 +596,7 @@
      "is_transient": false,
      "error_user_msg": "Der Nutzer mit dem Benutzernamen gibt.es.nicht.ffm4711 kann nicht gefunden werden.",
      "error_user_title": "Nutzer kann nicht gefunden werden",
-     "fbtrace_id": "AeGeBQJV8vc-CXDyFmQMURc"
+     "fbtrace_id": "AHkRErwvGPz_hcFgD7J0l7C"
     }
    }
   }
