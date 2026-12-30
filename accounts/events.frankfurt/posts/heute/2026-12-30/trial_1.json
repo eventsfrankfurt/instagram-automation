@@ -1,6 +1,19 @@
 {
- "at": "2026-12-30T13:17:55+00:00",
- "versuche": 1,
- "published": false,
- "error": "ValueError: relative path can't be expressed as a file URI"
+ "at": "2026-12-30T13:21:28+00:00",
+ "versuche": 2,
+ "published": true,
+ "version": 1,
+ "reihenfolge": [
+  3,
+  5,
+  4,
+  2,
+  1
+ ],
+ "laenge": 26.0,
+ "titelbild": 3,
+ "publish_versucht": true,
+ "media_id": "18512848282103838",
+ "permalink": "https://www.instagram.com/reel/DhkwIReuA_c/",
+ "im_feed_geteilt": false
 }
