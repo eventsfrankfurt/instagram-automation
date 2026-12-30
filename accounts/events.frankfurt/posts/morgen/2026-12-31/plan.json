@@ -3,17 +3,18 @@
  "handle": "events.frankfurt",
  "generator": "efa",
  "style": "kurz",
+ "map3d": false,
  "hook": {
-  "spoken": "Was geht morgen in Frankfurt? Hier sind 5 Ideen.",
-  "screen": "Was geht morgen?",
-  "id": "pool:hook2",
+  "spoken": "Ihr habt für heute noch keinen Plan? Hier kommen 5 Ideen.",
+  "screen": "Noch keinen Plan?",
+  "id": "pool:teaser4",
   "full": true,
   "ctx": {
    "n": 5,
-   "wann": "morgen",
-   "fuer": "für morgen",
-   "k1": "Konzert",
-   "k2": "Party"
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Party",
+   "k2": "Musical"
   }
  },
  "format": "morgen",
@@ -22,111 +23,161 @@
  "teaser": false,
  "thumb": {
   "fmt": "morgen",
-  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_ee18a6eaa5.jpg",
-  "photo_aspect": 1.816,
+  "photo": "out/events.frankfurt/morgen/img/event_990c242d3b.jpg",
+  "photo_aspect": 1.778,
   "photo_bg": null,
-  "credit": "Alte Oper",
+  "credit": "Primus-Linie",
   "day": "Donnerstag, 31. Dezember",
-  "word": "Morgen",
+  "word": "Heute",
   "sub": "Do 31. Dezember · 5 Tipps"
  },
- "intro_title": "Was geht morgen?",
+ "intro_title": "Noch keinen Plan?",
  "intro_pill": "Donnerstag, 31. Dezember",
  "events": [
   {
-   "id": "evnt_ml9rbnbef5",
-   "name": "ARD-Silvesterkonzert",
-   "title": "ARD-Silvesterkonzert",
-   "tag": "Klassikkonzerte",
-   "when": "17:00 Uhr",
-   "info": "17:00 Uhr · HR-Fernsehstudios · ab 20 €",
-   "venue": "HR-Fernsehstudios",
-   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_5053e160a6.jpg",
-   "credit": "Bild: Veranstalter",
+   "id": "ext_8dab0e6edc",
+   "name": "Silvester Club Cruise",
+   "title": "Silvester Club Cruise",
+   "tag": "Party",
+   "when": "21:30 Uhr",
+   "info": "21:30 Uhr · Primus-Linie · Eiserner Steg · ab 89 €",
+   "venue": "Eiserner Steg",
+   "photo": "out/events.frankfurt/morgen/img/event_990c242d3b.jpg",
+   "credit": "Bild: Primus-Linie",
    "real_photo": true,
    "photo_kind": "event",
-   "photo_aspect": 1.0,
+   "photo_aspect": 1.778,
    "photo_bg": null,
    "date": "2026-12-31",
    "multi": false,
-   "score": 10.0,
-   "share_url": "https://louco.app/events/ard-silvesterkonzert-evnt_ml9rbnbef5",
-   "main": "Kultur & Shows",
-   "spoken": "ARD-Silvesterkonzert",
-   "spoken_when": "Um 17 Uhr",
-   "price": "ab 20 €",
-   "time": "17:00",
-   "spoken_t": "ARD-Silvesterkonzert",
-   "spoken_v": "HR-Fernsehstudios",
-   "kind": "Klassikkonzerte",
-   "price_eur": 20.0,
-   "source": "Louco",
-   "extern": false,
-   "url": "https://louco.app/events/ard-silvesterkonzert-evnt_ml9rbnbef5",
-   "photo_url": null,
-   "louco": {
-    "share_url": "https://louco.app/events/ard-silvesterkonzert-evnt_ml9rbnbef5",
-    "description": "ARD-Silvesterkonzert \n \nAlena Baeva | Violine \nAlain Altinoglu | Dirigent \nBastian Korff | Moderation\n \nGeorges Bizet | Ouvertüre – aus »Carmen« \nDarius Milhaud | Le bœuf sur le toit \nCamille Saint-Saëns | Introduction et Rondo Capriccioso \nCamille Saint-Saëns | Bacchanale – aus »Samson et Dalila« \nCamille Saint-Saëns | Havanaise \nJacques Offenbach | Gaîté parisienne \n\nDas ARD-Silvesterkonzert – 2026 vom hr-Sinfonieorchester veranstaltet – steht ganz im Zeichen französischer Lebensfreude und Leichtigkeit. Für den authentischen Import originalen Amüsements von der Seine bürgt dabei Chefdirigent Alain Altinoglu, ein gebürtiger Pariser und ein ausgewiesener Kenner des französischen Repertoires, der den unverwechselbaren Esprit seiner Heimat mit Eleganz und Temperament auf das Podium bringt.  \n\nAn seiner Seite glänzt die international gefeierte Geigerin Alena Baeva, die mit virtuoser Brillanz und feinem Gespür für Klangfarben Camille Saint-Saëns’ »Introduction et Rondo capriccioso« sowie dessen verführerische »Havanaise« interpretiert. Bereits die Ouvertüre aus Bizets »Carmen« entfacht zu Beginn des Silvesterkonzerts ein Feuerwerk aus Rhythmus und Leidenschaft, das den festlichen Abend mit dem hr-Sinfonieorchester Frankfurt im hr-Sendesaal schwungvoll eröffnet. Spielerische Pariser Nonchalance mit brasilianischem Einschlag hält durch Darius Milhauds Orchesterfantasie »Le Bœuf sur le toit« Einzug, bevor Saint-Saëns’ rauschhaftes »Bacchanale« aus der Oper »Samson et Dalila« weitere",
-    "information": "",
-    "line_up": [],
-    "ticket_links": [
-     "https://www.reservix.de/tickets-ard-silvesterkonzert-in-frankfurt-am-main-hr-sendesaal-am-31-12-2026/e2546716"
-    ],
-    "venue_website": null,
-    "media": [
-     {
-      "slot": "hero",
-      "ratio": "16:9",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-     },
-     {
-      "slot": "hero",
-      "ratio": "9:16",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-     },
-     {
-      "slot": "card",
-      "ratio": "16:9",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-     },
-     {
-      "slot": "card",
-      "ratio": "9:16",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-     },
-     {
-      "slot": "details",
-      "ratio": "16:9",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-     },
-     {
-      "slot": "details",
-      "ratio": "9:16",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-     }
-    ],
-    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2546716_0.jpg"
-   },
-   "research": {
-    "status": "offen",
-    "check": [
-     "Datum/Uhrzeit",
-     "Preis",
-     "Einlass/Ort"
-    ],
-    "image_candidates": [],
-    "notes": ""
-   }
+   "score": 706.0,
+   "share_url": "https://www.primus-linie.de/de/fahrten/silvester-club-cruise-frankfurt-2026-170",
+   "main": "Party",
+   "spoken": "Der Silvester Club Cruise auf dem Main",
+   "spoken_when": "Um 21 Uhr 30",
+   "price": "ab 89 €",
+   "time": "21:30",
+   "spoken_t": "Der Silvester Club Cruise auf dem Main",
+   "spoken_v": "Primus-Linie · Eiserner Steg",
+   "kind": "Party-Schiff auf dem Main",
+   "price_eur": 89.0,
+   "source": "Primus-Linie",
+   "extern": true,
+   "url": "https://www.primus-linie.de/de/fahrten/silvester-club-cruise-frankfurt-2026-170",
+   "photo_url": "https://www.primus-linie.de/media/2125/img/silvesterparty-in-frankfurt-2023-lg.webp",
+   "geo": [
+    50.1080839,
+    8.6821283
+   ]
+  },
+  {
+   "id": "ext_7eaa41c166",
+   "name": "The Last Invitation",
+   "title": "The Last Invitation",
+   "tag": "Party",
+   "when": "21:30 Uhr",
+   "info": "21:30 Uhr · Westhafen Pier 1 · ab 75 €",
+   "venue": "Westhafen Pier 1",
+   "photo": "out/events.frankfurt/morgen/img/event_c69a50a60c.jpg",
+   "credit": "Bild: House of Jugos",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.905,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 706.0,
+   "share_url": "https://www.houseofjugos.com/events/the-last-invitation-silvester",
+   "main": "Party",
+   "spoken": "The Last Invitation am Westhafen",
+   "spoken_when": "Um 21 Uhr 30",
+   "price": "ab 75 €",
+   "time": "21:30",
+   "spoken_t": "The Last Invitation am Westhafen",
+   "spoken_v": "Westhafen Pier 1",
+   "kind": "Party am Main",
+   "price_eur": 75.0,
+   "source": "House of Jugos",
+   "extern": true,
+   "url": "https://www.houseofjugos.com/events/the-last-invitation-silvester",
+   "photo_url": "https://www.houseofjugos.com/og-silvester-2026.jpg",
+   "geo": null
+  },
+  {
+   "id": "ext_9793613189",
+   "name": "2000er Silvester Party",
+   "title": "2000er Silvester Party",
+   "tag": "Party",
+   "when": "22:00 Uhr",
+   "info": "22:00 Uhr · Nachtleben · ab 23,68 €",
+   "venue": "Nachtleben",
+   "photo": "out/events.frankfurt/morgen/img/event_6b7a981cf3.jpg",
+   "credit": "Bild: Nachtleben",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.978,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 710.0,
+   "share_url": "https://www.batschkapp.net/events/2000er-silvester-party-frankfurt-nachtleben-2026-12-31-220000",
+   "main": "Party",
+   "spoken": "Die Zweitausender Silvester Party im Nachtleben",
+   "spoken_when": "Um 22 Uhr",
+   "price": "ab 23,68 €",
+   "time": "22:00",
+   "spoken_t": "Die Zweitausender Silvester Party im Nachtleben",
+   "spoken_v": "Nachtleben",
+   "kind": "Party",
+   "price_eur": 23.68,
+   "source": "Nachtleben",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/2000er-silvester-party-frankfurt-nachtleben-2026-12-31-220000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/3c88f43d-683c-4f10-b3ae-046fa634fc0f",
+   "geo": null
+  },
+  {
+   "id": "ext_46250d733b",
+   "name": "Batschkapp Silvester Party",
+   "title": "Batschkapp Silvester Party",
+   "tag": "Party",
+   "when": "22:00 Uhr",
+   "info": "22:00 Uhr · Batschkapp · ab 30 €",
+   "venue": "Batschkapp",
+   "photo": "out/events.frankfurt/morgen/img/event_e0acb3245e.jpg",
+   "credit": "Bild: Batschkapp",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.924,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 710.0,
+   "share_url": "https://www.batschkapp.net/events/batschkapp-silvester-party-frankfurt-batschkapp-2026-12-31-220000",
+   "main": "Party",
+   "spoken": "Die Batschkapp Silvester Party",
+   "spoken_when": "Um 22 Uhr",
+   "price": "Restkarten 30 €",
+   "time": "22:00",
+   "spoken_t": "Die Batschkapp Silvester Party",
+   "spoken_v": "Batschkapp",
+   "kind": "Party",
+   "price_eur": 30.0,
+   "source": "Batschkapp",
+   "extern": true,
+   "url": "https://www.batschkapp.net/events/batschkapp-silvester-party-frankfurt-batschkapp-2026-12-31-220000",
+   "photo_url": "https://api-directus.batschkapp.net/assets/799f9881-41e2-432e-8b4c-6c14d7761830?key=detail-big",
+   "geo": null
   },
   {
    "id": "evnt_mgafej2nil",
    "name": "Die Originalproduktion von Sasson/Sautter - DAS PHANTOM DER OPER",
-   "title": "Die Originalproduktion von Sasson/Sautter",
+   "title": "Das Phantom der Oper",
    "tag": "Musicals",
    "when": "18:00 Uhr",
    "info": "18:00 Uhr · Jahrhunderthalle Frankfurt · ab 66,35 €",
    "venue": "Jahrhunderthalle Frankfurt",
-   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_a32773c5a6.jpg",
+   "photo": "out/events.frankfurt/morgen/img/event_a32773c5a6.jpg",
    "credit": "Bild: Veranstalter",
    "real_photo": true,
    "photo_kind": "event",
@@ -134,312 +185,121 @@
    "photo_bg": null,
    "date": "2026-12-31",
    "multi": false,
-   "score": 16.0,
+   "score": 14.0,
    "share_url": "https://louco.app/events/die-originalproduktion-von-sassonsautter-das-phantom-der-oper-evnt_mgafej2nil",
    "main": "Kultur & Shows",
    "spoken": "Die Originalproduktion von Sasson/Sautter",
    "spoken_when": "Um 18 Uhr",
    "price": "ab 66,35 €",
    "time": "18:00",
-   "spoken_t": "Die Originalproduktion von Sasson/Sautter",
+   "spoken_t": "Das Phantom der Oper in der Jahrhunderthalle",
    "spoken_v": "Jahrhunderthalle Frankfurt",
-   "kind": "Musicals",
+   "kind": "Musical",
    "price_eur": 66.35,
    "source": "Louco",
    "extern": false,
    "url": "https://louco.app/events/die-originalproduktion-von-sassonsautter-das-phantom-der-oper-evnt_mgafej2nil",
    "photo_url": null,
-   "louco": {
-    "share_url": "https://louco.app/events/die-originalproduktion-von-sassonsautter-das-phantom-der-oper-evnt_mgafej2nil",
-    "description": "Tickets für DAS PHANTOM DER OPER Die Originalproduktion von Sasson/Sautter in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
-    "information": "",
-    "line_up": [],
-    "ticket_links": [
-     "https://shop.myticket.de/selection/event/seat?perfId=10229384825222&table=false&choiceSelectionDone=false&productId=10229384825097&tourId=10228628734729"
-    ],
-    "venue_website": null,
-    "media": [
-     {
-      "slot": "hero",
-      "ratio": "16:9",
-      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-     },
-     {
-      "slot": "hero",
-      "ratio": "9:16",
-      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-     },
-     {
-      "slot": "card",
-      "ratio": "16:9",
-      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-     },
-     {
-      "slot": "card",
-      "ratio": "9:16",
-      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-     },
-     {
-      "slot": "details",
-      "ratio": "16:9",
-      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-     },
-     {
-      "slot": "details",
-      "ratio": "9:16",
-      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-     }
-    ],
-    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
-   },
-   "research": {
-    "status": "offen",
-    "check": [
-     "Datum/Uhrzeit",
-     "Preis",
-     "Einlass/Ort"
-    ],
-    "image_candidates": [],
-    "notes": ""
-   }
+   "geo": [
+    50.0993853,
+    8.5188779
+   ]
   },
   {
-   "id": "ext_89cefca627",
-   "name": "Romeo & Julia – Liebe ist alles",
-   "title": "Romeo & Julia – Liebe ist alles",
-   "tag": "Musical",
-   "when": "19:30 Uhr",
-   "info": "19:30 Uhr · Alte Oper · ab 69,99 €",
-   "venue": "Alte Oper",
-   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_ee18a6eaa5.jpg",
-   "credit": "Bild: Imke Trapp / Alte Oper",
-   "real_photo": true,
-   "photo_kind": "event",
-   "photo_aspect": 1.816,
-   "photo_bg": null,
-   "date": "2026-12-31",
-   "multi": false,
-   "score": 806.0,
-   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18801",
-   "main": "Musical",
-   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
-   "spoken_when": "Um 19 Uhr 30",
-   "price": "ab 69,99 €",
-   "time": "19:30",
-   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
-   "spoken_v": "Alte Oper",
-   "kind": "Musical",
-   "price_eur": 69.99,
-   "source": "Alte Oper Frankfurt",
-   "extern": true,
-   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18801",
-   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
-   "louco": null,
-   "research": {
-    "status": "offen",
-    "check": [
-     "Datum/Uhrzeit",
-     "Preis",
-     "Ort",
-     "nicht in Louco"
-    ],
-    "image_candidates": [],
-    "notes": ""
-   }
-  },
-  {
-   "id": "evnt_10137mverj",
-   "name": "SILVESTER PARTY MIT DJ PARAM",
-   "title": "SILVESTER PARTY MIT DJ PARAM",
+   "id": "evnt_lr326526e2",
+   "name": "Internationale Varietérevue 2026/27",
+   "title": "Silvester im Tigerpalast",
    "tag": "Aktivitäten (Indoor & Outdoor)",
-   "when": "21:00 Uhr",
-   "info": "21:00 Uhr · Brotfabrik · ab 23 €",
-   "venue": "Brotfabrik",
-   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_d6dcac41d0.jpg",
+   "when": "00:05 Uhr",
+   "info": "00:05 Uhr · Tigerpalast · ab 144 €",
+   "venue": "Tigerpalast",
+   "photo": "out/events.frankfurt/morgen/img/event_04161cb5f6.jpg",
    "credit": "Bild: Veranstalter",
    "real_photo": true,
    "photo_kind": "event",
-   "photo_aspect": 1.0,
-   "photo_bg": {
-    "lr": null,
-    "tb": "#000000"
-   },
-   "date": "2026-12-31",
+   "photo_aspect": 0.708,
+   "photo_bg": null,
+   "date": "2027-01-01",
    "multi": false,
-   "score": 14.0,
-   "share_url": "https://louco.app/events/silvester-party-mit-dj-param-evnt_10137mverj",
+   "score": 9.0,
+   "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_lr326526e2",
    "main": "Freizeitaktivitäten",
-   "spoken": "SILVESTER PARTY MIT DJ PARAM",
-   "spoken_when": "Um 21 Uhr",
-   "price": "ab 23 €",
-   "time": "21:00",
-   "spoken_t": "SILVESTER PARTY MIT DJ PARAM",
-   "spoken_v": "Brotfabrik",
-   "kind": "Party",
-   "price_eur": 23.0,
+   "spoken": "Internationale Varietérevue 2026/27",
+   "spoken_when": "Freitag, 00:05 Uhr",
+   "price": "",
+   "time": "00:05",
+   "spoken_t": "Die Silvestershow im Tigerpalast",
+   "spoken_v": "Tigerpalast",
+   "kind": "Varieté-Show",
+   "price_eur": 144.0,
    "source": "Louco",
    "extern": false,
-   "url": "https://louco.app/events/silvester-party-mit-dj-param-evnt_10137mverj",
+   "url": "https://louco.app/events/internationale-varieterevue-202627-evnt_lr326526e2",
    "photo_url": null,
-   "louco": {
-    "share_url": "https://louco.app/events/silvester-party-mit-dj-param-evnt_10137mverj",
-    "description": "",
-    "information": "",
-    "line_up": [],
-    "ticket_links": [
-     "https://www.reservix.de/tickets-silvester-party-mit-dj-param-in-frankfurt-am-main-brotfabrik-am-31-12-2026/e2632812"
-    ],
-    "venue_website": null,
-    "media": [
-     {
-      "slot": "hero",
-      "ratio": "16:9",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-     },
-     {
-      "slot": "hero",
-      "ratio": "9:16",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-     },
-     {
-      "slot": "card",
-      "ratio": "16:9",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-     },
-     {
-      "slot": "card",
-      "ratio": "9:16",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-     },
-     {
-      "slot": "details",
-      "ratio": "16:9",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-     },
-     {
-      "slot": "details",
-      "ratio": "9:16",
-      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-     }
-    ],
-    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2632812_1.jpg"
-   },
-   "research": {
-    "status": "offen",
-    "check": [
-     "Datum/Uhrzeit",
-     "Preis",
-     "Einlass/Ort"
-    ],
-    "image_candidates": [],
-    "notes": ""
-   }
-  },
-  {
-   "id": "ext_505e218647",
-   "name": "Heat New Years Eve",
-   "title": "Heat New Years Eve",
-   "tag": "Party",
-   "when": "23:00 Uhr",
-   "info": "23:00 Uhr · Adam Riese · ab 45,20 €",
-   "venue": "Adam Riese",
-   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_59d7511aaf.jpg",
-   "credit": "Bild: We Are Together Frankfurt / Resident Advisor",
-   "real_photo": true,
-   "photo_kind": "event",
-   "photo_aspect": 1.778,
-   "photo_bg": {
-    "lr": "#020202",
-    "tb": "#050505"
-   },
-   "date": "2026-12-31",
-   "multi": false,
-   "score": 706.0,
-   "share_url": "https://ra.co/events/2537892",
-   "main": "Party",
-   "spoken": "Hiet New Years Iiv im Adam Riese",
-   "spoken_when": "Um 23 Uhr",
-   "price": "ab 45,20 €",
-   "time": "23:00",
-   "spoken_t": "Hiet New Years Iiv im Adam Riese",
-   "spoken_v": "Adam Riese",
-   "kind": "Party",
-   "price_eur": 45.2,
-   "source": "Resident Advisor (offizieller Ticketverkauf)",
-   "extern": true,
-   "url": "https://ra.co/events/2537892",
-   "photo_url": "https://images.ra.co/0c804d2f8f17080b0093ebc95839d5230ba222c5.png",
-   "louco": null,
-   "research": {
-    "status": "offen",
-    "check": [
-     "Datum/Uhrzeit",
-     "Preis",
-     "Ort",
-     "nicht in Louco"
-    ],
-    "image_candidates": [],
-    "notes": ""
-   }
+   "geo": [
+    50.115415,
+    8.691645
+   ],
+   "note": "Show um 00:05 Uhr in der Silvesternacht"
   }
  ],
  "mix": {
-  "louco": 3,
-  "ext": 2,
+  "louco": 1,
+  "ext": 4,
   "louco_min": 2,
   "louco_max": 3,
   "andere_max": 4
  },
  "extern_report": {
   "datei": "extern.json",
-  "verwendbar": 2,
+  "verwendbar": 4,
   "verworfen": []
  },
  "candidates": [
   {
-   "id": "ext_89cefca627",
-   "name": "Romeo & Julia – Liebe ist alles",
+   "id": "ext_46250d733b",
+   "name": "Batschkapp Silvester Party",
    "date": "2026-12-31",
-   "venue": "Alte Oper",
-   "score": 806.0,
-   "source": "Alte Oper Frankfurt"
+   "venue": "Batschkapp",
+   "score": 710.0,
+   "source": "Batschkapp"
   },
   {
-   "id": "ext_505e218647",
-   "name": "Heat New Years Eve",
+   "id": "ext_9793613189",
+   "name": "2000er Silvester Party",
    "date": "2026-12-31",
-   "venue": "Adam Riese",
+   "venue": "Nachtleben",
+   "score": 710.0,
+   "source": "Nachtleben"
+  },
+  {
+   "id": "ext_8dab0e6edc",
+   "name": "Silvester Club Cruise",
+   "date": "2026-12-31",
+   "venue": "Primus-Linie · Eiserner Steg",
    "score": 706.0,
-   "source": "Resident Advisor (offizieller Ticketverkauf)"
+   "source": "Primus-Linie"
+  },
+  {
+   "id": "ext_7eaa41c166",
+   "name": "The Last Invitation",
+   "date": "2026-12-31",
+   "venue": "Westhafen Pier 1",
+   "score": 706.0,
+   "source": "House of Jugos"
   },
   {
    "id": "evnt_mgafej2nil",
    "name": "Die Originalproduktion von Sasson/Sautter - DAS PHANTOM DER OPER",
    "date": "2026-12-31",
    "venue": "Jahrhunderthalle Frankfurt",
-   "score": 16.0,
-   "source": "Louco"
-  },
-  {
-   "id": "evnt_10137mverj",
-   "name": "SILVESTER PARTY MIT DJ PARAM",
-   "date": "2026-12-31",
-   "venue": "Brotfabrik",
    "score": 14.0,
-   "source": "Louco"
-  },
-  {
-   "id": "evnt_ml9rbnbef5",
-   "name": "ARD-Silvesterkonzert",
-   "date": "2026-12-31",
-   "venue": "HR-Fernsehstudios",
-   "score": 10.0,
    "source": "Louco"
   }
  ],
  "stage": "angereichert",
  "cover": {
-  "photo_sha": "36cc6639f7eb48f495f01efe09f9e70c7c4a9965",
-  "event": "evnt_ml9rbnbef5"
+  "photo_sha": "d383dca51ba280a99bca7b2378528cd434955fa1",
+  "event": null
  }
 }
