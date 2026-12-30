@@ -17,6 +17,7 @@ import igapi
 
 ROOT = igapi.ROOT
 sys.path.insert(0, str(ROOT))
+UNKNOWN_STRATEGY = 2207075   # „Unbekannte Abschlussstrategie für Test-Reels“ – Meldungstext kommt übersetzt, der Code nicht
 
 
 def now():
@@ -63,7 +64,7 @@ def run(acc, folder, token, res):
         container(token, uid, **trial("UNGUELTIG"))
     except igapi.ApiError as e:
         step("probe_abgelehnt", code=e.code, antwort=e.body)
-        if "trial" not in json.dumps(e.body).lower() and "graduation" not in json.dumps(e.body).lower():
+        if not (isinstance(e.body, dict) and e.body.get("error_subcode") == UNKNOWN_STRATEGY):
             raise RuntimeError(f"Probe scheiterte aus einem anderen Grund, trial_params nicht bestätigt: {e.body}")
     else:
         raise RuntimeError("Instagram ignoriert trial_params (ungültiger Wert angenommen) – nichts veröffentlicht")
