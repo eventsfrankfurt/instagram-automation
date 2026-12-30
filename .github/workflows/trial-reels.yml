@@ -34,7 +34,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.liste != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60     # 3D-Versionen ≈ 15 min, spätestens nach 35 min normales Kurz-Reel
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -58,6 +58,7 @@ jobs:
         env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri || true   # Mesa: 3D-Reel 2–2,5x schneller; fehlt es, nimmt efa.map3d normales Chrome
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
       - name: Bauen und als Trial posten

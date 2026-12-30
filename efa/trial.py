@@ -4,7 +4,7 @@ Sie gehen als Trial Reels nur an Nicht-Follower; das normale Reel bleibt unverä
 pack():    beim Ablegen (efa.run archive, efa.top5 --archive) → trial_kit.tar im Post-Ordner: Sprachschnipsel, Fotos, Zeilen.
            Kein .zip, weil Autopost das erste *.zip im Ordner als Reel nimmt.
 variant(): baut aus Post-Ordner + Kit die Version 1, 2 …: anderes erstes Event, andere Reihenfolge, anderes Titelbild,
-           Caption-Zeilen passend umsortiert. Stimme und Fakten sind dieselben – kein neuer Text, kein neuer TTS-Aufruf.
+           Caption-Zeilen passend umsortiert. Steht im Kit (kit.json) "map3d": true, als 3D-Kamerafahrt, sonst normales Kurz-Reel. Stimme und Fakten sind dieselben – kein neuer Text, kein neuer TTS-Aufruf.
 Ein/aus: account.json → "trials": Anzahl Versionen je Reel (0 = aus).
 
   python3 -m efa.trial --account events.frankfurt --folder accounts/…/posts/heute/2026-12-31 --version 1 --out DIR
@@ -127,8 +127,15 @@ def variant(folder, version, out):
     else:
         from . import short
         events = [dict(p["events"][i], photo=str(photo(i))) for i in o]
-        total = short.render(events, voice, out / "reel.mp4", work, p["format"], p["intro_pill"], p["start"])["TOTAL"]
-        add_music(out / "reel.mp4", 0.0)
+        args, info = (events, voice, out / "reel.mp4", work, p["format"], p["intro_pill"], p["start"]), None
+        if kit.get("map3d"):      # 3D-Kamerafahrt wie das normale Reel (bisher nur Silvester 2026); klappt sie nicht, Kurz-Reel
+            try:
+                from .map3d import reel3d
+                info = reel3d.render(*args)
+            except (Exception, SystemExit) as e:
+                print(f"WARNUNG: 3D-Trial fehlgeschlagen ({e!r}) – normales Kurz-Reel")
+        info = info or short.render(*args); total = info["TOTAL"]
+        add_music(out / "reel.mp4", info.get("drop", 0.0))
         ig_export(out / "reel.mp4", out / "reel.mp4")
         credit = p["events"][ci].get("credit") or p["events"][ci].get("venue") or ""
     with Image.open(photo(ci, ck)) as im: aspect = im.width / im.height
