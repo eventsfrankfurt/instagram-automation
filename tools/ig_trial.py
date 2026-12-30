@@ -3,21 +3,26 @@ Nur nach Carls Freigabe starten (Workflow „Reel veröffentlichen“, Eingabe t
 
 Aufruf: python tools/ig_trial.py <handle> <post-ordner>     z. B. accounts/events.frankfurt/posts/top5/2026-12-18
 
+Trials gehen NUR mit öffentlicher Video-Adresse (video_url). Beim direkten Datei-Upload (upload_type=resumable) nimmt
+Instagram trial_params an, veröffentlicht aber ein normales Reel (Test 30.12.2026; Meta-Doku: „Other parameters are not
+supported“). Das Video liegt dafür kurz als Datei an einem temporären GitHub-Release dieses öffentlichen Repos und wird
+danach gelöscht. Kein share_to_feed und kein Standort mitschicken – so wie in Metas Beispiel.
+
 Freigabe für Follower: MANUAL – das Reel wird nie von selbst normal gepostet, nur von Hand in der Instagram-App.
 Sicherungen, damit nie aus Versehen ein normales Reel daraus wird:
   1. Vorab ein Container mit ungültiger Strategie: nimmt Instagram ihn an, wird trial_params ignoriert → Abbruch.
   2. Lehnt Instagram trial_params ab (z. B. zu wenig Follower), wird NICHT ohne den Parameter neu versucht.
-  3. Ein Ordner wird nur einmal als Trial gepostet (status/trial/<handle>.json).
+  3. Ein Ordner wird nur einmal als Trial gepostet (status/trial/<handle>.json), außer der Eintrag hat "geloescht".
 Ergebnis (ohne Token) in status/trial/<handle>.json.
 """
 import datetime, json, os, pathlib, sys, tempfile, time, urllib.error, urllib.request, zipfile
 
+os.environ.setdefault("IG_API_VERSION", "v27.0")   # Version aus Metas Trial-Beispiel
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import igapi
 
 ROOT = igapi.ROOT
 sys.path.insert(0, str(ROOT))
-PAUSE = 15                   # Sekunden vor einem neuen Upload-Versuch
 UNKNOWN_STRATEGY = 2207075   # „Unbekannte Abschlussstrategie für Test-Reels“ – Meldungstext kommt übersetzt, der Code nicht
 
 
@@ -25,25 +30,56 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
-def trial(strategy):
-    return {"trial_params": json.dumps({"graduation_strategy": strategy})}
-
-
-def container(token, uid, **params):
-    return igapi.call(token, f"{uid}/media", method="POST", media_type="REELS", upload_type="resumable", **params)
-
-
-def upload(token, c, video):
-    """Ein einziger Versuch: igapi.rupload wiederholt auf demselben Container und verdeckt damit die eigentliche Ursache."""
-    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{igapi.VERSION}/{c['id']}"
-    req = urllib.request.Request(uri, data=video, method="POST", headers={
-        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(video))})
+def container(token, uid, strategy, **params):
+    """Trial-Container als JSON wie in Metas Beispiel: media_type, video_url, trial_params als Objekt."""
+    body = {"media_type": "REELS", "trial_params": {"graduation_strategy": strategy}, **params}
+    req = urllib.request.Request(f"{igapi.HOSTS[0]}/{igapi.VERSION}/{uid}/media", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     try:
-        return json.load(urllib.request.urlopen(req, timeout=300))
+        return json.load(urllib.request.urlopen(req, timeout=120))
     except urllib.error.HTTPError as e:
-        raise igapi.ApiError(e.code, e.read().decode(errors="replace")[:1000].replace(token, "***"))
-    except OSError as e:
-        raise igapi.ApiError(0, f"Verbindung abgebrochen: {e}")
+        text = e.read().decode(errors="replace")[:1500].replace(token, "***")
+        try:
+            text = json.loads(text)["error"]
+        except (ValueError, KeyError, TypeError):
+            pass
+        raise igapi.ApiError(e.code, text)
+
+
+class PublicVideo:
+    """Video für ein paar Minuten öffentlich bereitstellen: Datei an einem temporären GitHub-Release, danach gelöscht."""
+    def __init__(self, video):
+        self.video, self.repo = video, os.environ["GITHUB_REPOSITORY"]
+        self.tag = f"trial-tmp-{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
+
+    def _gh(self, method, url, data=None, ctype="application/json"):
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            "Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "Content-Type": ctype})
+        with urllib.request.urlopen(req, timeout=180) as f:
+            body = f.read()
+        return json.loads(body) if body else {}
+
+    def __enter__(self):
+        api = f"https://api.github.com/repos/{self.repo}/releases"
+        rel = self._gh("POST", api, json.dumps({"tag_name": self.tag, "target_commitish": os.environ["GITHUB_SHA"], "prerelease": True,
+                                                "name": "Temporär: Video für Instagram-Upload"}).encode())
+        self.rel = f"{api}/{rel['id']}"
+        try:
+            up = f"https://uploads.github.com/repos/{self.repo}/releases/{rel['id']}/assets?name=reel.mp4"
+            self.url = self._gh("POST", up, self.video, "video/mp4")["browser_download_url"]
+            with urllib.request.urlopen(self.url, timeout=60) as f:      # ohne Anmeldung erreichbar?
+                self.info = {"typ": f.headers.get("Content-Type"), "bytes": int(f.headers.get("Content-Length") or 0)}
+                self.direct = f.geturl()                                  # Adresse ohne Weiterleitung (gilt rund 1 h)
+        except BaseException:
+            self.__exit__(); raise
+        return self
+
+    def __exit__(self, *_):
+        for url in (self.rel, f"https://api.github.com/repos/{self.repo}/git/refs/tags/{self.tag}"):
+            try:
+                self._gh("DELETE", url)
+            except OSError as e:
+                print(f"Aufräumen fehlgeschlagen ({self.tag}): {e}")
 
 
 def wait(token, cid, limit=300):
@@ -56,15 +92,6 @@ def wait(token, cid, limit=300):
             raise RuntimeError(f"Verarbeitung fehlgeschlagen: {st}")
         time.sleep(5)
     raise RuntimeError("Instagram-Verarbeitung dauert zu lange")
-
-
-def compare(token, uid, caption, video, step):
-    """Fehlersuche: dasselbe Video in einen normalen Container laden – wird NIE veröffentlicht, verfällt nach 24 h."""
-    try:
-        c = container(token, uid, caption=caption, thumb_offset="0")
-        step("vergleich_ohne_trial", ergebnis="Upload angenommen", container_id=c["id"], antwort=upload(token, c, video))
-    except igapi.ApiError as e:
-        step("vergleich_ohne_trial", ergebnis="Upload ebenfalls abgelehnt", code=e.code, antwort=e.body)
 
 
 def run(acc, folder, token, res):
@@ -84,7 +111,7 @@ def run(acc, folder, token, res):
     step("token_ok", follower=res["follower"])
 
     try:
-        container(token, uid, **trial("UNGUELTIG"))
+        container(token, uid, "UNGUELTIG", video_url="https://example.com/probe.mp4")
     except igapi.ApiError as e:
         step("probe_abgelehnt", code=e.code, antwort=e.body)
         if not (isinstance(e.body, dict) and e.body.get("error_subcode") == UNKNOWN_STRATEGY):
@@ -92,8 +119,7 @@ def run(acc, folder, token, res):
     else:
         raise RuntimeError("Instagram ignoriert trial_params (ungültiger Wert angenommen) – nichts veröffentlicht")
 
-    from efa import config as C, instagram
-    C.load(handle, need_assets=False)
+    from efa import instagram
     with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(next(iter(sorted(folder.glob("*.zip"))))) as z:
             for n in ("reel.mp4", "caption_reel.txt", "thumb_reel.png"):
@@ -102,27 +128,17 @@ def run(acc, folder, token, res):
         video = instagram.with_cover(tmp).read_bytes()
     step("video_bereit", bytes=len(video))
 
-    params = dict(caption=caption, thumb_offset="0", **instagram._location(), **trial("MANUAL"))
-    for attempt in range(1, 4):   # je Versuch ein frischer Container; hier wird noch nichts veröffentlicht
-        try:
-            c = container(token, uid, **params)
-        except igapi.ApiError as e:
-            if "location_id" not in params or "location" not in json.dumps(e.body).lower():
-                raise
-            step("standort_abgelehnt", antwort=e.body); params.pop("location_id")
-            c = container(token, uid, **params)
-        cid = res["container_id"] = c["id"]
-        step("trial_container_angelegt", container_id=cid, versuch=attempt)
-        try:
-            step("video_hochgeladen", antwort=upload(token, c, video)); break
-        except igapi.ApiError as e:
-            step("upload_fehler", versuch=attempt, code=e.code, antwort=e.body)
-            step("container_status", **igapi.call(token, cid, fields="status_code,status"))
-            if attempt == 3:
-                compare(token, uid, caption, video, step)
-                raise
-            time.sleep(PAUSE)
-    wait(token, cid)
+    with PublicVideo(video) as pub:
+        step("video_oeffentlich", **pub.info)
+        for name, url in (("release", pub.url), ("direkt", pub.direct)):   # hier wird noch nichts veröffentlicht
+            try:
+                cid = res["container_id"] = container(token, uid, "MANUAL", video_url=url, caption=caption)["id"]
+                step("trial_container_angelegt", container_id=cid, adresse=name)
+                wait(token, cid); break
+            except (igapi.ApiError, RuntimeError) as e:
+                step("container_fehler", adresse=name, antwort=e.body if isinstance(e, igapi.ApiError) else str(e))
+                if name == "direkt":
+                    raise
     step("video_verarbeitet")
 
     res["publish_versucht"] = True
@@ -132,6 +148,7 @@ def run(acc, folder, token, res):
     try:   # nur Zusatzinfos – ein Fehler hier ändert nichts am Ergebnis
         info = igapi.call(token, res["media_id"], fields="permalink,timestamp,media_product_type,is_shared_to_feed")
         res["permalink"] = info.get("permalink"); step("info", **info)
+        res["im_feed_geteilt"] = info.get("is_shared_to_feed")   # true beim Fehlversuch am 30.12. (normales Reel)
     except igapi.ApiError as e:
         step("info_fehlt", antwort=e.body)
 
@@ -144,7 +161,7 @@ def main():
     rel = str(folder.relative_to(ROOT))
     out = ROOT / "status" / "trial" / f"{handle}.json"; out.parent.mkdir(parents=True, exist_ok=True)
     hist = json.loads(out.read_text(encoding="utf8"))["history"] if out.exists() else []
-    if any(h["ordner"] == rel and h.get("publish_versucht") for h in hist):
+    if any(h["ordner"] == rel and h.get("publish_versucht") and not h.get("geloescht") for h in hist):
         sys.exit(f"{rel} wurde schon als Trial gepostet (oder der Versuch ist unklar) – erst in der App prüfen")
     token = os.environ.get(acc["token_env"], "").strip()
     res = {"account": handle, "ordner": rel, "at": now(), "published": False, "steps": []}

@@ -42,6 +42,7 @@ jobs:
           ACCOUNT: ${{ inputs.account }}
           CONTAINER_ID: ${{ inputs.container_id }}
           TRIAL_ORDNER: ${{ inputs.trial_ordner }}
+          GH_TOKEN: ${{ github.token }}   # nur für die kurzzeitige Video-Adresse des Trial Reels
         run: |
           if [ -n "$TRIAL_ORDNER" ]; then python tools/ig_trial.py "$ACCOUNT" "$TRIAL_ORDNER"; else python tools/ig_publish.py "$ACCOUNT" "$CONTAINER_ID"; fi
       - name: Ohne Freigabe abbrechen
