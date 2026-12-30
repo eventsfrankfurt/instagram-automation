@@ -4,7 +4,7 @@ name: Selbsttest
 on:
   push:
     branches: [main]
-    paths: ["efa/**", "accounts/*/account.json", "tools/**", ".github/workflows/selftest.yml"]
+    paths: ["efa/**", "extern/kuenstler.json", "accounts/*/account.json", "tools/**", ".github/workflows/selftest.yml"]
   workflow_dispatch:
 concurrency:
   group: selftest
@@ -38,7 +38,7 @@ jobs:
       - name: Künstler-Profile (Carl, 30.12.2026)
         run: |
           python - <<'EOF'
-          import json
+          import json, pathlib, tempfile
           from efa import tags
           alle = json.loads(tags.FILE.read_text(encoding="utf8"))["kuenstler"]
           bad = [e for e in alle if e not in tags.registry() or tags.clean(e["instagram"]) != e["instagram"]]
@@ -46,6 +46,8 @@ jobs:
           for e in alle:
               assert e["instagram"] in [t["instagram"] for t in tags.for_event(f"{e['name']} {(e.get('nur_mit') or [''])[0]}")], e
           assert not tags.for_event("Tribute to Unheilig"), "Tribute-Show markiert das Original"
+          lauf = pathlib.Path(tempfile.mkdtemp()); (lauf / "kuenstler.json").write_text('[{"name": "Probe Band", "instagram": "@probe.band", "quelle": "https://example.org/"}]')
+          assert [t["instagram"] for t in tags.for_event("Probe Band live", None, lauf)] == ["probe.band"], "Profile aus dem Arbeitsordner fehlen"
           print(len(alle), "Künstler-Profile in Ordnung")
           EOF
       - name: Auswahl und Hooks aller Accounts

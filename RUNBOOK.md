@@ -49,9 +49,10 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    `python3 -m efa.extern --account $ACCOUNT --format $FORMAT --date $DATUM` (zeigt verwendbare und verworfene, z. B.
    „in Louco vorhanden“). Dann Schritt 3 wiederholen: `plan` mischt jetzt (plan.json → `mix`, `extern_report`).
 3b. **Künstler markieren** (nur events.frankfurt, Carl 30.12.2026): `plan` nennt am Ende die Events ohne Instagram-Profil. Für jeden Künstler, jede Band,
-   jeden Comedian, jede Show und jedes Team darunter das offizielle Profil suchen und in `efa/kuenstler.json` eintragen (name, instagram, quelle), dann `plan` wiederholen.
+   jeden Comedian, jede Show und jedes Team darunter das offizielle Profil suchen, als Liste nach `out/$ACCOUNT/$FORMAT/kuenstler.json` schreiben
+   (`[{"name": "Urban Priol", "instagram": "urbanpriol", "quelle": "https://www.urbanpriol.de/"}]`) und `plan` wiederholen. Gilt nur für diesen Lauf, nichts extra committen.
    Nur eintragen, wenn die offizielle Website, der Veranstalter oder die Location genau dieses Profil verlinkt (quelle = diese Seite). Nie raten; nichts
-   Eindeutiges gefunden → weglassen, der Post geht auch ohne. `efa/kuenstler.json` darf in Schritt 9 mit committet werden.
+   Eindeutiges gefunden → weglassen, der Post geht auch ohne.
 4. Auswahl selbst prüfen (Zielgruppe des Accounts laut `filter`, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine,
    nur die Stadt des Accounts); bei Bedarf nur gegen `candidates` tauschen oder extern.json anpassen und neu planen.
    Bricht `plan` mit „fällt aus“ ab, ist das gewollt: nichts bauen, im Bericht melden.
@@ -74,7 +75,7 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 9. Nur diesen Ordner committen:
    `git add accounts/$ACCOUNT/posts/$FORMAT/<start> && git commit -m "$ACCOUNT: Posts $FORMAT <start>" && git push origin main`
    (bei Netzwerkfehlern bis zu 4× mit Wartezeit wiederholen; bei Konflikt vorher `git pull --rebase`).
-   Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist (Ausnahme: `efa/kuenstler.json` aus Schritt 3b).
+   Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist.
 10. Posten übernimmt GitHub: Der Push aus Schritt 9 startet den Workflow „Reels automatisch posten“, der das Reel mit dem
     Token aus dem GitHub-Secret veröffentlicht (nur wenn `account.json` → `instagram.autopost` "reel" enthält, 5–11 Uhr Berlin)
     und `posted.json` in den Post-Ordner schreibt. Deshalb **nur committen, wenn alle Prüfungen aus Schritt 6 bestanden sind**;
@@ -128,8 +129,8 @@ baut danach für jeden Account „Heute“ (06:41) und „Morgen“ (12:23) und 
    d. Nach `extern/<handle>/<datum>.json` schreiben (Datum = Tag des Events; leere Liste [], wenn wirklich nichts passt).
       Gibt es die Datei schon, nicht überschreiben, aber ergänzen, wenn zu wenige verwendbar sind.
    e. Nur events.frankfurt: `python3 -m efa.tags --account events.frankfurt --format heute|morgen --date <heute>` zeigt die Events (Louco und andere) ohne
-      Instagram-Profil. Offizielle Profile der Künstler wie in Schritt 3b oben suchen und in `efa/kuenstler.json` eintragen. Nie raten.
-3. Nur `extern/` und `efa/kuenstler.json` committen und direkt auf main pushen. Nichts bauen, nichts posten.
+      Instagram-Profil. Offizielle Profile der Künstler suchen (Regeln wie Schritt 3b oben) und dauerhaft in `extern/kuenstler.json` eintragen (name, instagram, quelle). Nie raten.
+3. Nur `extern/` committen und direkt auf main pushen. Nichts bauen, nichts posten.
 4. Kurz zusammenfassen: je Account und Tag aufgenommene Events (Quelle, Beleg), verworfene mit Grund, was die Pflichtquellen lieferten.
 
 ## Mit Freigabe über Slack (optional)

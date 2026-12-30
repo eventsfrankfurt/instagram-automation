@@ -7,7 +7,7 @@ on:
       - "tools/ig_check.py"
       - "tools/igapi.py"
       - "accounts/instagram_accounts.json"
-      - "efa/kuenstler.json"
+      - "extern/kuenstler.json"
       - ".github/workflows/instagram-check.yml"
 permissions:
   contents: write

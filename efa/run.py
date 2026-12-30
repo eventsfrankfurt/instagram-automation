@@ -82,7 +82,7 @@ def plan(fmt, date, out, kurz=None):
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
                           photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"]), address=_address(x["raw"]),
-                          instagram=tags.for_event(x["name"], x["raw"].get("extern")) if C.ACCOUNT_CFG.get("tag_kuenstler") else []))
+                          instagram=tags.for_event(x["name"], x["raw"].get("extern"), out) if C.ACCOUNT_CFG.get("tag_kuenstler") else []))
     if kurz:      # nie zweimal hintereinander dieselbe Adresse (Carl, 30.12.2026)
         from .map3d import flug
         ids = flug.place_ids(flug.locate(items)); items = [items[i] for i in flug.spread(ids)]

@@ -1,7 +1,8 @@
 """Künstler auf Instagram markieren (Carl, 30.12.2026: mehr Reichweite) – Comedians, Sänger, Bands, DJs, Teams.
 
 Woher die Profile kommen (nie geraten, immer mit Quelle):
-  - efa/kuenstler.json: {"name", "instagram", "quelle"} je Künstler, wächst mit jeder Recherche (gilt für Louco und andere Anbieter)
+  - extern/kuenstler.json: {"name", "instagram", "quelle"} je Künstler, wächst mit der täglichen Recherche (gilt für Louco und andere Anbieter)
+  - out/<handle>/<format>/kuenstler.json: dasselbe Format (nur die Liste reicht), nur für diesen einen Lauf (Woche, Wochenende, Monat)
   - extern.json → "instagram": "@profil" (oder Liste) + "instagram_quelle"
 Was passiert: @profil hinter dem Titel in der Caption + Markierung im Reel und in der Story (user_tags).
 Vor dem Posten fragt instagram.py jedes Profil bei Instagram ab: gibt es das Profil nicht oder passt der Name nicht, fliegt es aus Caption
@@ -13,7 +14,7 @@ Ein/aus je Account: account.json → "tag_kuenstler": true.
 """
 import json, pathlib, re, unicodedata
 
-FILE = pathlib.Path(__file__).with_name("kuenstler.json")
+FILE = pathlib.Path(__file__).resolve().parent.parent / "extern" / "kuenstler.json"
 HANDLE = re.compile(r"^(?!.*\.\.)[a-z0-9_][a-z0-9._]{0,28}[a-z0-9_]$")
 PER_EVENT, PER_POST = 2, 15          # Instagram erlaubt 20 je Post
 COPY = re.compile(r"\b(tribute|revival|coverband|cover show|a night of|musik von|music of|songs of|songs von|hits von|hommage|show uber|story of)\b")
@@ -30,27 +31,32 @@ def clean(h):
     return h if HANDLE.match(h) else None
 
 
-def registry():
-    return [e for e in json.loads(FILE.read_text(encoding="utf8"))["kuenstler"] if clean(e.get("instagram")) and str(e.get("quelle", "")).startswith("https://")]
+def registry(out=None):
+    """Alle Künstler mit gültigem Profil und Quelle; out = Arbeitsordner des Laufs, dessen kuenstler.json zusätzlich gilt."""
+    every = []
+    for f in ([pathlib.Path(out) / "kuenstler.json"] if out else []) + [FILE]:
+        d = json.loads(f.read_text(encoding="utf8")) if f.exists() else []
+        every += d["kuenstler"] if isinstance(d, dict) else d
+    return [e for e in every if e.get("name") and clean(e.get("instagram")) and str(e.get("quelle", "")).startswith("https://")]
 
 
-def match(title):
+def match(title, out=None):
     """Bekannte Künstler im Event-Titel. Tribute-/Cover-Shows markieren nie das Original, nur wer vorne im Titel steht (die Band selbst)."""
-    t = f" {norm(title)} "; out = []
-    for e in registry():
+    t = f" {norm(title)} "; hits = []
+    for e in registry(out):
         i = t.find(f" {norm(e['name'])} ")
         if i < 0 or (COPY.search(t) and i > 0) or (e.get("nur_mit") and not any(f" {norm(w)} " in t for w in e["nur_mit"])): continue
-        out.append((i, clean(e["instagram"]), e["name"]))
-    return sorted(out)
+        hits.append((i, clean(e["instagram"]), e["name"]))
+    return sorted(hits)
 
 
-def for_event(name, extern=None):
+def for_event(name, extern=None, out=None):
     """[{"instagram", "name"}] für ein Event; extern = Eintrag aus extern.json (Profil nur mit instagram_quelle)."""
-    x = extern or {}; given = x.get("instagram") or []; out = []
+    x = extern or {}; given = x.get("instagram") or []; found = []
     if str(x.get("instagram_quelle") or "").startswith("https://"):
-        out = [dict(instagram=clean(h), name=name) for h in ([given] if isinstance(given, str) else given) if clean(h)]
-    out += [dict(instagram=h, name=n) for _, h, n in match(name)]
-    return list({o["instagram"]: o for o in reversed(out)}.values())[::-1][:PER_EVENT]
+        found = [dict(instagram=clean(h), name=name) for h in ([given] if isinstance(given, str) else given) if clean(h)]
+    found += [dict(instagram=h, name=n) for _, h, n in match(name, out)]
+    return list({o["instagram"]: o for o in reversed(found)}.values())[::-1][:PER_EVENT]
 
 
 def mention(tags):
@@ -95,6 +101,7 @@ if __name__ == "__main__":
         from . import louco, select as sel
         C.load(a.account, need_assets=False); s, e = sel.period(a.format, a.date)
         xs = json.loads(f.read_text(encoding="utf8")) if (f := C.ROOT / "extern" / a.account / f"{s}.json").exists() and s == e else []
+        out = C.ROOT / "out" / a.account / a.format
         picks, _ = sel.pick(louco.search(s.isoformat(), e.isoformat()), a.format, s, e)
-        ev = [(p["name"], p["venue"], for_event(p["name"])) for p in picks] + [(x["title"], x["venue"], for_event(x["title"], x)) for x in (xs.get("events", []) if isinstance(xs, dict) else xs)]
+        ev = [(p["name"], p["venue"], for_event(p["name"], None, out)) for p in picks] + [(x["title"], x["venue"], for_event(x["title"], x, out)) for x in (xs.get("events", []) if isinstance(xs, dict) else xs)]
     for name, venue, tags in ev: print(f"  {mention(tags).strip() or 'fehlt':32} {name[:60]} · {venue}")

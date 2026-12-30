@@ -34,7 +34,7 @@ for a in igapi.accounts():
     r["can_read_insights"] = r["insights_account"]["ok"]
     out["accounts"][a["handle"]] = r
 
-# Künstler-Profile aus efa/kuenstler.json (Markierungen, Carl 30.12.2026): gibt es sie, passt der Name? Dazu ein erfundenes Profil als Gegenprobe.
+# Künstler-Profile aus extern/kuenstler.json (Markierungen, Carl 30.12.2026): gibt es sie, passt der Name? Dazu ein erfundenes Profil als Gegenprobe.
 sys.path.insert(0, str(igapi.ROOT))
 from efa import config as C, instagram, tags
 C.load("events.frankfurt", need_assets=False)
