@@ -184,6 +184,75 @@
       "media_id": "17997922608095831",
       "permalink": "https://www.instagram.com/reel/DhksCkkqP-F/",
       "geloescht": "30.12.2026 von Carl gelöscht – war ein normales Reel, kein Trial (Datei-Upload)"
+    },
+    {
+      "account": "events.frankfurt",
+      "ordner": "accounts/events.frankfurt/posts/top5/2026-12-18",
+      "at": "2026-12-30T12:53:02+00:00",
+      "published": true,
+      "steps": [
+        {
+          "step": "token_ok",
+          "at": "2026-12-30T12:53:03+00:00",
+          "follower": 221
+        },
+        {
+          "step": "probe_abgelehnt",
+          "at": "2026-12-30T12:53:04+00:00",
+          "code": 400,
+          "antwort": {
+            "message": "Invalid parameter",
+            "code": 100,
+            "type": "OAuthException",
+            "error_subcode": 2207075,
+            "is_transient": false,
+            "error_user_msg": "Die in den Konfigurationsparametern des Test-Reels angegebene Abschlussstrategie „UNGUELTIG“ ist unbekannt.",
+            "error_user_title": "Unbekannte Abschlussstrategie für Test-Reels",
+            "fbtrace_id": "AocvlaboHUJzsZfArKR4h_C"
+          }
+        },
+        {
+          "step": "video_bereit",
+          "at": "2026-12-30T12:53:50+00:00",
+          "bytes": 21979664
+        },
+        {
+          "step": "video_oeffentlich",
+          "at": "2026-12-30T12:53:54+00:00",
+          "typ": "application/octet-stream",
+          "bytes": 21979664
+        },
+        {
+          "step": "trial_container_angelegt",
+          "at": "2026-12-30T12:53:55+00:00",
+          "container_id": "18002650097885250",
+          "adresse": "release"
+        },
+        {
+          "step": "video_verarbeitet",
+          "at": "2026-12-30T12:55:38+00:00"
+        },
+        {
+          "step": "veroeffentlicht",
+          "at": "2026-12-30T12:55:48+00:00",
+          "media_id": "18184648414449439"
+        },
+        {
+          "step": "info",
+          "at": "2026-12-30T12:55:48+00:00",
+          "id": "18184648414449439",
+          "is_shared_to_feed": false,
+          "media_product_type": "REELS",
+          "permalink": "https://www.instagram.com/reel/Dhksz_zPVcu/",
+          "timestamp": "2026-12-30T12:55:41+0000"
+        }
+      ],
+      "follower": 221,
+      "container_id": "18002650097885250",
+      "publish_versucht": true,
+      "media_id": "18184648414449439",
+      "permalink": "https://www.instagram.com/reel/Dhksz_zPVcu/",
+      "im_feed_geteilt": false
     }
   ]
 }
