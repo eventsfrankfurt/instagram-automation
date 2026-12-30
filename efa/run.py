@@ -37,6 +37,11 @@ def _geo(raw):
     v = raw.get("venue") or {}
     return [v["latitude"], v["longitude"]] if v.get("latitude") and v.get("longitude") else None
 
+def _address(raw):
+    """Adresse der Location (für die 3D-Karte und die Regel „nie zweimal dieselbe Adresse hintereinander“)."""
+    v = raw.get("venue") or {}
+    return v.get("formatted_address") or v.get("street_number") or None
+
 def plan(fmt, date, out, kurz=None):
     out = pathlib.Path(out); (out / "img").mkdir(parents=True, exist_ok=True)
     start, end = sel.period(fmt, date)
@@ -76,7 +81,10 @@ def plan(fmt, date, out, kurz=None):
                           price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
-                          photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"])))
+                          photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"]), address=_address(x["raw"])))
+    if kurz:      # nie zweimal hintereinander dieselbe Adresse (Carl, 30.12.2026)
+        from .map3d import flug
+        ids = flug.place_ids(flug.locate(items)); items = [items[i] for i in flug.spread(ids)]
     n = len(items)      # Kurz-Reel zeigt wieder alle ausgewählten Events (Carl 16.12.2026: nicht nur 3)
     # Titelbild-Daten
     real = ([it for it in items if it["real_photo"] and not it["photo_bg"]]
@@ -189,6 +197,12 @@ def render(out, with_reel=True, reuse_voice=False, silent=False, map3d=None):
         return render_gen(p, out, gen, with_reel, reuse_voice, silent)
     from . import design
     items, t, n = p["events"], p["thumb"], len(p["events"])
+    if p.get("style") == "kurz":      # vor der Stimme prüfen: nie zweimal hintereinander dieselbe Adresse (Carl, 30.12.2026)
+        from .map3d import flug
+        if double := flug.doubles(flug.place_ids(flug.locate(items))):
+            raise SystemExit(f"{items[double[0] - 1]['title']} und {items[double[0]]['title']} haben dieselbe Adresse und kommen direkt hintereinander – "
+                             "in plan.json, lines.txt und Caption ein anderes Event dazwischen setzen, dann neu rendern")
+        (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")      # gefundene Orte merken (auch für die Trial-Versionen)
     car = out / "karussell"; car.mkdir(exist_ok=True)
     pages = [(out / "thumb_karussell.png", design.thumb_carousel(t), 1350), (out / "thumb_reel.png", design.thumb_reel(t), 1920),
              (car / "01_cover.png", design.thumb_carousel(t), 1350)]

@@ -4,13 +4,15 @@ Sie gehen als Trial Reels nur an Nicht-Follower; das normale Reel bleibt unverä
 pack():    beim Ablegen (efa.run archive, efa.top5 --archive) → trial_kit.tar im Post-Ordner: Sprachschnipsel, Fotos, Zeilen.
            Kein .zip, weil Autopost das erste *.zip im Ordner als Reel nimmt.
 variant(): baut aus Post-Ordner + Kit die Version 1, 2 …: anderes erstes Event, andere Reihenfolge, anderes Titelbild,
-           Caption-Zeilen passend umsortiert. Steht im Kit (kit.json) "map3d": true, als 3D-Kamerafahrt, sonst normales Kurz-Reel. Stimme und Fakten sind dieselben – kein neuer Text, kein neuer TTS-Aufruf.
+           Caption-Zeilen passend umsortiert. Als 3D-Kamerafahrt wie das normale Reel (account.json → map3d_formats).
+           Stimme und Fakten sind dieselben – kein neuer Text, kein neuer TTS-Aufruf.
 Ein/aus: account.json → "trials": Anzahl Versionen je Reel (0 = aus).
 
   python3 -m efa.trial --account events.frankfurt --folder accounts/…/posts/heute/2026-12-31 --version 1 --out DIR
 """
 import argparse, asyncio, json, pathlib, re, subprocess, tarfile, tempfile
 from . import config as C
+from .map3d import flug
 
 KIT = "trial_kit.tar"
 MAX_SIDE = 2000
@@ -61,19 +63,21 @@ def _pack(out, dst):
     return dst / KIT
 
 
-def order(n, version, score=None, cover=None):
+def order(n, version, score=None, cover=None, ids=None):
     """Neue Reihenfolge (Indizes). Vorne steht je Version ein anderes starkes Event, nie das erste des normalen Reels und
     möglichst nicht das vom normalen Titelbild; der Rest läuft rückwärts (Version 1, 3 …) bzw. verschränkt (2, 4 …)."""
     leads = sorted((i for i in range(1, n) if i != cover), key=lambda i: -(score[i] if score else 0))
     leads += [cover] if cover else []
     lead = leads[(version - 1) % len(leads)]
     rest = [i for i in range(n) if i != lead]
-    return [lead] + (rest[::-1] if version % 2 else rest[1::2] + rest[0::2])
+    rest = rest[::-1] if version % 2 else rest[1::2] + rest[0::2]
+    return [lead] + ([rest[k] for k in flug.spread([ids[i] for i in rest], ids[lead])] if ids else rest)      # nie zweimal dieselbe Adresse hintereinander
 
 
-def order_top5(version):
+def order_top5(version, ids=None):
     """Plätze behalten ihre Nummer: Version 1 von Platz 1 bis 5, Version 2 startet mit Platz 3 (3, 5, 4, 2, 1)."""
-    return [4, 3, 2, 1, 0] if version % 2 else [2, 0, 1, 3, 4]
+    o = [4, 3, 2, 1, 0] if version % 2 else [2, 0, 1, 3, 4]
+    return [o[k] for k in flug.spread([ids[i] for i in o])] if ids else o
 
 
 def cover_choice(orders, fotos, normal):
@@ -113,14 +117,19 @@ def variant(folder, version, out):
     kit = json.loads((work / "kit" / "kit.json").read_text(encoding="utf8")); n = len(kit["fotos"])
     top5 = p["style"] == "top5"
     normal = kit.get("cover")
-    orders = [order_top5(v) if top5 else order(n, v, [e["score"] for e in p["events"]], normal[0] if normal else None) for v in range(1, version + 1)]
+    if top5:
+        from . import top5 as T
+        data = json.loads((folder / "spots.json").read_text(encoding="utf8")); spots = sorted(data["spots"], key=lambda x: -x["rang"])
+        for s in spots: s["geo"] = next((e.get("geo") for e in p["events"] if e["id"] == f"spot{s['rang']}"), None)
+        orders = [order_top5(v, T.place_ids(spots)) for v in range(1, version + 1)]
+    else:
+        ids = flug.place_ids(p["events"])
+        orders = [order(n, v, [e["score"] for e in p["events"]], normal[0] if normal else None, ids) for v in range(1, version + 1)]
     o = orders[-1]; ci, ck = cover_choice(orders, kit["fotos"], normal)[-1]
     voice = [work / "kit" / f"l{i}.flac" for i in [1] + [x + 2 for x in o] + [n + 2]]
     photo = lambda i, k=0: work / "kit" / kit["fotos"][i][k]
     if top5:
-        from . import top5 as T
-        data = json.loads((folder / "spots.json").read_text(encoding="utf8"))
-        spots = sorted(data["spots"], key=lambda x: -x["rang"]); _, parts = T.lines_for(data)
+        _, parts = T.lines_for(data)
         total = T.render(data, [spots[i] for i in o], [[photo(i, k) for k in range(len(kit["fotos"][i]))] for i in o],
                          [parts[i] for i in o], voice, out, work)
         credit = ""
@@ -128,7 +137,7 @@ def variant(folder, version, out):
         from . import short
         events = [dict(p["events"][i], photo=str(photo(i))) for i in o]
         args, info = (events, voice, out / "reel.mp4", work, p["format"], p["intro_pill"], p["start"]), None
-        if kit.get("map3d"):      # 3D-Kamerafahrt wie das normale Reel (bisher nur Silvester 2026); klappt sie nicht, Kurz-Reel
+        if p["format"] in (C.ACCOUNT_CFG.get("map3d_formats") or []):      # 3D-Kamerafahrt wie das normale Reel (Carl, 30.12.2026); klappt sie nicht, Kurz-Reel
             try:
                 from .map3d import reel3d
                 info = reel3d.render(*args)

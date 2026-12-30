@@ -1,5 +1,5 @@
 """Kamerafahrt: Venue → Gebäude im Stadtmodell → freie Kameraposition → Flug von Venue zu Venue (je Bild Position + Ziel)."""
-import json, lzma, math, os, pathlib, re, unicodedata
+import collections, json, lzma, math, os, pathlib, re, time, unicodedata
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -38,20 +38,76 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-def geocode(venue):
-    """Venue-Name → (lat, lon, genau). Erst venues.json, dann OpenStreetMap-Suche (nur Frankfurt), sonst None.
+def street(address):
+    """Straße + Hausnummer in einheitlicher Schreibweise („Kurt-Schumacher-Straße 45, 60313 …“ → „kurt schumacher str 45“)."""
+    s = re.sub(r"(\d+)\s*[-–/]\s*\d+\w*", r"\1", str(address or "").split(",")[0])
+    return re.sub(r"str(asse)?\b", "str", norm(s)) if re.search(r"\d", s) else ""
+
+
+def _osm(q):
+    """OpenStreetMap-Suche (nur Frankfurt, höchstens 1 Anfrage je Sekunde) → (lat, lon, genau) oder None."""
+    import urllib.parse, urllib.request
+    try:
+        time.sleep(1.1)
+        u = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(dict(q=q, format="json", limit=1, viewbox="8.47,50.23,8.81,50.01", bounded=1))
+        r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "event-map-render/1.0"}), timeout=20))
+        return (float(r[0]["lat"]), float(r[0]["lon"]), int(r[0].get("class") not in ("place", "boundary", "highway", "landuse", "natural", "railway") or r[0].get("type") == "house")) if r else None
+    except Exception as e:
+        print(f"3D: Ortssuche nicht möglich ({type(e).__name__})"); return None
+
+
+def geocode(venue, address=None):
+    """Ort eines Events → (lat, lon, genau). Erst venues.json, dann die Adresse, dann der Name bei OpenStreetMap, sonst None.
     genau = 0: nur Stadtteil oder Straße bekannt → Flächen-Ring, kein einzelnes Gebäude markieren."""
     tab = json.loads((HERE / "venues.json").read_text(encoding="utf8")) if (HERE / "venues.json").exists() else {}
     k = norm(venue); short = re.sub(r"\b(frankfurt|am main|club)\b", "", k).strip()
     for q in (k, re.sub(r"\s+", " ", short)):
         if q and tab.get(q): return (*tab[q][:2], tab[q][2] if len(tab[q]) > 2 else 1)
-    import urllib.parse, urllib.request
-    try:
-        u = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(dict(q=f"{venue}, Frankfurt am Main", format="json", limit=1, viewbox="8.47,50.23,8.81,50.01", bounded=1))
-        r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "event-map-render/1.0"}), timeout=20))
-        return (float(r[0]["lat"]), float(r[0]["lon"]), int(r[0].get("class") not in ("place", "boundary", "highway", "landuse", "natural", "railway") or r[0].get("type") == "house")) if r else None
-    except Exception:
-        return None
+    adr = re.sub(r"(\d+)\s*[-–/]\s*\d+\w*", r"\1", str(address or "").split(",")[0]).strip()      # „Musterstr. 1–3“ → „Musterstr. 1“
+    at = _osm(f"{adr}, Frankfurt am Main") if re.search(r"\d", adr) else None
+    if at and at[2]: return at
+    by_name = _osm(f"{venue}, Frankfurt am Main") if k else None
+    return by_name if by_name and by_name[2] else at or by_name
+
+
+def locate(events):
+    """Fehlende Koordinaten je Event nachtragen (e["geo"]); Louco liefert sie meistens schon mit."""
+    for e in events:
+        if not e.get("geo"):
+            geo = geocode(e.get("venue") or "", e.get("address"))
+            if geo: e["geo"] = list(geo)
+    return events
+
+
+def place_ids(events):
+    """Je Event die Nummer seiner Adresse: gleicher Name, gleiche Straße + Nummer oder höchstens 80 m auseinander = dieselbe."""
+    ids, seen = [], []
+    for i, e in enumerate(events):
+        g = e.get("geo"); xy = local(*g[:2]) if g else None; near = 80 if g and (len(g) < 3 or g[2]) else 1
+        me = ({norm(e.get("venue")), street(e.get("address"))} - {""}, xy, near)
+        same = next((ids[j] for j, o in enumerate(seen) if me[0] & o[0] or (xy and o[1] and math.dist(xy, o[1]) <= min(near, o[2]))), i)
+        ids.append(same); seen.append(me)
+    return ids
+
+
+def spread(ids, last=None):
+    """Reihenfolge (Indizes), in der dieselbe Adresse nie zweimal direkt hintereinander kommt (Carl, 30.12.2026). Verschiebt so
+    wenig wie möglich; geht es nicht auf (eine Adresse bei mehr als der Hälfte der Events), so selten wie möglich."""
+    left, out = list(range(len(ids))), []
+    while left:
+        cnt, r = collections.Counter(ids[i] for i in left), len(left) - 1
+        fits = lambda i: ids[i] != last and all(c - (p == ids[i]) <= (r // 2 if p == ids[i] else (r + 1) // 2) for p, c in cnt.items())
+        i = next((i for i in left if fits(i)), None)
+        if i is None:                                      # geht nicht auf: die häufigste Adresse so oft wie möglich trennen
+            top = max(cnt, key=cnt.get); i = next((i for i in left if ids[i] == top != last), next((i for i in left if ids[i] != last), left[0]))
+        left.remove(i); out.append(i); last = ids[i]
+    return out
+
+
+def doubles(ids):
+    """Stellen, an denen zweimal hintereinander dieselbe Adresse kommt, obwohl es anders ginge (leer = Reihenfolge ist in Ordnung)."""
+    bad = lambda o: [k for k in range(1, len(o)) if o[k] == o[k - 1]]
+    now = bad(ids); return now if len(now) > len(bad([ids[i] for i in spread(ids)])) else []
 
 
 class City:

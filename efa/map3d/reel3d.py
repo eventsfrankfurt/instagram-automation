@@ -5,9 +5,11 @@ Einstieg (Carl, 29.12.2026): Zur ersten Zeile sieht man die Stadt von oben, an j
 mit Pin ein (im Takt der Musik, die erste Venue zuletzt), dann stürzt die Kamera zum ersten Event – genau dort fällt der Drop.
 Je Event leuchtet die Venue im Stadtmodell rot, ein Strich führt vom Dach nach oben zur gerahmten Karte mit Event-Bild, Zeit und
 Titel; am Gebäude steht der Name der Location. Die Strahlen der noch kommenden Venues bleiben als Wegweiser stehen.
+Top-5-Listen (Carl, 30.12.2026) fliegen genauso von Spot zu Spot: Pins mit Platznummer, auf der Karte Platz, Name, Stadtteil und die
+drei Punkte, die erscheinen, wenn die Stimme sie sagt (render(…, top=…), Aufruf aus efa/top5.py).
 Am 31.12. (Kopfzeile „Silvester“) ist es Nacht, über der Stadt läuft ein Feuerwerk mit Ton und im Schlussbild steht das neue Jahr am Himmel (feuerwerk.py).
 """
-import asyncio, functools, http.server, json, math, os, pathlib, re, subprocess, threading, time
+import asyncio, functools, html as H_, http.server, json, math, os, pathlib, re, subprocess, threading, time
 from .. import config as C
 from ..design import b64, uri, LOGO_W
 from ..reel import a, words, dur, mux
@@ -17,7 +19,7 @@ RED, WHITE, INK = C.RED, C.WHITE, C.INK
 W, H, FPS = 1080, 1920, 30
 GAP, EVENT_MIN = 0.35, 3.5
 FALL, FLY = 0.24, 1.7        # Sekunden, die ein Strahl fällt · Sturzflug vom Überblick zur ersten Venue (flug.flight)
-CARD_W, PHOTO_H, CARD_BOTTOM = 800, 450, 1092
+CARD_W, PHOTO_H, SPOT_H, CARD_BOTTOM = 800, 450, 330, 1092
 WORKERS = int(os.environ.get("MAP3D_WORKERS") or min(4, os.cpu_count() or 2))
 # Bewusst ohne --use-gl/--use-angle=swiftshader: damit zeichnet Chrome ALLES per Software-Grafik statt nur die 3D-Szene (gemessen 30.12.2026: 2,5 statt 0,7 s je Bild)
 CHROME_ARGS = ["--no-sandbox", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
@@ -50,19 +52,19 @@ def _title(t):
     return p[0] if len(p) == 2 and p[0].lower() == p[1].lower() else t
 
 
-def intro(n, first=1.4):
+def intro(n, first=1.4, bpm=None):
     """Zeitplan des Einstiegs für n Einschläge → (Einschlag-Zeiten, Drop). Die Einschläge liegen auf den Achteln vor dem Drop
     (account.json → music.bpm), ab 6 auf den Sechzehnteln; der letzte kurz bevor die Kamera losfliegt."""
-    bpm = float(((C.ACCOUNT_CFG or {}).get("music") or {}).get("bpm") or 120); e8 = 30 / bpm; step = e8 if n <= 5 else e8 / 2
+    bpm = float(bpm or ((C.ACCOUNT_CFG or {}).get("music") or {}).get("bpm") or 120); e8 = 30 / bpm; step = e8 if n <= 5 else e8 / 2
     hold = math.ceil((FLY * .70 + .30) / e8) * e8                       # letzter Einschlag → Drop (Flugbeginn = Drop − 0,7 · FLY): alle Pins stehen noch ≥ 0,3 s zusammen
     drop = max(.42 + hold + max(0, n - 1) * step, first + FLY * .2)     # frühestens, wenn „Heute in Frankfurt!“ gesprochen ist
     return [drop - hold - (n - 1 - k) * step for k in range(n)], drop
 
 
-def timing(voice_files, n, beams):
+def timing(voice_files, n, beams, bpm=None):
     D = [dur(v) + GAP for v in voice_files]
     D = [max(d, EVENT_MIN) if 1 <= i <= n else d for i, d in enumerate(D)]
-    hits, drop = intro(beams, D[0]); D[0] = drop - FLY * .2             # Karte 1 klappt genau auf dem Drop auf
+    hits, drop = intro(beams, D[0], bpm); D[0] = drop - FLY * .2             # Karte 1 klappt genau auf dem Drop auf
     S = [sum(D[:i]) for i in range(len(D))]
     return S, D, sum(D) + 0.9, hits, drop
 
@@ -83,9 +85,9 @@ def strike(dst):
 
 def places(events):
     """Venues, Überblick + beste Kameras, Reihenfolge der Einschläge: Event 2 … n, Event 1 zuletzt (je Ort einer, nur was im Bild ist)."""
-    city = flug.City(); vs, shots = [], []
+    city = flug.City(); vs, shots = [], []; flug.locate(events)
     for e in events:
-        geo = e.get("geo") or flug.geocode(e.get("venue") or "")
+        geo = e.get("geo")
         vs.append(city.venue(*geo) if geo else dict(x=flug.SKYLINE[0], y=flug.SKYLINE[1], h=2.0, r=18.0, parts=[], box=None, none=True))
     ov = flug.overview(vs); print(f"3D: Überblick zeigt {len(ov['seen'])} von {sum(not v.get('none') for v in vs)} Orten, Abstand {ov['d']:.0f} m")
     for e, v in zip(events, vs):
@@ -106,38 +108,55 @@ def fly(city, shots, bounds, total):
     return P, [flug.flight(shots[i - 1], shots[i]) for i in range(1, len(shots))] + [1.6]
 
 
-def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, fmt, day, px, start, fire=None):
-    from ..short import head
-    n, word = len(events), head(fmt, start); html, E = [], []
+def event_card(e, px, arr, end):
+    k = e.get("kind") if e.get("kind") not in (None, "", "Event", "Events") else e.get("tag")
+    tag = re.sub(r"\s*\(.*?\)", "", k or "").strip()
+    meta = " · ".join(x for x in (tag, e.get("price")) if x).replace(" €", "&nbsp;€").replace("ab ", "ab&nbsp;")
+    return f"""<div class='cin' style='{a('unfold', .5, arr + .16, POP)}'>
+      <div class='ph'><img src='{px[0]}' style='{a('kb', end - arr, arr, 'linear')}'><span class='cr'>{e.get('credit') or ''}</span></div>
+      <div class='tx'><div class='row'><span class='when' style='{a('pop', .4, arr + .28, POP)}'>{e['when']}</span><span class='meta' style='{a('fadeUp', .35, arr + .34)}'>{meta}</span></div>
+      <div class='ti' style='{a('fadeUp', .4, arr + .30)}'>{_title(e['title'])}</div></div></div>"""
+
+
+def spot_card(e, px, arr, end):
+    """Top-5-Karte: Platz im roten Kreis, Foto (das zweite blendet zur Hälfte über), Name, Stadtteil, drei Punkte (e["chips"]: Text, Sekunde)."""
+    img = f"<img src='{px[0]}' style='{a('kb', end - arr, arr, 'linear')}'>"
+    if len(px) > 1: img += f"<div style='position:absolute;inset:0;{a('in', .6, (arr + end) / 2)}'><img src='{px[1]}' style='{a('kb', end - arr, arr, 'linear')}'></div>"
+    chips = "".join(f"<div class='chip' style='{a('chip', .4, max(at, arr + .55), POP)}'>{H_.escape(t)}</div>" for t, at in e["chips"])
+    return f"""<div class='cin' style='{a('unfold', .5, arr + .16, POP)}'><div class='ph' style='height:{SPOT_H}px'>{img}</div>
+      <div class='tx' style='padding-top:20px'><div class='ti' style='{a('fadeUp', .4, arr + .30)}'>{H_.escape(e['title'])}</div>
+      <div class='meta' style='margin-top:10px;{a('fadeUp', .35, arr + .38)}'>{H_.escape(e['meta'])}</div><div class='chips'>{chips}</div></div></div>
+      <div class='rank' style='{a('pop', .45, arr + .30, POP)}'>{e['rank']}</div>"""
+
+
+def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, txt, px, fire=None):
+    """txt: Kopfzeile (rotes Wort, Zeile daneben, kleine Zeile, Schlussbild-Titel, Schlussbild-Knopf)."""
+    word, line, sub, end_title, end_pill = txt
+    n, html, E = len(events), [], []
     for i, (e, v) in enumerate(zip(events, vs)):
         s, end = bounds[i]
         arr = s + lead[i] * .20                                # Karte klappt auf, während die Kamera ankommt
         out = end - lead[i + 1] * .50                          # weg, bevor der nächste Flug losgeht
         v.update(t0=arr - .05, t1=out + .30, rise=.55)
         E.append(dict(a=round(arr, 3), o=round(out, 3), none=bool(v.get("none")), tb=v.get("tb")))
-        k = e.get("kind") if e.get("kind") not in (None, "", "Event", "Events") else e.get("tag")
-        tag = re.sub(r"\s*\(.*?\)", "", k or "").strip()
-        meta = " · ".join(x for x in (tag, e.get("price")) if x).replace(" €", "&nbsp;€").replace("ab ", "ab&nbsp;")
-        venue = re.sub(r"\s*\(.*?\)", "", e.get("venue") or "").strip()
-        html.append(f"""<div class='card' id='c{i}'><div class='cin' style='{a('unfold', .5, arr + .16, POP)}'>
-      <div class='ph'><img src='{px[i]}' style='{a('kb', end - arr, arr, 'linear')}'><span class='cr'>{e.get('credit') or ''}</span></div>
-      <div class='tx'><div class='row'><span class='when' style='{a('pop', .4, arr + .28, POP)}'>{e['when']}</span><span class='meta' style='{a('fadeUp', .35, arr + .34)}'>{meta}</span></div>
-      <div class='ti' style='{a('fadeUp', .4, arr + .30)}'>{_title(e['title'])}</div></div></div></div>
+        venue = re.sub(r"\s*\(.*?\)", "", e.get("label") or e.get("venue") or "").strip()
+        html.append(f"""<div class='card' id='c{i}'>{(spot_card if e.get("rank") else event_card)(e, px[i], arr, end)}</div>
       <div class='pin' id='p{i}'><div style='{a('pop', .45, arr + .30, POP)}'><svg viewBox='0 0 24 24' width='34' height='34'><path fill='{WHITE}' d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z'/></svg><span>{venue}</span></div></div>""")
     segs = "".join(f"<div class='seg'><div style='{a('bar', bounds[k][1] - bounds[k][0], bounds[k][0], 'linear')}'></div></div>" for k in range(n))
     s = S[n + 1]; wsz = min(92, int(540 / (0.80 * len(word))))
     # Einstieg: Titel groß; beim Losfliegen schrumpft das rote Wort genau an seinen Platz in der Kopfzeile
-    fs = bounds[0][0] - lead[0] * .5; big = min(2.3, 900 / (wsz * .80 * len(word) + 48)); csz = min(118, int(900 / (.72 * (len(C.CITY) + 3))))
-    pin = f"<svg viewBox='0 0 24 24'><path fill='{RED}' stroke='{WHITE}' stroke-width='1.5' d='M12 1.6a7.4 7.4 0 0 0-7.4 7.4c0 5.3 7.4 13.6 7.4 13.6s7.4-8.3 7.4-13.6A7.4 7.4 0 0 0 12 1.6z'/><circle cx='12' cy='9' r='2.7' fill='{WHITE}'/></svg>"
-    html.append(f"""{"".join(f"<div class='mk' id='m{i}'>{pin}</div>" for i, v in enumerate(vs) if v.get('tb') is not None)}
-      <div id='t2' style='top:{int(186 + 74 + (wsz * .92 + 24) * big + 26)}px;{a('up2', .35, fs + .05, 'ease-in')}'><div class='disp' style='color:{WHITE};font-size:{csz}px;white-space:nowrap'>in {C.CITY}</div><div class='day' style='font-size:40px;margin-top:18px'>{day}</div></div>
+    fs = bounds[0][0] - lead[0] * .5; big = min(2.3, 900 / (wsz * .80 * len(word) + 48)); csz = min(118, int(900 / (.72 * len(line)))); lsz = min(44, int((900 - wsz * .80 * len(word) - 48) / (.72 * len(line))))
+    dot = lambda e: f"<circle cx='12' cy='9' r='5.2' fill='{WHITE}'/><text x='12' y='12.1' text-anchor='middle' font-family='AB' font-size='8.6' fill='{RED}'>{e['rank']}</text>" if e.get("rank") else f"<circle cx='12' cy='9' r='2.7' fill='{WHITE}'/>"
+    pin = lambda e: f"<svg viewBox='0 0 24 24'><path fill='{RED}' stroke='{WHITE}' stroke-width='1.5' d='M12 1.6a7.4 7.4 0 0 0-7.4 7.4c0 5.3 7.4 13.6 7.4 13.6s7.4-8.3 7.4-13.6A7.4 7.4 0 0 0 12 1.6z'/>{dot(e)}</svg>"
+    html.append(f"""{"".join(f"<div class='mk' id='m{i}'>{pin(events[i])}</div>" for i, v in enumerate(vs) if v.get('tb') is not None)}
+      <div id='t2' style='top:{int(186 + 74 + (wsz * .92 + 24) * big + 26)}px;{a('up2', .35, fs + .05, 'ease-in')}'><div class='disp' style='color:{WHITE};font-size:{csz}px;white-space:nowrap'>{line}</div><div class='day' style='font-size:{40 if line.startswith('in ') else 60}px;margin-top:18px'>{sub}</div></div>
       <div id='bars' style='{a('in', .3, fs + .6)}'><div style='display:flex;gap:10px;flex:1;{a('out', .3, s)}'>{segs}</div></div>
       <div id='head' style='{a('out', .3, s)}'><div class='disp' id='word' style='--k:{big:.3f};{a('shrink', .6, fs + .05, 'cubic-bezier(.6,0,.2,1)')};background:{RED};color:{WHITE};font-size:{wsz}px;padding:16px 24px 8px;border-radius:14px;white-space:nowrap'>{word}</div>
-      <div style='{a('fadeUp', .35, fs + .5)}'><div class='disp' style='color:{WHITE};font-size:44px;white-space:nowrap'>in {C.CITY}</div><div class='day'>{day}</div></div></div>
-      <div id='outro' style='{a('in', .3, s + .1)}'><div style='line-height:.95'>{words("Mehr Events + Tickets", s + .25, 108, WHITE, .05)}</div>
-      <div class='pill' style='background:{RED};color:{WHITE};font-size:56px;padding:22px 44px;margin-top:44px;{a('pop', .5, s + .6, POP)}'>Link in Bio</div><br>
+      <div style='{a('fadeUp', .35, fs + .5)}'><div class='disp' style='color:{WHITE};font-size:{lsz}px;white-space:nowrap'>{line}</div><div class='day'>{sub}</div></div></div>
+      <div id='outro' style='{a('in', .3, s + .1)}'><div style='line-height:.95'>{words(end_title, s + .25, 108 if len(end_title) < 22 else 90, WHITE, .05)}</div>
+      <div class='pill' style='background:{RED};color:{WHITE};font-size:56px;padding:22px 44px;margin-top:44px;{a('pop', .5, s + .6, POP)}'>{end_pill}</div><br>
       <div class='pill' style='background:{WHITE};color:{INK};font-size:40px;padding:18px 36px;margin-top:26px;{a('pop', .5, s + .85, POP)}'>@{C.HANDLE}</div></div>
-      <img id='logo' src='{LOGO_W}' style='{a('pop', .6, s + .7, POP)}'><div id='osm' style='{a('in', .3, s + .3)}'>3D-Karte: © OpenStreetMap · Geobasis Hessen</div>""")
+      <img id='logo' src='{LOGO_W}' style='{'margin-top:80px;' if len(end_pill) > 12 else ''}{a('pop', .6, s + .7, POP)}'><div id='osm' style='{a('in', .3, s + .3)}'>3D-Karte: © OpenStreetMap · Geobasis Hessen</div>""")
     cfg = dict(accent=RED, fov=flug.FOV, shift=flug.SHIFT, fps=FPS, fall=FALL, ovEnd=round(fs + .3, 3), beamH=3200, wave=round(ov["d"] * .034), path=[[round(float(x), 2) for x in r] for r in P], lamps=lamps,
                venues=[{k: v[k] for k in ("x", "y", "h", "r", "ax", "ay", "parts", "box", "t0", "t1", "rise", "tb") if k in v} if not v.get("none") else dict(x=v["x"], y=v["y"], h=2, r=18, parts=[], box=None, t0=-2, t1=-1, rise=1) for v in vs])
     if fire: cfg.update(night=1, fire=fire)
@@ -157,13 +176,15 @@ def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, fmt, day, px, s
 .ph{{position:relative;height:{PHOTO_H}px;overflow:hidden}} .ph img{{width:100%;height:100%;object-fit:cover;display:block}} .cr{{position:absolute;right:12px;bottom:10px;font-size:19px;color:rgba(255,255,255,.85);background:rgba(0,0,0,.45);padding:2px 9px;border-radius:7px}}
 .tx{{padding:24px 28px 28px}} .row{{display:flex;align-items:center;gap:20px;margin-bottom:18px}} .when{{font-family:'AB';background:{RED};color:#fff;font-size:42px;line-height:1;padding:13px 20px;border-radius:14px;white-space:nowrap}}
 .meta{{color:rgba(255,255,255,.88);font-weight:700;font-size:31px;line-height:1.15}} .ti{{font-family:'AB';text-transform:uppercase;color:#fff;font-size:62px;line-height:.98;letter-spacing:-1px;overflow-wrap:break-word}}
+.chips{{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:18px}} .chip{{background:{C.CREAM};color:{INK};font-weight:700;font-size:33px;line-height:1;padding:13px 24px;border-radius:999px;white-space:nowrap}}
+.rank{{position:absolute;left:28px;top:28px;width:136px;height:136px;border-radius:50%;background:{RED};color:#fff;border:6px solid #fff;font-family:'AB';font-size:76px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}}
 #word{{transform-origin:0 0}} #t2{{position:absolute;left:80px;text-shadow:0 4px 26px rgba(0,0,0,.6)}} .mk{{position:absolute;left:-48px;top:-92px;width:96px;height:96px;visibility:hidden;transform-origin:50% 96%}} .mk svg{{width:96px;height:96px;filter:drop-shadow(0 0 16px rgba(225,37,27,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
 .pin{{position:absolute;left:0;top:0;visibility:hidden}} .pin>div{{display:flex;align-items:center;gap:10px;background:{RED};color:#fff;font-weight:700;font-size:36px;padding:12px 26px 12px 18px;border-radius:999px;white-space:nowrap;max-width:900px;box-shadow:0 8px 30px rgba(0,0,0,.45);transform-origin:50% 0}}
 #outro{{position:absolute;left:80px;top:{300 + dy}px;right:60px}} #logo{{position:absolute;right:70px;top:{560 + dy}px;height:330px}} #osm{{position:absolute;left:84px;top:{790 + dy}px;font-size:23px;color:rgba(255,255,255,.8){';background:rgba(6,9,24,.72);padding:7px 14px;border-radius:9px;margin:4px 0 0 -4px' if fire else ''}}}
 @keyframes up{{from{{transform:translateY(110%)}}to{{transform:none}}}} @keyframes pop{{0%{{transform:scale(0)}}100%{{transform:scale(1)}}}} @keyframes unfold{{0%{{transform:scale(.05,.02);opacity:0}}30%{{opacity:1}}100%{{transform:none;opacity:1}}}}
 @keyframes fadeUp{{from{{transform:translateY(30px);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}} @keyframes kb{{from{{transform:scale(1.01)}}to{{transform:scale(1.07)}}}}
 @keyframes shrink{{from{{transform:translateY(74px) scale(var(--k))}}to{{transform:none}}}} @keyframes up2{{from{{transform:none;opacity:1}}to{{transform:translateY(-70px);opacity:0}}}}
-@keyframes in{{from{{opacity:0}}to{{opacity:1}}}} @keyframes out{{from{{opacity:1}}to{{opacity:0}}}}"""
+@keyframes chip{{from{{transform:translateX(-40px) scale(.8);opacity:0}}to{{transform:none;opacity:1}}}} @keyframes in{{from{{opacity:0}}to{{opacity:1}}}} @keyframes out{{from{{opacity:1}}to{{opacity:0}}}}"""
     js = f"""const E={json.dumps(E)},CB={CARD_BOTTOM},cl=(x,a,b)=>Math.min(b,Math.max(a,x)),$=q=>document.getElementById(q);
 function fit(){{document.querySelectorAll('.ti').forEach(t=>{{let f=62;while(f>36&&(t.scrollHeight>f*.98*2+6||t.scrollWidth>t.clientWidth+1)){{f-=2;t.style.fontSize=f+'px';}}}});
  document.querySelectorAll('.pin>div').forEach(p=>{{let f=36;while(f>22&&p.offsetWidth>900){{f-=1;p.style.fontSize=f+'px';}}}});}}
@@ -259,13 +280,14 @@ def _frames(url, fr, frames, workers):
             if i == len(browsers) - 1 or end - time.time() < 60: raise
 
 
-def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
-    """only: Liste von Sekunden → nur diese Bilder (Vorschau), sonst das ganze Reel mit Ton."""
+def render(events, voice_files, out_mp4, work, fmt, day, start, only=None, top=None):
+    """only: Liste von Sekunden → nur diese Bilder (Vorschau), sonst das ganze Reel mit Ton.
+    top: Top-5-Liste {thema, bpm}; events haben dann rank, meta, photos und chips [(Text, Anteil der gesprochenen Zeile)]."""
     from ..short import head
     work = pathlib.Path(work); fr = work / "frames"; fr.mkdir(parents=True, exist_ok=True)
     for f in fr.glob("*.jpg"): f.unlink()
     n = len(events); city, vs, shots, order = places(events)
-    S, D, total, hits, drop = timing(voice_files, n, len(order))
+    S, D, total, hits, drop = timing(voice_files, n, len(order), (top or {}).get("bpm"))
     for i, tb in zip(order, hits): vs[i]["tb"] = round(tb, 3)
     bounds = [(S[i + 1], S[i + 2]) for i in range(n)]
     P, lead = fly(city, shots, bounds, total)
@@ -273,10 +295,15 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     print(f"3D: {len(order)} Pins für {len(known)} Events mit bekanntem Ort (gleicher Ort = ein Pin), {pins:.1f} s alle im Bild, davon {alone:.1f} s nach dem letzten Einschlag")
     if len(shots[0]["seen"]) < len(known): print("WARNUNG: 3D: nicht alle Pins im Einstieg im Bild")
     fire = None
-    if head(fmt, start) == "Silvester":
+    if not top and head(fmt, start) == "Silvester":
         fire = feuerwerk.plan(P, vs, hits, drop, bounds, S[n + 1], total, int(str(start)[:4]) + 1); print(f"3D: Silvester, {len(fire)} Raketen")
-    px = [card_photo(e["photo"], work / f"card{i}.jpg") for i, e in enumerate(events)]
-    (work / "reel.html").write_text(build_html(events, vs, shots[0], P, city.lamps(), lead, S, bounds, total, fmt, day, px, start, fire), encoding="utf8")
+    if top:
+        events = [dict(e, chips=[(t, S[i + 1] + dur(voice_files[i + 1]) * q - .15) for t, q in e["chips"]]) for i, e in enumerate(events)]
+        txt = ("Top 5", H_.escape(top["thema"]), f"in {C.CITY}", "Speicher dir die Liste", "Alle Spots: Link in Bio")
+    else:
+        txt = (head(fmt, start), f"in {C.CITY}", day, "Mehr Events + Tickets", "Link in Bio")
+    px = [[card_photo(f, work / f"card{i}_{k}.jpg", h=SPOT_H if top else PHOTO_H) for k, f in enumerate(e.get("photos") or [e["photo"]])] for i, e in enumerate(events)]
+    (work / "reel.html").write_text(build_html(events, vs, shots[0], P, city.lamps(), lead, S, bounds, total, txt, px, fire), encoding="utf8")
     srv = _Server(work / "reel.html"); t0 = time.time()
     frames = [int(t * FPS) for t in only] if only else list(range(int(total * FPS)))
     try:
@@ -284,7 +311,7 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     finally:
         srv.close()
     print(f"3D: {len(frames)} Bilder in {time.time() - t0:.0f} s")
-    info = dict(S=S, D=D, TOTAL=total, style="3d", drop=round(drop, 3), hits=[round(h, 3) for h in hits])
+    info = dict(S=S, D=D, TOTAL=total, style="3d", events=events, drop=round(drop, 3), hits=[round(h, 3) for h in hits])
     if only: return info
     snd = strike(work / "strike.wav")
     mux(voice_files, S, total, work, fr, out_mp4, cuts=range(1, len(S)), fx=[(snd, h - FALL, .62 if k == len(hits) - 1 else .42) for k, h in enumerate(hits)],

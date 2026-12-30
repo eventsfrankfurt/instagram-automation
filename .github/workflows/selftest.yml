@@ -19,6 +19,22 @@ jobs:
       - run: pip install -q numpy pillow
       - name: Kompilieren
         run: python -m compileall -q efa tools
+      - name: 3D-Gesetz und Adress-Regel (Carl, 30.12.2026)
+        run: |
+          python - <<'EOF'
+          import itertools, json, pathlib
+          from efa.map3d import flug
+          for f in pathlib.Path("accounts").glob("*/account.json"):
+              c = json.loads(f.read_text(encoding="utf8")); on = set(c.get("map3d_formats") or []); acc = f.parent.name
+              want = set(c["formats"]) | {"top5"} if acc == "events.frankfurt" else set()
+              assert on == want, f"{acc}: 3D für {sorted(on)}, soll {sorted(want)}"
+          pairs = lambda x: sum(a == b for a, b in zip(x, x[1:]))
+          for n in range(2, 8):
+              for ids in itertools.product(range(3), repeat=n):
+                  if max(ids.count(k) for k in set(ids)) <= (n + 1) // 2:
+                      assert not pairs([ids[i] for i in flug.spread(list(ids))]), ids
+          print("3D für alle Formate von events.frankfurt, nie zweimal dieselbe Adresse hintereinander")
+          EOF
       - name: Auswahl und Hooks aller Accounts
         run: |
           python - <<'EOF'

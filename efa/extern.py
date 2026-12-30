@@ -9,6 +9,7 @@ Eingabe: out/<handle>/<format>/extern.json – Liste von Events, jedes Event:
   time       optional HH:MM
   venue      Pflicht  Location
   city       Pflicht  muss die Stadt des Accounts sein
+  address    für events.frankfurt immer angeben: Straße + Hausnummer (3D-Karte), z. B. "Kurt-Schumacher-Straße 45"
   url        Pflicht  https-Link zur offiziellen Event-/Ticketseite (Veranstalter, Location, Ticketshop)
   source     Pflicht  Anbieter, z. B. "Eventim", "Reservix", "Batschkapp"
   photo_url  Pflicht  https-Link zu einem echten Foto (Pressebild, Plakat, Location) – keine Symbolbilder
@@ -75,7 +76,7 @@ def to_raw(x):
         "id": "ext_" + hashlib.sha1(key.encode()).hexdigest()[:10],
         "name": x["title"], "start_date": x["date"], "end_date": x.get("end_date") or x["date"],
         "start_time": (x.get("time") or "") + (":00" if x.get("time") else ""),
-        "venue": {"name": x["venue"]}, "address": {"city": x["city"]},
+        "venue": {"name": x["venue"], "formatted_address": x.get("address")}, "address": {"city": x["city"]},
         "main_category": {"name": cat}, "categories": [{"name": cat, "is_main": True}],
         "description": x.get("description") or "", "share_url": x["url"],
         "is_free_event": "frei" in price.lower() or "gratis" in price.lower() or "kostenlos" in price.lower(),

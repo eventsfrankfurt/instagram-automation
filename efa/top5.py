@@ -13,13 +13,15 @@ Je Spot genau 3 Punkte (Carl 17.12.2026, gilt für JEDES Thema), in dieser Reihe
 
 Reel im Stil des Kurz-Reels: kein Intro-Bild, gesprochen nur „Top 5 Date-Spots in Frankfurt!“, Countdown #5 → #1,
 je Spot Foto randlos + Platz + Name + Stadtteil, die 3–4 Vorteile erscheinen als Chips, wenn die Stimme sie sagt.
+Seit 30.12.2026 (Carl) als 3D-Kamerafahrt von Spot zu Spot (efa/map3d, account.json → map3d_formats "top5"); dieses Layout ist der Ersatz, falls 3D nicht klappt.
 Kopfzeile „TOP 5 · <THEMA> · IN FRANKFURT“ immer sichtbar. Outro mit Speichern-Aufruf + Link in Bio. Musik-Drop auf Sekunde 0.
 
   python3 -m efa.top5 --account events.frankfurt --spots spots/date-spots.json --out DIR [--silent] [--date YYYY-MM-DD]
   python3 -m efa.top5 … --archive   → accounts/<handle>/posts/top5/<datum>/ (postet dann der Autopost-Workflow)
 """
-import argparse, asyncio, datetime as dt, html as H, json, pathlib, re, shutil, urllib.request, zipfile
+import argparse, asyncio, datetime as dt, html as H, json, os, pathlib, re, shutil, urllib.request, zipfile
 from . import config as C
+from .map3d import flug
 
 W, H_ = 1080, 1920
 ZAHL = {1: "eins", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}
@@ -206,10 +208,36 @@ def caption(data):
             + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\n" + tags)
 
 
+def place_ids(order): return flug.place_ids([dict(address=s.get("adresse")) for s in order])      # nur gleiche Straße + Nummer, nicht „in der Nähe“
+
+
+def map_events(order, photos, parts):
+    """Spots für die 3D-Kamerafahrt: Karte mit Platz, Name, Stadtteil und drei Punkten; am Gebäude steht die Adresse."""
+    out = []
+    for s, ps, (head, vs) in zip(order, photos, parts):
+        total, pos, chips = len(head) + sum(len(v) + 2 for v in vs), len(head), []
+        for v, said in zip(s["vorteile"][:4], vs): chips.append((v["text"], pos / total)); pos += len(said) + 2      # Sprechtempo ≈ gleichmäßig
+        out.append(dict(title=s["name"], venue=s["name"], address=s.get("adresse"), geo=s.get("geo"), rank=s["rang"], photos=[str(p) for p in ps], chips=chips,
+                        label=(s.get("adresse") or s["name"]).split(",")[0], meta=" · ".join(x for x in (s.get("stadtteil"), s.get("art")) if x)))
+    return out
+
+
 def render(data, order, photos, parts, files, out, work, silent=False, chrome=None):
     """Bilder, Ton und Musik → out/reel.mp4; order/photos/parts/files in der Reihenfolge des Reels. Gibt die Länge zurück."""
     from .reel import dur, _frames, mux
     from .gens.common import ig_export, add_music
+    music = (C.ACCOUNT_CFG or {}).get("music_top5") or {}
+    if "top5" in (C.ACCOUNT_CFG.get("map3d_formats") or []):   # Kamerafahrt von Spot zu Spot (Carl, 30.12.2026); klappt sie nicht, bisheriges Layout
+        try:
+            from .map3d import reel3d
+            info = reel3d.render(map_events(order, photos, parts), files, out / "reel.mp4", work, "top5", "", "2000-01-01", top=dict(thema=data["thema"], bpm=music.get("bpm")))
+            for s, e in zip(order, info["events"]): s["geo"] = e.get("geo")
+            if not silent: add_music(out / "reel.mp4", info["drop"], music=music or None)      # Drop auf den ersten Spot
+            ig_export(out / "reel.mp4", out / "reel.mp4")
+            return info["TOTAL"]
+        except (Exception, SystemExit) as e:
+            print(f"WARNUNG: 3D-Top-5 fehlgeschlagen ({e!r}) – bisheriges Layout")
+            if os.environ.get("GITHUB_ACTIONS"): print("::warning::3D-Top-5 fehlgeschlagen, bisheriges Layout gebaut (Grund im Log)")
     D = [dur(v) + GAP for v in files]
     D = [max(d, SPOT_MIN) if 1 <= i <= 5 else d for i, d in enumerate(D)]
     S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
@@ -242,6 +270,9 @@ def build(spots_file, out, date, silent=False, chrome=None):
             if len(v.get("sprechen", "").split()) > 9:
                 raise SystemExit(f"{s['name']}: Satz zu lang (max. 9 Wörter): {v['sprechen']}")
     order = sorted(spots, key=lambda x: -x["rang"])
+    if any(not s.get("adresse") for s in spots): raise SystemExit("Jeder Spot braucht eine adresse (Straße + Hausnummer) für die 3D-Karte")
+    if double := flug.doubles(place_ids(order)):      # Carl, 30.12.2026: nie zweimal dieselbe Adresse hintereinander
+        raise SystemExit(f"{order[double[0] - 1]['name']} und {order[double[0]]['name']} haben dieselbe Adresse – Plätze tauschen, dass ein anderer Spot dazwischen liegt")
     photos = fetch_photos(order, out / "img")
     lines, parts = lines_for(data)
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
@@ -263,7 +294,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],
              start=date, end=date, spots_file=str(spots_file), voice_model=model,
              events=[dict(id=f"spot{s['rang']}", title=s["name"], venue=s.get("stadtteil"), photo=str(photos[i][0]), real_photo=True,
-                          photo_kind="event", credit=" ", date=date, multi=True, url=s.get("website"))
+                          photo_kind="event", credit=" ", date=date, multi=True, url=s.get("website"), address=s.get("adresse"), geo=s.get("geo"))
                      for i, s in enumerate(order)])
     # Cover-Foto: am liebsten mit Menschen, sonst #1 zuerst
     p["events"].sort(key=lambda e: e["id"] != "spot1")

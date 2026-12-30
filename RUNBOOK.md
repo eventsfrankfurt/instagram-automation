@@ -55,7 +55,11 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    (z. B. „ab 6 €“ = günstigstes Event)? Sonst Hook in allen drei Stellen gleich anpassen.
 5. `python3 -m efa.run enrich --account $ACCOUNT --format $FORMAT`, dann Recherche wie unten in „Lauf B“, Schritt 3.
    `lines.txt` und Captions an die geprüften Fakten anpassen.
-6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (GEMINI_API_KEY muss in der Umgebung gesetzt sein;
+   **events.frankfurt:** nie zweimal hintereinander dieselbe Adresse (Carl, 30.12.2026). `plan` sortiert schon so; wer Events von Hand
+   tauscht, achtet selbst darauf – sonst bricht `render` ab. Andere Anbieter brauchen `address` (Straße + Hausnummer) in extern.json.
+6. `python3 -m efa.run render --account $ACCOUNT --format $FORMAT` (**events.frankfurt: im Hintergrund starten** und auf das Ende warten –
+   die 3D-Kamerafahrt braucht 5–20 min, länger als ein normaler Befehl laufen darf; nicht abbrechen. Steht „WARNUNG: 3D-Reel
+   fehlgeschlagen“ im Log: einmal mit `--reuse-voice` neu bauen, klappt es wieder nicht, das normale Kurz-Reel ablegen und melden.) (GEMINI_API_KEY muss in der Umgebung gesetzt sein;
    fehlt er: abbrechen und melden – nie mit `--silent` (nur für Tests) ablegen oder posten).
    `voice/voice_check.txt` gegen `lines.txt`, die Thumbnails und 3–4 Standbilder aus `reel.mp4` (ffmpeg) prüfen.
    Bei Fehlern korrigieren und neu rendern (`--reuse-voice`, wenn nur der Schnitt falsch ist).
@@ -93,7 +97,10 @@ Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–1
      Kein Google Maps, Tripadvisor, Yelp, Instagram, Stock.
    - Betriebsferien am Posttag prüfen; geschlossene Spots nicht nehmen.
    - Format wie `spots/date-spots.json` (thema, thema_gesprochen, outro, hashtags, recherche, spots[rang 1–5]).
+   - `adresse` immer mit Straße + Hausnummer (3D-Karte, Carl 30.12.2026). Zwei Spots mit derselben Adresse nie auf benachbarte Plätze.
 4. Bauen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --date <Posttag>` (out vorher leeren).
+   **Im Hintergrund starten** und warten: 3D-Kamerafahrt von Spot zu Spot, 5–20 min. Im Log prüfen: „Überblick zeigt 5 von 5 Orten“, kein „KEIN ORT“,
+   keine „WARNUNG“ (sonst Adresse korrigieren bzw. Koordinaten in `efa/map3d/venues.json` eintragen und neu bauen; gleiche Sätze → Stimme wird wiederverwendet).
    Prüfen: Länge ≤ 60 s, lines.txt = Skript, 4 Frames ansehen (Spot 5, Spot 1, Outro), Cover `thumb_reel.png`.
 5. Ablegen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --archive`
    (legt auch `trial_kit.tar` für die 2 Trial-Versionen ab – mit committen, Rest macht GitHub).

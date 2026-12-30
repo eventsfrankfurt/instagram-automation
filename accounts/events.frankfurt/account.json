@@ -124,7 +124,7 @@
     "drop": 17.0,
     "bpm": 115
   },
-  "map3d_formats": ["heute", "morgen"],
+  "map3d_formats": ["heute", "morgen", "woche", "wochenende", "monat", "top5"],
   "short_formats": [
     "heute",
     "morgen",
@@ -135,7 +135,7 @@
   "music_top5": {
     "file": "assets_music/infraction_stylish_vlog_event_lofi.mp3",
     "volume": 0.304,
-    "drop": 4.0,
+    "drop": 4.0, "bpm": 164,
     "quelle": "Stylish Vlog Event Lo-Fi – Infraction (No Copyright Music), Ausschnitt ab 2:05 des Originals; Drop 2:09 = Sekunde 4 (Carl 17.12.2026)"
   }
 }

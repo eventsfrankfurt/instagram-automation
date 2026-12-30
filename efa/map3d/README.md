@@ -21,8 +21,9 @@ Orte außerhalb des Bildes bekommen keinen Einschlag. Der Ton des Einschlags wir
 **Einstieg zeigt immer alle Pins** (Carl, 30.12.2026): `flug.overview` rückt so weit weg, bis alle Orte im Bild sind; enge Nachbarn kippen auseinander, gleicher Ort = ein Pin. Kontrolle im Log: „n Pins für n Events …, x s alle im Bild“.
 **Fenster sind fest am Haus verankert** (30.12.2026): Wandrichtung gerundet (`wall`), Zufall ganzzahlig (`hw`) – dieselben Fenster leuchten bei jeder Kamera und in jedem Browser. Nicht durch Zufall aus Weltkoordinaten ersetzen.
 **Tempo auf GitHub** (gemessen 30.12.2026 auf 3 Rechnern): SwiftShader mit 4-fach-Glättung 3,4–3,7 s je Bild, Mesa/llvmpipe ohne 0,7–0,9 s. Deshalb dort Chrome mit Mesa (`MESA_ARGS`, erzwingen mit `MAP3D_GL=mesa`), 4-fach-Glättung nur im Überblick, danach FXAA an Gebäudekanten. In Claude-Sitzungen ist SwiftShader schneller. Kein `--use-angle=swiftshader`. Reihenfolge bei Fehlern: Chrome mit Mesa → Chrome → Playwright-Chromium. Nach 35 min (`MAP3D_MAX_S`) gibt 3D auf und das normale Kurz-Reel wird gebaut.
-Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "morgen"]`). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel.
-Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
+Formate: `account.json` → `map3d_formats` (events.frankfurt: alle, auch `top5` und die Trial-Versionen – Carl, 30.12.2026). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel, `efa.top5` das bisherige Layout.
+Reihenfolge: `flug.spread` trennt Events mit derselben Adresse (nie zweimal hintereinander).
+Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort oder Haus fehlt im Stadtmodell (z. B. Hochhaus ONE/NFT Skybar) → Leuchtring statt markiertem Haus
 (Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard: Zahl der Kerne, höchstens 4).
 
 ## Silvester (Feuerwerk)
