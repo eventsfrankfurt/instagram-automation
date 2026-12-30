@@ -1,0 +1,34 @@
+{
+  "history": [
+    {
+      "account": "events.frankfurt",
+      "ordner": "accounts/events.frankfurt/posts/top5/2026-12-18",
+      "at": "2026-12-30T12:40:53+00:00",
+      "published": false,
+      "steps": [
+        {
+          "step": "token_ok",
+          "at": "2026-12-30T12:40:54+00:00",
+          "follower": 220
+        },
+        {
+          "step": "probe_abgelehnt",
+          "at": "2026-12-30T12:40:54+00:00",
+          "code": 400,
+          "antwort": {
+            "message": "Invalid parameter",
+            "code": 100,
+            "type": "OAuthException",
+            "error_subcode": 2207075,
+            "is_transient": false,
+            "error_user_msg": "Die in den Konfigurationsparametern des Test-Reels angegebene Abschlussstrategie „UNGUELTIG“ ist unbekannt.",
+            "error_user_title": "Unbekannte Abschlussstrategie für Test-Reels",
+            "fbtrace_id": "ASBtgGPaIP-lmUhisUY359N"
+          }
+        }
+      ],
+      "follower": 220,
+      "error": "Probe scheiterte aus einem anderen Grund, trial_params nicht bestätigt: {'message': 'Invalid parameter', 'code': 100, 'type': 'OAuthException', 'error_subcode': 2207075, 'is_transient': False, 'error_user_msg': 'Die in den Konfigurationsparametern des Test-Reels angegebene Abschlussstrategie „UNGUELTIG“ ist unbekannt.', 'error_user_title': 'Unbekannte Abschlussstrategie für Test-Reels', 'fbtrace_id': 'ASBtgGPaIP-lmUhisUY359N'}"
+    }
+  ]
+}
