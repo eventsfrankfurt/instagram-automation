@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Romeo & Julia – Liebe ist alles",
+  "date": "2026-12-31",
+  "time": "19:30",
+  "venue": "Alte Oper",
+  "city": "Frankfurt am Main",
+  "category": "Musical",
+  "price": "ab 69,99 €",
+  "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18801",
+  "source": "Alte Oper Frankfurt",
+  "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+  "credit": "Bild: Imke Trapp / Alte Oper",
+  "popularity": 8,
+  "popularity_reason": "Laut Alte Oper 'eines der aktuell erfolgreichsten deutschsprachigen Musicals' (Peter Plate/Rosenstolz), nach umjubelten Serien in Berlin 2026 erstmals auf Tour; Großer Saal; kein Ausverkauft-Hinweis auf der Terminseite",
+  "tickets_available": true,
+  "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+  "description": "Das Pop-Musical von Peter Plate und Ulf Leo Sommer mit dem Rosenstolz-Hit 'Liebe ist alles' – erstmals auf Tour in Frankfurt."
+ },
+ {
+  "title": "Heat New Years Eve",
+  "date": "2026-12-31",
+  "time": "23:00",
+  "venue": "Adam Riese",
+  "city": "Frankfurt am Main",
+  "category": "Party",
+  "price": "ab 45,20 €",
+  "url": "https://ra.co/events/2537892",
+  "source": "Resident Advisor (offizieller Ticketverkauf)",
+  "photo_url": "https://images.ra.co/0c804d2f8f17080b0093ebc95839d5230ba222c5.png",
+  "credit": "Bild: We Are Together Frankfurt / Resident Advisor",
+  "popularity": 7,
+  "popularity_reason": "Zweitbeliebteste Frankfurter Silvesterparty auf Resident Advisor (35 Zusagen, Stand 30.12.); 'Heat'-Reihe von We Are Together; General-Admission-Tickets für 45,20 € laut RA noch verfügbar",
+  "tickets_available": true,
+  "spoken": "Hiet New Years Iiv im Adam Riese",
+  "description": "Silvester-Rave der Heat-Reihe im Adam Riese an der Mainzer Landstraße – mit Secret Line-up."
+ }
+]

@@ -1,0 +1,442 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "hook": {
+  "spoken": "Das sind 5 Pläne für heute in Frankfurt. Einer davon ist bestimmt eurer.",
+  "screen": "5 Pläne für euch",
+  "id": "pool:teaser1",
+  "full": true,
+  "ctx": {
+   "n": 5,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Comedy",
+   "k2": "Konzert"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-30",
+ "end": "2026-12-30",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Mittwoch, 30. Dezember",
+  "word": "Heute",
+  "sub": "Mi 30. Dezember · 5 Tipps"
+ },
+ "intro_title": "Was geht heute?",
+ "intro_pill": "Mittwoch, 30. Dezember",
+ "events": [
+  {
+   "id": "evnt_mgafejfd92",
+   "name": "Der Nussknacker - Der Nussknacker",
+   "title": "Der Nussknacker - Der Nussknacker",
+   "tag": "Ballett & Tanz",
+   "when": "19:00 Uhr",
+   "info": "19:00 Uhr · Jahrhunderthalle Frankfurt · ab 49,50 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_e0747cdd2c.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-30",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/der-nussknacker-der-nussknacker-evnt_mgafejfd92",
+   "main": "Kultur & Shows",
+   "spoken": "Der Nussknacker",
+   "spoken_when": "Um 19 Uhr",
+   "price": "ab 49,50 €",
+   "time": "19:00",
+   "spoken_t": "Der Nussknacker",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Ballett & Tanz",
+   "price_eur": 49.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/der-nussknacker-der-nussknacker-evnt_mgafejfd92",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/der-nussknacker-der-nussknacker-evnt_mgafejfd92",
+    "description": "Tickets für Der Nussknacker Der Nussknacker in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229709176314&table=false&choiceSelectionDone=false&productId=10229709048178&tourId=10229381621352"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/ab8fe01a-d293-478e-8461-f1797dbc91ff.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_488586e4cc",
+   "name": "Unheilig & Special Guests – Liebe, Glaube, Monster Tour",
+   "title": "Unheilig & Special Guests",
+   "tag": "Konzert",
+   "when": "19:15 Uhr",
+   "info": "19:15 Uhr · Festhalle Frankfurt",
+   "venue": "Festhalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_8e0a459811.jpg",
+   "credit": "Bild: Ingo Fischer / Festhalle",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.911,
+   "photo_bg": null,
+   "date": "2026-12-30",
+   "multi": false,
+   "score": 800.0,
+   "share_url": "https://festhalle.messefrankfurt.com/frankfurt/en/event-calendar/unheilig.html",
+   "main": "Konzert",
+   "spoken": "Unheilig in der Festhalle",
+   "spoken_when": "Um 19 Uhr 15",
+   "price": "",
+   "time": "19:15",
+   "spoken_t": "Unheilig in der Festhalle",
+   "spoken_v": "Festhalle Frankfurt",
+   "kind": "Konzert",
+   "price_eur": null,
+   "source": "Festhalle Frankfurt",
+   "extern": true,
+   "url": "https://festhalle.messefrankfurt.com/frankfurt/en/event-calendar/unheilig.html",
+   "photo_url": "https://festhalle.messefrankfurt.com/content/dam/eventsearch/keyvisuals/10001192202601.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_e06925a685",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-30",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18799",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "19:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18799",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_b5rhjkdbjo",
+   "name": "hart aber fake 2.0",
+   "title": "hart aber fake 2.0",
+   "tag": "Kabarett",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Theater Die Schmiere · ab 19,50 €",
+   "venue": "Theater Die Schmiere",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_b8a74073f9.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.501,
+   "photo_bg": {
+    "lr": "#040402",
+    "tb": null
+   },
+   "date": "2026-12-30",
+   "multi": false,
+   "score": 18.0,
+   "share_url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjkdbjo",
+   "main": "Kultur & Shows",
+   "spoken": "hart aber fake 2.0",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 19,50 €",
+   "time": "20:00",
+   "spoken_t": "hart aber fake 2.0",
+   "spoken_v": "Theater Die Schmiere",
+   "kind": "Kabarett",
+   "price_eur": 19.5,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjkdbjo",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/hart-aber-fake-20-evnt_b5rhjkdbjo",
+    "description": "Ein aktuelles Szenen-Kabarett-Programm der Schmiere mit Gabriele Meyer, Effi B. Rolfs und Jan-Markus Dieckmann.\nhart aber fake - fragen Sie ihren Algorythmus oder gehen Sie einfach in die Schmiere.\n20 Fakes und Fakten, Szenen und Momente.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-hart-aber-fake-20-in-frankfurt-am-main-die-schmiere-am-30-12-2026/e2598696"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_279052_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_e61a5pir6v",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "title": "Oh mein Gott!",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Kulturhaus Frankfurt · ab 25,40 €",
+   "venue": "Kulturhaus Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/frankfurtforgirls/heute/img/event_6e811e9325.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.25,
+   "photo_bg": null,
+   "date": "2026-12-30",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61a5pir6v",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Oh mein Gott",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 25,40 €",
+   "time": "20:00",
+   "spoken_t": "Oh mein Gott",
+   "spoken_v": "Kulturhaus Frankfurt",
+   "kind": "Theater",
+   "price_eur": 25.4,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61a5pir6v",
+   "photo_url": null,
+   "louco": {
+    "share_url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61a5pir6v",
+    "description": "Ist es ein prominenter Politiker, ein Agent des Mossad? - \"Nennen Sie mich G.\" ist alles, was er zu seiner Identität äußert. Er bittet um eine Therapiestunde, andernfalls droht er mit Selbstmord. In der Sitzung stellt sich heraus, dass es sich um niemand Geringeren als Gott höchstpersönlich handelt, der.in einer tiefen Depression steckt. Er droht damit, sich und seine Schöpfung auszulöschen. Ela bleibt nur eine Stunde Zeit, ihren inneren Konflikt mit Gott zu überwinden, seine Pläne zu ändern und somit die Welt zu retten.\n\nAnat Gov hat mit OH GOTT ein vergnügliches, intelligentes und berührendes Theaterstück geschrieben in dem so existenzielle Fragen wie die der Beziehung des Menschen zu Gott verhandelt werden. Quasi nebenbei erfährt noch eine Menge über das alte Testament. Sie gehört zu Israels bedeutendsten Autorinnen. Ihre Stücke feierten national wie international große Erfolge. OH GOTT wurde 2010 von der European Theatre Convention unter die „120 best Contemporary European Plays“ gewählt und in viele Sprachen übersetzt. Anat Gov starb im Dezember 2012 mit 58 Jahren.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-oh-mein-gott-komoedie-von-anat-gov-in-frankfurt-am-main-kulturhaus-frankfurt-am-30-12-2026/e2618636"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_e06925a685",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-30",
+   "venue": "Alte Oper",
+   "score": 803.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "ext_488586e4cc",
+   "name": "Unheilig & Special Guests – Liebe, Glaube, Monster Tour",
+   "date": "2026-12-30",
+   "venue": "Festhalle Frankfurt",
+   "score": 800.0,
+   "source": "Festhalle Frankfurt"
+  },
+  {
+   "id": "evnt_b5rhjkdbjo",
+   "name": "hart aber fake 2.0",
+   "date": "2026-12-30",
+   "venue": "Theater Die Schmiere",
+   "score": 18.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mgafejfd92",
+   "name": "Der Nussknacker - Der Nussknacker",
+   "date": "2026-12-30",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_e61a5pir6v",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "date": "2026-12-30",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "836a2cc8b16862fa73438149562c33a56ae95040",
+  "event": "evnt_e61a5pir6v"
+ }
+}
