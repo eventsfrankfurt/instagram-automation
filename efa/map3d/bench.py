@@ -31,7 +31,7 @@ async def main():
     os.system("lscpu | grep -E 'Model name|^CPU\\(s\\)|Thread|L3|MHz'; free -g | sed -n 2p; df -h /dev/shm | tail -1")
     L5 = {"LP_NATIVE_VECTOR_WIDTH": "512"}
     V = [("SwiftShader", 4, {}), ("SwiftShader 1 Browser", 1, {}), ("Chromium", 4, dict(br="Chromium")), ("Chromium Glättung 0", 4, dict(br="Chromium", msaa=0)), ("Mesa", 4, dict(args=EGL)), ("Mesa Glättung 0", 4, dict(args=EGL, msaa=0)), ("Mesa 512", 4, dict(args=EGL, env=L5)),
-         ("Glättung 0", 4, dict(msaa=0)), ("Glättung 0, halbe Auflösung", 4, dict(msaa=0, w=540, h=960)), ("Glättung 0, ohne Häuser", 4, dict(msaa=0, nob=1)), ("Glättung 0, ohne Bäume", 4, dict(msaa=0, notrees=1)), ("Glättung 0, ohne Effekte", 4, dict(msaa=0, nofx=1))]
+         ("Glättung 0", 4, dict(msaa=0)), ("FXAA", 4, dict(msaa=0, fxaa=1)), ("Glättung 0, halbe Auflösung", 4, dict(msaa=0, w=540, h=960)), ("Glättung 0, ohne Häuser", 4, dict(msaa=0, nob=1)), ("Glättung 0, ohne Bäume", 4, dict(msaa=0, notrees=1)), ("Glättung 0, ohne Effekte", 4, dict(msaa=0, nofx=1))]
     if len(sys.argv) > 2: V = [v for i, v in enumerate(V) if str(i) in sys.argv[2]]
     os.system('cat /sys/kernel/mm/transparent_hugepage/enabled; uname -r; nproc; sysctl -n kernel.perf_event_paranoid')
     for n, w, k in V:

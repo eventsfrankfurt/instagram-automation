@@ -243,6 +243,14 @@ void main(){ vec3 c=texture2D(tex,vU).rgb+texture2D(ba,vU).rgb*.50+texture2D(bb,
   c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.12);
   vec2 q=(vU-.5)*vec2(.9,1.); c*=1.-dot(q,q)*.62; c=pow(clamp(c,0.,1.),vec3(1./2.2)); gl_FragColor=vec4(c,1.); }`, { tex: { value: null }, ba: { value: null }, bb: { value: null }, uE: { value: CFG.exposure || .80 } });
 
+// Kantenglättung im fertigen Bild (FXAA): halb so teuer wie 4-fach-Abtastung (msaa)
+const fxRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
+const fxPass = pass(`uniform sampler2D tex; uniform vec2 px; float L(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
+void main(){ vec3 M=texture2D(tex,vU).rgb; float nw=L(texture2D(tex,vU+vec2(-1.,-1.)*px).rgb),ne=L(texture2D(tex,vU+vec2(1.,-1.)*px).rgb),sw=L(texture2D(tex,vU+vec2(-1.,1.)*px).rgb),se=L(texture2D(tex,vU+vec2(1.,1.)*px).rgb),m=L(M);
+  float lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se))); if(hi-lo<max(.03,hi*.10)){ gl_FragColor=vec4(M,1.); return; }
+  vec2 d=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se)); float q=max((nw+ne+sw+se)*.03125,.0078); d=clamp(d/(min(abs(d.x),abs(d.y))+q),-8.,8.)*px;
+  vec3 a=.5*(texture2D(tex,vU+d*(1./3.-.5)).rgb+texture2D(tex,vU+d*(2./3.-.5)).rgb), b=a*.5+.25*(texture2D(tex,vU-d*.5).rgb+texture2D(tex,vU+d*.5).rgb); float lb=L(b); gl_FragColor=vec4(lb<lo||lb>hi?a:b,1.); }`, { tex: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) } });
+
 // ---------- Laden ----------
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('city'), antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setSize(W, H, false); renderer.autoClear = false; renderer.info.autoReset = false; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -359,7 +367,8 @@ window.cityRender = function (t) {
   brPass.uniforms.tex.value = mbRT.texture; blit(brPass, b1);
   const blur = (a, b, n) => { for (let i = 0; i < n; i++) { blPass.uniforms.tex.value = a.texture; blPass.uniforms.d.value.set(1 / a.width, 0); blit(blPass, b); blPass.uniforms.tex.value = b.texture; blPass.uniforms.d.value.set(0, 1 / a.height); blit(blPass, a); } };
   blur(b1, b1b, 1); blPass.uniforms.tex.value = b1.texture; blPass.uniforms.d.value.set(1 / b1.width, 0); blit(blPass, b2); blur(b2, b2b, 2);
-  outPass.uniforms.tex.value = mbRT.texture; outPass.uniforms.ba.value = b1.texture; outPass.uniforms.bb.value = b2.texture; blit(outPass, null);
+  outPass.uniforms.tex.value = mbRT.texture; outPass.uniforms.ba.value = b1.texture; outPass.uniforms.bb.value = b2.texture; blit(outPass, CFG.fxaa ? fxRT : null);
+  if (CFG.fxaa) { fxPass.uniforms.tex.value = fxRT.texture; blit(fxPass, null); }
   // Ankerpunkte der Venues im Bild (für Strich und Schild)
   const P = (x, y, z) => { v3.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const b = v3.z > -1; v3.applyMatrix4(cam.projectionMatrix); return [(v3.x * .5 + .5) * W, (.5 - v3.y * .5) * H, b]; };
   return venues.map(v => ({ top: P(v.ax ?? v.x, v.ay ?? v.y, v.h), low: v.box ? Math.max(...[[0, 1], [2, 1], [2, 3], [0, 3]].map(([a, b]) => P(v.box[a], v.box[b], 0)[1])) : P(v.x, v.y, 0)[1] + 20 }));
