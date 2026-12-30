@@ -208,6 +208,7 @@ def project_from(c, target, pts):
     return np.stack([540 + 960 * k * (q @ r) / z, 960 - 960 * (k * (q @ u) / z - SHIFT), z], 1)
 
 
+PIN_W, PIN_H = 70, 92                  # Platz, den ein Pin im Einstieg braucht (Pixel)
 BOX = (125, 945, 700, 1540)            # hier müssen im Einstieg alle Pins liegen (unter dem Titel, über der Instagram-Leiste)
 
 
@@ -243,6 +244,19 @@ def pins_shown(P, vs, seen, t0, t1, fps=FPS):
     n = 0; X = np.array([[vs[i].get("ax", vs[i]["x"]), vs[i].get("ay", vs[i]["y"]), vs[i]["h"]] for i in seen] or [[*SKYLINE, 0.0]])
     for f in range(int(t0 * fps), int(t1 * fps)): n += bool(inside(project_from(P[f, :3], P[f, 3:], X), 60).all())
     return n / fps
+
+
+def pin_lifts(P, vs, seen, t0, t1, fps=FPS):
+    """Pins stehen immer senkrecht (Carl, 30.12.2026: „teilweise schräg, so nicht“). Wo sich zwei verdecken würden, rückt der hintere auf
+    einem geraden Stiel nach oben. Liefert je Pin in seen, um wie viele Pixel; gilt für den ganzen Einstieg, damit nichts springt."""
+    if not seen: return {}
+    X = np.array([[vs[i].get("ax", vs[i]["x"]), vs[i].get("ay", vs[i]["y"]), vs[i]["h"]] for i in seen])
+    Q = np.array([project_from(P[f, :3], P[f, 3:], X)[:, :2] for f in range(int(t0 * fps), max(int(t0 * fps) + 1, int(t1 * fps)))])      # Bild × Pin × (x, y)
+    up = {}
+    for k in sorted(range(len(seen)), key=lambda k: -Q[:, k, 1].mean()):                                        # vorne zuerst, die bleiben am Boden
+        hit = lambda u: any(((abs(Q[:, k, 0] - Q[:, j, 0]) < PIN_W) & (abs(Q[:, k, 1] - u - Q[:, j, 1] + v) < PIN_H)).any() for j, v in up.items())
+        up[k] = next(u for u in range(0, 4000, 4) if not hit(u))
+    return {seen[k]: u for k, u in up.items()}
 
 
 def flight(a, b):

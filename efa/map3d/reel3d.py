@@ -148,7 +148,7 @@ def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, txt, px, fire=N
     fs = bounds[0][0] - lead[0] * .5; big = min(2.3, 900 / (wsz * .80 * len(word) + 48)); csz = min(118, int(900 / (.72 * len(line)))); lsz = min(44, int((900 - wsz * .80 * len(word) - 48) / (.72 * len(line))))
     dot = lambda e: f"<circle cx='12' cy='9' r='5.2' fill='{WHITE}'/><text x='12' y='12.1' text-anchor='middle' font-family='AB' font-size='8.6' fill='{RED}'>{e['rank']}</text>" if e.get("rank") else f"<circle cx='12' cy='9' r='2.7' fill='{WHITE}'/>"
     pin = lambda e: f"<svg viewBox='0 0 24 24'><path fill='{RED}' stroke='{WHITE}' stroke-width='1.5' d='M12 1.6a7.4 7.4 0 0 0-7.4 7.4c0 5.3 7.4 13.6 7.4 13.6s7.4-8.3 7.4-13.6A7.4 7.4 0 0 0 12 1.6z'/>{dot(e)}</svg>"
-    html.append(f"""{"".join(f"<div class='mk' id='m{i}'>{pin(events[i])}</div>" for i, v in enumerate(vs) if v.get('tb') is not None)}
+    html.append(f"""{"".join(f"<div class='mk' id='m{i}'>{f"<i style='top:{90 - v['up']}px;height:{v['up'] + 2}px'></i>" if v.get('up') else ''}<div style='transform:translateY({-v.get('up', 0)}px)'>{pin(events[i])}</div></div>" for i, v in enumerate(vs) if v.get('tb') is not None)}
       <div id='t2' style='top:{int(186 + 74 + (wsz * .92 + 24) * big + 26)}px;{a('up2', .35, fs + .05, 'ease-in')}'><div class='disp' style='color:{WHITE};font-size:{csz}px;white-space:nowrap'>{line}</div><div class='day' style='font-size:{40 if line.startswith('in ') else 60}px;margin-top:18px'>{sub}</div></div>
       <div id='bars' style='{a('in', .3, fs + .6)}'><div style='display:flex;gap:10px;flex:1;{a('out', .3, s)}'>{segs}</div></div>
       <div id='head' style='{a('out', .3, s)}'><div class='disp' id='word' style='--k:{big:.3f};{a('shrink', .6, fs + .05, 'cubic-bezier(.6,0,.2,1)')};background:{RED};color:{WHITE};font-size:{wsz}px;padding:16px 24px 8px;border-radius:14px;white-space:nowrap'>{word}</div>
@@ -178,7 +178,7 @@ def build_html(events, vs, ov, P, lamps, lead, S, bounds, total, txt, px, fire=N
 .meta{{color:rgba(255,255,255,.88);font-weight:700;font-size:31px;line-height:1.15}} .ti{{font-family:'AB';text-transform:uppercase;color:#fff;font-size:62px;line-height:.98;letter-spacing:-1px;overflow-wrap:break-word}}
 .chips{{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:18px}} .chip{{background:{C.CREAM};color:{INK};font-weight:700;font-size:33px;line-height:1;padding:13px 24px;border-radius:999px;white-space:nowrap}}
 .rank{{position:absolute;left:28px;top:28px;width:136px;height:136px;border-radius:50%;background:{RED};color:#fff;border:6px solid #fff;font-family:'AB';font-size:76px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}}
-#word{{transform-origin:0 0}} #t2{{position:absolute;left:80px;text-shadow:0 4px 26px rgba(0,0,0,.6)}} .mk{{position:absolute;left:-48px;top:-92px;width:96px;height:96px;visibility:hidden;transform-origin:50% 96%}} .mk svg{{width:96px;height:96px;filter:drop-shadow(0 0 16px rgba(225,37,27,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
+#word{{transform-origin:0 0}} #t2{{position:absolute;left:80px;text-shadow:0 4px 26px rgba(0,0,0,.6)}} .mk{{position:absolute;left:-48px;top:-92px;width:96px;height:96px;visibility:hidden;transform-origin:50% 96%}} .mk i{{position:absolute;left:45px;width:6px;border-radius:3px;background:{WHITE};box-shadow:0 0 0 2px {RED},0 0 14px rgba(225,37,27,.9)}} .mk>div{{position:relative}} .mk svg{{display:block;width:96px;height:96px;filter:drop-shadow(0 0 16px rgba(225,37,27,.9)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
 .pin{{position:absolute;left:0;top:0;visibility:hidden}} .pin>div{{display:flex;align-items:center;gap:10px;background:{RED};color:#fff;font-weight:700;font-size:36px;padding:12px 26px 12px 18px;border-radius:999px;white-space:nowrap;max-width:900px;box-shadow:0 8px 30px rgba(0,0,0,.45);transform-origin:50% 0}}
 #outro{{position:absolute;left:80px;top:{300 + dy}px;right:60px}} #logo{{position:absolute;right:70px;top:{560 + dy}px;height:330px}} #osm{{position:absolute;left:84px;top:{790 + dy}px;font-size:23px;color:rgba(255,255,255,.8){';background:rgba(6,9,24,.72);padding:7px 14px;border-radius:9px;margin:4px 0 0 -4px' if fire else ''}}}
 @keyframes up{{from{{transform:translateY(110%)}}to{{transform:none}}}} @keyframes pop{{0%{{transform:scale(0)}}100%{{transform:scale(1)}}}} @keyframes unfold{{0%{{transform:scale(.05,.02);opacity:0}}30%{{opacity:1}}100%{{transform:none;opacity:1}}}}
@@ -192,8 +192,7 @@ window.seek=function(t){{
   for(const x of document.getAnimations()){{x.pause();x.currentTime=t*1000;}}
   const A=window.cityRender(t); let L='';
   E.forEach((e,i)=>{{const m=$('m'+i); if(!m) return; const q=(t-e.tb)/{FALL}, o=1-cl((t-{fs + .35:.3f})/.3,0,1), [x,y,b]=A[i].top; m.style.visibility=q>-1&&o>0&&!b?'visible':'hidden'; if(q<=-1||o<=0) return;
-    let w=0; E.forEach((u,j)=>{{if(j===i||u.tb==null)return; const [X,Y]=A[j].top, dx=x-X||(i-j)*.01, k=(1-Math.abs(dx)/80)*(1-Math.abs(y-Y)/80); if(Math.abs(dx)<80&&Math.abs(y-Y)<80) w+=Math.sign(dx)*k*30;}}); w=cl(w,-34,34);   // eng benachbarte Pins kippen auseinander, die Spitze bleibt am Ort
-    const s=t-e.tb, f=q<0?q*q*900:0, k=s>0?Math.exp(-s*9)*Math.cos(s*24)*.30:-.12; m.style.opacity=o*cl((q+1)*4,0,1); m.style.zIndex=1+Math.round(y); m.style.transform=`translate(${{x}}px,${{y-f}}px) rotate(${{w}}deg) scale(${{(1+k)*o}},${{(1-k)*o}})`; }});
+    const s=t-e.tb, f=q<0?q*q*900:0, k=s>0?Math.exp(-s*9)*Math.cos(s*24)*.30:-.12; m.style.opacity=o*cl((q+1)*4,0,1); m.style.zIndex=1+Math.round(y); m.style.transform=`translate(${{x}}px,${{y-f}}px) scale(${{(1+k)*o}},${{(1-k)*o}})`; }});
   E.forEach((e,i)=>{{const c=$('c'+i),p=$('p'+i),on=t>=e.a-.06&&t<e.o+.26; c.style.visibility=on?'visible':'hidden'; p.style.visibility=on&&!e.none?'visible':'hidden'; if(!on) return;
     const q=cl((t-e.o)/.24,0,1),z=q*q, [x,y]=A[i].top, fy=A[i].low, dx=cl((x-540)*.10,-60,60);
     c.style.transform=`translate(${{dx}}px,${{-z*60}}px) rotateY(${{cl((x-540)*.012,-7,7)}}deg) scale(${{1-z*.25}})`; c.style.opacity=1-z;
@@ -291,6 +290,7 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None, top=N
     for i, tb in zip(order, hits): vs[i]["tb"] = round(tb, 3)
     bounds = [(S[i + 1], S[i + 2]) for i in range(n)]
     P, lead = fly(city, shots, bounds, total)
+    for i, u in flug.pin_lifts(P, vs, order, hits[0] - FALL if hits else 0, bounds[0][0] - lead[0] * .5).items(): vs[i]["up"] = u      # Pins senkrecht, nie übereinander
     pins = flug.pins_shown(P, vs, order, 0, bounds[0][0]); alone = flug.pins_shown(P, vs, order, hits[-1] if hits else 0, bounds[0][0]); known = [v for v in vs if not v.get("none")]
     print(f"3D: {len(order)} Pins für {len(known)} Events mit bekanntem Ort (gleicher Ort = ein Pin), {pins:.1f} s alle im Bild, davon {alone:.1f} s nach dem letzten Einschlag")
     if len(shots[0]["seen"]) < len(known): print("WARNUNG: 3D: nicht alle Pins im Einstieg im Bild")
