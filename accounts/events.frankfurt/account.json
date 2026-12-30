@@ -117,6 +117,7 @@
     ],
     "avoid": []
   },
+  "trials": 2,
   "music": {
     "file": "assets_music/infraction_upbeat_funk_retro_vlog.mp3",
     "volume": 0.304,

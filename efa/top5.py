@@ -119,7 +119,7 @@ def build_html(data, spots, px, S, D, TOTAL, parts):
     from .design import b64, uri, LOGO_W
     from .reel import a, words
     RED, WHITE, INK = C.RED, C.WHITE, C.INK
-    order = sorted(spots, key=lambda x: -x["rang"]); n = len(order)
+    order = spots; n = len(order)       # Reihenfolge im Reel (normal Platz 5 → 1, Trial-Versionen anders)
     bounds = [(0.0, S[2])] + [(S[i + 1], S[i + 2]) for i in range(1, n)]
     html = []
     CREAM = C.CREAM
@@ -206,9 +206,31 @@ def caption(data):
             + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\n" + tags)
 
 
-def build(spots_file, out, date, silent=False, chrome=None):
+def render(data, order, photos, parts, files, out, work, silent=False, chrome=None):
+    """Bilder, Ton und Musik → out/reel.mp4; order/photos/parts/files in der Reihenfolge des Reels. Gibt die Länge zurück."""
     from .reel import dur, _frames, mux
-    from .design import uri
+    from .gens.common import ig_export, add_music
+    D = [dur(v) + GAP for v in files]
+    D = [max(d, SPOT_MIN) if 1 <= i <= 5 else d for i, d in enumerate(D)]
+    S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
+    px = []
+    for i, ps in enumerate(photos):
+        row = []
+        for k, p in enumerate(ps):
+            row.append(_prep(p, work, f"{i}_{k}"))
+        px.append(row)
+    fr = work / "frames"; fr.mkdir(exist_ok=True)
+    for f in fr.glob("*.jpg"): f.unlink()
+    (work / "reel.html").write_text(build_html(data, order, px, S, D, TOTAL, parts))
+    asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
+    mux(files, S, TOTAL, work, fr, out / "reel.mp4", cuts=range(2, len(S)))
+    if not silent:
+        add_music(out / "reel.mp4", 0.0, music=(C.ACCOUNT_CFG or {}).get("music_top5"))   # Carl 17.12.: eigener Song, Drop (2:09) auf Sekunde 0
+    ig_export(out / "reel.mp4", out / "reel.mp4")
+    return TOTAL
+
+
+def build(spots_file, out, date, silent=False, chrome=None):
     out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True); work = out / "work"; work.mkdir(exist_ok=True)
     data = json.loads(pathlib.Path(spots_file).read_text(encoding="utf8"))
     spots = data["spots"]; assert sorted(s["rang"] for s in spots) == [1, 2, 3, 4, 5], "genau Platz 1–5 nötig"
@@ -236,24 +258,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
         else:
             files, model = voice.synthesize(lines, vd)
             used.write_text("\n".join(lines), encoding="utf8"); (vd / "model.txt").write_text(model)
-    D = [dur(v) + GAP for v in files]
-    D = [max(d, SPOT_MIN) if 1 <= i <= 5 else d for i, d in enumerate(D)]
-    S = [sum(D[:i]) for i in range(len(D))]; TOTAL = sum(D) + 0.5
-    px = []
-    for i, ps in enumerate(photos):
-        row = []
-        for k, p in enumerate(ps):
-            row.append(_prep(p, work, f"{i}_{k}"))
-        px.append(row)
-    fr = work / "frames"; fr.mkdir(exist_ok=True)
-    for f in fr.glob("*.jpg"): f.unlink()
-    (work / "reel.html").write_text(build_html(data, spots, px, S, D, TOTAL, parts))
-    asyncio.run(_frames(work / "reel.html", fr, TOTAL, chrome))
-    mux(files, S, TOTAL, work, fr, out / "reel.mp4", cuts=range(2, len(S)))
-    from .gens.common import ig_export, add_music
-    if not silent:
-        add_music(out / "reel.mp4", 0.0, music=(C.ACCOUNT_CFG or {}).get("music_top5"))   # Carl 17.12.: eigener Song, Drop (2:09) auf Sekunde 0
-    ig_export(out / "reel.mp4", out / "reel.mp4")
+    TOTAL = render(data, order, photos, parts, files, out, work, silent, chrome)
     # Plan (für Cover, Autopost, Link-Seite) + Caption
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],
              start=date, end=date, spots_file=str(spots_file), voice_model=model,
@@ -283,6 +288,8 @@ def archive(out):
     for f in [out / f"{C.ACCOUNT}_top5_{p['start']}.zip", out / "caption_reel.txt", out / "plan.json"]:
         shutil.copy2(f, dst / f.name)
     shutil.copy2(p["spots_file"], dst / "spots.json")
+    from . import trial
+    trial.pack(out, dst)      # für die Trial-Versionen mit anderer Reihenfolge
     print("Abgelegt:", dst.relative_to(C.ROOT))
 
 

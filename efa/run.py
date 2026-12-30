@@ -266,6 +266,8 @@ def archive(out, notes=None):
     if notes.exists(): files.append(notes)
     for f in files:
         shutil.copy2(f, dst / ("NOTES.md" if f == notes else f.name))
+    from . import trial
+    trial.pack(out, dst)      # für die Trial-Versionen mit anderer Reihenfolge (nur mit account.json → trials)
     print("Abgelegt:", dst.relative_to(C.ROOT))
     return dst
 

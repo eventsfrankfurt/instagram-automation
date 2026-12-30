@@ -1,0 +1,87 @@
+name: Trial Reels
+# Baut aus jedem geposteten Reel (Accounts mit account.json → "trials") weitere Versionen mit anderer Event-Reihenfolge und
+# veröffentlicht sie als Trial Reels (nur Nicht-Follower, keine Story). Gestartet von „Reels automatisch posten“, sobald das
+# normale Reel online ist. Ergebnis: trial_<version>.json im Post-Ordner. Details: tools/trials.py, efa/trial.py.
+on:
+  workflow_dispatch:
+    inputs:
+      ordner: {description: "Nur zum Testen: Post-Ordner (accounts/…/posts/…), baut ohne zu posten; leer = alle fälligen posten", default: ""}
+permissions:
+  contents: write
+concurrency:
+  group: trial-reels      # nie zwei Läufe gleichzeitig, sonst doppelte Posts
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.p.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+        with:                                    # neuester Stand, ohne die großen Videos
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.zip
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - id: p
+        env: {ORDNER: "${{ inputs.ordner }}"}
+        run: |
+          L=$(python tools/trials.py pending --ordner "$ORDNER"); echo "Fällig: $L"; echo "liste=$L" >> $GITHUB_OUTPUT
+  trial:
+    needs: plan
+    if: needs.plan.outputs.liste != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        t: ${{ fromJSON(needs.plan.outputs.liste) }}
+    env:
+      ORDNER: ${{ matrix.t.ordner }}
+      VERSION: ${{ matrix.t.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.zip
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Einrichten
+        env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          bash setup.sh
+          echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
+      - name: Bauen und als Trial posten
+        env:
+          IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.ordner && '--test' || '' }}
+        run: python tools/trials.py run --ordner "$ORDNER" --version "$VERSION" --out out/trial $TEST
+      - name: Ergebnis ins Repo
+        if: always() && !inputs.ordner
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f "$ORDNER/trial_$VERSION.json" ] && git add "$ORDNER/trial_$VERSION.json"
+          git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
+          git commit -q -m "Trial Reel $VERSION: ${ORDNER#accounts/}"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+      - name: Versionen zum Download (nur Test)
+        if: inputs.ordner
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial-${{ matrix.t.version }}
+          path: |
+            out/trial/reel.mp4
+            out/trial/thumb_reel.png
+            out/trial/caption_reel.txt
+          retention-days: 2

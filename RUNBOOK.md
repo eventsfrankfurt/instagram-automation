@@ -62,6 +62,7 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 7. `out/$ACCOUNT/$FORMAT/NOTES.md` schreiben: Eventliste mit Quelle und Link (Louco bzw. Anbieter), Abweichungen aus der Recherche,
    Bildquellen, Ergebnis der Prüfungen.
 8. `python3 -m efa.run archive --account $ACCOUNT --format $FORMAT` → gibt den Ablageordner aus.
+   Bei events.frankfurt entsteht dabei auch `trial_kit.tar` (für die 2 Trial-Versionen, baut und postet GitHub) – mit committen.
 9. Nur diesen Ordner committen:
    `git add accounts/$ACCOUNT/posts/$FORMAT/<start> && git commit -m "$ACCOUNT: Posts $FORMAT <start>" && git push origin main`
    (bei Netzwerkfehlern bis zu 4× mit Wartezeit wiederholen; bei Konflikt vorher `git pull --rebase`).
@@ -94,7 +95,8 @@ Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–1
    - Format wie `spots/date-spots.json` (thema, thema_gesprochen, outro, hashtags, recherche, spots[rang 1–5]).
 4. Bauen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --date <Posttag>` (out vorher leeren).
    Prüfen: Länge ≤ 60 s, lines.txt = Skript, 4 Frames ansehen (Spot 5, Spot 1, Outro), Cover `thumb_reel.png`.
-5. Ablegen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --archive`.
+5. Ablegen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --archive`
+   (legt auch `trial_kit.tar` für die 2 Trial-Versionen ab – mit committen, Rest macht GitHub).
 6. `spots/<slug>.json` und `accounts/events.frankfurt/posts/top5/<Posttag>/` committen, direkt auf main pushen. Nicht selbst posten.
 7. Kurz zusammenfassen: Thema, Spots mit Quellen, Foto-Freigaben, Länge, offene Punkte.
 

@@ -15,6 +15,7 @@ on:
       force: {description: "Auch außerhalb 5–11 Uhr posten (einmalig, von Hand)", type: boolean, default: false}
 permissions:
   contents: write
+  actions: write      # startet danach „Trial Reels“
 concurrency:
   group: autopost
 jobs:
@@ -44,3 +45,10 @@ jobs:
           git add accounts/*/posts/*/*/posted.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Reels gepostet: posted.json"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+      - name: Trial-Versionen anstoßen (events.frankfurt; Fehler hier ändern nichts am normalen Post)
+        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          L=$(python tools/trials.py pending); echo "Fällige Trials: $L"
+          [ "$L" = "[]" ] || gh workflow run trial-reels.yml
