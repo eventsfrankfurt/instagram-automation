@@ -106,7 +106,7 @@ def variant(folder, version, out):
     from PIL import Image
     from . import cover, reel
     from .gens.common import add_music, ig_export
-    folder, out = pathlib.Path(folder), pathlib.Path(out); work = out / "work"; work.mkdir(parents=True, exist_ok=True)
+    folder, out = pathlib.Path(folder).resolve(), pathlib.Path(out).resolve(); work = out / "work"; work.mkdir(parents=True, exist_ok=True)
     p = json.loads((folder / "plan.json").read_text(encoding="utf8")); C.check_plan(p)
     with tarfile.open(folder / KIT) as t:
         t.extractall(work / "kit", filter="data")
