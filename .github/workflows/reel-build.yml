@@ -9,6 +9,8 @@ on:
       date: {description: "Posttag YYYY-MM-DD (leer = heute)", default: ""}
       upload_test: {description: "Upload-Test ohne Veröffentlichen", type: boolean, default: true}
       queued: {description: "Geprüften Plan aus queue/<handle>/<format>/<start> nehmen (Ordner), leer = neu planen", default: ""}
+      map3d: {description: "3D-Kamerafahrt testen (nur events.frankfurt)", type: boolean, default: false}
+      silent: {description: "Ohne Stimme (nur Test, spart Gemini-Kontingent)", type: boolean, default: false}
 permissions:
   contents: write
 concurrency:
@@ -25,6 +27,7 @@ jobs:
         env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri || true   # Mesa: 3D-Reel 2–2,5x schneller; fehlt es, nimmt efa.map3d normales Chrome
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
       - name: Geprüften Plan übernehmen (von Claude recherchiert)
@@ -50,7 +53,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHISPER_MODEL: small
-        run: python -m efa.run render --account "${{ inputs.account }}" --format "${{ inputs.format }}"
+        run: python -m efa.run render --account "${{ inputs.account }}" --format "${{ inputs.format }}" ${{ inputs.map3d && '--map3d' || '' }} ${{ inputs.silent && '--silent' || '' }}
       - name: Upload-Test (veröffentlicht nicht)
         if: ${{ inputs.upload_test }}
         env:

@@ -53,8 +53,16 @@ def _price(e):
         return f"ab {s} €"
     return ""
 
+def main_title(name, minlen):
+    """Louco schreibt oft „Untertitel - HAUPTTITEL“ („Die Originalproduktion von Sasson/Sautter - DAS PHANTOM DER OPER“):
+    steht nur der letzte Teil in Großbuchstaben, ist er der Titel. Tour-/Ensemble-Namen am Ende zählen nicht."""
+    t = re.sub(r"\s+", " ", name).strip(); head, _, last = t.rpartition(" - ")
+    if len(t) > minlen and head and len(last) > 5 and last.isupper() and not head.isupper() and not re.search(r"TOUR|BALLET", last):
+        return last
+    return t
+
 def short_title(name, maxlen=34):
-    t = re.sub(r"\s+", " ", name).strip().replace(" | ", " · ")
+    t = main_title(name, maxlen).replace(" | ", " · ")
     for sep in [" · ", " • ", " – ", " - ", ": "]:
         if len(t) > maxlen and sep in t:
             t = t.split(sep)[0]
@@ -66,7 +74,7 @@ def clean_venue(v):
     return re.sub(r"^(myticket|süwag energie)\s+", "", v, flags=re.I).strip()
 
 def spoken_title(name):
-    t = re.sub(r"\s+", " ", name).strip()
+    t = main_title(name, 30)
     for sep in [" | ", " • ", " – ", " - ", ": "]:
         if sep in t and len(t) > 30: t = t.split(sep)[0]
     return t.strip(" .!?:;,-–")
