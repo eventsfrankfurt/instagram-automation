@@ -18,7 +18,7 @@ W, H, FPS = 1080, 1920, 30
 GAP, EVENT_MIN = 0.35, 3.5
 FALL, FLY = 0.24, 1.7        # Sekunden, die ein Strahl fällt · Sturzflug vom Überblick zur ersten Venue (flug.flight)
 CARD_W, PHOTO_H, CARD_BOTTOM = 800, 450, 1092
-WORKERS = int(os.environ.get("MAP3D_WORKERS", "2"))
+WORKERS = int(os.environ.get("MAP3D_WORKERS") or min(4, os.cpu_count() or 2))
 CHROME_ARGS = ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 POP = "cubic-bezier(.3,1.4,.5,1)"
 

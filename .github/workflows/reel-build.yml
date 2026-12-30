@@ -9,6 +9,8 @@ on:
       date: {description: "Posttag YYYY-MM-DD (leer = heute)", default: ""}
       upload_test: {description: "Upload-Test ohne Veröffentlichen", type: boolean, default: true}
       queued: {description: "Geprüften Plan aus queue/<handle>/<format>/<start> nehmen (Ordner), leer = neu planen", default: ""}
+      map3d: {description: "3D-Kamerafahrt testen (nur events.frankfurt)", type: boolean, default: false}
+      silent: {description: "Ohne Stimme (nur Test, spart Gemini-Kontingent)", type: boolean, default: false}
 permissions:
   contents: write
 concurrency:
@@ -50,7 +52,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WHISPER_MODEL: small
-        run: python -m efa.run render --account "${{ inputs.account }}" --format "${{ inputs.format }}"
+        run: python -m efa.run render --account "${{ inputs.account }}" --format "${{ inputs.format }}" ${{ inputs.map3d && '--map3d' || '' }} ${{ inputs.silent && '--silent' || '' }}
       - name: Upload-Test (veröffentlicht nicht)
         if: ${{ inputs.upload_test }}
         env:

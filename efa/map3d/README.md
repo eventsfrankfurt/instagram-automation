@@ -19,7 +19,7 @@ Testen: `python3 -m efa.run render --account events.frankfurt --format heute --m
 Orte außerhalb des Bildes bekommen keinen Einschlag. Der Ton des Einschlags wird erzeugt (`reel3d.strike`, keine Lizenz nötig).
 Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "morgen"]`). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel.
 Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
-(Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard 2).
+(Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard: Zahl der Kerne, höchstens 4).
 
 ## Silvester (Feuerwerk)
 

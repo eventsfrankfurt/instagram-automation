@@ -3,6 +3,14 @@ import base64, json, os, pathlib, re, subprocess, time, urllib.request, urllib.e
 import numpy as np
 from . import config as C
 
+# Aussprache für alle Accounts – nur für die Stimme, lines.txt, Bildtexte und Caption bleiben unverändert.
+# „Main“ (Fluss) las die Stimme englisch (Carl, 30.12.2026) → „Mein“ klingt richtig; „Main Event/Stage/Floor“ bleibt englisch.
+SAY = [(re.compile(r"\bMain(?=(?:ufer|kai|hattan|tower|insel|brücke|seite|metropole|ova)?\b)(?!\s+(?:Event|Stage|Floor|Act|Hall|Room|Show|Character)\b)", re.I), "Mein")]
+
+def say(text):
+    for rx, to in SAY: text = rx.sub(to, text)
+    return text
+
 def _gemini(text, model, key):
     body = json.dumps({"contents": [{"parts": [{"text": text}]}],
                        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": C.TTS_VOICE}}}}}).encode()
@@ -27,7 +35,7 @@ def synthesize(lines, work):
     for model in (C.TTS_MODEL, *C.TTS_FALLBACK_MODELS):
         for attempt in range(2):
             try:
-                text = "\n\n".join(lines)
+                text = say("\n\n".join(lines))
                 if C.TTS_STYLE: text = f"{C.TTS_STYLE}\n\n{text}"
                 pcm = _gemini(text, model, key); used = model; break
             except urllib.error.HTTPError as e:
