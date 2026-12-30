@@ -48,6 +48,10 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
    und mit Foto-URL und Bildquelle nach `out/$ACCOUNT/$FORMAT/extern.json` schreiben. Prüfen mit
    `python3 -m efa.extern --account $ACCOUNT --format $FORMAT --date $DATUM` (zeigt verwendbare und verworfene, z. B.
    „in Louco vorhanden“). Dann Schritt 3 wiederholen: `plan` mischt jetzt (plan.json → `mix`, `extern_report`).
+3b. **Künstler markieren** (nur events.frankfurt, Carl 30.12.2026): `plan` nennt am Ende die Events ohne Instagram-Profil. Für jeden Künstler, jede Band,
+   jeden Comedian, jede Show und jedes Team darunter das offizielle Profil suchen und in `efa/kuenstler.json` eintragen (name, instagram, quelle), dann `plan` wiederholen.
+   Nur eintragen, wenn die offizielle Website, der Veranstalter oder die Location genau dieses Profil verlinkt (quelle = diese Seite). Nie raten; nichts
+   Eindeutiges gefunden → weglassen, der Post geht auch ohne. `efa/kuenstler.json` darf in Schritt 9 mit committet werden.
 4. Auswahl selbst prüfen (Zielgruppe des Accounts laut `filter`, keine U18-/Kinder-/Familien-Events, keine Pakete/Gutscheine,
    nur die Stadt des Accounts); bei Bedarf nur gegen `candidates` tauschen oder extern.json anpassen und neu planen.
    Bricht `plan` mit „fällt aus“ ab, ist das gewollt: nichts bauen, im Bericht melden.
@@ -70,7 +74,7 @@ Eingaben: `ACCOUNT`, `FORMAT`, `DATUM` (heutiges Datum in Europe/Berlin, YYYY-MM
 9. Nur diesen Ordner committen:
    `git add accounts/$ACCOUNT/posts/$FORMAT/<start> && git commit -m "$ACCOUNT: Posts $FORMAT <start>" && git push origin main`
    (bei Netzwerkfehlern bis zu 4× mit Wartezeit wiederholen; bei Konflikt vorher `git pull --rebase`).
-   Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist.
+   Vor dem Commit mit `git status` prüfen, dass nichts außerhalb dieses Ordners geändert ist (Ausnahme: `efa/kuenstler.json` aus Schritt 3b).
 10. Posten übernimmt GitHub: Der Push aus Schritt 9 startet den Workflow „Reels automatisch posten“, der das Reel mit dem
     Token aus dem GitHub-Secret veröffentlicht (nur wenn `account.json` → `instagram.autopost` "reel" enthält, 5–11 Uhr Berlin)
     und `posted.json` in den Post-Ordner schreibt. Deshalb **nur committen, wenn alle Prüfungen aus Schritt 6 bestanden sind**;
@@ -97,6 +101,7 @@ Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–1
      Kein Google Maps, Tripadvisor, Yelp, Instagram, Stock.
    - Betriebsferien am Posttag prüfen; geschlossene Spots nicht nehmen.
    - Format wie `spots/date-spots.json` (thema, thema_gesprochen, outro, hashtags, recherche, spots[rang 1–5]).
+   - `instagram` (optional): Profil des Spots, nur wenn seine Website genau dieses Profil verlinkt; wird markiert.
    - `adresse` immer mit Straße + Hausnummer (3D-Karte, Carl 30.12.2026). Zwei Spots mit derselben Adresse nie auf benachbarte Plätze.
 4. Bauen: `python3 -m efa.top5 --spots spots/<slug>.json --out out/events.frankfurt/top5 --date <Posttag>` (out vorher leeren).
    **Im Hintergrund starten** und warten: 3D-Kamerafahrt von Spot zu Spot, 5–20 min. Im Log prüfen: „Überblick zeigt 5 von 5 Orten“, kein „KEIN ORT“,
@@ -122,7 +127,9 @@ baut danach für jeden Account „Heute“ (06:41) und „Morgen“ (12:23) und 
       – „Filter“, „in Louco vorhanden“ oder „Foto nicht ladbar“ weglassen und ersetzen, bis genug verwendbar sind.
    d. Nach `extern/<handle>/<datum>.json` schreiben (Datum = Tag des Events; leere Liste [], wenn wirklich nichts passt).
       Gibt es die Datei schon, nicht überschreiben, aber ergänzen, wenn zu wenige verwendbar sind.
-3. Nur `extern/` committen und direkt auf main pushen. Nichts bauen, nichts posten.
+   e. Nur events.frankfurt: `python3 -m efa.tags --account events.frankfurt --format heute|morgen --date <heute>` zeigt die Events (Louco und andere) ohne
+      Instagram-Profil. Offizielle Profile der Künstler wie in Schritt 3b oben suchen und in `efa/kuenstler.json` eintragen. Nie raten.
+3. Nur `extern/` und `efa/kuenstler.json` committen und direkt auf main pushen. Nichts bauen, nichts posten.
 4. Kurz zusammenfassen: je Account und Tag aufgenommene Events (Quelle, Beleg), verworfene mit Grund, was die Pflichtquellen lieferten.
 
 ## Mit Freigabe über Slack (optional)

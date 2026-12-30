@@ -1,0 +1,60 @@
+{
+ "hinweis": "Instagram-Profile von Künstlern (Carl, 30.12.2026). Nur eintragen, wenn die offizielle Website (oder die Location/der Veranstalter) genau dieses Profil verlinkt; quelle = diese Seite. Mehrdeutige Namen: nur_mit = Wörter, von denen eins im Titel stehen muss. Details: efa/tags.py",
+ "kuenstler": [
+  {
+   "name": "Django Asül",
+   "instagram": "djangoasuel",
+   "quelle": "https://www.django-asuel.de/"
+  },
+  {
+   "name": "Ehrlich Brothers",
+   "instagram": "ehrlichbrothers",
+   "quelle": "https://www.ehrlich-brothers.com/"
+  },
+  {
+   "name": "Eintracht Frankfurt",
+   "instagram": "eintrachtfrankfurt",
+   "quelle": "https://www.eintracht.de/"
+  },
+  {
+   "name": "Feuerwerk der Turnkunst",
+   "instagram": "feuerwerkderturnkunst",
+   "quelle": "https://feuerwerkderturnkunst.de/"
+  },
+  {
+   "name": "Löwen Frankfurt",
+   "instagram": "loewenfrankfurt",
+   "quelle": "https://www.loewen-frankfurt.de/"
+  },
+  {
+   "name": "Romeo & Julia – Liebe ist alles",
+   "instagram": "romeoundjuliaunddieamme",
+   "quelle": "https://www.atgtickets.de/musicals-shows/romeo-und-julia-musical/"
+  },
+  {
+   "name": "Skyliners",
+   "instagram": "skyliners_frankfurt",
+   "quelle": "https://www.frankfurt-skyliners.de/home"
+  },
+  {
+   "name": "tAKiDA",
+   "instagram": "takidamusic",
+   "quelle": "https://z-7.ch/en/event/takida/"
+  },
+  {
+   "name": "Tigerpalast",
+   "instagram": "tigerpalast",
+   "quelle": "https://www.tigerpalast.de/"
+  },
+  {
+   "name": "Unheilig",
+   "instagram": "unheilig_official",
+   "quelle": "https://www.unheilig.com/"
+  },
+  {
+   "name": "Urban Priol",
+   "instagram": "urbanpriol",
+   "quelle": "https://www.urbanpriol.de/"
+  }
+ ]
+}

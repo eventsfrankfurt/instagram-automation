@@ -11,7 +11,7 @@ Ein/aus: account.json → "trials": Anzahl Versionen je Reel (0 = aus).
   python3 -m efa.trial --account events.frankfurt --folder accounts/…/posts/heute/2026-12-31 --version 1 --out DIR
 """
 import argparse, asyncio, json, pathlib, re, subprocess, tarfile, tempfile
-from . import config as C
+from . import config as C, tags
 
 KIT = "trial_kit.tar"
 MAX_SIDE = 2000
@@ -158,7 +158,7 @@ def variant(folder, version, out):
     ph = dict(path=photo(ci, ck), aspect=aspect, credit=credit)
     page = (cover.html_top5 if top5 else cover.html)(C.ACCOUNT, p, ph)
     asyncio.run(cover._shot(page, out / "thumb_reel.png"))
-    cap = recaption((folder / "caption_reel.txt").read_text(encoding="utf8"), o, p["style"])
+    cap = tags.strip(recaption((folder / "caption_reel.txt").read_text(encoding="utf8"), o, p["style"]), tags.of_plan(p))      # Künstler nur im normalen Reel erwähnen
     (out / "caption_reel.txt").write_text(cap, encoding="utf8")
     got = reel.dur(out / "reel.mp4")
     if abs(got - total) > 1 or not 7 <= got <= 90:

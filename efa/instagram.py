@@ -21,7 +21,7 @@ AWS_SECRET_ACCESS_KEY (Dateien unter <handle>/<ordner>/…). Ohne Speicher: Reel
         Ist Instagram für den Account nicht eingerichtet, wird übersprungen (Exit 0).
 """
 import sys, argparse, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
-from . import config as C
+from . import config as C, tags as ig_tags
 
 API = os.environ.get("IG_API_HOST", "https://graph.facebook.com").rstrip("/") + "/" + os.environ.get("IG_API_VERSION", "v25.0")
 PROXY_TOKEN = "proxy-injected"   # Platzhalter; der Proxy ersetzt den Authorization-Header
@@ -152,31 +152,53 @@ def _location():
     loc = ig().get("location_id")
     return {"location_id": str(loc)} if loc else {}
 
+def profile(name):
+    """Öffentliche Daten eines Instagram-Profils (Business Discovery): dict · False = gibt es nicht (oder privates Konto) · None = nicht prüfbar."""
+    try:
+        return _call("GET", _user_id(), fields=f"business_discovery.username({name}){{username,name,followers_count,website}}")["business_discovery"]
+    except SystemExit as e:
+        return False if "2207013" in str(e) or "Cannot find User" in str(e) or "Invalid user id" in str(e) else None
+    except Exception:
+        return None
+
+def _artists(p, caption=""):
+    """(user_tags-Parameter, Caption) – falsche oder nicht vorhandene Profile fliegen vor dem Posten aus beidem heraus."""
+    if not ig_tags.of_plan(p): return {}, caption
+    good, bad = ig_tags.check(ig_tags.of_plan(p), profile)
+    good = [t for t in good if not caption or f"@{t['instagram']}" in caption]      # in der Caption von Hand entfernt → auch nicht markieren
+    print("Markiert:", [t["instagram"] for t in good], "| weggelassen:", [t["instagram"] for t in bad])
+    return ({"user_tags": json.dumps([{"username": t["instagram"]} for t in good])} if good else {}), ig_tags.strip(caption, bad)
+
+def _create(uid, what, **extra):
+    """Container anlegen. Lehnt Instagram Markierungen oder Standort ab, ohne diese noch einmal – der Post darf daran nicht scheitern."""
+    for drop in (None, "user_tags", "location_id"):
+        if drop and extra.pop(drop, None) is None: continue
+        if drop: print(f"{what}: neuer Versuch ohne {drop}")
+        try:
+            return _call("POST", f"{uid}/media", upload_type="resumable", **extra)
+        except SystemExit as e:
+            err = e; print(f"{what} abgelehnt: {e}")
+    raise err
+
 def post_reel(out):
     """Reel per Upload der Datei (resumable, rupload.facebook.com). Cover = thumb_reel.png (über cover_url, wenn Speicher
     vorhanden, sonst als erstes Einzelbild im Video), Standort aus account.json → instagram.location_id."""
-    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
-    caption = (out / "caption_reel.txt").read_text(encoding="utf8")
-    extra = dict(_location())
+    out = pathlib.Path(out); p = _plan(out); check(); uid = _user_id()
+    artists, caption = _artists(p, (out / "caption_reel.txt").read_text(encoding="utf8"))
+    extra = dict(_location(), **artists)
     if storage_configured():
         extra["cover_url"] = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png"); video = out / "reel.mp4"
     else:
         video = with_cover(out); extra["thumb_offset"] = "0"
-    try:
-        c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
-    except SystemExit as e:
-        if "location_id" not in extra:
-            raise
-        print(f"Standort abgelehnt ({e}) – Reel ohne Standort.")
-        extra.pop("location_id")
-        c = _call("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
+    c = _create(uid, "Reel", media_type="REELS", caption=caption, share_to_feed="true", **extra)
     _upload(c, video)
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 
 def post_story(out):
-    """Dasselbe Reel-Video zusätzlich als Story (ohne Caption; die API kann das Reel nicht als Kachel in die Story teilen)."""
-    out = pathlib.Path(out); _plan(out); check(); uid = _user_id()
-    c = _call("POST", f"{uid}/media", media_type="STORIES", upload_type="resumable")
+    """Dasselbe Reel-Video zusätzlich als Story (ohne Caption; die API kann das Reel nicht als Kachel in die Story teilen).
+    Markierte Künstler können die Story direkt weiterteilen."""
+    out = pathlib.Path(out); p = _plan(out); check(); uid = _user_id()
+    c = _create(uid, "Story", media_type="STORIES", **_artists(p)[0])
     _upload(c, out / "reel.mp4")
     return _call("POST", f"{uid}/media_publish", creation_id=c["id"])
 

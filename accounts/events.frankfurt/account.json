@@ -124,6 +124,7 @@
     "drop": 17.0,
     "bpm": 115
   },
+  "tag_kuenstler": true,
   "map3d_formats": ["heute", "morgen", "woche", "wochenende", "monat", "top5"],
   "short_formats": [
     "heute",

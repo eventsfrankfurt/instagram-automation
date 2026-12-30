@@ -20,7 +20,7 @@ Kopfzeile „TOP 5 · <THEMA> · IN FRANKFURT“ immer sichtbar. Outro mit Speic
   python3 -m efa.top5 … --archive   → accounts/<handle>/posts/top5/<datum>/ (postet dann der Autopost-Workflow)
 """
 import argparse, asyncio, datetime as dt, html as H, json, os, pathlib, re, shutil, urllib.request, zipfile
-from . import config as C
+from . import config as C, tags
 
 W, H_ = 1080, 1920
 ZAHL = {1: "eins", 2: "zwei", 3: "drei", 4: "vier", 5: "fünf"}
@@ -297,7 +297,8 @@ def build(spots_file, out, date, silent=False, chrome=None):
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],
              start=date, end=date, spots_file=str(spots_file), voice_model=model,
              events=[dict(id=f"spot{s['rang']}", title=s["name"], venue=s.get("stadtteil"), photo=str(photos[i][0]), real_photo=True,
-                          photo_kind="event", credit=" ", date=date, multi=True, url=s.get("website"), address=s.get("adresse"), geo=s.get("geo"))
+                          photo_kind="event", credit=" ", date=date, multi=True, url=s.get("website"), address=s.get("adresse"), geo=s.get("geo"),
+                          instagram=[dict(instagram=h, name=s["name"])] if C.ACCOUNT_CFG.get("tag_kuenstler") and (h := tags.clean(s.get("instagram"))) else [])
                      for i, s in enumerate(order)])
     # Cover-Foto: am liebsten mit Menschen, sonst #1 zuerst
     p["events"].sort(key=lambda e: e["id"] != "spot1")

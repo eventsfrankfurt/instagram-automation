@@ -9,6 +9,7 @@ Eingabe: out/<handle>/<format>/extern.json – Liste von Events, jedes Event:
   time       optional HH:MM
   venue      Pflicht  Location
   city       Pflicht  muss die Stadt des Accounts sein
+  instagram  optional: Profil des Künstlers ("@name" oder Liste) + instagram_quelle (offizielle Seite, die genau dieses Profil verlinkt) – wird markiert
   address    für events.frankfurt immer angeben: Straße + Hausnummer (3D-Karte), z. B. "Kurt-Schumacher-Straße 45"
   url        Pflicht  https-Link zur offiziellen Event-/Ticketseite (Veranstalter, Location, Ticketshop)
   source     Pflicht  Anbieter, z. B. "Eventim", "Reservix", "Batschkapp"
@@ -84,7 +85,8 @@ def to_raw(x):
         "placement_media": {"hero": {"16:9": {"source": x["photo_url"]}}},
         "favorites": int(float(x.get("popularity") or 0) * 20), "clicked": 0, "views": 0,   # Beliebtere zuerst
         "extern": {"source": x["source"], "url": x["url"], "credit": x["credit"], "photo_url": x["photo_url"],
-                   "popularity": x.get("popularity"), "popularity_reason": x.get("popularity_reason"), "spoken": x.get("spoken")},
+                   "popularity": x.get("popularity"), "popularity_reason": x.get("popularity_reason"), "spoken": x.get("spoken"),
+                   "instagram": x.get("instagram"), "instagram_quelle": x.get("instagram_quelle")},
     }
 
 
@@ -164,7 +166,8 @@ def brief(account, fmt, date):
     if rules: L += ["Format-/Account-Regeln (gelten auch für andere Anbieter):"] + [f"  - {x}" for x in rules]
     L += ["Immer durchsehen und vergleichen: " + ", ".join(SOURCES + res.get("sources_extra", [])),
           f"Nur popularity ≥ {MIN_POPULARITY} mit Beleg (Beliebtheit BEI DIESER ZIELGRUPPE), tickets_available: true laut offizieller Seite,",
-          "url = offizielle Event-/Ticketseite, address = Straße + Hausnummer (Pflicht für events.frankfurt: 3D-Karte), echtes Pressefoto (photo_url + credit), spoken für schwierige Namen. Nichts erfinden.",
+          "url = offizielle Event-/Ticketseite, address = Straße + Hausnummer (Pflicht für events.frankfurt: 3D-Karte), echtes Pressefoto (photo_url + credit), spoken für schwierige Namen,\n"
+          "instagram = offizielles Profil des Künstlers + instagram_quelle (Seite, die genau dieses Profil verlinkt; sonst weglassen). Nichts erfinden.",
           f"Schreiben nach out/{account}/{fmt}/extern.json, prüfen: python3 -m efa.extern --account {account} --format {fmt} --date {date or start}"]
     return "\n".join(L)
 

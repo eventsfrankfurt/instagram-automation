@@ -34,6 +34,22 @@ for a in igapi.accounts():
     r["can_read_insights"] = r["insights_account"]["ok"]
     out["accounts"][a["handle"]] = r
 
+# Künstler-Profile aus efa/kuenstler.json (Markierungen, Carl 30.12.2026): gibt es sie, passt der Name? Dazu ein erfundenes Profil als Gegenprobe.
+sys.path.insert(0, str(igapi.ROOT))
+from efa import config as C, instagram, tags
+C.load("events.frankfurt", need_assets=False)
+if instagram.configured():
+    out["kuenstler"] = {}
+    for t in [dict(instagram=tags.clean(e["instagram"]), name=e["name"]) for e in tags.registry()] + [dict(instagram="gibt.es.nicht.ffm4711", name="Gegenprobe")]:
+        try:
+            raw = igapi.call(os.environ[instagram._token_env()].strip(), instagram._user_id(), fields=f"business_discovery.username({t['instagram']}){{username,name,followers_count}}")
+        except igapi.ApiError as e:
+            raw = {"code": e.code, "error": e.body}
+        prof = instagram.profile(t["instagram"])
+        state = "gibt es nicht" if prof is False else "nicht prüfbar" if prof is None else "ok" if tags.fits(t, prof) else "NAME PASST NICHT"
+        out["kuenstler"][t["instagram"]] = {"name": t["name"], "ergebnis": state, "antwort": raw.get("business_discovery", raw)}
+        print(f"  @{t['instagram']:28} {t['name']:34} {state}")
+
 p = pathlib.Path("status"); p.mkdir(exist_ok=True)
 (p / "instagram_check.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
 for h, r in out["accounts"].items():

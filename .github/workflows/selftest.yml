@@ -35,6 +35,19 @@ jobs:
                       assert not pairs([ids[i] for i in flug.spread(list(ids))]), ids
           print("3D für alle Formate von events.frankfurt, nie zweimal dieselbe Adresse hintereinander")
           EOF
+      - name: Künstler-Profile (Carl, 30.12.2026)
+        run: |
+          python - <<'EOF'
+          import json
+          from efa import tags
+          alle = json.loads(tags.FILE.read_text(encoding="utf8"))["kuenstler"]
+          bad = [e for e in alle if e not in tags.registry() or tags.clean(e["instagram"]) != e["instagram"]]
+          assert not bad, f"ungültiges Profil oder keine Quelle: {bad}"
+          for e in alle:
+              assert e["instagram"] in [t["instagram"] for t in tags.for_event(f"{e['name']} {(e.get('nur_mit') or [''])[0]}")], e
+          assert not tags.for_event("Tribute to Unheilig"), "Tribute-Show markiert das Original"
+          print(len(alle), "Künstler-Profile in Ordnung")
+          EOF
       - name: Auswahl und Hooks aller Accounts
         run: |
           python - <<'EOF'

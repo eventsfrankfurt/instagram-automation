@@ -10,7 +10,7 @@
 Ohne --out wird out/<HANDLE>/<format> benutzt. Jeder Schritt prüft, dass plan.json zum Account gehört.
 """
 import argparse, asyncio, datetime as dt, json, os, pathlib, shutil, zipfile
-from . import config as C, louco, select as sel, texte, hooks, extern
+from . import config as C, louco, select as sel, texte, hooks, extern, tags
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
          "Weihnachtsmarkt": "🎄", "Eishockey": "🏒", "Fußball": "⚽", "Basketball": "🏀"}
@@ -81,7 +81,8 @@ def plan(fmt, date, out, kurz=None):
                           price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
                           kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
-                          photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"]), address=_address(x["raw"])))
+                          photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"]), address=_address(x["raw"]),
+                          instagram=tags.for_event(x["name"], x["raw"].get("extern")) if C.ACCOUNT_CFG.get("tag_kuenstler") else []))
     if kurz:      # nie zweimal hintereinander dieselbe Adresse (Carl, 30.12.2026)
         from .map3d import flug
         ids = flug.place_ids(flug.locate(items)); items = [items[i] for i in flug.spread(ids)]
@@ -137,6 +138,9 @@ def plan(fmt, date, out, kurz=None):
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "lines.txt").write_text("\n".join(lines), encoding="utf8")
     write_captions(p, out)
+    if C.ACCOUNT_CFG.get("tag_kuenstler"):
+        print("Künstler markiert:", " ".join(f"@{t['instagram']}" for t in tags.of_plan(p)) or "niemand",
+              "| ohne Instagram-Profil (RUNBOOK 3b):", " · ".join(it["title"] for it in items if not it["instagram"]) or "keins")
     print(f"Plan: {C.ACCOUNT} {fmt} {start}–{end}, {n} Events ({sum(not it['extern'] for it in items)} Louco, {sum(it['extern'] for it in items)} andere), {sum(it['photo_kind'] == 'event' for it in items)} mit Event-Bild, {sum(it['photo_kind'] == 'venue' for it in items)} mit Location-Foto → {out}")
     return p
 
@@ -154,13 +158,13 @@ def write_captions(p, out):
     for i, it in enumerate(items):
         em = EMOJI.get(it["tag"], EMOJI.get(it["main"], "✨"))
         must = "MUST SEE · " if p["teaser"] and i >= len(items) - 2 else ""
-        rows.append(f"{em} {must}{it['when']} · {it['title']}, {it['venue']}")
-    tags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT.get(fmt, '')}".strip()
+        rows.append(f"{em} {must}{it['when']} · {it['title']}{tags.mention(it.get('instagram'))}, {it['venue']}")
+    hashtags = f"{C.HASHTAGS} {C.HASHTAGS_FORMAT.get(fmt, '')}".strip()
     body = "\n".join(rows)
-    karussell = f"{head}\n\n{body}\n\nTickets & Infos direkt bei den Veranstaltern und Locations.\n\nSpeichern & Crew markieren 💬\n\n{tags}"
+    karussell = f"{head}\n\n{body}\n\nTickets & Infos direkt bei den Veranstaltern und Locations.\n\nSpeichern & Crew markieren 💬\n\n{hashtags}"
     reel_head = head if not p["teaser"] else f"Was geht dieses Wochenende in {C.CITY}? 👀 Die letzten beiden solltest du auf keinen Fall verpassen 🔥"
     if p.get("hook", {}).get("spoken"): reel_head = f"{p['hook']['spoken']} {reel_head}"
-    reel = f"{reel_head}\n\n{body}\n\nWelches ist deins? Schreib's in die Kommentare 👇\n\n{tags}"
+    reel = f"{reel_head}\n\n{body}\n\nWelches ist deins? Schreib's in die Kommentare 👇\n\n{hashtags}"
     (out / "caption_karussell.txt").write_text(karussell, encoding="utf8")
     (out / "caption_reel.txt").write_text(reel, encoding="utf8")
 
