@@ -20,6 +20,7 @@ FALL, FLY = 0.24, 1.7        # Sekunden, die ein Strahl fällt · Sturzflug vom 
 CARD_W, PHOTO_H, CARD_BOTTOM = 800, 450, 1092
 WORKERS = int(os.environ.get("MAP3D_WORKERS") or min(4, os.cpu_count() or 2))
 CHROME_ARGS = ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+STEP_S = 120      # Zeitlimit je Schritt; üblich sind auf GitHub ≈ 6 s je Bild und Browser
 POP = "cubic-bezier(.3,1.4,.5,1)"
 
 
@@ -195,30 +196,57 @@ class _Server:
     def close(self): self.s.shutdown()
 
 
-async def _frames(url, fr, frames, workers):
+def _browsers():
+    """Reihenfolge der Browser: installiertes Chrome (auf GitHub erprobt), danach Playwrights Chromium.
+    30.12.2026: Playwrights Chromium blieb auf GitHub beim ersten Bild hängen, Chrome lief dort durch.
+    MAP3D_BROWSER=chromium nimmt nur Playwrights Chromium (zum Vergleichen)."""
+    chrome = os.environ.get("CHROME_PATH") or "/usr/bin/google-chrome"
+    own = [] if os.environ.get("MAP3D_BROWSER") == "chromium" or not os.path.exists(chrome) else [("Chrome", chrome)]
+    return own + [("Playwright-Chromium", None)]
+
+
+async def _shoot(name, path, url, fr, frames, workers):
+    """Bilder aufnehmen, jede Wartezeit begrenzt (ein hängender Browser darf den Lauf nicht blockieren)."""
     from playwright.async_api import async_playwright
-    chrome = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
+    took = []
     async with async_playwright() as p:
-        try:      # Playwrights eigener Chromium (schlank, ohne Fenster) zuerst, sonst das installierte Chrome
-            b = await p.chromium.launch(args=CHROME_ARGS); print("3D: Browser Playwright-Chromium", b.version); await b.close(); chrome = None
-        except Exception:
-            print("3D: Browser", chrome)
         async def work(part):
-            b = await p.chromium.launch(executable_path=chrome, args=CHROME_ARGS)
+            b = await p.chromium.launch(executable_path=path, args=CHROME_ARGS)
             pg = await b.new_page(viewport={"width": W, "height": H}); err = []
             pg.on("pageerror", lambda e: err.append(str(e)[:300]))
             pg.on("console", lambda m: err.append(m.text[:300]) if m.type == "error" and "404" not in m.text else None)
             await pg.goto(url)
             try:
-                await pg.wait_for_function("window.ready", timeout=60000); await pg.evaluate("window.ready")
+                await pg.wait_for_function("window.ready", timeout=60000); await asyncio.wait_for(pg.evaluate("window.ready"), STEP_S)
             except Exception as x:
-                raise SystemExit(f"3D-Szene lädt nicht: {err or x}")
-            await pg.evaluate(f"seek({part[0] / FPS});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")   # erstes Bild sicher aufbauen
+                raise RuntimeError(f"3D-Szene lädt nicht: {err or repr(x)}")
+            await asyncio.wait_for(pg.evaluate(f"seek({part[0] / FPS});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"), STEP_S)   # erstes Bild sicher aufbauen
             for k in part:
-                await pg.evaluate(f"seek({k / FPS})")
-                await pg.screenshot(path=str(pathlib.Path(fr) / f"f{k:05d}.jpg"), type="jpeg", quality=92)
+                t0 = time.time()
+                await asyncio.wait_for(pg.evaluate(f"seek({k / FPS})"), STEP_S)
+                await pg.screenshot(path=str(fr / f"f{k:05d}.jpg"), type="jpeg", quality=92, timeout=STEP_S * 1000)
+                took.append(time.time() - t0)
             await b.close()
-        await asyncio.gather(*[work(frames[w::workers]) for w in range(min(workers, len(frames)))])
+        jobs = [asyncio.create_task(work(frames[w::workers])) for w in range(min(workers, len(frames)))]
+        try:
+            await asyncio.gather(*jobs)
+        finally:
+            for j in jobs: j.cancel()
+            await asyncio.gather(*jobs, return_exceptions=True)
+    print(f"3D: {name}, {len(took)} Bilder, je Bild Ø {sum(took) / len(took):.1f} s, längstes {max(took):.1f} s, {workers} parallel", flush=True)
+
+
+def _frames(url, fr, frames, workers):
+    """Alle Bilder; scheitert ein Browser, macht der nächste mit den fehlenden Bildern weiter."""
+    fr = pathlib.Path(fr); browsers = _browsers()
+    for i, (name, path) in enumerate(browsers):
+        todo = [k for k in frames if not (fr / f"f{k:05d}.jpg").exists()]
+        if not todo: return
+        try:
+            return asyncio.run(_shoot(name, path, url, fr, todo, workers))
+        except Exception as e:
+            print(f"3D: {name} abgebrochen ({str(e).splitlines()[0] if str(e) else repr(e)})", flush=True)
+            if i == len(browsers) - 1: raise
 
 
 def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
@@ -238,7 +266,10 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     (work / "reel.html").write_text(build_html(events, vs, shots[0], P, city.lamps(), lead, S, bounds, total, fmt, day, px, start, fire), encoding="utf8")
     srv = _Server(work / "reel.html"); t0 = time.time()
     frames = [int(t * FPS) for t in only] if only else list(range(int(total * FPS)))
-    asyncio.run(_frames(srv.url, fr, frames, WORKERS)); srv.close()
+    try:
+        _frames(srv.url, fr, frames, WORKERS)
+    finally:
+        srv.close()
     print(f"3D: {len(frames)} Bilder in {time.time() - t0:.0f} s")
     info = dict(S=S, D=D, TOTAL=total, style="3d", drop=round(drop, 3), hits=[round(h, 3) for h in hits])
     if only: return info

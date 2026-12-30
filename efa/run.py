@@ -9,7 +9,7 @@
 
 Ohne --out wird out/<HANDLE>/<format> benutzt. Jeder Schritt prüft, dass plan.json zum Account gehört.
 """
-import argparse, asyncio, datetime as dt, json, pathlib, shutil, zipfile
+import argparse, asyncio, datetime as dt, json, os, pathlib, shutil, zipfile
 from . import config as C, louco, select as sel, texte, hooks, extern
 
 EMOJI = {"Konzerte & Festivals": "🎤", "Kultur & Shows": "🎭", "Sport": "🏟️", "Freizeitaktivitäten": "✨", "Party": "🪩", "Comedy": "😂",
@@ -221,6 +221,7 @@ def render(out, with_reel=True, reuse_voice=False, silent=False, map3d=None):
                     reel_info = reel3d.render(*args)
                 except (Exception, SystemExit) as e:
                     print(f"WARNUNG: 3D-Reel fehlgeschlagen ({e!r}) – normales Kurz-Reel")
+                    if os.environ.get("GITHUB_ACTIONS"): print("::warning::3D-Reel fehlgeschlagen, normales Kurz-Reel gebaut (Grund im Log)")
             reel_info = reel_info or short.render(*args)
         else:
             reel_info = reel.render(items, files, out / "reel.mp4", out / "work", p["format"], p["teaser"], p["intro_title"], p["intro_pill"], hook=p.get("hook"))
