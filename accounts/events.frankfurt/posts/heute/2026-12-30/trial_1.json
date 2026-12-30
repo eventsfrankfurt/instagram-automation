@@ -1,0 +1,6 @@
+{
+ "at": "2026-12-30T13:17:55+00:00",
+ "versuche": 1,
+ "published": false,
+ "error": "ValueError: relative path can't be expressed as a file URI"
+}
