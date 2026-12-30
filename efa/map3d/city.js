@@ -338,8 +338,8 @@ window.cityRender = function (t) {
   }
   // Die Karte ist immer vollständig (Carl, 30.12.2026): alle Gebäude in jeder Entfernung, nichts verschwindet oder taucht beim Anflug auf.
   // Nur Bäume enden dort, wo sie kaum einen Bildpunkt groß sind (ab 3 km), und das weich.
-  for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.visible = d < 24000; m2.visible = d < 6000; }
-  for (const [q, cx, cy] of trees) q.visible = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350 < 4200;
+  for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.visible = d < 24000 && !CFG.nob; m2.visible = d < 6000; }
+  for (const [q, cx, cy] of trees) q.visible = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350 < 4200 && !CFG.notrees;
   renderer.info.reset();
   // Spiegelung im Main
   pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
@@ -352,6 +352,7 @@ window.cityRender = function (t) {
   }
   renderer.setRenderTarget(mainRT); renderer.setClearColor(0x0a1024, 1); renderer.clear(); renderer.render(scene, cam);
   window.cityStats = { tris: renderer.info.render.triangles, calls: renderer.info.render.calls, water };
+  if (CFG.nofx) { outPass.uniforms.tex.value = mainRT.texture; blit(outPass, null); return venues.map(() => ({ top: [0, 0, false], low: 0 })); }
   // Bewegungsunschärfe aus der Kamerabewegung
   camAt(t - 1 / CFG.fps, camP); mbPass.uniforms.tex.value = mainRT.texture; mbPass.uniforms.uC.value.copy(cam.position);
   mbPass.uniforms.uIV.value.copy(pm).invert(); mbPass.uniforms.uPV.value.multiplyMatrices(camP.projectionMatrix, camP.matrixWorldInverse); blit(mbPass, mbRT);

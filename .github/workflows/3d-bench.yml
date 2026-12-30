@@ -12,9 +12,10 @@ jobs:
     strategy: {fail-fast: false, matrix: {nr: [1, 2, 3]}}
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: "/*\n!/accounts/*/posts/\n!/insights/\n!/status/\n"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && bash setup.sh
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri && bash setup.sh
         env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
       - run: |
           mkdir -p out/b; cp extern/events.frankfurt/2026-12-31.json out/b/extern.json
