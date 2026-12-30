@@ -27,6 +27,7 @@ jobs:
         env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri || true   # Mesa: 3D-Reel 2–2,5x schneller; fehlt es, nimmt efa.map3d normales Chrome
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
       - name: Geprüften Plan übernehmen (von Claude recherchiert)

@@ -21,6 +21,9 @@ CARD_W, PHOTO_H, CARD_BOTTOM = 800, 450, 1092
 WORKERS = int(os.environ.get("MAP3D_WORKERS") or min(4, os.cpu_count() or 2))
 # Bewusst ohne --use-gl/--use-angle=swiftshader: damit zeichnet Chrome ALLES per Software-Grafik statt nur die 3D-Szene (gemessen 30.12.2026: 2,5 statt 0,7 s je Bild)
 CHROME_ARGS = ["--no-sandbox", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+# Mesa/llvmpipe statt SwiftShader: auf GitHub 2–2,5x schneller (gemessen 30.12.2026 auf 3 Rechnern), in Claude-Sitzungen langsamer
+MESA_ARGS = ["--no-sandbox", "--ignore-gpu-blocklist", "--use-gl=angle", "--use-angle=gl-egl"]
+MESA = os.environ.get("MAP3D_GL", "mesa" if os.environ.get("GITHUB_ACTIONS") else "") == "mesa"
 STEP_S = 120      # Zeitlimit je Schritt; üblich sind 1–6 s je Bild und Browser
 MAX_S = int(os.environ.get("MAP3D_MAX_S") or 2100)     # nach 35 min aufgeben → normales Kurz-Reel, bevor GitHub den ganzen Lauf abbricht und nichts gepostet wird
 POP = "cubic-bezier(.3,1.4,.5,1)"
@@ -200,21 +203,22 @@ class _Server:
 
 
 def _browsers():
-    """Reihenfolge der Browser: installiertes Chrome (auf GitHub erprobt), danach Playwrights Chromium.
+    """Reihenfolge der Browser: auf GitHub Chrome mit Mesa, dann installiertes Chrome (auf GitHub erprobt), danach Playwrights Chromium.
     30.12.2026: Playwrights Chromium blieb auf GitHub beim ersten Bild hängen, Chrome lief dort durch.
     MAP3D_BROWSER=chromium nimmt nur Playwrights Chromium (zum Vergleichen)."""
     chrome = os.environ.get("CHROME_PATH") or "/usr/bin/google-chrome"
-    own = [] if os.environ.get("MAP3D_BROWSER") == "chromium" or not os.path.exists(chrome) else [("Chrome", chrome)]
-    return own + [("Playwright-Chromium", None)]
+    own = [] if os.environ.get("MAP3D_BROWSER") == "chromium" or not os.path.exists(chrome) else [("Chrome", chrome, CHROME_ARGS)]
+    fast = [("Chrome mit Mesa", chrome, MESA_ARGS)] if own and MESA else []
+    return fast + own + [("Playwright-Chromium", None, CHROME_ARGS)]
 
 
-async def _shoot(name, path, url, fr, frames, workers, left):
+async def _shoot(name, path, args, url, fr, frames, workers, left):
     """Bilder aufnehmen, jede Wartezeit begrenzt (ein hängender Browser darf den Lauf nicht blockieren)."""
     from playwright.async_api import async_playwright
     took, version = [], []
     async with async_playwright() as p:
         async def work(part):
-            b = await p.chromium.launch(executable_path=path, args=CHROME_ARGS)
+            b = await p.chromium.launch(executable_path=path, args=args)
             version.append(b.version)
             pg = await b.new_page(viewport={"width": W, "height": H}); err = []
             pg.on("pageerror", lambda e: err.append(str(e)[:300]))
@@ -245,11 +249,11 @@ async def _shoot(name, path, url, fr, frames, workers, left):
 def _frames(url, fr, frames, workers):
     """Alle Bilder; scheitert ein Browser, macht der nächste mit den fehlenden Bildern weiter."""
     fr = pathlib.Path(fr); browsers = _browsers(); end = time.time() + MAX_S
-    for i, (name, path) in enumerate(browsers):
+    for i, (name, path, args) in enumerate(browsers):
         todo = [k for k in frames if not (fr / f"f{k:05d}.jpg").exists()]
         if not todo: return
         try:
-            return asyncio.run(_shoot(name, path, url, fr, todo, workers, max(1, end - time.time())))
+            return asyncio.run(_shoot(name, path, args, url, fr, todo, workers, max(1, end - time.time())))
         except Exception as e:
             print(f"3D: {name} abgebrochen ({str(e).splitlines()[0] if str(e) else repr(e)})", flush=True)
             if i == len(browsers) - 1 or end - time.time() < 60: raise

@@ -30,6 +30,10 @@ vec4 finish(vec3 c,vec3 w){
   c=clamp(c,0.,40.); if(!(c.r+c.g+c.b<130.)) c=vec3(0.);
   return vec4(mix(c,sky(normalize(vec3(v.xy,.015))),clamp(f,0.,1.)),d/${FAR.toFixed(1)});
 }
+// Richtung einer Wand, grob gerundet: Rundungsfehler aus dFdx verschieben sonst je Bild und Kamera die Fenster (jedes Haus leuchtet immer gleich)
+vec2 wall(vec3 n){ return normalize(floor(normalize(vec2(-n.y,n.x))*16.+.5)); }
+// Zufall je Fenster, ganzzahlig: in jedem Browser und auf jedem Rechner exakt gleich
+float hw(vec2 i,float s,int k){ uvec3 v=uvec3(ivec3(int(i.x)+8192,int(i.y)+8192,int(s*255.+.5)*8+k))*1664525u+1013904223u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; v^=v>>16u; v.x+=v.y*v.z; return float(v.x>>8u)/16777216.; }
 vec3 venueLight(vec3 w,vec3 n){ // rotes Licht der markierten Venue auf Straßen und Nachbarhäusern
   vec3 s=vec3(0.);
   for(int i=0;i<8;i++){ if(i>=uBn) break; vec4 b=uB[i]; float d=length(w.xy-b.xy)/uBs, q=min(b.z/1.1,1.);
@@ -47,11 +51,11 @@ const mat = (vs, fs, extra = {}, opt = {}) => new THREE.ShaderMaterial({ uniform
 const ADD = { transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, depthWrite: false };
 
 const buildingMat = mat(`
-attribute vec4 p; varying vec3 vW; flat varying vec2 vI;
-void main(){ vec4 w=modelMatrix*vec4(p.xyz,1.); vW=w.xyz; float q=p.w; vI=vec2(mod(q,256.)/255.,floor(q/256.)); gl_Position=projectionMatrix*viewMatrix*w; }`, `
-varying vec3 vW; flat varying vec2 vI;
+attribute vec4 p; varying vec3 vW; varying vec3 vL; flat varying vec2 vI;
+void main(){ vec4 w=modelMatrix*vec4(p.xyz,1.); vW=w.xyz; vL=p.xyz*.1; float q=p.w; vI=vec2(mod(q,256.)/255.,floor(q/256.)); gl_Position=projectionMatrix*viewMatrix*w; }`, `
+varying vec3 vW; varying vec3 vL; flat varying vec2 vI;   // vL: Ort in der Kachel – genauer als Weltkoordinaten, damit Fenster nicht springen
 void main(){
-  vec3 n=normalize(cross(dFdx(vW),dFdy(vW))); if(dot(n,uCam-vW)<0.) n=-n;
+  vec3 n=normalize(cross(dFdx(vL),dFdy(vL))); if(dot(n,uCam-vW)<0.) n=-n;
   float s=vI.x, us=vI.y; vec3 c;
   vec3 amb=vec3(.036,.052,.125)*(.55+.45*n.z);
   float west=max(dot(n.xy,uWest),0.)*(1.-abs(n.z)*.4);
@@ -62,19 +66,19 @@ void main(){
     if(us>3.5&&us<4.5){ c=vec3(.10,.085,.07)+vec3(1.,.55,.22)*.17; }   // Brücke: beleuchtete Fahrbahn
   } else {                                                 // Wand mit Fenstern
     vec3 alb=mix(vec3(.46,.44,.46),vec3(.72,.66,.60),fract(s*3.7)); c=alb*lightc;
-    vec2 tg=normalize(vec2(-n.y,n.x)); float u=dot(vW.xy,tg);
+    vec2 tg=wall(n); float u=dot(vL.xy,tg);
     float off=step(.5,us)*step(us,1.5), pub=step(2.5,us)*step(us,3.5), ind=step(1.5,us)*step(us,2.5), res=step(us,.5);
     vec2 sz=off>.5?vec2(mix(1.6,3.2,fract(s*11.)),3.7):(res>.5?vec2(2.7,3.05):vec2(4.4,4.6));
     vec2 q=vec2(u,vW.z-.6)/sz, id=floor(q), f=fract(q);
     vec2 fr=off>.5?vec2(.86,.62):(res>.5?vec2(.44,.52):vec2(.62,.6));
     vec2 fw=max(fwidth(q),1e-4);
     vec2 a=smoothstep((1.-fr)*.5-fw*.5,(1.-fr)*.5+fw*.5,f)*(1.-smoothstep((1.+fr)*.5-fw*.5,(1.+fr)*.5+fw*.5,f));
-    float r=h21(id+vec2(s*977.,s*331.)), floorOn=h21(vec2(id.y,s*517.));
+    float r=hw(id,s,0), floorOn=hw(vec2(0.,id.y),s,1);
     float pl=res*.23+off*mix(.07,.55,step(.62,floorOn))+pub*.26+ind*.05;
-    float on=step(r,pl), br=.18+.95*pow(h21(id*1.7+s*71.),1.6);
+    float on=step(r,pl), br=.18+.95*pow(hw(id,s,2),1.6);
     float avg=fr.x*fr.y*pl*.85, fade=smoothstep(.34,.95,max(fw.x,fw.y));
     float e=mix(a.x*a.y*on*br,avg,fade);
-    vec3 warm=mix(vec3(1.,.56,.21),vec3(1.,.74,.42),h21(id+7.7)), cool=mix(vec3(1.,.83,.60),vec3(.72,.86,1.),fract(s*23.));
+    vec3 warm=mix(vec3(1.,.56,.21),vec3(1.,.74,.42),hw(id,s,3)), cool=mix(vec3(1.,.83,.60),vec3(.72,.86,1.),fract(s*23.));
     vec3 wc=mix(warm,cool,off*.8);
     c=mix(c,c*.45+vec3(.012,.018,.04),a.x*a.y*(1.-fade)*.8);
     c+=wc*e*(res*.95+off*.80+pub*1.0+ind*.8)*(1.-step(3.5,us));
@@ -135,20 +139,20 @@ const treeMat = mat(`uniform vec3 uCam; attribute vec3 tr; varying vec3 vW; vary
 varying vec3 vW; varying vec3 vN; varying float vS; void main(){ vec3 n=normalize(vN); float g=noise(vW.xy*1.3+vW.z)*.6+.6; vec3 alb=mix(vec3(.10,.16,.10),vec3(.17,.17,.09),vS)*g;
   vec3 c=alb*(vec3(.036,.052,.125)*(1.1+.9*n.z)+vec3(.30,.125,.075)*max(dot(n.xy,uWest),0.)*.8)+alb*vec3(1.,.50,.19)*exp(-vW.z/5.)*.55; c+=venueLight(vW,n)*.35; gl_FragColor=finish(c,vW); }`);
 // markierte Venue
-const mkVenue = uH => mat(`varying vec3 vW; void main(){ vW=position; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); gl_Position.z-=.00002*gl_Position.w; }`, `
-varying vec3 vW; uniform vec4 uH; // x Höhe, y Fortschritt (0..1), z Puls, w Ferne (0 nah, 1 weit weg: ohne grelle Fenster und Kanten)
+const mkVenue = (uH, uO) => mat(`varying vec3 vW; uniform vec2 uO; varying vec3 vL; void main(){ vW=position; vL=vec3(position.xy-uO,position.z); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); gl_Position.z-=.00002*gl_Position.w; }`, `
+varying vec3 vW; varying vec3 vL; uniform vec4 uH; // x Höhe, y Fortschritt (0..1), z Puls, w Ferne (0 nah, 1 weit weg: ohne grelle Fenster und Kanten)
 void main(){
-  vec3 n=normalize(cross(dFdx(vW),dFdy(vW))); if(dot(n,uCam-vW)<0.) n=-n;
+  vec3 n=normalize(cross(dFdx(vL),dFdy(vL))); if(dot(n,uCam-vW)<0.) n=-n;
   float z=vW.z/max(uH.x,1.), lim=uH.y*1.5; float on=step(z,lim);
   float scan=exp(-sq((z-lim)*9.))*step(uH.y,.999);
   float side=.62+.38*abs(dot(n,normalize(uCam-vW)));
   vec3 c=(uAcc*(abs(n.z)>.35?1.55:1.0)+vec3(.05,.0,.0))*side*(1.+.20*uH.z);
-  if(abs(n.z)<.35){ vec2 tg=normalize(vec2(-n.y,n.x)); vec2 q=vec2(dot(vW.xy,tg)/3.4,(vW.z-.5)/3.6), f=fract(q), fw=max(fwidth(q),1e-4);
+  if(abs(n.z)<.35){ vec2 tg=wall(n); vec2 q=vec2(dot(vL.xy,tg)/3.4,(vW.z-.5)/3.6), f=fract(q), fw=max(fwidth(q),1e-4);
     float a=(smoothstep(.2,.2+fw.x,f.x)-smoothstep(.8,.8+fw.x,f.x))*(smoothstep(.22,.22+fw.y,f.y)-smoothstep(.75,.75+fw.y,f.y));
-    a=mix(a,.32,smoothstep(.4,1.,max(fw.x,fw.y))); c=mix(c,vec3(2.2,1.35,.85),a*step(h21(floor(q)),.55)*.85*(1.-.85*uH.w)); }
+    a=mix(a,.32,smoothstep(.4,1.,max(fw.x,fw.y))); c=mix(c,vec3(2.2,1.35,.85),a*step(hw(floor(q),0.,4),.55)*.85*(1.-.85*uH.w)); }
   c=mix(vec3(.03,.035,.07),c,on)+(uAcc*2.+.8)*scan;
   gl_FragColor=finish(c,vW);
-}`, { uH }, { side: THREE.DoubleSide });
+}`, { uH, uO }, { side: THREE.DoubleSide });
 const EDGE_VS = `attribute vec3 b; attribute vec2 k; uniform vec2 uPx; uniform float uWd; varying float vZ; varying vec3 vW;
 void main(){ vW=mix(position,b,k.x); vZ=vW.z; vec4 A=projectionMatrix*viewMatrix*vec4(position,1.),B=projectionMatrix*viewMatrix*vec4(b,1.);
   vec2 d=normalize((B.xy/B.w-A.xy/A.w)*uPx+1e-6); gl_Position=mix(A,B,k.x); gl_Position.xy+=vec2(-d.y,d.x)*k.y*uWd/uPx*2.*gl_Position.w*.5; gl_Position.z-=.0002*gl_Position.w; }`;
@@ -159,7 +163,7 @@ const mkBeam = un => mat(`attribute vec2 k; uniform vec4 uP; varying vec2 vK; va
 void main(){ vK=k; vZ=k.y*uP.z; vec3 w=vec3(uP.xy,vZ); vec3 q=vec3(cameraPosition.xy-uP.xy,0.); vec3 r=normalize(vec3(-q.y,q.x,0.)); float d=-(viewMatrix*vec4(w,1.)).z;
   w+=r*k.x*max(18.,34.*d/2059.); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`, `
 varying vec2 vK; varying float vZ; uniform vec4 uP; uniform vec2 uL; // uP.w Fall 0..1, uL.x Helligkeit, uL.y Blitz
-void main(){ float s=vK.x, H=uP.z, q=uP.w, zh=H*(1.-q)*(1.-q), up=1.-vK.y;
+void main(){ float s=vK.x, H=uP.z, q=uP.w, zh=H*(1.-q)*(1.-q), up=max(1.-vK.y,0.);
   float core=exp(-sq(s*9.)), glow=exp(-sq(s*3.0))*(1.-abs(s)), on=smoothstep(zh-H*.004,zh+H*.004,vZ);
   float flow=.78+.22*noise(vec2(vZ/(H*.035)-uT*5.,3.)), fall=q<1.?exp(-(vZ-zh)/(H*.30)):1.;
   vec3 c=(vec3(1.7,1.25,1.1)*core*(.75+uL.y)+uAcc*1.9*glow*(1.+uL.y*.8))*pow(up,1.25)*flow*on*fall;
@@ -227,7 +231,8 @@ function fireworks(list) {
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); fsq.frustumCulled = false;
 const FS_VS = `varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`;
 const pass = (fs, un) => new THREE.ShaderMaterial({ uniforms: un, vertexShader: FS_VS, fragmentShader: 'precision highp float; varying vec2 vU;\n' + fs, depthTest: false, depthWrite: false });
-const mainRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: CFG.msaa ?? 4 });
+// Überblick (tausende winzige Häuser): 4-fach-Glättung. Danach FXAA an den Kanten, halb so teuer; gewechselt wird im Sturzflug.
+const mainRT = n => new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: n }), RT4 = mainRT(CFG.msaa ?? 4), RT0 = mainRT(CFG.msaa ?? 0);
 const rt = (k) => new THREE.WebGLRenderTarget(Math.round(W / k), Math.round(H / k), { type: THREE.HalfFloatType, depthBuffer: false });
 const mbRT = rt(1), b1 = rt(4), b1b = rt(4), b2 = rt(12), b2b = rt(12);
 const mbPass = pass(`uniform sampler2D tex; uniform mat4 uIV,uPV; uniform vec3 uC; uniform float uK;
@@ -243,13 +248,15 @@ void main(){ vec3 c=texture2D(tex,vU).rgb+texture2D(ba,vU).rgb*.50+texture2D(bb,
   c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.12);
   vec2 q=(vU-.5)*vec2(.9,1.); c*=1.-dot(q,q)*.62; c=pow(clamp(c,0.,1.),vec3(1./2.2)); gl_FragColor=vec4(c,1.); }`, { tex: { value: null }, ba: { value: null }, bb: { value: null }, uE: { value: CFG.exposure || .80 } });
 
-// Kantenglättung im fertigen Bild (FXAA): halb so teuer wie 4-fach-Abtastung (msaa)
+// Kantenglättung im fertigen Bild (FXAA): halb so teuer wie 4-fach-Abtastung (msaa).
+// Nur an Tiefensprüngen (Gebäudekanten) – sonst bekommen kleine helle Fenster x-förmige Artefakte.
 const fxRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
-const fxPass = pass(`uniform sampler2D tex; uniform vec2 px; float L(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
-void main(){ vec3 M=texture2D(tex,vU).rgb; float nw=L(texture2D(tex,vU+vec2(-1.,-1.)*px).rgb),ne=L(texture2D(tex,vU+vec2(1.,-1.)*px).rgb),sw=L(texture2D(tex,vU+vec2(-1.,1.)*px).rgb),se=L(texture2D(tex,vU+vec2(1.,1.)*px).rgb),m=L(M);
+const fxPass = pass(`uniform sampler2D tex,dep; uniform vec2 px; float D(float x,float y){ return texture2D(dep,vU+vec2(x,y)*px).a; } float L(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
+void main(){ vec3 M=texture2D(tex,vU).rgb; float d0=D(0.,0.), e=max(abs(D(1.,0.)+D(-1.,0.)-2.*d0),abs(D(0.,1.)+D(0.,-1.)-2.*d0)); if(e<d0*.012){ gl_FragColor=vec4(M,1.); return; }
+  float nw=L(texture2D(tex,vU+vec2(-1.,-1.)*px).rgb),ne=L(texture2D(tex,vU+vec2(1.,-1.)*px).rgb),sw=L(texture2D(tex,vU+vec2(-1.,1.)*px).rgb),se=L(texture2D(tex,vU+vec2(1.,1.)*px).rgb),m=L(M);
   float lo=min(m,min(min(nw,ne),min(sw,se))),hi=max(m,max(max(nw,ne),max(sw,se))); if(hi-lo<max(.03,hi*.10)){ gl_FragColor=vec4(M,1.); return; }
-  vec2 d=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se)); float q=max((nw+ne+sw+se)*.03125,.0078); d=clamp(d/(min(abs(d.x),abs(d.y))+q),-8.,8.)*px;
-  vec3 a=.5*(texture2D(tex,vU+d*(1./3.-.5)).rgb+texture2D(tex,vU+d*(2./3.-.5)).rgb), b=a*.5+.25*(texture2D(tex,vU-d*.5).rgb+texture2D(tex,vU+d*.5).rgb); float lb=L(b); gl_FragColor=vec4(lb<lo||lb>hi?a:b,1.); }`, { tex: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) } });
+  vec2 d=vec2(-((nw+ne)-(sw+se)),(nw+sw)-(ne+se)); float q=max((nw+ne+sw+se)*.03125,.0078); d=clamp(d/(min(abs(d.x),abs(d.y))+q),-4.,4.)*px;
+  vec3 a=.5*(texture2D(tex,vU+d*(1./3.-.5)).rgb+texture2D(tex,vU+d*(2./3.-.5)).rgb), b=a*.5+.25*(texture2D(tex,vU-d*.5).rgb+texture2D(tex,vU+d*.5).rgb); float lb=L(b); gl_FragColor=vec4(lb<lo||lb>hi?a:b,1.); }`, { tex: { value: null }, dep: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) } });
 
 // ---------- Laden ----------
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('city'), antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -296,7 +303,7 @@ async function load() {
     let beam = null; if (v.tb != null) { const un = { uP: { value: new THREE.Vector4(v.ax ?? v.x, v.ay ?? v.y, CFG.beamH || 2500, 0) }, uL: { value: new THREE.Vector2() } }; beam = new THREE.Mesh(beamGeo, mkBeam(un)); beam.userData.un = un; beam.visible = false; beam.frustumCulled = false; beam.renderOrder = 7; scene.add(beam); }
     if (pos.length) {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      const mm = new THREE.Mesh(g, mkVenue(uH)); mm.frustumCulled = false; mm.renderOrder = 2; grp.add(mm);
+      const mm = new THREE.Mesh(g, mkVenue(uH, { value: new THREE.Vector2(v.x, v.y) })); mm.frustumCulled = false; mm.renderOrder = 2; grp.add(mm);
       const e = new THREE.EdgesGeometry(g, 28).attributes.position.array, A = [], B = [], K = [];
       for (let i = 0; i < e.length; i += 6) for (const [x, y] of [[0, -1], [0, 1], [1, -1], [1, -1], [0, 1], [1, 1]]) { A.push(e[i], e[i + 1], e[i + 2]); B.push(e[i + 3], e[i + 4], e[i + 5]); K.push(x, y); }
       const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); eg.setAttribute('b', new THREE.Float32BufferAttribute(B, 3)); eg.setAttribute('k', new THREE.Float32BufferAttribute(K, 2));
@@ -346,8 +353,8 @@ window.cityRender = function (t) {
   }
   // Die Karte ist immer vollständig (Carl, 30.12.2026): alle Gebäude in jeder Entfernung, nichts verschwindet oder taucht beim Anflug auf.
   // Nur Bäume enden dort, wo sie kaum einen Bildpunkt groß sind (ab 3 km), und das weich.
-  for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.visible = d < 24000 && !CFG.nob; m2.visible = d < 6000; }
-  for (const [q, cx, cy] of trees) q.visible = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350 < 4200 && !CFG.notrees;
+  for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.visible = d < 24000; m2.visible = d < 6000; }
+  for (const [q, cx, cy] of trees) q.visible = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350 < 4200;
   renderer.info.reset();
   // Spiegelung im Main
   pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
@@ -358,17 +365,17 @@ window.cityRender = function (t) {
     waterMat.uniforms.uVP2.value.multiplyMatrices(camR.projectionMatrix, camR.matrixWorldInverse);
     renderer.setRenderTarget(reflRT); renderer.setClearColor(0x050914, 1); renderer.clear(); renderer.render(scR, camR);
   }
-  renderer.setRenderTarget(mainRT); renderer.setClearColor(0x0a1024, 1); renderer.clear(); renderer.render(scene, cam);
+  const fine = t < CFG.ovEnd + .3, main = fine ? RT4 : RT0, fxaa = CFG.fxaa ?? (!fine && CFG.msaa == null);
+  renderer.setRenderTarget(main); renderer.setClearColor(0x0a1024, 1); renderer.clear(); renderer.render(scene, cam);
   window.cityStats = { tris: renderer.info.render.triangles, calls: renderer.info.render.calls, water };
-  if (CFG.nofx) { outPass.uniforms.tex.value = mainRT.texture; blit(outPass, null); return venues.map(() => ({ top: [0, 0, false], low: 0 })); }
   // Bewegungsunschärfe aus der Kamerabewegung
-  camAt(t - 1 / CFG.fps, camP); mbPass.uniforms.tex.value = mainRT.texture; mbPass.uniforms.uC.value.copy(cam.position);
+  camAt(t - 1 / CFG.fps, camP); mbPass.uniforms.tex.value = main.texture; mbPass.uniforms.uC.value.copy(cam.position);
   mbPass.uniforms.uIV.value.copy(pm).invert(); mbPass.uniforms.uPV.value.multiplyMatrices(camP.projectionMatrix, camP.matrixWorldInverse); blit(mbPass, mbRT);
   brPass.uniforms.tex.value = mbRT.texture; blit(brPass, b1);
   const blur = (a, b, n) => { for (let i = 0; i < n; i++) { blPass.uniforms.tex.value = a.texture; blPass.uniforms.d.value.set(1 / a.width, 0); blit(blPass, b); blPass.uniforms.tex.value = b.texture; blPass.uniforms.d.value.set(0, 1 / a.height); blit(blPass, a); } };
   blur(b1, b1b, 1); blPass.uniforms.tex.value = b1.texture; blPass.uniforms.d.value.set(1 / b1.width, 0); blit(blPass, b2); blur(b2, b2b, 2);
-  outPass.uniforms.tex.value = mbRT.texture; outPass.uniforms.ba.value = b1.texture; outPass.uniforms.bb.value = b2.texture; blit(outPass, CFG.fxaa ? fxRT : null);
-  if (CFG.fxaa) { fxPass.uniforms.tex.value = fxRT.texture; blit(fxPass, null); }
+  outPass.uniforms.tex.value = mbRT.texture; outPass.uniforms.ba.value = b1.texture; outPass.uniforms.bb.value = b2.texture; blit(outPass, fxaa ? fxRT : null);
+  if (fxaa) { fxPass.uniforms.tex.value = fxRT.texture; fxPass.uniforms.dep.value = mbRT.texture; blit(fxPass, null); }
   // Ankerpunkte der Venues im Bild (für Strich und Schild)
   const P = (x, y, z) => { v3.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); const b = v3.z > -1; v3.applyMatrix4(cam.projectionMatrix); return [(v3.x * .5 + .5) * W, (.5 - v3.y * .5) * H, b]; };
   return venues.map(v => ({ top: P(v.ax ?? v.x, v.ay ?? v.y, v.h), low: v.box ? Math.max(...[[0, 1], [2, 1], [2, 3], [0, 3]].map(([a, b]) => P(v.box[a], v.box[b], 0)[1])) : P(v.x, v.y, 0)[1] + 20 }));

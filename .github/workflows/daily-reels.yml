@@ -23,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60     # 3D-Reels (events.frankfurt) brauchen auf GitHub ≈ 25 min
+    timeout-minutes: 60     # 3D-Reels (events.frankfurt): nach 35 min wird automatisch das normale Kurz-Reel gebaut
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -39,6 +39,11 @@ jobs:
           if [ -z "$A" ] || [ "$A" = "$ACC" ]; then echo "go=1" >> $GITHUB_OUTPUT; else echo "go=0" >> $GITHUB_OUTPUT; fi
       - uses: actions/checkout@v4
         if: steps.sel.outputs.go == '1'
+        with:   # ohne die ZIPs alter Posts: 3 s statt 4 min
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/accounts/*/posts/**/*.zip
       - uses: actions/setup-python@v5
         if: steps.sel.outputs.go == '1'
         with: {python-version: "3.12"}
@@ -54,6 +59,7 @@ jobs:
         env: {ASSETS_TOKEN: "${{ secrets.ASSETS_TOKEN }}"}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri || true   # Mesa: 3D-Reel 2–2,5x schneller; fehlt es, nimmt efa.map3d normales Chrome
           bash setup.sh
           echo "CHROME_PATH=$(command -v google-chrome)" >> $GITHUB_ENV
       - name: Beliebte Events anderer Anbieter recherchieren (Gemini + Google-Suche)
@@ -97,7 +103,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add accounts/$ACC/posts/$FMT; [ -d "extern/$ACC" ] && git add "extern/$ACC" || true
+          git add --sparse accounts/$ACC/posts/$FMT; [ -d "extern/$ACC" ] && git add --sparse "extern/$ACC" || true   # --sparse: sonst fehlt das neue ZIP
           git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
           git commit -m "$ACC: Tages-Reel $FMT $DAY"
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 10 + 5)); done
