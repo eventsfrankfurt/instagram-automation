@@ -86,10 +86,11 @@ def order_top5(version, ids=None):
     return _apart(o, ids)
 
 
-def cover_choice(orders, fotos, normal):
-    """Titelbild je Version: erstes Foto in Reel-Reihenfolge, das weder normales Titelbild noch das einer früheren Version ist."""
-    used, out = {tuple(normal)} if normal else set(), []
-    for o in orders:
+def cover_choice(orders, fotos, normal, hand=()):
+    """Titelbild je Version: erstes Foto in Reel-Reihenfolge, das weder normales Titelbild noch das einer früheren Version ist.
+    hand = von Hand gewählte Titelbilder der ersten Versionen (kit.json "titelbild")."""
+    out = [tuple(h) for h in hand][:len(orders)]; used = {tuple(h) for h in hand} | ({tuple(normal)} if normal else set())
+    for o in orders[len(out):]:
         free = [(i, k) for i in o for k in range(len(fotos[i])) if (i, k) not in used]
         pick = free[0] if free else (o[0], 0)
         used.add(pick); out.append(pick)
@@ -132,7 +133,7 @@ def variant(folder, version, out):
     else:
         ids = flug.place_ids(p["events"])
         orders = [order(n, v, [e["score"] for e in p["events"]], normal[0] if normal else None, ids) for v in range(1, version + 1)]
-    o = orders[-1]; ci, ck = (kit.get("titelbild") or cover_choice(orders, kit["fotos"], normal))[version - 1]      # kit.json "titelbild": [[Event, Foto], …] = von Hand gewählt
+    o = orders[-1]; ci, ck = cover_choice(orders, kit["fotos"], normal, kit.get("titelbild") or [])[version - 1]      # kit.json "titelbild": [[Event, Foto], …] = von Hand gewählt
     voice = [work / "kit" / f"l{i}.flac" for i in [1] + [x + 2 for x in o] + [n + 2]]
     photo = lambda i, k=0: work / "kit" / kit["fotos"][i][k]
     if top5:

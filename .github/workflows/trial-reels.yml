@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ordner: {description: "Nur zum Testen: Post-Ordner (accounts/…/posts/…), baut ohne zu posten; leer = alle fälligen posten", default: ""}
+      extra: {description: "Weitere Versionen von Hand POSTEN, z. B. 3,4 (nur zusammen mit ordner; gilt auch nach 17 Uhr)", default: ""}
 permissions:
   contents: write
 concurrency:
@@ -27,9 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - id: p
-        env: {ORDNER: "${{ inputs.ordner }}"}
+        env: {ORDNER: "${{ inputs.ordner }}", EXTRA: "${{ inputs.extra }}"}
         run: |
-          L=$(python tools/trials.py pending --ordner "$ORDNER"); echo "Fällig: $L"; echo "liste=$L" >> $GITHUB_OUTPUT
+          L=$(python tools/trials.py pending --ordner "$ORDNER" --extra "$EXTRA"); echo "Fällig: $L"; echo "liste=$L" >> $GITHUB_OUTPUT
   trial:
     needs: plan
     if: needs.plan.outputs.liste != '[]'
@@ -65,10 +66,11 @@ jobs:
         env:
           IG_TOKEN_EVENTSFRANKFURT: ${{ secrets.IG_TOKEN_EVENTSFRANKFURT }}
           GH_TOKEN: ${{ github.token }}
-          TEST: ${{ inputs.ordner && '--test' || '' }}
-        run: python tools/trials.py run --ordner "$ORDNER" --version "$VERSION" --out out/trial $TEST
+          TEST: ${{ inputs.ordner && !inputs.extra && '--test' || '' }}
+          EXTRA: ${{ inputs.extra }}
+        run: python tools/trials.py run --ordner "$ORDNER" --version "$VERSION" --out out/trial --extra "$EXTRA" $TEST
       - name: Ergebnis ins Repo
-        if: always() && !inputs.ordner
+        if: always() && (!inputs.ordner || inputs.extra)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -77,7 +79,7 @@ jobs:
           git commit -q -m "Trial Reel $VERSION: ${ORDNER#accounts/}"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
       - name: Versionen zum Download (nur Test)
-        if: inputs.ordner
+        if: inputs.ordner && !inputs.extra
         uses: actions/upload-artifact@v4
         with:
           name: trial-${{ matrix.t.version }}

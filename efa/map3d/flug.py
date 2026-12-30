@@ -44,7 +44,7 @@ def street(address):
     return re.sub(r"str(asse)?\b", "str", norm(s)) if re.search(r"\d", s) else ""
 
 
-def _osm(q):
+def _osm(q, tries=3):
     """OpenStreetMap-Suche (nur Frankfurt, höchstens 1 Anfrage je Sekunde) → (lat, lon, genau) oder None."""
     import urllib.parse, urllib.request
     try:
@@ -53,6 +53,8 @@ def _osm(q):
         r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "event-map-render/1.0"}), timeout=20))
         return (float(r[0]["lat"]), float(r[0]["lon"]), int(r[0].get("class") not in ("place", "boundary", "highway", "landuse", "natural", "railway") or r[0].get("type") == "house")) if r else None
     except Exception as e:
+        if tries > 1:                                   # kurz überlastet (zwei Läufe gleichzeitig) → später noch einmal
+            time.sleep(4); return _osm(q, tries - 1)
         print(f"3D: Ortssuche nicht möglich ({type(e).__name__})"); return None
 
 

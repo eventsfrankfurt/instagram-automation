@@ -10,6 +10,8 @@ bis in dieser trial_<n>.json "geprueft": true steht.
 
   python tools/trials.py pending [--ordner DIR]                        fällige Versionen als JSON (für die Workflow-Matrix)
   python tools/trials.py run --ordner DIR --version N --out DIR [--test]   bauen und posten (--test: nur bauen)
+  … --extra 3,4   weitere Versionen von Hand nachlegen (Carl, 30.12.2026): zählt nicht gegen "trials", gilt auch nach LATEST. Alles andere
+                  bleibt: normales Reel gepostet, Zeitraum läuft noch, nichts doppelt, Notbremse.
 """
 import argparse, datetime as dt, json, os, pathlib, sys
 from zoneinfo import ZoneInfo
@@ -40,33 +42,33 @@ def stopped():
             if _json(t).get("im_feed_geteilt") is True and not _json(t).get("geprueft")]
 
 
-def due(folder, n, now):
+def due(folder, n, now, extra=None):
     local, plan = now.astimezone(TZ), _json(folder / "plan.json")
     at = (_json(folder / "posted.json").get("reel") or {}).get("at")
-    if not at or plan.get("end", "") < local.date().isoformat() or local.hour >= LATEST.get(plan["format"], 22):
+    if not at or plan.get("end", "") < local.date().isoformat() or (not extra and local.hour >= LATEST.get(plan["format"], 22)):
         return []
     if now - dt.datetime.strptime(at, "%Y-%m-%dT%H:%M:%S%z") > dt.timedelta(hours=MAX_AGE_H):
         return []
     out = []
-    for v in range(1, n + 1):
+    for v in extra or range(1, n + 1):
         r = _json(folder / f"trial_{v}.json")
         if not r or (not r.get("publish_versucht") and r.get("versuche", 1) < MAX_TRIES):
             out.append(v)
     return out
 
 
-def pending(only=None):
+def pending(only=None, extra=None):
     now, res = dt.datetime.now(dt.timezone.utc), []
-    if stopped() and not only:
+    if stopped() and (extra or not only):
         print("GESTOPPT – als normales Reel erschienen, bitte prüfen:", stopped(), file=sys.stderr); return []
     for acc, n, f in folders():
         rel = str(f.relative_to(ROOT))
         if only and rel != only.strip("/"): continue
-        res += [{"account": acc, "ordner": rel, "version": v} for v in (range(1, n + 1) if only else due(f, n, now))]
+        res += [{"account": acc, "ordner": rel, "version": v} for v in (due(f, n, now, extra) if extra or not only else range(1, n + 1))]
     return res
 
 
-def run(ordner, version, out, test):
+def run(ordner, version, out, test, extra=None):
     folder = (ROOT / ordner).resolve(); acc = folder.relative_to(C.ACCOUNTS).parts[0]
     C.load(acc, need_assets=None)
     if test:
@@ -75,7 +77,7 @@ def run(ordner, version, out, test):
     from efa import instagram
     a = next(x for x in igapi.accounts() if x["handle"] == acc); token = os.environ.get(a["token_env"], "").strip()
     dst = folder / f"trial_{version}.json"; old = _json(dst)
-    if version not in due(folder, version, dt.datetime.now(dt.timezone.utc)) or stopped():
+    if version not in due(folder, version, dt.datetime.now(dt.timezone.utc), extra) or stopped():
         print("Nicht (mehr) fällig – nichts gepostet."); return 0
     res = {"at": ig_trial.now(), "versuche": old.get("versuche", 0) + 1, "published": False}
     try:
@@ -94,7 +96,8 @@ def run(ordner, version, out, test):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["pending", "run"]); ap.add_argument("--ordner")
-    ap.add_argument("--version", type=int); ap.add_argument("--out"); ap.add_argument("--test", action="store_true")
-    a = ap.parse_args()
-    if a.cmd == "pending": print(json.dumps(pending(a.ordner)))
-    else: sys.exit(run(a.ordner, a.version, a.out, a.test))
+    ap.add_argument("--version", type=int); ap.add_argument("--out"); ap.add_argument("--test", action="store_true"); ap.add_argument("--extra", default="")
+    a = ap.parse_args(); extra = [int(x) for x in a.extra.split(",") if x.strip()]
+    if extra and not a.ordner: ap.error("--extra nur zusammen mit --ordner")
+    if a.cmd == "pending": print(json.dumps(pending(a.ordner, extra)))
+    else: sys.exit(run(a.ordner, a.version, a.out, a.test, extra))
