@@ -131,7 +131,7 @@ void main(){
 }`, {}, GND);
 const skyMat = mat(`varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+position*20000.,1.); }`,
   `varying vec3 vD; void main(){ vec3 d=normalize(vD); d.z=abs(d.z); gl_FragColor=vec4(sky(d),1.); }`, {}, { side: THREE.BackSide, depthTest: false, depthWrite: false });
-const treeMat = mat(`attribute vec3 tr; varying vec3 vW; varying vec3 vN; varying float vS; void main(){ float s=tr.z; vN=position; vS=fract(tr.x*.137+tr.y*.071); vW=vec3(tr.xy,s*.62)+position*vec3(s*.36,s*.36,s*.42); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`, `
+const treeMat = mat(`uniform vec3 uCam; attribute vec3 tr; varying vec3 vW; varying vec3 vN; varying float vS; void main(){ float s=tr.z*(1.-smoothstep(3000.,4000.,distance(tr.xy,uCam.xy))); vN=position; vS=fract(tr.x*.137+tr.y*.071); vW=vec3(tr.xy,s*.62)+position*vec3(s*.36,s*.36,s*.42); gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`, `
 varying vec3 vW; varying vec3 vN; varying float vS; void main(){ vec3 n=normalize(vN); float g=noise(vW.xy*1.3+vW.z)*.6+.6; vec3 alb=mix(vec3(.10,.16,.10),vec3(.17,.17,.09),vS)*g;
   vec3 c=alb*(vec3(.036,.052,.125)*(1.1+.9*n.z)+vec3(.30,.125,.075)*max(dot(n.xy,uWest),0.)*.8)+alb*vec3(1.,.50,.19)*exp(-vW.z/5.)*.55; c+=venueLight(vW,n)*.35; gl_FragColor=finish(c,vW); }`);
 // markierte Venue
@@ -336,9 +336,10 @@ window.cityRender = function (t) {
     L.sort((a, b) => b[0] - a[0]); U.uFn.value = Math.min(6, L.length); L.slice(0, 6).forEach(([, r, e, R], i) => { U.uF.value[i].set(...r.p, Math.max(120, R * 1.7)); U.uFc.value[i].set(...r.c.map(v => v * e * .55)); });
     U.uGlow.value.set(...g.map(v => Math.min(v, .10)));
   }
-  // Fernstufen
-  for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.geometry.setDrawRange(0, d < 1500 ? ti.i : d < 3600 ? ti.lod[1] : ti.lod[2]); m.visible = m.geometry.drawRange.count > 0 && d < 16000; m2.visible = d < 6000; }
-  for (const [q, cx, cy, n] of trees) { const d = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350; q.visible = d < 1500; q.geometry.instanceCount = d < 700 ? n : Math.round(n * .55); }
+  // Die Karte ist immer vollständig (Carl, 30.12.2026): alle Gebäude in jeder Entfernung, nichts verschwindet oder taucht beim Anflug auf.
+  // Nur Bäume enden dort, wo sie kaum einen Bildpunkt groß sind (ab 3 km), und das weich.
+  for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.visible = d < 24000; m2.visible = d < 6000; }
+  for (const [q, cx, cy] of trees) q.visible = Math.hypot(cx - cam.position.x, cy - cam.position.y, cam.position.z) - 350 < 4200;
   renderer.info.reset();
   // Spiegelung im Main
   pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);

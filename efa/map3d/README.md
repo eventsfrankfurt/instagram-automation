@@ -17,7 +17,9 @@ Testen: `python3 -m efa.run render --account events.frankfurt --format heute --m
 **Einstieg, Takt:** Die Einschläge liegen auf den Achteln vor dem Drop (ab 6 Strahlen Sechzehntel), Karte 1 klappt genau auf dem Drop auf
 (`account.json` → `music.drop`, `music.bpm`; ohne `bpm` 120). `flug.overview` wählt den Blick: Skyline groß, Venue 1 und möglichst viele weitere im Bild;
 Orte außerhalb des Bildes bekommen keinen Einschlag. Der Ton des Einschlags wird erzeugt (`reel3d.strike`, keine Lizenz nötig).
-**Auf GitHub getestet (30.12.2026, „Reel bauen“ mit `map3d` + `silent`):** läuft, 1,6 s je Bild (535 Bilder in 14 min); ein Reel mit 6 Events braucht dort etwa 20–25 min.
+**Die Karte ist immer dieselbe** (Carl, 30.12.2026): Von Video zu Video ändern sich nur markierte Gebäude, Pins und Kamerafahrt, am 31.12. zusätzlich Nachtlicht und Feuerwerk. Alle Gebäude sind in jeder Entfernung da (keine Fernstufen). Geprüft: 2 verschiedene Reels, 8 gleiche Kameras, 0 Pixel Abweichung.
+**Einstieg zeigt immer alle Pins** (Carl, 30.12.2026): `flug.overview` rückt so weit weg, bis alle Orte im Bild sind; enge Nachbarn kippen auseinander, gleicher Ort = ein Pin. Kontrolle im Log: „n Pins für n Events …, x s alle im Bild“.
+**Tempo:** kein `--use-angle=swiftshader` (macht Chrome 3× langsamer). Nach 35 min (`MAP3D_MAX_S`) gibt 3D auf und das normale Kurz-Reel wird gebaut.
 Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "morgen"]`). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel.
 Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
 (Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard: Zahl der Kerne, höchstens 4).

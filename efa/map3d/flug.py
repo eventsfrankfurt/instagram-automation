@@ -142,30 +142,51 @@ def shot(city, v, come=None):
     return best[1]
 
 
-def project(s, pts):
-    """Bildpunkte (x, y in Pixeln) und Tiefe von Weltpunkten für die Einstellung s."""
-    c = cam_pos(s); f = np.array([s["x"], s["y"], s["z"]]) - c; f /= np.linalg.norm(f)
+def project(s, pts): return project_from(cam_pos(s), np.array([s["x"], s["y"], s["z"]]), pts)
+
+
+def project_from(c, target, pts):
+    """Bildpunkte (x, y in Pixeln) und Tiefe von Weltpunkten für Kamera c mit Blick auf target."""
+    f = np.asarray(target, float) - c; f = f / np.linalg.norm(f)
     r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); u = np.cross(r, f); q = np.asarray(pts, float) - c; z = np.maximum(q @ f, 1.0); k = 1 / math.tan(math.radians(FOV) / 2)
     return np.stack([540 + 960 * k * (q @ r) / z, 960 - 960 * (k * (q @ u) / z - SHIFT), z], 1)
 
 
+BOX = (125, 945, 700, 1540)            # hier müssen im Einstieg alle Pins liegen (unter dem Titel, über der Instagram-Leiste)
+
+
+def inside(q, m=0): return (q[:, 0] > BOX[0] - m) & (q[:, 0] < BOX[1] + m) & (q[:, 1] > BOX[2] - m) & (q[:, 1] < BOX[3] + m) & (q[:, 2] > 300)
+
+
 def overview(vs):
-    """Einstieg: Stadt von oben. Die Skyline steht groß im Bild, darunter möglichst viele Venues (Venue 1 ist Ziel des Sturzflugs), gern gegen das Abendrot."""
+    """Einstieg: Stadt von oben, IMMER mit den Pins aller Venues im Bild (Carl, 30.12.2026) – notfalls von weiter weg.
+    Danach zählt: nah dran, Skyline im Bild, Pins nicht übereinander, gern gegen das Abendrot."""
     I = [i for i, v in enumerate(vs) if not v.get("none")]; P = np.array([[vs[i]["x"], vs[i]["y"], vs[i]["h"]] for i in I] or [[*SKYLINE, 100.0]]); sky = np.array([[*SKYLINE, 0.0], [*SKYLINE, 230.0]]); best = None
-    mid = P[:, :2].mean(0)
-    for cx, cy in {tuple(np.round(q)) for q in (mid, (P[:, :2].min(0) + P[:, :2].max(0)) / 2, np.array(SKYLINE), (mid + SKYLINE) / 2, *(P[:, :2] * .5 + mid * .5))}:
-        for deg in range(0, 360, 12):
-            th = math.radians(deg); west = math.cos(th) * WEST[0] + math.sin(th) * WEST[1]
-            for pit in (11, 14, 18, 23):
-                for d in (1500, 1800, 2200, 2700, 3300, 4000):
-                    s = dict(x=float(cx), y=float(cy), z=60.0, d=float(d), th=th, pitch=math.radians(pit), ov=True); q = project(s, P); k = project(s, sky)
-                    ok = (q[:, 0] > 110) & (q[:, 0] < 960) & (q[:, 1] > 690) & (q[:, 1] < 1580) & (q[:, 2] > 400)
-                    gap = min([1.0] + [math.hypot(*(q[i, :2] - q[j, :2])) / 150 for i in range(len(q)) for j in range(i) if math.hypot(*(P[i, :2] - P[j, :2])) > 40])
-                    town = 200 < k[0, 0] < 880 and 640 < k[1, 1] < 1300 and k[0, 2] > 1100
-                    sc = 7 * ok.mean() + 4 * ok[0] + 3.0 * town + 1.0 * gap + .7 * west - 2.0 * math.log(max(k[0, 2], 1500) / 1500) - (4 if k[0, 2] < 900 else 0) - max(0, pit - 14) * .05
-                    if best is None or sc > best[0]: best = (sc, s, ok)
+    mid = (P[:, :2].min(0) + P[:, :2].max(0)) / 2; W0, H0 = (BOX[0] + BOX[1]) / 2, (BOX[2] + BOX[3]) / 2; kf = 960 / math.tan(math.radians(FOV) / 2)
+    pairs = [(i, j) for i in range(len(P)) for j in range(i) if math.hypot(*(P[i, :2] - P[j, :2])) > 40]
+    for deg in range(0, 360, 10):
+        th = math.radians(deg); f = np.array([math.cos(th), math.sin(th)]); r = np.array([f[1], -f[0]]); west = float(f @ WEST)
+        for pit in (11, 14, 18, 23, 28):
+            for d in (1500, 1800, 2200, 2700, 3300, 4000, 5000, 6200, 7600, 9300, 11500):
+                for with_sky in (True, False):                       # erst so ausrichten, dass auch die Skyline im Bild ist
+                    Q = np.concatenate([P, sky[1:]]) if with_sky else P; c = mid.copy()
+                    s = dict(x=float(c[0]), y=float(c[1]), z=60.0, d=float(d), th=th, pitch=math.radians(pit), ov=True)
+                    for _ in range(4):                               # Ziel verschieben, bis die Orte mittig im erlaubten Feld liegen
+                        q = project(s, Q); z = float(np.median(q[:, 2])); ex = (q[:, 0].min() + q[:, 0].max()) / 2 - W0; ey = min((q[:, 1].min() + q[:, 1].max()) / 2, 1500) - H0
+                        step = r * ex * z / kf - f * ey * z / kf / math.sin(math.radians(pit)); L = np.linalg.norm(step); c = c + step * min(1, .6 * d / max(L, 1)); s["x"], s["y"] = float(c[0]), float(c[1])
+                    q = project(s, P); k = project(s, sky); ok = inside(q); gap = min([1.0] + [math.hypot(*(q[i, :2] - q[j, :2])) / 110 for i, j in pairs])
+                    town = 150 < k[0, 0] < 930 and 640 < k[1, 1] < 1400 and k[0, 2] > 1100
+                    sc = 40 * ok.all() + 7 * ok.mean() + 3.0 * town + 2.0 * gap + .7 * west - 2.0 * math.log(max(k[0, 2], 1500) / 1500) - 1.5 * math.log(d / 1500) - (4 if k[0, 2] < 900 else 0) - max(0, pit - 14) * .05
+                    if best is None or sc > best[0]: best = (sc, dict(s), ok)
     best[1]["seen"] = [i for i, o in zip(I, best[2]) if o]            # Nummern der Venues, die im Bild sind
     return best[1]
+
+
+def pins_shown(P, vs, seen, t0, t1, fps=FPS):
+    """Kontrolle an der fertigen Kamerafahrt: Sekunden zwischen t0 und t1, in denen alle Pins gleichzeitig im Bild sind."""
+    n = 0; X = np.array([[vs[i].get("ax", vs[i]["x"]), vs[i].get("ay", vs[i]["y"]), vs[i]["h"]] for i in seen] or [[*SKYLINE, 0.0]])
+    for f in range(int(t0 * fps), int(t1 * fps)): n += bool(inside(project_from(P[f, :3], P[f, 3:], X), 60).all())
+    return n / fps
 
 
 def flight(a, b):

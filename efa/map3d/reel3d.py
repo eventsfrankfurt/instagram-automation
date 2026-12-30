@@ -19,8 +19,10 @@ GAP, EVENT_MIN = 0.35, 3.5
 FALL, FLY = 0.24, 1.7        # Sekunden, die ein Strahl fällt · Sturzflug vom Überblick zur ersten Venue (flug.flight)
 CARD_W, PHOTO_H, CARD_BOTTOM = 800, 450, 1092
 WORKERS = int(os.environ.get("MAP3D_WORKERS") or min(4, os.cpu_count() or 2))
-CHROME_ARGS = ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
-STEP_S = 120      # Zeitlimit je Schritt; üblich sind auf GitHub ≈ 6 s je Bild und Browser
+# Bewusst ohne --use-gl/--use-angle=swiftshader: damit zeichnet Chrome ALLES per Software-Grafik statt nur die 3D-Szene (gemessen 30.12.2026: 2,5 statt 0,7 s je Bild)
+CHROME_ARGS = ["--no-sandbox", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+STEP_S = 120      # Zeitlimit je Schritt; üblich sind 1–6 s je Bild und Browser
+MAX_S = int(os.environ.get("MAP3D_MAX_S") or 2100)     # nach 35 min aufgeben → normales Kurz-Reel, bevor GitHub den ganzen Lauf abbricht und nichts gepostet wird
 POP = "cubic-bezier(.3,1.4,.5,1)"
 
 
@@ -49,7 +51,7 @@ def intro(n, first=1.4):
     """Zeitplan des Einstiegs für n Einschläge → (Einschlag-Zeiten, Drop). Die Einschläge liegen auf den Achteln vor dem Drop
     (account.json → music.bpm), ab 6 auf den Sechzehnteln; der letzte kurz bevor die Kamera losfliegt."""
     bpm = float(((C.ACCOUNT_CFG or {}).get("music") or {}).get("bpm") or 120); e8 = 30 / bpm; step = e8 if n <= 5 else e8 / 2
-    hold = math.ceil((FLY * .70 + .10) / e8) * e8                       # letzter Einschlag → Drop (Flugbeginn = Drop − 0,7 · FLY)
+    hold = math.ceil((FLY * .70 + .30) / e8) * e8                       # letzter Einschlag → Drop (Flugbeginn = Drop − 0,7 · FLY): alle Pins stehen noch ≥ 0,3 s zusammen
     drop = max(.42 + hold + max(0, n - 1) * step, first + FLY * .2)     # frühestens, wenn „Heute in Frankfurt!“ gesprochen ist
     return [drop - hold - (n - 1 - k) * step for k in range(n)], drop
 
@@ -166,7 +168,8 @@ window.seek=function(t){{
   for(const x of document.getAnimations()){{x.pause();x.currentTime=t*1000;}}
   const A=window.cityRender(t); let L='';
   E.forEach((e,i)=>{{const m=$('m'+i); if(!m) return; const q=(t-e.tb)/{FALL}, o=1-cl((t-{fs + .35:.3f})/.3,0,1), [x,y,b]=A[i].top; m.style.visibility=q>-1&&o>0&&!b?'visible':'hidden'; if(q<=-1||o<=0) return;
-    const s=t-e.tb, f=q<0?q*q*900:0, k=s>0?Math.exp(-s*9)*Math.cos(s*24)*.30:-.12; m.style.opacity=o*cl((q+1)*4,0,1); m.style.zIndex=1+Math.round(y); m.style.transform=`translate(${{x}}px,${{y-f}}px) scale(${{(1+k)*o}},${{(1-k)*o}})`; }});
+    let w=0; E.forEach((u,j)=>{{if(j===i||u.tb==null)return; const [X,Y]=A[j].top, dx=x-X||(i-j)*.01, k=(1-Math.abs(dx)/80)*(1-Math.abs(y-Y)/80); if(Math.abs(dx)<80&&Math.abs(y-Y)<80) w+=Math.sign(dx)*k*30;}}); w=cl(w,-34,34);   // eng benachbarte Pins kippen auseinander, die Spitze bleibt am Ort
+    const s=t-e.tb, f=q<0?q*q*900:0, k=s>0?Math.exp(-s*9)*Math.cos(s*24)*.30:-.12; m.style.opacity=o*cl((q+1)*4,0,1); m.style.zIndex=1+Math.round(y); m.style.transform=`translate(${{x}}px,${{y-f}}px) rotate(${{w}}deg) scale(${{(1+k)*o}},${{(1-k)*o}})`; }});
   E.forEach((e,i)=>{{const c=$('c'+i),p=$('p'+i),on=t>=e.a-.06&&t<e.o+.26; c.style.visibility=on?'visible':'hidden'; p.style.visibility=on&&!e.none?'visible':'hidden'; if(!on) return;
     const q=cl((t-e.o)/.24,0,1),z=q*q, [x,y]=A[i].top, fy=A[i].low, dx=cl((x-540)*.10,-60,60);
     c.style.transform=`translate(${{dx}}px,${{-z*60}}px) rotateY(${{cl((x-540)*.012,-7,7)}}deg) scale(${{1-z*.25}})`; c.style.opacity=1-z;
@@ -205,13 +208,14 @@ def _browsers():
     return own + [("Playwright-Chromium", None)]
 
 
-async def _shoot(name, path, url, fr, frames, workers):
+async def _shoot(name, path, url, fr, frames, workers, left):
     """Bilder aufnehmen, jede Wartezeit begrenzt (ein hängender Browser darf den Lauf nicht blockieren)."""
     from playwright.async_api import async_playwright
-    took = []
+    took, version = [], []
     async with async_playwright() as p:
         async def work(part):
             b = await p.chromium.launch(executable_path=path, args=CHROME_ARGS)
+            version.append(b.version)
             pg = await b.new_page(viewport={"width": W, "height": H}); err = []
             pg.on("pageerror", lambda e: err.append(str(e)[:300]))
             pg.on("console", lambda m: err.append(m.text[:300]) if m.type == "error" and "404" not in m.text else None)
@@ -229,24 +233,26 @@ async def _shoot(name, path, url, fr, frames, workers):
             await b.close()
         jobs = [asyncio.create_task(work(frames[w::workers])) for w in range(min(workers, len(frames)))]
         try:
-            await asyncio.gather(*jobs)
+            await asyncio.wait_for(asyncio.gather(*jobs), left)
+        except asyncio.TimeoutError:
+            raise RuntimeError(f"Zeitlimit, {len(took)} von {len(frames)} Bildern fertig")
         finally:
             for j in jobs: j.cancel()
             await asyncio.gather(*jobs, return_exceptions=True)
-    print(f"3D: {name}, {len(took)} Bilder, je Bild Ø {sum(took) / len(took):.1f} s, längstes {max(took):.1f} s, {workers} parallel", flush=True)
+    print(f"3D: {name} {version[0]}, {len(took)} Bilder, je Bild Ø {sum(took) / len(took):.1f} s, längstes {max(took):.1f} s, {workers} parallel", flush=True)
 
 
 def _frames(url, fr, frames, workers):
     """Alle Bilder; scheitert ein Browser, macht der nächste mit den fehlenden Bildern weiter."""
-    fr = pathlib.Path(fr); browsers = _browsers()
+    fr = pathlib.Path(fr); browsers = _browsers(); end = time.time() + MAX_S
     for i, (name, path) in enumerate(browsers):
         todo = [k for k in frames if not (fr / f"f{k:05d}.jpg").exists()]
         if not todo: return
         try:
-            return asyncio.run(_shoot(name, path, url, fr, todo, workers))
+            return asyncio.run(_shoot(name, path, url, fr, todo, workers, max(1, end - time.time())))
         except Exception as e:
             print(f"3D: {name} abgebrochen ({str(e).splitlines()[0] if str(e) else repr(e)})", flush=True)
-            if i == len(browsers) - 1: raise
+            if i == len(browsers) - 1 or end - time.time() < 60: raise
 
 
 def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
@@ -259,6 +265,9 @@ def render(events, voice_files, out_mp4, work, fmt, day, start, only=None):
     for i, tb in zip(order, hits): vs[i]["tb"] = round(tb, 3)
     bounds = [(S[i + 1], S[i + 2]) for i in range(n)]
     P, lead = fly(city, shots, bounds, total)
+    pins = flug.pins_shown(P, vs, order, 0, bounds[0][0]); alone = flug.pins_shown(P, vs, order, hits[-1] if hits else 0, bounds[0][0]); known = [v for v in vs if not v.get("none")]
+    print(f"3D: {len(order)} Pins für {len(known)} Events mit bekanntem Ort (gleicher Ort = ein Pin), {pins:.1f} s alle im Bild, davon {alone:.1f} s nach dem letzten Einschlag")
+    if len(shots[0]["seen"]) < len(known): print("WARNUNG: 3D: nicht alle Pins im Einstieg im Bild")
     fire = None
     if head(fmt, start) == "Silvester":
         fire = feuerwerk.plan(P, vs, hits, drop, bounds, S[n + 1], total, int(str(start)[:4]) + 1); print(f"3D: Silvester, {len(fire)} Raketen")
