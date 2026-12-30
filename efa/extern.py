@@ -164,7 +164,7 @@ def brief(account, fmt, date):
     if rules: L += ["Format-/Account-Regeln (gelten auch für andere Anbieter):"] + [f"  - {x}" for x in rules]
     L += ["Immer durchsehen und vergleichen: " + ", ".join(SOURCES + res.get("sources_extra", [])),
           f"Nur popularity ≥ {MIN_POPULARITY} mit Beleg (Beliebtheit BEI DIESER ZIELGRUPPE), tickets_available: true laut offizieller Seite,",
-          "url = offizielle Event-/Ticketseite, echtes Pressefoto (photo_url + credit), spoken für schwierige Namen. Nichts erfinden.",
+          "url = offizielle Event-/Ticketseite, address = Straße + Hausnummer (Pflicht für events.frankfurt: 3D-Karte), echtes Pressefoto (photo_url + credit), spoken für schwierige Namen. Nichts erfinden.",
           f"Schreiben nach out/{account}/{fmt}/extern.json, prüfen: python3 -m efa.extern --account {account} --format {fmt} --date {date or start}"]
     return "\n".join(L)
 
