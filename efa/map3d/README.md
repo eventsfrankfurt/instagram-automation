@@ -17,6 +17,7 @@ Testen: `python3 -m efa.run render --account events.frankfurt --format heute --m
 **Einstieg, Takt:** Die Einschläge liegen auf den Achteln vor dem Drop (ab 6 Strahlen Sechzehntel), Karte 1 klappt genau auf dem Drop auf
 (`account.json` → `music.drop`, `music.bpm`; ohne `bpm` 120). `flug.overview` wählt den Blick: Skyline groß, Venue 1 und möglichst viele weitere im Bild;
 Orte außerhalb des Bildes bekommen keinen Einschlag. Der Ton des Einschlags wird erzeugt (`reel3d.strike`, keine Lizenz nötig).
+**Auf GitHub getestet (30.12.2026, „Reel bauen“ mit `map3d` + `silent`):** läuft, 1,6 s je Bild (535 Bilder in 14 min); ein Reel mit 6 Events braucht dort etwa 20–25 min.
 Dauerhaft einschalten: `account.json` → `map3d_formats` (z. B. `["heute", "morgen"]`). Klappt 3D nicht, baut `efa.run` das normale Kurz-Reel.
 Location falsch oder ohne Markierung: Koordinaten in `venues.json` eintragen; dritter Wert `0` = nur ungefährer Ort
 (Stadtteil, Straße) → Ring am Boden statt eines leuchtenden Gebäudes. `MAP3D_WORKERS` = parallele Chrome-Prozesse (Standard: Zahl der Kerne, höchstens 4).
@@ -30,7 +31,7 @@ Steht in der Kopfzeile „Silvester“ (`efa/short.py:head`, Start 31.12.), scha
 - `city.js` (`CFG.night`, `CFG.fire`) macht den Himmel dunkel, zeichnet die Funken, beleuchtet Dächer und Straßen und spiegelt alles im Main.
 - `feuerwerk.sound()` erzeugt Knall, Prasseln und Pfeifen selbst (keine Lizenz nötig); unter der Stimme wird die Spur automatisch leiser (`reel.mux(bed=…)`).
 
-Entwurf für den 31.12.2026 (Plan, Sprechtext, Caption; Tickets geprüft am 29.12.): `silvester-2026/` – nicht gepostet, Bilder müssen neu geladen werden.
+Silvester-Reel 2026 (Plan, Sprechtext, Caption): `silvester-2026/`; von Carl freigegeben, gepostet am 30.12.2026 als `posts/morgen/2026-12-31`.
 
 ## Daten und Lizenzen
 
