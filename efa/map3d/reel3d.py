@@ -199,6 +199,10 @@ async def _frames(url, fr, frames, workers):
     from playwright.async_api import async_playwright
     chrome = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
     async with async_playwright() as p:
+        try:      # Playwrights eigener Chromium (schlank, ohne Fenster) zuerst, sonst das installierte Chrome
+            b = await p.chromium.launch(args=CHROME_ARGS); print("3D: Browser Playwright-Chromium", b.version); await b.close(); chrome = None
+        except Exception:
+            print("3D: Browser", chrome)
         async def work(part):
             b = await p.chromium.launch(executable_path=chrome, args=CHROME_ARGS)
             pg = await b.new_page(viewport={"width": W, "height": H}); err = []

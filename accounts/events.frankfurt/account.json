@@ -123,6 +123,7 @@
     "drop": 17.0,
     "bpm": 115
   },
+  "map3d_formats": ["heute", "morgen"],
   "short_formats": [
     "heute",
     "morgen",

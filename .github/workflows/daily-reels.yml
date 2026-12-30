@@ -23,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60     # 3D-Reels (events.frankfurt) brauchen auf GitHub ≈ 25 min
     strategy:
       fail-fast: false
       max-parallel: 2
