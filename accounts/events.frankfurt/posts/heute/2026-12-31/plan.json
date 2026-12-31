@@ -1,0 +1,381 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "map3d": true,
+ "hook": {
+  "spoken": "Och, in Frankfurt geht wirklich gar nichts. Falsch! Hier sind 4 Events für heute.",
+  "screen": "Nichts los? Falsch!",
+  "id": "pool:hart2",
+  "full": true,
+  "ctx": {
+   "n": 4,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Party",
+   "k2": "Musical"
+  }
+ },
+ "format": "heute",
+ "start": "2026-12-31",
+ "end": "2026-12-31",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Donnerstag, 31. Dezember",
+  "word": "Heute",
+  "sub": "Do 31. Dezember · 4 Tipps"
+ },
+ "intro_title": "Nichts los? Falsch!",
+ "intro_pill": "Donnerstag, 31. Dezember",
+ "events": [
+  {
+   "id": "evnt_mgafej2nil",
+   "name": "Die Originalproduktion von Sasson/Sautter - DAS PHANTOM DER OPER",
+   "title": "DAS PHANTOM DER OPER",
+   "tag": "Musicals",
+   "when": "18:00 Uhr",
+   "info": "18:00 Uhr · Jahrhunderthalle Frankfurt · ab 66,35 €",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_a32773c5a6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 31.0,
+   "share_url": "https://louco.app/events/die-originalproduktion-von-sassonsautter-das-phantom-der-oper-evnt_mgafej2nil",
+   "main": "Kultur & Shows",
+   "spoken": "DAS PHANTOM DER OPER",
+   "spoken_when": "Um 18 Uhr",
+   "price": "ab 66,35 €",
+   "time": "18:00",
+   "spoken_t": "DAS PHANTOM DER OPER",
+   "spoken_v": "Jahrhunderthalle Frankfurt",
+   "kind": "Musicals",
+   "price_eur": 66.35,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/die-originalproduktion-von-sassonsautter-das-phantom-der-oper-evnt_mgafej2nil",
+   "photo_url": null,
+   "geo": [
+    50.0993853,
+    8.5188779
+   ],
+   "address": "Pfaffenwiese 301, 65929 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/die-originalproduktion-von-sassonsautter-das-phantom-der-oper-evnt_mgafej2nil",
+    "description": "Tickets für DAS PHANTOM DER OPER Die Originalproduktion von Sasson/Sautter in Frankfurt am Main kannst du ab sofort direkt und sicher bei myticket buchen!",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://shop.myticket.de/selection/event/seat?perfId=10229384825222&table=false&choiceSelectionDone=false&productId=10229384825097&tourId=10228628734729"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+     }
+    ],
+    "video_thumbnail": "https://content-myt-prod-secutix-869e7oho.s3.eu-central-1.amazonaws.com/images/catalog/product/large/a38c38eb-183f-41fb-a14e-af48da8db35b.png"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_89cefca627",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "19:30 Uhr",
+   "info": "19:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 806.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18801",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 19 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "19:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18801",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "geo": [
+    50.116032,
+    8.671916,
+    1
+   ],
+   "address": null,
+   "instagram": [
+    {
+     "instagram": "romeoundjuliaunddieamme",
+     "name": "Romeo & Julia – Liebe ist alles"
+    }
+   ],
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_s8stopce2j",
+   "name": "Internationale Varietérevue 2026/27",
+   "title": "Internationale Varietérevue 2026/27",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Tigerpalast · ab 144 €",
+   "venue": "Tigerpalast",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_04161cb5f6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.708,
+   "photo_bg": null,
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 10.0,
+   "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_s8stopce2j",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Internationale Varietérevue 2026/27",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 144 €",
+   "time": "20:00",
+   "spoken_t": "Internationale Varietérevue 2026/27",
+   "spoken_v": "Tigerpalast",
+   "kind": "Event",
+   "price_eur": 144.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/internationale-varieterevue-202627-evnt_s8stopce2j",
+   "photo_url": null,
+   "geo": [
+    50.1154154,
+    8.6916451
+   ],
+   "address": "Heiligkreuzgasse 16, 60313 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_s8stopce2j",
+    "description": "Sie können selbstverständlich das Menü und das Show-Ticket unabhängig voneinander buchen. Bitte kontaktieren Sie bei nicht vorhandenen Preisstufen den Verkauf des Tigerpalastes unter 069 / 9200220.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-internationale-varieterevue-202627-in-frankfurt-am-main-tigerpalast-variete-theater-am-31-12-2026/e2535727"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_505e218647",
+   "name": "Heat New Years Eve",
+   "title": "Heat New Years Eve",
+   "tag": "Party",
+   "when": "21:00 Uhr",
+   "info": "21:00 Uhr · Adam Riese · ab 45,20 €",
+   "venue": "Adam Riese",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_59d7511aaf.jpg",
+   "credit": "Bild: We Are Together Frankfurt / Resident Advisor",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": {
+    "lr": "#020202",
+    "tb": "#050505"
+   },
+   "date": "2026-12-31",
+   "multi": false,
+   "score": 706.0,
+   "share_url": "https://ra.co/events/2537892",
+   "main": "Party",
+   "spoken": "Hiet New Years Iiv im Adam Riese",
+   "spoken_when": "Um 21 Uhr",
+   "price": "ab 45,20 €",
+   "time": "21:00",
+   "spoken_t": "Hiet New Years Iiv im Adam Riese",
+   "spoken_v": "Adam Riese",
+   "kind": "Party",
+   "price_eur": 45.2,
+   "source": "Resident Advisor (offizieller Ticketverkauf)",
+   "extern": true,
+   "url": "https://ra.co/events/2537892",
+   "photo_url": "https://images.ra.co/0c804d2f8f17080b0093ebc95839d5230ba222c5.png",
+   "geo": [
+    50.10387,
+    8.648491,
+    1
+   ],
+   "address": null,
+   "instagram": [],
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 2,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_89cefca627",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2026-12-31",
+   "venue": "Alte Oper",
+   "score": 806.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "ext_505e218647",
+   "name": "Heat New Years Eve",
+   "date": "2026-12-31",
+   "venue": "Adam Riese",
+   "score": 706.0,
+   "source": "Resident Advisor (offizieller Ticketverkauf)"
+  },
+  {
+   "id": "evnt_mgafej2nil",
+   "name": "Die Originalproduktion von Sasson/Sautter - DAS PHANTOM DER OPER",
+   "date": "2026-12-31",
+   "venue": "Jahrhunderthalle Frankfurt",
+   "score": 31.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_s8stopce2j",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2026-12-31",
+   "venue": "Tigerpalast",
+   "score": 10.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "c871e35f2423e6e1a8542829e4e62cda60d46a97",
+  "event": "evnt_s8stopce2j"
+ }
+}
