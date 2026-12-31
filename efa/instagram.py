@@ -20,7 +20,7 @@ AWS_SECRET_ACCESS_KEY (Dateien unter <handle>/<ordner>/…). Ohne Speicher: Reel
         postet, was "autopost" erlaubt, und schreibt posted.json (in --posts, sonst DIR).
         Ist Instagram für den Account nicht eingerichtet, wird übersprungen (Exit 0).
 """
-import sys, argparse, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
+import sys, argparse, calendar, json, os, pathlib, re, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from . import config as C, tags as ig_tags
 
 API = os.environ.get("IG_API_HOST", "https://graph.facebook.com").rstrip("/") + "/" + os.environ.get("IG_API_VERSION", "v25.0")
@@ -169,6 +169,26 @@ def _artists(p, caption=""):
     print("Markiert:", [t["instagram"] for t in good], "| weggelassen:", [t["instagram"] for t in bad])
     return ({"user_tags": json.dumps([{"username": t["instagram"]} for t in good])} if good else {}), ig_tags.strip(caption, bad)
 
+def _same(caption):
+    """Caption zum Vergleichen: ohne @profile (können je Lauf wegfallen) und ohne Unterschiede bei Leerzeichen."""
+    return re.sub(r"\s+", "", re.sub(r"@[\w.]+", "", unicodedata.normalize("NFC", caption or ""))).lower()
+
+def online(caption, hours=48):
+    """Steht ein Post mit genau dieser Caption schon auf dem Account? → {"id", "timestamp"} oder None.
+    Sperre gegen Doppelposts (31.12.2026: zwei Läufe kurz nacheinander haben dieselben Reels zweimal gepostet). Fragt Instagram
+    selbst, hängt also nicht an posted.json. Ist die Liste nicht abrufbar, wird nicht gepostet (der nächste Lauf holt es nach)."""
+    for attempt in range(3):
+        try:
+            media = _call("GET", f"{_user_id()}/media", fields="id,caption,timestamp", limit=50).get("data", []); break
+        except (SystemExit, OSError) as e:
+            if attempt == 2: raise SystemExit(f"Doppelpost-Prüfung nicht möglich, nichts gepostet: {e}")
+            time.sleep(5)
+    for m in media:
+        age = time.time() - calendar.timegm(time.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"))
+        if age <= hours * 3600 and _same(caption) and _same(m.get("caption")) == _same(caption):
+            return {"id": m["id"], "timestamp": m["timestamp"]}
+    return None
+
 def _create(uid, what, **extra):
     """Container anlegen. Lehnt Instagram Markierungen oder Standort ab, ohne diese noch einmal – der Post darf daran nicht scheitern."""
     for drop in (None, "user_tags", "location_id"):
@@ -185,6 +205,8 @@ def post_reel(out):
     vorhanden, sonst als erstes Einzelbild im Video), Standort aus account.json → instagram.location_id."""
     out = pathlib.Path(out); p = _plan(out); check(); uid = _user_id()
     artists, caption = _artists(p, (out / "caption_reel.txt").read_text(encoding="utf8"))
+    if (dup := online(caption)):
+        print(f"DOPPELPOST VERHINDERT: Reel ist schon online ({dup['id']}, {dup['timestamp']}) – nichts gepostet."); return dict(dup, schon_online=True)
     extra = dict(_location(), **artists)
     if storage_configured():
         extra["cover_url"] = upload_public(out / "thumb_reel.png", f"{C.ACCOUNT}/{out.name}/thumb_reel.png"); video = out / "reel.mp4"
@@ -218,8 +240,11 @@ def auto(out, posts=None):
         if kind == "story" and "reel" in ig().get("autopost", []) and "reel" not in log:
             print("Story übersprungen: Reel noch nicht gepostet."); continue
         r = {"reel": post_reel, "story": post_story, "carousel": post_carousel}[kind](out)
-        log[kind] = dict(id=r.get("id"), at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), account=C.ACCOUNT, start=p["start"])
-        log_path.write_text(json.dumps(log, indent=1)); print(f"{kind} gepostet: {r.get('id')}")
+        log[kind] = dict(id=r.get("id"), at=r.get("timestamp") or time.strftime("%Y-%m-%dT%H:%M:%S%z"), account=C.ACCOUNT, start=p["start"])
+        if r.get("schon_online"):      # ein früherer Lauf hat gepostet, sein posted.json fehlt hier → auch keine zweite Story
+            log[kind]["schon_online"] = True; log.setdefault("story", dict(log[kind], id=None))
+        log_path.write_text(json.dumps(log, indent=1))
+        if not r.get("schon_online"): print(f"{kind} gepostet: {r.get('id')}")
     return log
 
 if __name__ == "__main__":

@@ -24,7 +24,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 50}
+        with:                                   # ref: neuester Stand statt des auslösenden Commits – sonst kennt ein Lauf aus der
+          ref: ${{ github.ref_name }}            # Warteschlange die posted.json des Laufs davor nicht (Doppelposts am 31.12.2026)
+          fetch-depth: 50
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: ffmpeg (Cover-Einzelbild vor dem Reel)
@@ -44,7 +46,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add accounts/*/posts/*/*/posted.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Reels gepostet: posted.json"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done; exit 1
       - name: Trial-Versionen anstoßen (events.frankfurt; Fehler hier ändern nichts am normalen Post)
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         continue-on-error: true

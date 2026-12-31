@@ -84,7 +84,10 @@ def run(ordner, version, out, test, extra=None):
         ig_trial.check(a, token)
         res.update(trial.variant(folder, version, out))
         video = instagram.with_cover(out).read_bytes()
-        ig_trial.post(a, token, video, (pathlib.Path(out) / "caption_reel.txt").read_text(encoding="utf8"), f"{folder.parent.name}-{folder.name}-{version}", res)
+        cap = (pathlib.Path(out) / "caption_reel.txt").read_text(encoding="utf8")
+        if (dup := instagram.online(cap)):      # schon veröffentlicht, nur das Ergebnis fehlt hier → nie zweimal
+            res.update(publish_versucht=True, media_id=dup["id"]); raise RuntimeError("Trial mit dieser Caption ist schon online")
+        ig_trial.post(a, token, video, cap, f"{folder.parent.name}-{folder.name}-{version}", res)
     except (Exception, SystemExit) as e:
         res["error"] = f"{type(e).__name__}: {e}".replace(token or "\0", "***")
     dst.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

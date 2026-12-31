@@ -37,6 +37,19 @@ def committed_at(folder):
     return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc)
 
 
+def posted(folder):
+    """posted.json – immer auch vom neuesten Stand auf GitHub: Ein Lauf, der in der Warteschlange stand, kennt sonst nicht, was der
+    Lauf davor gerade gepostet hat (Doppelposts am 31.12.2026)."""
+    f = folder / "posted.json"
+    log = json.loads(f.read_text()) if f.exists() else {}
+    if os.environ.get("GITHUB_ACTIONS"):
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, check=True)
+        r = subprocess.run(["git", "show", f"origin/main:{f.relative_to(ROOT).as_posix()}"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            log = {**log, **json.loads(r.stdout)}
+    return log
+
+
 def candidates(now):
     for acc in C.accounts():
         cfg = json.loads((C.ACCOUNTS / acc / "account.json").read_text(encoding="utf8"))
@@ -98,6 +111,8 @@ def main():
                 if "reel.mp4" not in names or "caption_reel.txt" not in names:
                     raise SystemExit("reel.mp4 oder caption_reel.txt fehlt im ZIP")
                 (pathlib.Path(tmp) / "plan.json").write_bytes((folder / "plan.json").read_bytes())
+                log = posted(folder)
+                if log: (folder / "posted.json").write_text(json.dumps(log, indent=1))      # instagram.auto lässt aus, was darin steht
                 for attempt in range(3):   # Instagram meldet zeitweise „container is not in the status to upload“ – neu versuchen
                     try:
                         log = instagram.auto(tmp, folder); break
@@ -106,7 +121,7 @@ def main():
                             raise
                         print(f"Upload-Fehler, neuer Versuch in 30 s ({attempt + 1}/3): {folder.relative_to(ROOT)}"); import time; time.sleep(30)
             print(f"OK {folder.relative_to(ROOT)}: " + ", ".join(f"{k}={log[k].get('id')}" for k in ("reel", "story") if k in log))
-        except SystemExit as e:
+        except (SystemExit, subprocess.CalledProcessError) as e:
             failed += 1
             print(f"FEHLER {folder.relative_to(ROOT)}: {e}")
     return 1 if failed else 0

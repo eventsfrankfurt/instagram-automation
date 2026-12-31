@@ -118,6 +118,10 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   Einzelbild im Video (`with_cover`, weil cover_url eine öffentliche URL bräuchte); Standort Frankfurt am Main
   (`instagram.location_id` 336281007247939, bei Ablehnung ohne Standort). Ergebnis in `posted.json` im Post-Ordner. Ein Lauf darf deshalb nur
   committen, wenn alle Prüfungen bestanden sind. Abschalten: `autopost: []` im account.json.
+- **Nie doppelt posten** (Carl, 31.12.2026): Am 31.12. liefen zwei Posting-Läufe direkt hintereinander; der zweite kannte die posted.json des ersten
+  nicht und postete die Heute-Reels von drei Accounts ein zweites Mal. Seitdem drei Sperren: (1) `autopost.yml` lädt den neuesten Stand von main,
+  (2) `tools/autopost.py` liest direkt vor jedem Post die posted.json von GitHub, (3) `efa/instagram.online` fragt Instagram, ob die Caption in den
+  letzten 48 h schon gepostet wurde (gilt auch für Trials). Ist das nicht prüfbar, wird nicht gepostet. Der Selbsttest stellt den Fall nach.
 - **Quellen-Mix (Carl, 08.12.2026, alle Accounts und Formate): jedes Reel 6–8 Events, davon IMMER 30–50 % Louco, den Rest mit den beliebtesten Events anderer Anbieter auffüllen**
   (Recherche im Lauf → `extern.json`, `efa/extern.py`; `select.pick`: erst ≥ 30 % Louco, dann Louco ≤ 50 %, andere den Rest;
   nur wenn andere fehlen, füllt Louco auf; `filter.louco_min_share` 0,3 / `filter.louco_share` 0,5). Formate dürfen nicht an

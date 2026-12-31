@@ -50,6 +50,30 @@ jobs:
           assert [t["instagram"] for t in tags.for_event("Probe Band live", None, lauf)] == ["probe.band"], "Profile aus dem Arbeitsordner fehlen"
           print(len(alle), "Künstler-Profile in Ordnung")
           EOF
+      - name: Keine Doppelposts (Carl, 31.12.2026)
+        run: |
+          python - <<'EOF'
+          import json, os, pathlib, tempfile, time
+          from efa import config as C, instagram as I
+          wf = pathlib.Path(".github/workflows/autopost.yml").read_text(encoding="utf8")
+          assert "ref: ${{ github.ref_name }}" in wf and "group: autopost" in wf, "Posting-Lauf muss den neuesten Stand laden und allein laufen"
+          C.load("events.frankfurt", need_assets=False); online, neu = [], []
+          def call(m, path, **k):      # falsches Instagram, ohne Netz
+              if path.endswith("/media_publish"): neu.append(k["creation_id"]); return {"id": str(len(neu))}
+              if path.endswith("/media") and m == "POST":
+                  if k["media_type"] == "REELS": online.append(dict(id="R", caption=k["caption"], timestamp=time.strftime("%Y-%m-%dT%H:%M:%S+0000", time.gmtime())))
+                  return {"id": k["media_type"]}
+              return {"data": online} if path.endswith("/media") else {"username": C.HANDLE}
+          I._call, I._upload, I.with_cover, I._token, I.configured = call, lambda *a: None, lambda o: "x", lambda: "t", lambda: True
+          src = max(pathlib.Path("accounts/events.frankfurt/posts").glob("heute/*/plan.json")).parent
+          def lauf():                  # jedes Mal ohne posted.json, wie am 31.12.2026
+              d = pathlib.Path(tempfile.mkdtemp()); neu.clear()
+              for n in ("plan.json", "caption_reel.txt"): (d / n).write_bytes((src / n).read_bytes())
+              I.auto(d); return list(neu)
+          assert lauf() == ["REELS", "STORIES"], neu
+          assert lauf() == [], f"zweimal gepostet: {neu}"
+          print("Zweiter Lauf postet nichts")
+          EOF
       - name: Auswahl und Hooks aller Accounts
         run: |
           python - <<'EOF'
