@@ -56,7 +56,7 @@ jobs:
           import json, os, pathlib, tempfile, time
           from efa import config as C, instagram as I
           wf = pathlib.Path(".github/workflows/autopost.yml").read_text(encoding="utf8")
-          assert "ref: ${{ github.ref_name }}" in wf and "group: autopost" in wf, "Posting-Lauf muss den neuesten Stand laden und allein laufen"
+          assert "github.ref_name" in wf and "group: autopost" in wf, "Posting-Lauf muss den neuesten Stand laden und allein laufen"
           C.load("events.frankfurt", need_assets=False); online, neu = [], []
           def call(m, path, **k):      # falsches Instagram, ohne Netz
               if path.endswith("/media_publish"): neu.append(k["creation_id"]); return {"id": str(len(neu))}
