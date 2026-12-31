@@ -1,0 +1,570 @@
+{
+ "account": "frankfurtforgirls",
+ "handle": "frankfurtforgirls",
+ "generator": "girls",
+ "style": null,
+ "map3d": false,
+ "hook": {
+  "spoken": "Och, in Frankfurt ist nichts los? Falsch! Hier sind 6 Pläne fürs Wochenende.",
+  "screen": "nichts los? falsch.",
+  "id": "pool:hart2",
+  "full": true,
+  "ctx": {
+   "n": 6,
+   "wann": "am Wochenende",
+   "fuer": "fürs Wochenende",
+   "k1": "Konzert",
+   "k2": "Party"
+  }
+ },
+ "format": "wochenende",
+ "start": "2027-01-01",
+ "end": "2027-01-03",
+ "teaser": false,
+ "thumb": {
+  "fmt": "wochenende",
+  "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_a559e20b8e.jpg",
+  "photo_aspect": 1.0,
+  "photo_bg": null,
+  "credit": "",
+  "sub": "1. – 3. Januar · 6 Tipps"
+ },
+ "intro_title": "Was geht dieses Wochenende?",
+ "intro_pill": "Fr 1. – So 3. Januar",
+ "events": [
+  {
+   "id": "evnt_e61c4r6kwz",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "title": "Oh mein Gott!",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "Fr 1.1.",
+   "info": "20:00 Uhr · Kulturhaus Frankfurt · ab 25,40 €",
+   "venue": "Kulturhaus Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_6e811e9325.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.25,
+   "photo_bg": null,
+   "date": "2027-01-01",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61c4r6kwz",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Oh mein Gott",
+   "spoken_when": "Freitag, 20 Uhr",
+   "price": "ab 25,40 €",
+   "time": "20:00",
+   "spoken_t": "Oh mein Gott",
+   "spoken_v": "Kulturhaus Frankfurt",
+   "kind": "Theater",
+   "price_eur": 25.4,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61c4r6kwz",
+   "photo_url": null,
+   "geo": [
+    50.11553,
+    8.69585
+   ],
+   "address": "Pfingstweidstraße 2, 60316 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61c4r6kwz",
+    "description": "Ist es ein prominenter Politiker, ein Agent des Mossad? - \"Nennen Sie mich G.\" ist alles, was er zu seiner Identität äußert. Er bittet um eine Therapiestunde, andernfalls droht er mit Selbstmord. In der Sitzung stellt sich heraus, dass es sich um niemand Geringeren als Gott höchstpersönlich handelt, der.in einer tiefen Depression steckt. Er droht damit, sich und seine Schöpfung auszulöschen. Ela bleibt nur eine Stunde Zeit, ihren inneren Konflikt mit Gott zu überwinden, seine Pläne zu ändern und somit die Welt zu retten.\n\nAnat Gov hat mit OH GOTT ein vergnügliches, intelligentes und berührendes Theaterstück geschrieben in dem so existenzielle Fragen wie die der Beziehung des Menschen zu Gott verhandelt werden. Quasi nebenbei erfährt noch eine Menge über das alte Testament. Sie gehört zu Israels bedeutendsten Autorinnen. Ihre Stücke feierten national wie international große Erfolge. OH GOTT wurde 2010 von der European Theatre Convention unter die „120 best Contemporary European Plays“ gewählt und in viele Sprachen übersetzt. Anat Gov starb im Dezember 2012 mit 58 Jahren.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-oh-mein-gott-komoedie-von-anat-gov-in-frankfurt-am-main-kulturhaus-frankfurt-am-1-1-2027/e2618637"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "title": "Schwanensee",
+   "tag": "Ballett & Tanz",
+   "when": "Sa 2.1.",
+   "info": "20:00 Uhr · Messe Frankfurt / Congress Center · ab 19,95 €",
+   "venue": "Messe Frankfurt / Congress Center",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/evnt_88t4k9z3r6_pad.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.899,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 15.0,
+   "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "main": "Kultur & Shows",
+   "spoken": "Schwanensee",
+   "spoken_when": "Samstag, 20 Uhr",
+   "price": "ab 19,95 €",
+   "time": "20:00",
+   "spoken_t": "Schwanensee",
+   "spoken_v": "Messe Frankfurt / Congress Center",
+   "kind": "Ballett & Tanz",
+   "price_eur": 19.95,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "photo_url": null,
+   "geo": [
+    50.1127,
+    8.65011
+   ],
+   "address": "Ludwig-Erhard-Anlage",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-in-frankfurt-messe-frankfurt-congress-center-am-2-1-2027/e2582558"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_bf6f7c5626",
+   "name": "GIBSON LOVES SATURDAYS",
+   "title": "GIBSON LOVES SATURDAYS",
+   "tag": "Party",
+   "when": "Sa 2.1.",
+   "info": "23:00 Uhr · Gibson Club · ab 18 €",
+   "venue": "Gibson Club",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/gibson_party.jpg",
+   "credit": "Bild: Gibson Club",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.059,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 703.0,
+   "share_url": "https://gibson-club.de/events/gibson-loves-saturdays/",
+   "main": "Party",
+   "spoken": "Gibson Loves Saturdays im Gibson",
+   "spoken_when": "Samstag, 23 Uhr",
+   "price": "ab 18 €",
+   "time": "23:00",
+   "spoken_t": "Gibson Loves Saturdays im Gibson",
+   "spoken_v": "Gibson Club",
+   "kind": "Party",
+   "price_eur": 18.0,
+   "source": "gibson-club.de (offizielle Eventseite)",
+   "extern": true,
+   "url": "https://gibson-club.de/events/gibson-loves-saturdays/",
+   "photo_url": "https://gibson-club.de/wp-content/uploads/GibsonLovesSaturdays_Olen_Web-1024x576.png",
+   "geo": null,
+   "address": null,
+   "instagram": [],
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_apjw6gnpld",
+   "name": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "title": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "tag": "Sonstiger Sport",
+   "when": "So 3.1.",
+   "info": "16:30 Uhr · Eissporthalle Frankfurt · ab 9 €",
+   "venue": "Eissporthalle Frankfurt",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/loewen_spiel.jpg",
+   "credit": "Bild: Löwen Frankfurt",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2027-01-03",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/lowen-frankfurt-erc-ingolstadt-evnt_apjw6gnpld",
+   "main": "Sport",
+   "spoken": "Löwen Frankfurt gegen ERC Ingolstadt",
+   "spoken_when": "Sonntag, 16:30 Uhr",
+   "price": "ab 9 €",
+   "time": "16:30",
+   "spoken_t": "Löwen Frankfurt gegen ERC Ingolstadt",
+   "spoken_v": "Eissporthalle Frankfurt",
+   "kind": "Eishockey",
+   "price_eur": 9.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/lowen-frankfurt-erc-ingolstadt-evnt_apjw6gnpld",
+   "photo_url": null,
+   "geo": [
+    50.1254287,
+    8.7216416
+   ],
+   "address": "Am Bornheimer Hang 4, 60386 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/lowen-frankfurt-erc-ingolstadt-evnt_apjw6gnpld",
+    "description": "Hier schlägt Hessens Eishockeyherz!\n\nWillkommen in der NIX Eissporthalle – der Heimat der Löwen Frankfurt. Hier treffen Leidenschaft, Emotionen und packendes Eishockey auf eine einzigartige Stimmung, die man nur live erleben kann.\n\nJedes Heimspiel bietet spannende Momente auf dem Eis, mitreißende Stimmung auf den Rängen und unvergessliche Erlebnisse für die ganze Familie. Ob langjähriger Löwen-Fan oder zum ersten Mal dabei – gemeinsam brüllen wir lauter!\n\nFreut euch auf spannende Duelle in der PENNY DEL und erlebt die Löwen Frankfurt hautnah in der NIX Eissporthalle.\n\nSichert euch jetzt eure Tickets und werdet Teil des Löwen-Rudels!\n\nEin Erlebnis, das verbindet. Eine Leidenschaft, die bleibt.\nEinmal Löwe, immer Löwe.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-loewen-frankfurt-erc-ingolstadt-in-frankfurt-am-main-nix-eissporthalle-am-3-1-2027/e2593585",
+     "https://www.reservix.de/tickets-loewen-frankfurt-erc-ingolstadt-in-frankfurt-am-main-nix-eissporthalle-am-3-1-2027/e2599816"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/event/slideEvent_2593585_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "ext_294d4b39da",
+   "name": "Candlelight: Ariana Grande",
+   "title": "Candlelight: Ariana Grande",
+   "tag": "Konzert",
+   "when": "So 3.1.",
+   "info": "18:30 Uhr · Logenhaus zur Einigkeit · ab 30 €",
+   "venue": "Logenhaus zur Einigkeit",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_1763e2f719.jpg",
+   "credit": "Bild: Fever / Candlelight",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.778,
+   "photo_bg": null,
+   "date": "2027-01-03",
+   "multi": false,
+   "score": 803.0,
+   "share_url": "https://feverup.com/m/689833",
+   "main": "Konzert",
+   "spoken": "Candlelight, Tribute an Ariana Grande",
+   "spoken_when": "Sonntag, 18:30 Uhr",
+   "price": "ab 30 €",
+   "time": "18:30",
+   "spoken_t": "Candlelight, Tribute an Ariana Grande",
+   "spoken_v": "Logenhaus zur Einigkeit",
+   "kind": "Konzert",
+   "price_eur": 30.0,
+   "source": "feverup.com (offizielle Ticketseite)",
+   "extern": true,
+   "url": "https://feverup.com/m/689833",
+   "photo_url": "https://applications-media.feverup.com/image/upload/f_auto,w_1200,ar_16:9,c_fill/fever2/plan/photo/b93b4876-0587-11f0-bd6c-02c1afba537e.jpg",
+   "geo": null,
+   "address": null,
+   "instagram": [],
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_mlbuau7l4b",
+   "name": "WLADIMIR KAMINER - Müttertage",
+   "title": "WLADIMIR KAMINER - Müttertage",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "So 3.1.",
+   "info": "19:00 Uhr · Batschkapp · ab 32,05 €",
+   "venue": "Batschkapp",
+   "photo": "/home/user/instagram-automation/out/frankfurtforgirls/wochenende/img/event_a559e20b8e.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": null,
+   "date": "2027-01-03",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/wladimir-kaminer-muttertage-evnt_mlbuau7l4b",
+   "main": "Freizeitaktivitäten",
+   "spoken": "WLADIMIR KAMINER - Müttertage",
+   "spoken_when": "Sonntag, 19 Uhr",
+   "price": "ab 32,05 €",
+   "time": "19:00",
+   "spoken_t": "WLADIMIR KAMINER - Müttertage",
+   "spoken_v": "Batschkapp",
+   "kind": "Theater",
+   "price_eur": 32.05,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/wladimir-kaminer-muttertage-evnt_mlbuau7l4b",
+   "photo_url": null,
+   "geo": [
+    50.1351199,
+    8.738851499999999
+   ],
+   "address": "Gwinnerstraße 5, 60388 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/wladimir-kaminer-muttertage-evnt_mlbuau7l4b",
+    "description": "Eine charmante Verbeugung vor den Heldinnen des Alltags in vielen bezaubernden Geschichten\nüber Mütter, Töchter, Großmütter und Schwiegermütter!\n\n»In meinem neuen Buch geht es darum, wie eine über Neunzigjährige mit Nebel im Kopf tapfer weiterlebt, Weltkrisen löst und die Katze erzieht.« Das zumindest sind ein paar der Dinge, um die sich Wladimir Kaminers eigene Mutter kümmert.\nUnd sie ist in diesen Erzählungen in bester Gesellschaft. Denn wer sorgt dafür, dass die Welt sich halbwegs geordnet weiterdreht, wenn nicht unsere Mütter? Sie versuchen – mehr oder weniger diskret – die Geschicke ihres Nachwuchses zu lenken, geben Ratschläge und vertrauen uns sogar ihr Geheimrezept für Sülze an. Nicht alles stößt auf die erhoffte Gegenliebe, aber eine schöne Geschichte ergibt es allemal. Dabei kommen auch potentielle Schwiegermütter nicht zu kurz. Wer ihnen gefallen will, ist zu außerordentlichen Verwandlungen\nfähig. Das konnte Wladimir bei seinem eigenen Sohn beobachten ...\n\nWladimir Kaminer wurde 1967 in Moskau geboren. Er absolvierte eine Ausbildung zum Toningenieur für Theater und Rundfunk und studierte anschließend Dramaturgie am Moskauer Theaterinstitut. Seit 1990 lebt er in Berlin.\nEr veröffentlicht regelmäßig Texte in verschiedenen Zeitungen und Zeitschriften und organisiert Veranstaltungen wie seine mittlerweile international berühmte »Russendisko«. Mit der gleichnamigen Erzählsammlung sowie zahlreichen weiteren Büchern avancierte er zu einem der beliebtesten und gefragtesten",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-wladimir-kaminer-muettertage-in-frankfurt-am-main-batschkapp-am-3-1-2027/e2552156"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_537029_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 4,
+  "ext": 2,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 2,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_294d4b39da",
+   "name": "Candlelight: Tribute an Ariana Grande",
+   "date": "2027-01-03",
+   "venue": "Logenhaus zur Einigkeit",
+   "score": 803.0,
+   "source": "feverup.com (offizielle Ticketseite)"
+  },
+  {
+   "id": "ext_bf6f7c5626",
+   "name": "GIBSON LOVES SATURDAYS",
+   "date": "2027-01-02",
+   "venue": "Gibson Club",
+   "score": 703.0,
+   "source": "gibson-club.de (offizielle Eventseite)"
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t2la28jo",
+   "name": "Der Nussknacker - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 15.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_apjw6gnpld",
+   "name": "Löwen Frankfurt vs. ERC Ingolstadt",
+   "date": "2027-01-03",
+   "venue": "Eissporthalle Frankfurt",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_e61c4r6kwz",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "date": "2027-01-01",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_mlbuau7l4b",
+   "name": "WLADIMIR KAMINER - Müttertage",
+   "date": "2027-01-03",
+   "venue": "Batschkapp",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "877e9e5ea0eaca63209fece4c590b144ecc27571",
+  "event": null
+ }
+}
