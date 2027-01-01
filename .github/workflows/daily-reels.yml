@@ -120,6 +120,12 @@ jobs:
           git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
           git commit -m "$ACC: Tages-Reel $FMT $DAY"
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 10 + 5)); done
+      - name: Probe auf dem Test-Branch ablegen (VORÜBERGEHEND, vor dem Merge entfernen)
+        if: steps.ersatz.outputs.ok == '1' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && !inputs.post
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p status/probe; for f in reel.mp4 thumb_reel.png caption_reel.txt qa.json lines.txt voice/voice_check.txt; do cp out/$ACC/$FMT/$f status/probe/; done
+          git add --sparse -f status/probe; git commit -qm "Probe-Reel (nur Test)"; git pull -q --rebase && git push -q
       - name: Reel zum Download
         # nur bei Test-Läufen von Hand (post = aus) – spart Speicher (Carl 21.12.2026)
         if: steps.sel.outputs.go == '1' && always() && (steps.plan.outputs.ok == '1' || steps.ersatz.outputs.ok == '1') && github.event_name == 'workflow_dispatch' && !inputs.post

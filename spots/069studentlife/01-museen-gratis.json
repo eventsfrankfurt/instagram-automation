@@ -25,19 +25,19 @@
     {
      "frage": "was",
      "text": "🏛️ Im Rothschild-Palais",
-     "sprechen": "Jüdische Geschichte Frankfurts im alten Rothschild-Palais",
+     "sprechen": "Jüdische Geschichte im alten Rothschild-Palais",
      "quelle": "https://www.juedischesmuseum.de/museum/beitrag/detail/neue-dauerausstellung-im-rothschild-palais-1"
     },
     {
      "frage": "warum",
      "text": "📱 Inhalte zum Mitnehmen",
-     "sprechen": "Spannende Inhalte nimmst du digital mit nach Hause",
+     "sprechen": "Inhalte nimmst du digital mit nach Hause",
      "quelle": "https://www.juedischesmuseum.de/museum/beitrag/detail/neue-dauerausstellung-im-rothschild-palais-1 (Museum To Go)"
     },
     {
      "frage": "kosten",
      "text": "🎓 0 € statt regulär 12 €",
-     "sprechen": "Regulär zwölf Euro, für dich null",
+     "sprechen": "Null statt zwölf Euro",
      "quelle": "https://www.juedischesmuseum.de/besuch/juedisches-museum-frankfurt/"
     }
    ],
@@ -65,19 +65,19 @@
     {
      "frage": "was",
      "text": "💶 Alles rund ums Geld",
-     "sprechen": "Das Museum der Bundesbank dreht sich ums Geld",
+     "sprechen": "Hier dreht sich alles ums Geld",
      "quelle": "https://www.bundesbank.de/de/bundesbank/geldmuseum/ausstellungen/dauerausstellung-rund-ums-geld-970222"
     },
     {
      "frage": "warum",
      "text": "🎬 360-Grad-Rundkino",
-     "sprechen": "Das Highlight ist ein Kino mit Rundumblick",
+     "sprechen": "Highlight: das Kino mit Rundumblick",
      "quelle": "https://www.bundesbank.de/de/bundesbank/geldmuseum/ausstellungen/dauerausstellung-rund-ums-geld-970222"
     },
     {
      "frage": "kosten",
      "text": "🎉 0 € für alle, immer",
-     "sprechen": "Der Eintritt ist hier für alle frei",
+     "sprechen": "Eintritt frei, und zwar für alle",
      "quelle": "https://www.bundesbank.de/de/bundesbank/geldmuseum/besucherinformationen/besucherinformationen-604946"
     }
    ],
@@ -105,19 +105,19 @@
     {
      "frage": "was",
      "text": "🪑 Design und Handwerk",
-     "sprechen": "Design, Grafik und Kunsthandwerk aus vielen Ländern",
+     "sprechen": "Design und Kunsthandwerk aus vielen Ländern",
      "quelle": "https://www.museumangewandtekunst.de/en/press/permanent-presentations/elementary-parts/"
     },
     {
      "frage": "warum",
      "text": "🍳 Die Frankfurter Küche",
-     "sprechen": "Mit dabei: die Frankfurter Küche, Prototyp der Einbauküche",
+     "sprechen": "Mit dabei: die Frankfurter Küche",
      "quelle": "https://www.museumangewandtekunst.de/en/press/permanent-presentations/elementary-parts/"
     },
     {
      "frage": "kosten",
      "text": "🎓 0 € statt regulär 14 €",
-     "sprechen": "Vierzehn Euro regulär, null für dich",
+     "sprechen": "Null statt vierzehn Euro",
      "quelle": "https://www.museumangewandtekunst.de/en/visit/information/"
     }
    ],
@@ -145,19 +145,19 @@
     {
      "frage": "was",
      "text": "😂 Nur Komische Kunst",
-     "sprechen": "Ein ganzes Museum nur für Komische Kunst",
+     "sprechen": "Ein Museum nur für Komische Kunst",
      "quelle": "https://caricatura-museum.de/besuch/informationen/"
     },
     {
      "frage": "warum",
      "text": "🖍️ Cartoons und Comics",
-     "sprechen": "Cartoons und Comics zum Ablachen nach der Vorlesung",
+     "sprechen": "Cartoons und Comics zum Ablachen",
      "quelle": "https://caricatura-museum.de/"
     },
     {
      "frage": "kosten",
      "text": "🎓 0 € statt regulär 8 €",
-     "sprechen": "Regulär acht Euro, für dich umsonst",
+     "sprechen": "Null statt acht Euro",
      "quelle": "https://caricatura-museum.de/besuch/informationen/"
     }
    ],
@@ -186,19 +186,19 @@
     {
      "frage": "was",
      "text": "🔭 Astronomie trifft Kunst",
-     "sprechen": "Im Museum der Goethe-Uni trifft Astronomie auf Kunst",
+     "sprechen": "Hier trifft Astronomie auf Kunst",
      "quelle": "https://www.mggu.de/ausstellungen/deep-field/"
     },
     {
      "frage": "warum",
      "text": "🌌 Deep Field bis 30. Mai",
-     "sprechen": "Deep Field läuft noch bis Ende Mai",
+     "sprechen": "Deep Field läuft bis Ende Mai",
      "quelle": "https://www.mggu.de/ausstellungen/deep-field/"
     },
     {
      "frage": "kosten",
      "text": "🎓 0 € statt regulär 7 €",
-     "sprechen": "Sieben Euro regulär, null mit deinem Studi-Ausweis",
+     "sprechen": "Null statt sieben Euro mit Studi-Ausweis",
      "quelle": "https://www.mggu.de/besuch/"
     }
    ],

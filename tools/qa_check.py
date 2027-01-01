@@ -38,7 +38,7 @@ def main(out):
     if vc.exists() and ln.exists():
         heard = norm(" ".join(re.sub(r"^\d+:\s*", "", l) for l in vc.read_text(encoding="utf8").splitlines()))
         script = norm(ln.read_text(encoding="utf8"))
-        score = difflib.SequenceMatcher(None, heard, script).ratio()
+        score = difflib.SequenceMatcher(None, heard, script, autojunk=False).ratio()      # autojunk drückte lange Texte (Top 5) auf ≈ 0,3–0,6
         if score < 0.6:
             probs.append(f"Sprachaufnahme weicht vom Skript ab (Ähnlichkeit {score:.2f})")
     else:
