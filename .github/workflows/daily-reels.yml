@@ -23,10 +23,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60     # 3D-Reels (events.frankfurt): nach 35 min wird automatisch das normale Kurz-Reel gebaut
+    # 3D-Reels (events.frankfurt): nach 35 min wird automatisch das normale Kurz-Reel gebaut. Die anderen brauchen ≈ 5 min.
+    timeout-minutes: ${{ matrix.acc == 'events.frankfurt' && 60 || 20 }}
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3     # hängt ein Account, laufen die anderen wie gewohnt zu zweit weiter
       matrix:
         acc: [events.frankfurt, frankfurtforgirls, 069studentlife, 069millenials]
     env:
@@ -107,7 +108,9 @@ jobs:
           git add --sparse accounts/$ACC/posts/$FMT; [ -d "extern/$ACC" ] && git add --sparse "extern/$ACC" || true   # --sparse: sonst fehlt das neue ZIP
           git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
           git commit -m "$ACC: Tages-Reel $FMT $DAY"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 10 + 5)); done
+          ok=0; for i in 1 2 3 4 5; do git pull --rebase && git push && { ok=1; break; }; sleep $((RANDOM % 10 + 5)); done
+          # sofort posten, nicht auf die anderen Accounts warten (die Posting-Läufe laufen nacheinander, concurrency: autopost)
+          [ $ok = 1 ] && gh workflow run autopost.yml -f dry_run=false -f force=${{ inputs.force && 'true' || 'false' }} || echo "::warning::Posten nicht angestoßen, holt der Job post nach"
       - name: Reel zum Download
         # nur bei Test-Läufen von Hand (post = aus) – spart Speicher (Carl 21.12.2026)
         if: steps.sel.outputs.go == '1' && always() && steps.plan.outputs.ok == '1' && github.event_name == 'workflow_dispatch' && !inputs.post
@@ -125,7 +128,7 @@ jobs:
     if: always() && (github.event_name == 'schedule' || inputs.post)
     runs-on: ubuntu-latest
     steps:
-      - name: Posten und Link-Seite anstoßen (einmal für alle Accounts)
+      - name: Nachzügler posten und Link-Seite anstoßen (einmal für alle Accounts)
         env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
         run: |
           gh workflow run autopost.yml -f dry_run=false -f force=${{ inputs.force && 'true' || 'false' }}
