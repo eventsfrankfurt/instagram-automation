@@ -291,8 +291,10 @@ def build(spots_file, out, date, silent=False, chrome=None):
         from .gens import common
         files, model = common.silent_voice(len(lines), out / "voice", (2.0, 5.0, 3.0)), "stumm (Test)"
     else:
-        from . import voice, short
-        if C.ACCOUNT_CFG.get("generator", "efa") == "efa": C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, TTS_TEMPO      # andere Accounts behalten ihre Stimme
+        from . import voice
+        if C.ACCOUNT_CFG.get("generator", "efa") == "efa":      # andere Accounts behalten ihre Stimme (und haben kein Logo für efa.short)
+            from . import short
+            C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, TTS_TEMPO
         vd, used = out / "voice", out / "voice" / "lines_used.txt"
         old = sorted(vd.glob("l*.wav"), key=lambda f: int(f.stem[1:])) if vd.exists() else []
         if used.exists() and used.read_text(encoding="utf8") == "\n".join(lines) and len(old) == len(lines):
