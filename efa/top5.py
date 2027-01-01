@@ -35,14 +35,16 @@ def _emojiless(t):
 def fetch_photos(spots, img):
     """Lädt die Fotos (nur offizielle Quellen laut JSON) nach img/; gibt je Spot die Liste der lokalen Pfade zurück."""
     img.mkdir(parents=True, exist_ok=True)
-    out = []
+    out, fehlt = [], []
     for s in spots:
         paths = []
         for k, f in enumerate(s.get("fotos", [])[:2]):
             dst = img / f"{s['rang']}_{k}.img"
             if not dst.exists():
                 req = urllib.request.Request(f["url"], headers={"User-Agent": "Mozilla/5.0"})
-                dst.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+                try: dst.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+                except OSError as e:
+                    print(f"Foto nicht ladbar ({s['name']}): {e} – {f['url']}"); continue
             from PIL import Image
             try:
                 with Image.open(dst) as im: im.convert("RGB").save(dst.with_suffix(".jpg"), quality=92)
@@ -50,8 +52,10 @@ def fetch_photos(spots, img):
             except Exception as e:
                 print(f"Foto unbrauchbar ({s['name']}): {e}")
         if not paths:
-            raise SystemExit(f"Kein Foto für {s['name']} – Spot ersetzen oder Foto nachtragen.")
+            fehlt.append(s["name"])
         out.append(paths)
+    if fehlt:
+        raise SystemExit(f"Kein Foto für {', '.join(fehlt)} – Spot ersetzen oder Foto nachtragen.")
     return out
 
 

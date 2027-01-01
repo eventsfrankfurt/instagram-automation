@@ -128,6 +128,7 @@ jobs:
           name: tages-reel-${{ matrix.acc }}-${{ env.FMT }}
           path: |
             out/${{ matrix.acc }}/${{ env.FMT }}/reel.mp4
+            out/${{ matrix.acc }}/${{ env.FMT }}/thumb_reel.png
             out/${{ matrix.acc }}/${{ env.FMT }}/caption_reel.txt
             out/${{ matrix.acc }}/${{ env.FMT }}/voice/voice_check.txt
             out/${{ matrix.acc }}/${{ env.FMT }}/qa.json
