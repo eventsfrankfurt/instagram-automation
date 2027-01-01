@@ -130,12 +130,13 @@ def card_scene(g, sp, i, e, s, dur, static, Hh, slide=False):
 
 def outro_scene(g, sp, s, dur, static, Hh, slide=False):
     dy = -230 if slide else 0
+    t = sp.get("outro") or dict(wort="WELCHES", streifen="NIMMST DU MIT?", stempel="TICKETS: LINK IN BIO")
     o = [f'<div class="scene" id="outro">']
-    o.append(f'<div class="hookt" style="top:{300+dy}px">{ransom(g, "WELCHES", s + .05, 100, 3, static)}</div>')
-    o.append(f'<div class="strip red" style="top:{470+dy}px;left:120px;--r:-2deg;clip-path:{g.torn()};{A("wipe", .4, s + .5, "cubic-bezier(.3,0,.2,1)", static)}">NIMMST DU MIT?</div>')
+    o.append(f'<div class="hookt" style="top:{300+dy}px">{ransom(g, t["wort"], s + .05, 100, 3, static)}</div>')
+    o.append(f'<div class="strip red" style="top:{470+dy}px;left:120px;--r:-2deg;clip-path:{g.torn()};{A("wipe", .4, s + .5, "cubic-bezier(.3,0,.2,1)", static)}">{t["streifen"]}</div>')
     o.append(f'<div class="hint" style="top:{640+dy}px;{A("fade", .4, s + .9, "ease", static)}">Schreib’s in die Kommentare</div>')
     o.append(f'<img class="logo" src="logo069.png" style="top:{780+dy}px;{A("drop", .6, s + 1.1, static=static)}">')
-    o.append(f'<div class="stamp" style="top:{1330+dy}px;left:250px;{A("slap", .35, s + 1.6, static=static)}">TICKETS: LINK IN BIO</div>')
+    o.append(f'<div class="stamp" style="top:{1330+dy}px;left:250px;{A("slap", .35, s + 1.6, static=static)}">{t["stempel"]}</div>')
     o.append(f'<div class="handle" style="top:{1450+dy}px;{A("fade", .4, s + 1.9, "ease", static)}">@069studentlife</div>')
     if slide:
         deco = [("eintritt", 40, 1190, 180, -10), ("schlange_rot", 890, 1150, 130, 8)]

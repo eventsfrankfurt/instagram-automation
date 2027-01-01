@@ -4,7 +4,7 @@ name: Selbsttest
 on:
   push:
     branches: [main]
-    paths: ["efa/**", "extern/kuenstler.json", "accounts/*/account.json", "tools/**", ".github/workflows/selftest.yml"]
+    paths: ["efa/**", "extern/kuenstler.json", "spots/069studentlife/**", "accounts/*/account.json", "tools/**", ".github/workflows/selftest.yml"]
   workflow_dispatch:
 concurrency:
   group: selftest
@@ -93,6 +93,24 @@ jobs:
               assert P.pruefen(dict(u30=60, a30_44=40, a45_59=0, ue60=0, frauen=60, studi=2, girls=2, mill=2, quelle="x"), a)[0], "zu uninteressant"
           for art, (v, f) in P.STATISTIK.items(): assert sum(v) == 100, f"{art}: {sum(v)} %"
           print("Theater, Klassik, Kabarett und Lesungen bleiben draußen, Partys drin – auch ohne Gemini")
+          EOF
+      - name: Ersatz-Reel an ruhigen Tagen (Carl, 01.01.2027)
+        run: |
+          python - <<'EOF'
+          import datetime as dt, json
+          from efa import config as C, ersatz, top5
+          c = C.load("069studentlife", need_assets=False)["ersatz"]; D = dt.date
+          L = [("a", {"thema": "A"}), ("b", {"thema": "B"}), ("alt", {"thema": "C", "gueltig_bis": "2027-01-01"})]
+          w = lambda tag, posts=(): ersatz.waehlen(tag, c, list(posts), L)[0]
+          di, mi, do, fr, sa = (D(2027, 1, 5) + dt.timedelta(i) for i in range(5))
+          assert w(di) == "a" and w(do) is None and w(D(2027, 1, 4)) is None, "Mo und Do kein Ersatz"
+          assert w(mi, [(di, "A")]) is None and w(fr, [(di, "A")]) == "b", "Abstand oder Wiederholung"
+          assert w(D(2027, 1, 10), [(di, "A"), (fr, "B")]) is None, "höchstens 2 je Woche"
+          assert w(D(2027, 1, 20), [(di, "A"), (fr, "B")]) is None and w(D(2027, 3, 3), [(di, "A")]) == "a", "8 Wochen Pause, abgelaufene Liste nie"
+          for f in (C.ROOT / "spots").glob("069studentlife/*.json"):
+              d = json.loads(f.read_text(encoding="utf8")); lines, _ = top5.lines_for(d)
+              assert len(lines) == 7 and all(s["foto_credit"] and s["adresse"] and len(s["vorteile"]) == 3 for s in d["spots"]), f
+          print("Ersatz-Reel: Regeln und Listen in Ordnung")
           EOF
       - name: Auswahl und Hooks aller Accounts
         run: |

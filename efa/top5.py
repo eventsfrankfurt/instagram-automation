@@ -103,7 +103,7 @@ def _say(t):
 
 def lines_for(data):
     from .run import spoken
-    lines = [f"Top 5 {data.get('thema_gesprochen') or data['thema']} in {C.CITY}!"]
+    lines = [data.get("intro_gesprochen") or f"Top 5 {data.get('thema_gesprochen') or data['thema']} in {C.CITY}!"]
     parts = []
     for s in sorted(data["spots"], key=lambda x: -x["rang"]):
         head = f"Platz {ZAHL[s['rang']]}: {spoken(s.get('name_gesprochen') or s['name'])}."   # Stadtteil nur im Bild (kürzer)
@@ -203,7 +203,8 @@ def caption(data):
         rows.append(f"#{s['rang']} {s['name']}{ig} – {s.get('stadtteil', '')}\n" + " · ".join(_emojiless(v["text"]) for v in s["vorteile"][:4])
                     + (f"\n📍 {s['adresse']}" if s.get("adresse") else "")
                     + (f"\n📷 {s['foto_credit']}" if s.get("foto_credit") else ""))   # nur wenn die Pressefreigabe eine Nennung verlangt
-    return (f"Top 5 {data['thema']} in {C.CITY} 📍 {data.get('outro') or 'Speicher dir das!'}\n\n" + "\n\n".join(rows)
+    hinweis = f"\n\n{data['hinweis']}" if data.get("hinweis") else ""
+    return (f"Top 5 {data['thema']} in {C.CITY} 📍 {data.get('outro') or 'Speicher dir das!'}\n\n" + "\n\n".join(rows) + hinweis
             + "\n\nWelcher Spot fehlt? Schreib's in die Kommentare 👇\n\n" + tags)
 
 
@@ -224,8 +225,11 @@ def map_events(order, photos, parts):
     return out
 
 
-def render(data, order, photos, parts, files, out, work, silent=False, chrome=None):
+def render(data, order, photos, parts, files, out, work, silent=False, chrome=None, cover=None):
     """Bilder, Ton und Musik → out/reel.mp4; order/photos/parts/files in der Reihenfolge des Reels. Gibt die Länge zurück."""
+    if C.ACCOUNT_CFG.get("generator") == "studi":      # 069studentlife: eigener Stil, kein 3D, keine Musik (Ersatz-Reel, Carl 01.01.2027)
+        from .gens.studi import top5 as studi
+        return studi.render(data, order, photos, parts, files, out, cover)
     from .reel import dur, _frames, mux
     from .gens.common import ig_export, add_music
     music = (C.ACCOUNT_CFG or {}).get("music_top5") or {}
@@ -284,7 +288,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
         files, model = common.silent_voice(len(lines), out / "voice", (2.0, 5.0, 3.0)), "stumm (Test)"
     else:
         from . import voice, short
-        C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, TTS_TEMPO
+        if C.ACCOUNT_CFG.get("generator", "efa") == "efa": C.TTS_STYLE, C.TTS_TEMPO = short.TTS_STYLE, TTS_TEMPO      # andere Accounts behalten ihre Stimme
         vd, used = out / "voice", out / "voice" / "lines_used.txt"
         old = sorted(vd.glob("l*.wav"), key=lambda f: int(f.stem[1:])) if vd.exists() else []
         if used.exists() and used.read_text(encoding="utf8") == "\n".join(lines) and len(old) == len(lines):
@@ -292,7 +296,8 @@ def build(spots_file, out, date, silent=False, chrome=None):
         else:
             files, model = voice.synthesize(lines, vd)
             used.write_text("\n".join(lines), encoding="utf8"); (vd / "model.txt").write_text(model)
-    TOTAL = render(data, order, photos, parts, files, out, work, silent, chrome)
+    titelfoto = cover_photo(order, photos)
+    TOTAL = render(data, order, photos, parts, files, out, work, silent, chrome, titelfoto)
     # Plan (für Cover, Autopost, Link-Seite) + Caption
     p = dict(account=C.ACCOUNT, handle=C.HANDLE, generator="top5", format="top5", style="top5", thema=data["thema"],
              start=date, end=date, spots_file=str(spots_file), voice_model=model,
@@ -302,7 +307,7 @@ def build(spots_file, out, date, silent=False, chrome=None):
                      for i, s in enumerate(order)])
     # Cover-Foto: am liebsten mit Menschen, sonst #1 zuerst
     p["events"].sort(key=lambda e: e["id"] != "spot1")
-    p["thumb"] = dict(photo=str(cover_photo(order, photos)))
+    p["thumb"] = dict(photo=str(titelfoto))
     (out / "plan.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf8")
     (out / "caption_reel.txt").write_text(caption(data), encoding="utf8")
     from . import cover

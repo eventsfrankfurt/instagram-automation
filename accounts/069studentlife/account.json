@@ -196,6 +196,14 @@
       }
     }
   },
+  "funde_wiederverwenden": true,
+  "ersatz": {
+    "_info": "Carl 01.01.2027: Fällt „Heute“ aus, kommt eine zeitlose Top-5-Liste aus spots/069studentlife/ (efa/ersatz.py).",
+    "max_pro_woche": 2,
+    "abstand_tage": 2,
+    "pause_wochen": 8,
+    "nicht_an": ["Mo", "Do"]
+  },
   "generator": "studi",
   "tts_tempo": 1.1,
   "pronounce": {

@@ -104,13 +104,31 @@ def is_same(louco_ev, x):
     return same_venue and ta and tb and ta == tb
 
 
-def load(out, louco_events):
+def funde(start, end):
+    """Geprüfte Events anderer Anbieter aus den eigenen Wochen-/Wochenend-Reels, höchstens 3 Tage alt (Tickets noch aktuell), für die Tages-Reels
+    (account.json → "funde_wiederverwenden", Carl 01.01.2027: am 25.12. fehlten sonst zwei schon gefundene Partys)."""
+    import datetime as dt
+    from . import config as C
+    out = []
+    for f in sorted([*(C.ACCOUNT_DIR / "posts").glob("woche/*/plan.json"), *(C.ACCOUNT_DIR / "posts").glob("wochenende/*/plan.json")]):
+        p = json.loads(f.read_text(encoding="utf8"))
+        for e in p.get("events", []):
+            d = e.get("date") or ""
+            if not (e.get("extern") and e.get("photo_url") and start <= d <= end) or e.get("multi"): continue
+            if (dt.date.fromisoformat(d) - dt.date.fromisoformat(p["start"])).days > 3: continue
+            out.append(dict(title=e["name"], date=d, time=e.get("time"), venue=e["venue"], city=C.CITY, address=e.get("address"), url=e["url"], source=e["source"], category=e.get("tag"),
+                            photo_url=e["photo_url"], credit=e["credit"], price=e.get("price"), popularity=MIN_POPULARITY, tickets_available=True, spoken=e.get("spoken"),
+                            popularity_reason=f"schon für das Reel „{p['format']}“ ab {p['start']} geprüft"))
+    return out
+
+
+def load(out, louco_events, mehr=()):
     """(raw-Events zum Auswählen, Bericht). Louco hat Vorrang: Dubletten fliegen raus."""
     f = pathlib.Path(out) / "extern.json"
-    if not f.exists():
+    if not f.exists() and not mehr:
         return [], {"datei": None, "verwendbar": 0, "verworfen": []}
-    data = json.loads(f.read_text(encoding="utf8"))
-    data = data.get("events", data) if isinstance(data, dict) else data
+    data = json.loads(f.read_text(encoding="utf8")) if f.exists() else []
+    data = [*(data.get("events", data) if isinstance(data, dict) else data), *mehr]
     keep, dropped, seen = [], [], set()
     for x in data:
         why = problems(x)
@@ -118,6 +136,8 @@ def load(out, louco_events):
             dup = next((e for e in louco_events if is_same(e, x)), None)
             if dup:
                 why = [f"in Louco vorhanden ({dup.get('id')}: {dup.get('name')}) – Louco hat Vorrang"]
+        if not why and any(is_same(r, x) for r in keep):
+            why = ["doppelt in extern.json"]
         raw = None if why else to_raw(x)
         if raw and raw["id"] in seen:
             why = ["doppelt in extern.json"]

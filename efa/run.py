@@ -46,7 +46,8 @@ def plan(fmt, date, out, kurz=None):
     out = pathlib.Path(out); (out / "img").mkdir(parents=True, exist_ok=True)
     start, end = sel.period(fmt, date)
     events = louco.search(start.isoformat(), end.isoformat())
-    ext, ext_report = extern.load(out, events)          # andere Anbieter (von Claude recherchiert), Louco hat Vorrang
+    mehr = extern.funde(start.isoformat(), end.isoformat()) if fmt in ("heute", "morgen") and C.ACCOUNT_CFG.get("funde_wiederverwenden") else ()
+    ext, ext_report = extern.load(out, events, mehr)          # andere Anbieter (von Claude recherchiert), Louco hat Vorrang
     picks, cands = sel.pick(events + ext, fmt, start, end)
     if sel.pick.skipped:
         raise SystemExit(f"{C.ACCOUNT} {fmt} {start}–{end} fällt aus: {sel.pick.skipped}")

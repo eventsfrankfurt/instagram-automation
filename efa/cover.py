@@ -37,7 +37,7 @@ STYLE = {
         upper=True, track=-4,
         colors={"heute": ("#D7261E", "#FFFFFF", "#F4E04D"), "monat": ("#D7261E", "#FFFFFF", "#F4E04D"),
                 "morgen": ("#1C1C1E", "#F7F0E7", "#F4E04D"), "studipartys": ("#1C1C1E", "#F4E04D", "#D7261E"),
-                "woche": ("#F7F0E7", "#1C1C1E", "#D7261E"), "wochenende": ("#F4E04D", "#1C1C1E", "#D7261E")}),
+                "woche": ("#F7F0E7", "#1C1C1E", "#D7261E"), "wochenende": ("#F4E04D", "#1C1C1E", "#D7261E"), "top5": ("#F4E04D", "#1C1C1E", "#D7261E")}),
     "069millenials": dict(
         disp=(FONTS / "anton-latin-400-normal.woff2", 400, "normal"), sub=(FONTS / "space-mono-latin-700-normal.woff2", 700),
         upper=True, track=0,
@@ -200,7 +200,7 @@ def make(account, p, out):
     if not ph:
         return None
     png = out / "thumb_reel.png"
-    page = html_top5(account, p, ph) if p.get("format") == "top5" else html(account, p, ph)
+    page = html_top5(account, p, ph) if p.get("format") == "top5" and account == "events.frankfurt" else html(account, p, ph)
     asyncio.run(_shot(page, png))
     p["cover"] = dict(photo_sha=ph["sha"], event=ph["event"], **({"reused": True} if ph.get("reused") else {}))
     pf = out / "plan.json"

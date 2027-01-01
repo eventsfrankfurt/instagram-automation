@@ -1,0 +1,219 @@
+{
+ "thema": "Museen für 0 €",
+ "intro_gesprochen": "Fünf Frankfurter Museen, die für dich als Studi gratis sind!",
+ "hook": "Gratis für Studis",
+ "stempel": "Museen · Frankfurt",
+ "outro": "Studi-Ausweis einpacken und Liste speichern!",
+ "outro_bild": {
+  "wort": "MERKEN",
+  "streifen": "& SPEICHERN!",
+  "stempel": "ALLE INFOS: LINK IN BIO"
+ },
+ "hinweis": "🎓 Gratis mit gültigem Studi-Ausweis der Goethe-Uni oder der Frankfurt UAS. Montags haben alle fünf zu.",
+ "hashtags": "#museumsufer #studibudget #frankfurtgratis",
+ "gueltig_bis": "2027-05-25",
+ "recherche": "01.01.2027: Freier Eintritt je Haus auf der eigenen Besuchsseite geprüft (Goethe-Uni und Frankfurt UAS überall genannt; Jüdisches Museum schreibt „Goethe-Uni / FH / HfMDK“). Montags geschlossen: alle fünf. Nicht genommen: Zoo und Museum für Kommunikation (eigene Seite: Studierende zahlen ermäßigt, obwohl museumsufer.de sie als gratis führt), DFF (eigene Seite nicht prüfbar), MMK (Haupthaus wegen Brandschutz zu), Palmengarten und Archäologisches Museum (Website erlaubt Downloads nur privat). Museum Giersch: Deep Field läuft bis 30.05.2027, danach Liste erneuern.",
+ "spots": [
+  {
+   "rang": 5,
+   "name": "Jüdisches Museum",
+   "art": "Museum",
+   "stadtteil": "Mainufer",
+   "adresse": "Bertha-Pappenheim-Platz 1, 60311 Frankfurt am Main",
+   "website": "https://www.juedischesmuseum.de/besuch/juedisches-museum-frankfurt/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🏛️ Im Rothschild-Palais",
+     "sprechen": "Jüdische Geschichte Frankfurts im alten Rothschild-Palais",
+     "quelle": "https://www.juedischesmuseum.de/museum/beitrag/detail/neue-dauerausstellung-im-rothschild-palais-1"
+    },
+    {
+     "frage": "warum",
+     "text": "📱 Inhalte zum Mitnehmen",
+     "sprechen": "Spannende Inhalte nimmst du digital mit nach Hause",
+     "quelle": "https://www.juedischesmuseum.de/museum/beitrag/detail/neue-dauerausstellung-im-rothschild-palais-1 (Museum To Go)"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎓 0 € statt regulär 12 €",
+     "sprechen": "Regulär zwölf Euro, für dich null",
+     "quelle": "https://www.juedischesmuseum.de/besuch/juedisches-museum-frankfurt/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.juedischesmuseum.de/fileadmin/user_upload/Bilder/Standorte/Juedisches_Museum/Querrschnitt_3._Etage__C__Norbert_Miguletz.jpg",
+     "quelle_seite": "https://www.juedischesmuseum.de/museum/beitrag/detail/neue-dauerausstellung-im-rothschild-palais-1"
+    }
+   ],
+   "foto_credit": "Foto: Norbert Miguletz, CC BY 4.0",
+   "sticker": "0 €",
+   "deko": [
+    "books",
+    "pen"
+   ]
+  },
+  {
+   "rang": 4,
+   "name": "Architekturmuseum",
+   "art": "Museum",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Schaumainkai 43, 60596 Frankfurt am Main",
+   "website": "https://dam-online.de/besuch/info/eintritt/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🏠 Ein Haus im Haus",
+     "sprechen": "Hier steht wirklich ein Haus im Haus",
+     "quelle": "https://dam-online.de/en/the-dam/"
+    },
+    {
+     "frage": "warum",
+     "text": "🧱 Neue Dauerausstellung",
+     "sprechen": "Die neue Dauerausstellung erzählt Geschichten übers Bauen",
+     "quelle": "https://dam-online.de/sammlungen/dam-archiv/dauerausstellung/ (seit 15.08.2026)"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎓 0 € statt regulär 12 €",
+     "sprechen": "Regulär zwölf Euro, für dich gratis",
+     "quelle": "https://dam-online.de/besuch/info/eintritt/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://dam-online.de/wp-content/uploads/2019/05/DAM_3.Obergeschoss_2025_Foto_MoritzBernoully_web_01.jpg",
+     "quelle_seite": "https://dam-online.de/pr/dam-portrait/ (honorarfrei, einmalige redaktionelle Nutzung, Nennung Pflicht)"
+    }
+   ],
+   "foto_credit": "Foto: Moritz Bernoully",
+   "sticker": "0 €",
+   "deko": [
+    "ruler",
+    "pen"
+   ]
+  },
+  {
+   "rang": 3,
+   "name": "Museum Angewandte Kunst",
+   "art": "Museum",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Schaumainkai 17, 60594 Frankfurt am Main",
+   "website": "https://www.museumangewandtekunst.de/en/visit/information/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🪑 Design und Handwerk",
+     "sprechen": "Design, Grafik und Kunsthandwerk aus vielen Ländern",
+     "quelle": "https://www.museumangewandtekunst.de/en/press/permanent-presentations/elementary-parts/"
+    },
+    {
+     "frage": "warum",
+     "text": "🍳 Die Frankfurter Küche",
+     "sprechen": "Mit dabei: die Frankfurter Küche, Prototyp der Einbauküche",
+     "quelle": "https://www.museumangewandtekunst.de/en/press/permanent-presentations/elementary-parts/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎓 0 € statt regulär 14 €",
+     "sprechen": "Vierzehn Euro regulär, null für dich",
+     "quelle": "https://www.museumangewandtekunst.de/en/visit/information/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.museumangewandtekunst.de/images/download-lightbox/elementarteile-2014-musangeku-foto-anja-jahn-3.jpg",
+     "quelle_seite": "https://www.museumangewandtekunst.de/en/press/permanent-presentations/elementary-parts/ (nur mit Bericht über die Ausstellung „Elementarteile. Aus den Sammlungen“)"
+    }
+   ],
+   "foto_credit": "„Elementarteile. Aus den Sammlungen“, © Museum Angewandte Kunst, Foto: Anja Jahn",
+   "sticker": "0 €",
+   "deko": [
+    "cup",
+    "sunglasses"
+   ]
+  },
+  {
+   "rang": 2,
+   "name": "Caricatura Museum",
+   "art": "Museum",
+   "stadtteil": "Altstadt",
+   "adresse": "Weckmarkt 17, 60311 Frankfurt am Main",
+   "website": "https://caricatura-museum.de/besuch/informationen/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "😂 Nur Komische Kunst",
+     "sprechen": "Ein ganzes Museum nur für Komische Kunst",
+     "quelle": "https://caricatura-museum.de/besuch/informationen/"
+    },
+    {
+     "frage": "warum",
+     "text": "🖍️ Cartoons und Comics",
+     "sprechen": "Cartoons und Comics zum Ablachen nach der Vorlesung",
+     "quelle": "https://caricatura-museum.de/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎓 0 € statt regulär 8 €",
+     "sprechen": "Regulär acht Euro, für dich umsonst",
+     "quelle": "https://caricatura-museum.de/besuch/informationen/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://caricatura-museum.de/media/teaser_image/20260714_133811.jpg",
+     "quelle_seite": "https://caricatura-museum.de/ (Sammlungsausstellung; Pressebilder kostenfrei zur Berichterstattung)"
+    }
+   ],
+   "foto_credit": "Foto: Caricatura Museum Frankfurt",
+   "sticker": "0 €",
+   "deko": [
+    "masken",
+    "popcorn"
+   ]
+  },
+  {
+   "rang": 1,
+   "name": "Museum Giersch",
+   "name_gesprochen": "Museum Giersch",
+   "art": "Museum der Goethe-Uni",
+   "stadtteil": "Sachsenhausen",
+   "adresse": "Schaumainkai 83, 60596 Frankfurt am Main",
+   "website": "https://www.mggu.de/besuch/",
+   "vorteile": [
+    {
+     "frage": "was",
+     "text": "🔭 Astronomie trifft Kunst",
+     "sprechen": "Im Museum der Goethe-Uni trifft Astronomie auf Kunst",
+     "quelle": "https://www.mggu.de/ausstellungen/deep-field/"
+    },
+    {
+     "frage": "warum",
+     "text": "🌌 Deep Field bis 30. Mai",
+     "sprechen": "Deep Field läuft noch bis Ende Mai",
+     "quelle": "https://www.mggu.de/ausstellungen/deep-field/"
+    },
+    {
+     "frage": "kosten",
+     "text": "🎓 0 € statt regulär 7 €",
+     "sprechen": "Sieben Euro regulär, null mit deinem Studi-Ausweis",
+     "quelle": "https://www.mggu.de/besuch/"
+    }
+   ],
+   "fotos": [
+    {
+     "url": "https://www.mggu.de/wp-content/uploads/2026/11/Deepfield_DSC7003_sRGB_4000px-scaled.jpg",
+     "quelle_seite": "https://www.mggu.de/ausstellungen/deep-field/ (kostenfrei zur aktuellen Berichterstattung)"
+    }
+   ],
+   "foto_credit": "Katie Paterson, „Night“, 2026 (Ausstellungsansicht), Foto: Jens Gerber",
+   "sticker": "0 €",
+   "deko": [
+    "stern",
+    "mortarboard"
+   ]
+  }
+ ]
+}

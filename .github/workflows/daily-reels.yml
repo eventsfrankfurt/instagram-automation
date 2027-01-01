@@ -84,6 +84,18 @@ jobs:
             python -m efa.run enrich --account $ACC --format "$FMT"; echo "ok=1" >> $GITHUB_OUTPUT
           elif grep -q "fällt aus" plan.log; then echo "::notice::$FMT fällt heute aus (zu wenig Events)"; echo "ok=0" >> $GITHUB_OUTPUT
           else exit 1; fi
+      - name: Ersatz-Reel an ruhigen Tagen (Top-5-Liste ohne Datum, Carl 01.01.2027)
+        # nur wenn „Heute“ ausfällt und account.json → ersatz es erlaubt (höchstens 2 je Woche, efa/ersatz.py); gepostet wird es wie jedes Reel
+        if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '0' && env.FMT == 'heute'
+        id: ersatz
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", WHISPER_MODEL: small}
+        run: |
+          L=$(python -m efa.ersatz --account $ACC --date "$DAY"); [ -n "$L" ] || exit 0
+          echo "Ersatz-Reel: $L"
+          python -m efa.top5 --account $ACC --spots "$L" --out "out/$ACC/top5" --date "$DAY"
+          python tools/qa_check.py "out/$ACC/top5"
+          python -m efa.top5 --account $ACC --spots "$L" --out "out/$ACC/top5" --archive
+          echo "ok=1" >> $GITHUB_OUTPUT; echo "FMT=top5" >> $GITHUB_ENV
       - name: Stimme und Reel
         if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1'
         env:
@@ -99,7 +111,7 @@ jobs:
         if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1'
         run: python -m efa.run archive --account $ACC --format "$FMT"
       - name: Ablegen und Posten anstoßen
-        if: steps.sel.outputs.go == '1' && steps.plan.outputs.ok == '1' && (github.event_name == 'schedule' || inputs.post)
+        if: steps.sel.outputs.go == '1' && (steps.plan.outputs.ok == '1' || steps.ersatz.outputs.ok == '1') && (github.event_name == 'schedule' || inputs.post)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           git config user.name "github-actions[bot]"
@@ -110,7 +122,7 @@ jobs:
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 10 + 5)); done
       - name: Reel zum Download
         # nur bei Test-Läufen von Hand (post = aus) – spart Speicher (Carl 21.12.2026)
-        if: steps.sel.outputs.go == '1' && always() && steps.plan.outputs.ok == '1' && github.event_name == 'workflow_dispatch' && !inputs.post
+        if: steps.sel.outputs.go == '1' && always() && (steps.plan.outputs.ok == '1' || steps.ersatz.outputs.ok == '1') && github.event_name == 'workflow_dispatch' && !inputs.post
         uses: actions/upload-artifact@v4
         with:
           name: tages-reel-${{ matrix.acc }}-${{ env.FMT }}
