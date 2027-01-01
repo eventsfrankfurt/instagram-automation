@@ -4,6 +4,7 @@ Eine Seite (1080x1920) enthält je Szene ein <div class="scene" id="..."> und CS
 Startzeiten. window.seek(t) zeigt die aktive Szene und setzt alle Animationen auf t (deterministisch, bildgenau).
 """
 import asyncio, json, os, pathlib, subprocess
+from .. import ff as _ff
 
 FPS = 30
 VOFF = 0.25                      # Stimme setzt 0,25 s nach Szenenbeginn ein
@@ -13,7 +14,7 @@ SFX = EFA / "assets_sfx"
 
 
 def dur(p):
-    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).decode())
+    return float(_ff.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], output=True).decode())
 
 
 def timeline(voice_files, hook_min=3.2, card_min=3.0, outro_min=3.4, tail=0.35, outro_tail=1.4):
@@ -90,7 +91,7 @@ def mix(voice_files, scenes, sfx, total, out_wav):
         f.append(f"[voice][duck]amix=inputs=2:normalize=0,afade=t=out:st={total - 0.5}:d=0.5,loudnorm=I=-14:TP=-1.5[out]")
     else:
         f.append(f"[voice]afade=t=out:st={total - 0.5}:d=0.5,loudnorm=I=-14:TP=-1.5[out]"); f.append("[vkey]anullsink")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)], check=True)
+    _ff.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)])
 
 
 def add_music(reel, events_start, music=None):
@@ -152,8 +153,8 @@ def finish(html_path, scenes, total, sfx, voice_files, out, thumb_at):
     shoot(html_path, total, nos, thumb_at, out / "thumb_reel.png")
     mix(voice_files, scenes, sfx, total, work / "mix.wav")
     tmp = out / "reel.tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(nos), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", str(tmp)], check=True)
+    _ff.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(nos), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", str(tmp)])
     ig_export(tmp, out / "reel.mp4"); os.remove(tmp)
     (work / "timeline.json").write_text(json.dumps({"scenes": scenes, "total": total, "sfx": sfx}, indent=1))
     return {"total": total, "scenes": scenes}
