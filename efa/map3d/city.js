@@ -240,7 +240,7 @@ void main(){ vec4 c=texture2D(tex,vU); vec4 q=uIV*vec4(vU*2.-1.,1.,1.); vec3 dir
   vec4 p=uPV*vec4(uC+dir*d,1.); vec2 v=(vU-(p.xy/p.w*.5+.5))*uK; float L=length(v); if(L>.09) v*=.09/L;
   if(L<.0012){ gl_FragColor=c; return; }
   float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); vec3 s=vec3(0.); for(int i=0;i<12;i++){ s+=min(texture2D(tex,vU+v*((float(i)+j)/12.-.5)).rgb,vec3(6.)); } gl_FragColor=vec4(s/12.,c.a); }`,
-  { tex: { value: null }, uIV: { value: new THREE.Matrix4() }, uPV: { value: new THREE.Matrix4() }, uC: { value: new THREE.Vector3() }, uK: { value: .42 } });
+  { tex: { value: null }, uIV: { value: new THREE.Matrix4() }, uPV: { value: new THREE.Matrix4() }, uC: { value: new THREE.Vector3() }, uK: { value: CFG.blur ?? .42 } });
 const brPass = pass(`uniform sampler2D tex; uniform vec2 px; uniform float th; void main(){ vec3 s=vec3(0.); for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++){ vec3 c=min(texture2D(tex,vU+(vec2(i,j)-.5)*px).rgb,vec3(5.)); s+=c*smoothstep(th,th+.55,max(c.r,max(c.g,c.b))); } gl_FragColor=vec4(s/16.,1.); }`, { tex: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, th: { value: .55 } });
 const blPass = pass(`uniform sampler2D tex; uniform vec2 d; void main(){ vec3 s=texture2D(tex,vU).rgb*.196; float w[4]; w[0]=.175; w[1]=.121; w[2]=.065; w[3]=.027; for(int i=0;i<4;i++){ vec2 o=d*(float(i)+1.)*1.35; s+=(texture2D(tex,vU+o).rgb+texture2D(tex,vU-o).rgb)*w[i]; } gl_FragColor=vec4(s,1.); }`, { tex: { value: null }, d: { value: new THREE.Vector2() } });
 const outPass = pass(`uniform sampler2D tex,ba,bb; uniform float uE;
@@ -264,7 +264,7 @@ renderer.setSize(W, H, false); renderer.autoClear = false; renderer.info.autoRes
 const scene = new THREE.Scene(), scR = new THREE.Scene(), scP = new THREE.Scene(); scP.add(fsq);
 const cam = new THREE.PerspectiveCamera(CFG.fov, W / H, 8, FAR), camR = cam.clone(), camP = cam.clone(), camO = new THREE.Camera();
 const get = async (u, t) => (await fetch(u))[t]();
-const tiles = [], trees = []; let venues = [];
+const tiles = [], trees = []; let venues = [], extra = null;
 
 async function load() {
   const [cj, cb, gj, gb] = await Promise.all([get('city.json', 'json'), get('city.bin', 'arrayBuffer'), get('ground.json', 'json'), get('ground.bin', 'arrayBuffer')]);
@@ -314,6 +314,7 @@ async function load() {
   const lp = new THREE.BufferGeometry(); lp.setAttribute('position', new THREE.Float32BufferAttribute(CFG.lamps.flat(), 3)); lp.setAttribute('r', new THREE.Float32BufferAttribute(CFG.lamps.map((_, i) => (i * .37) % 1), 1));
   if (CFG.fire) fireworks(CFG.fire);
   const pts = new THREE.Points(lp, lampMat); pts.frustumCulled = false; pts.renderOrder = 6; scene.add(pts);
+  if (window.cityExtra) extra = window.cityExtra({ THREE, scene, scR, mat, ADD, U });      // Zusatz-Szene (efa/szenen3d), in den Karten-Reels ungenutzt
 }
 
 // ---------- Kamera: vorberechnete Fahrt (je Bild Position + Ziel) ----------
@@ -351,6 +352,7 @@ window.cityRender = function (t) {
     L.sort((a, b) => b[0] - a[0]); U.uFn.value = Math.min(6, L.length); L.slice(0, 6).forEach(([, r, e, R], i) => { U.uF.value[i].set(...r.p, Math.max(120, R * 1.7)); U.uFc.value[i].set(...r.c.map(v => v * e * .55)); });
     U.uGlow.value.set(...g.map(v => Math.min(v, .10)));
   }
+  if (extra) extra(t, cam);
   // Die Karte ist immer vollständig (Carl, 30.12.2026): alle Gebäude in jeder Entfernung, nichts verschwindet oder taucht beim Anflug auf.
   // Nur Bäume enden dort, wo sie kaum einen Bildpunkt groß sind (ab 3 km), und das weich.
   for (const { m, m2, t: ti } of tiles) { const d = Math.hypot(ti.x - cam.position.x, ti.y - cam.position.y, cam.position.z) - 700; m.visible = d < 24000; m2.visible = d < 6000; }

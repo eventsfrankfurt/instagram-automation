@@ -1,0 +1,66 @@
+{
+ "wort": "Heute",
+ "zeile": "in Frankfurt",
+ "tag": "Samstag, 2. Januar",
+ "events": [
+  {
+   "time": "14:30",
+   "title": "Romeo & Julia",
+   "kind": "Musical",
+   "price": "ab 69,99 €",
+   "venue": "Alte Oper",
+   "geo": [
+    50.116032,
+    8.671916
+   ],
+   "photo": "romeo.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper"
+  },
+  {
+   "time": "20:00",
+   "title": "Schwanensee",
+   "kind": "Ballett",
+   "price": "ab 19,95 €",
+   "venue": "Congress Center",
+   "geo": [
+    50.1127,
+    8.65011
+   ],
+   "photo": "schwanensee.jpg",
+   "credit": "Bild: Veranstalter",
+   "haus": [
+    66900,
+    66615,
+    66593,
+    66608,
+    66081,
+    66563,
+    66897,
+    66591,
+    65743,
+    67251,
+    65997,
+    67248,
+    65853,
+    67533,
+    67160,
+    67456,
+    67158,
+    66992
+   ]
+  },
+  {
+   "time": "22:00",
+   "title": "Varietérevue",
+   "kind": "Show",
+   "price": "ab 89 €",
+   "venue": "Tigerpalast",
+   "geo": [
+    50.1154154,
+    8.6916451
+   ],
+   "photo": "tigerpalast.jpg",
+   "credit": "Bild: Veranstalter"
+  }
+ ]
+}
