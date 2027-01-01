@@ -1015,5 +1015,19 @@
     }
    }
   }
- ]
+ ],
+ "demografie": {
+  "follower_demographics_age": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "follower_demographics_gender": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "engaged_audience_demographics_age": {
+   "error": "(#10) Application does not have permission for this action"
+  },
+  "engaged_audience_demographics_gender": {
+   "error": "(#10) Application does not have permission for this action"
+  }
+ }
 }

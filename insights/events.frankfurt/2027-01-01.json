@@ -2,7 +2,7 @@
  "date": "2027-01-01",
  "profile": {
   "id": "17841456557485017",
-  "followers_count": 429,
+  "followers_count": 430,
   "media_count": 56,
   "name": "Events in Frankfurt",
   "username": "events.frankfurt"
@@ -30,15 +30,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für morgen noch keinen Plan? Hier kommen 3 Ideen. Was geht morgen in Fr",
    "insights": {
-    "views": 694,
-    "reach": 580,
+    "views": 727,
+    "reach": 656,
     "saved": 1,
     "shares": 2,
     "likes": 4,
     "comments": 0,
     "total_interactions": 7,
-    "ig_reels_avg_watch_time": 5149,
-    "ig_reels_video_view_total_time": 2935268
+    "ig_reels_avg_watch_time": 5315,
+    "ig_reels_video_view_total_time": 3433705
    }
   },
   {
@@ -51,15 +51,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für morgen noch keinen Plan? Hier kommen 3 Ideen. Was geht morgen in Fr",
    "insights": {
-    "views": 180,
-    "reach": 167,
+    "views": 187,
+    "reach": 176,
     "saved": 0,
     "shares": 0,
     "likes": 0,
     "comments": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4462,
-    "ig_reels_video_view_total_time": 727374
+    "ig_reels_avg_watch_time": 4449,
+    "ig_reels_video_view_total_time": 765356
    }
   },
   {
@@ -72,15 +72,15 @@
    "comments_count": 0,
    "caption_start": "Ihr habt für morgen noch keinen Plan? Hier kommen 3 Ideen. Was geht morgen in Fr",
    "insights": {
-    "views": 669,
-    "reach": 557,
+    "views": 701,
+    "reach": 584,
     "saved": 0,
     "shares": 2,
     "likes": 3,
     "comments": 0,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 5326,
-    "ig_reels_video_view_total_time": 3025688
+    "ig_reels_avg_watch_time": 5310,
+    "ig_reels_video_view_total_time": 3170471
    }
   },
   {
@@ -135,7 +135,7 @@
    "comments_count": 0,
    "caption_start": "Was geht am Wochenende in Frankfurt? Hier sind 7 Ideen. Was geht am Wochenende i",
    "insights": {
-    "views": 1905,
+    "views": 1906,
     "reach": 1727,
     "saved": 6,
     "shares": 3,
@@ -156,7 +156,7 @@
    "comments_count": 0,
    "caption_start": "Was geht am Wochenende in Frankfurt? Hier sind 7 Ideen. Was geht am Wochenende i",
    "insights": {
-    "views": 1359,
+    "views": 1360,
     "reach": 1256,
     "saved": 5,
     "shares": 2,
@@ -177,7 +177,7 @@
    "comments_count": 0,
    "caption_start": "Was geht am Wochenende in Frankfurt? Hier sind 7 Ideen. Was geht am Wochenende i",
    "insights": {
-    "views": 1361,
+    "views": 1362,
     "reach": 1178,
     "saved": 2,
     "shares": 0,
@@ -282,15 +282,15 @@
    "comments_count": 0,
    "caption_start": "Silvester in Frankfurt: Noch keinen Plan für die letzte Nacht des Jahres? 🎆\n\n🎉 2",
    "insights": {
-    "views": 8016,
+    "views": 8017,
     "reach": 6914,
     "saved": 42,
     "shares": 78,
     "likes": 77,
     "comments": 0,
     "total_interactions": 201,
-    "ig_reels_avg_watch_time": 10578,
-    "ig_reels_video_view_total_time": 73775529
+    "ig_reels_avg_watch_time": 10583,
+    "ig_reels_video_view_total_time": 73809240
    }
   },
   {
@@ -387,7 +387,7 @@
    "comments_count": 0,
    "caption_start": "Silvester in Frankfurt: Noch keinen Plan für die letzte Nacht des Jahres? 🎆\n\n🚢 2",
    "insights": {
-    "views": 2987,
+    "views": 2988,
     "reach": 2552,
     "saved": 17,
     "shares": 49,
@@ -450,7 +450,7 @@
    "comments_count": 0,
    "caption_start": "Was geht heute in Frankfurt? Hier sind 5 Ideen. Was geht heute in Frankfurt? ⚡ 5",
    "insights": {
-    "views": 151,
+    "views": 152,
     "reach": 115,
     "saved": 0,
     "shares": 0,
@@ -545,5 +545,35 @@
     "ig_reels_video_view_total_time": 540023
    }
   }
- ]
+ ],
+ "demografie": {
+  "follower_demographics_age": {
+   "13-17": 2,
+   "18-24": 17,
+   "25-34": 76,
+   "35-44": 74,
+   "45-54": 109,
+   "55-64": 45,
+   "65+": 10
+  },
+  "follower_demographics_gender": {
+   "F": 136,
+   "M": 111,
+   "U": 86
+  },
+  "engaged_audience_demographics_age": {
+   "13-17": 1,
+   "18-24": 5,
+   "25-34": 20,
+   "35-44": 16,
+   "45-54": 21,
+   "55-64": 11,
+   "65+": 4
+  },
+  "engaged_audience_demographics_gender": {
+   "F": 36,
+   "M": 16,
+   "U": 26
+  }
+ }
 }
