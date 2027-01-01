@@ -9,10 +9,10 @@
   "streifen": "& SPEICHERN!",
   "stempel": "ALLE INFOS: LINK IN BIO"
  },
- "hinweis": "🎓 Gratis mit gültigem Studi-Ausweis der Goethe-Uni oder der Frankfurt UAS. Montags haben alle fünf zu.",
+ "hinweis": "🎓 Gratis mit gültigem Studi-Ausweis der Goethe-Uni oder der Frankfurt UAS, das Geldmuseum ist für alle frei. Montags hat nur das Geldmuseum auf (dafür samstags zu, auch 18.–20. Januar geschlossen).",
  "hashtags": "#museumsufer #studibudget #frankfurtgratis",
  "gueltig_bis": "2027-05-25",
- "recherche": "01.01.2027: Freier Eintritt je Haus auf der eigenen Besuchsseite geprüft (Goethe-Uni und Frankfurt UAS überall genannt; Jüdisches Museum schreibt „Goethe-Uni / FH / HfMDK“). Montags geschlossen: alle fünf. Nicht genommen: Zoo und Museum für Kommunikation (eigene Seite: Studierende zahlen ermäßigt, obwohl museumsufer.de sie als gratis führt), DFF (eigene Seite nicht prüfbar), MMK (Haupthaus wegen Brandschutz zu), Palmengarten und Archäologisches Museum (Website erlaubt Downloads nur privat). Museum Giersch: Deep Field läuft bis 30.05.2027, danach Liste erneuern.",
+ "recherche": "01.01.2027: Freier Eintritt je Haus auf der eigenen Besuchsseite geprüft (Goethe-Uni und Frankfurt UAS überall genannt; Jüdisches Museum schreibt „Goethe-Uni / FH / HfMDK“). Montags geschlossen: alle außer Geldmuseum (samstags und 18.–20.01.2027 zu, für alle frei). Nicht genommen: Zoo und Museum für Kommunikation (eigene Seite: Studierende zahlen ermäßigt, obwohl museumsufer.de sie als gratis führt), DFF (eigene Seite nicht prüfbar), MMK (Haupthaus wegen Brandschutz zu), Palmengarten und Archäologisches Museum (Website erlaubt Downloads nur privat). Museum Giersch: Deep Field läuft bis 30.05.2027, danach Liste erneuern. Architekturmuseum (DAM): Website sperrt den automatischen Foto-Abruf (403). Weltkulturen Labor: Pressebilder dürfen nicht archiviert werden. Historisches Museum: nennt die Hochschulen mit freiem Eintritt nicht.",
  "spots": [
   {
    "rang": 5,
@@ -56,42 +56,42 @@
   },
   {
    "rang": 4,
-   "name": "Architekturmuseum",
-   "art": "Museum",
-   "stadtteil": "Sachsenhausen",
-   "adresse": "Schaumainkai 43, 60596 Frankfurt am Main",
-   "website": "https://dam-online.de/besuch/info/eintritt/",
+   "name": "Geldmuseum",
+   "art": "Museum der Bundesbank",
+   "stadtteil": "Bockenheim",
+   "adresse": "Wilhelm-Epstein-Straße 14, 60431 Frankfurt am Main",
+   "website": "https://www.bundesbank.de/de/bundesbank/geldmuseum/besucherinformationen/besucherinformationen-604946",
    "vorteile": [
     {
      "frage": "was",
-     "text": "🏠 Ein Haus im Haus",
-     "sprechen": "Hier steht wirklich ein Haus im Haus",
-     "quelle": "https://dam-online.de/en/the-dam/"
+     "text": "💶 Alles rund ums Geld",
+     "sprechen": "Das Museum der Bundesbank dreht sich ums Geld",
+     "quelle": "https://www.bundesbank.de/de/bundesbank/geldmuseum/ausstellungen/dauerausstellung-rund-ums-geld-970222"
     },
     {
      "frage": "warum",
-     "text": "🧱 Neue Dauerausstellung",
-     "sprechen": "Die neue Dauerausstellung erzählt Geschichten übers Bauen",
-     "quelle": "https://dam-online.de/sammlungen/dam-archiv/dauerausstellung/ (seit 15.08.2026)"
+     "text": "🎬 360-Grad-Rundkino",
+     "sprechen": "Das Highlight ist ein Kino mit Rundumblick",
+     "quelle": "https://www.bundesbank.de/de/bundesbank/geldmuseum/ausstellungen/dauerausstellung-rund-ums-geld-970222"
     },
     {
      "frage": "kosten",
-     "text": "🎓 0 € statt regulär 12 €",
-     "sprechen": "Regulär zwölf Euro, für dich gratis",
-     "quelle": "https://dam-online.de/besuch/info/eintritt/"
+     "text": "🎉 0 € für alle, immer",
+     "sprechen": "Der Eintritt ist hier für alle frei",
+     "quelle": "https://www.bundesbank.de/de/bundesbank/geldmuseum/besucherinformationen/besucherinformationen-604946"
     }
    ],
    "fotos": [
     {
-     "url": "https://dam-online.de/wp-content/uploads/2019/05/DAM_3.Obergeschoss_2025_Foto_MoritzBernoully_web_01.jpg",
-     "quelle_seite": "https://dam-online.de/pr/dam-portrait/ (honorarfrei, einmalige redaktionelle Nutzung, Nennung Pflicht)"
+     "url": "https://www.bundesbank.de/resource/blob/645356/d5e2372540efc3c9d88e9ef02c846fdc/A90E23B1BB664D58A8AFAF87FA8EA0BE/geldmuseum-besucherin-data.jpg",
+     "quelle_seite": "https://www.bundesbank.de/de/presse/pressematerial/bildarchiv (redaktionelle Nutzung mit Copyright und Quelle; nur Farbkorrektur, Ausschnitt, Verkleinerung)"
     }
    ],
-   "foto_credit": "Foto: Moritz Bernoully",
+   "foto_credit": "Foto: Uwe Nölke, Quelle: Deutsche Bundesbank",
    "sticker": "0 €",
    "deko": [
-    "ruler",
-    "pen"
+    "pen",
+    "books"
    ]
   },
   {
