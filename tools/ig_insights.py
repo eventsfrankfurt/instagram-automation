@@ -6,6 +6,7 @@ import igapi
 
 ACCOUNT_METRICS = ["reach", "views", "accounts_engaged", "total_interactions", "likes", "comments", "saves", "shares", "follows_and_unfollows", "profile_links_taps"]
 MEDIA_METRICS = ["views", "reach", "saved", "shares", "likes", "comments", "total_interactions"]
+DEMOGRAPHICS = ["follower_demographics", "engaged_audience_demographics"]
 REEL_EXTRA = ["ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
 
 today = datetime.date.today()
@@ -25,6 +26,16 @@ def metric(tok, host, path, name, **extra):
         return {"error": e.body.get("message") if isinstance(e.body, dict) else str(e.body)}
 
 
+def demographics(tok, host, path, name, breakdown):
+    """{"18-24": 120, …} bzw. {"F": 300, …}"""
+    try:
+        d = igapi.call(tok, path, host=host, metric=name, period="lifetime", timeframe="this_month", metric_type="total_value", breakdown=breakdown).get("data", [])
+        res = [r for v in d for br in (v.get("total_value") or {}).get("breakdowns", []) for r in br.get("results", [])]
+        return {r["dimension_values"][0]: r["value"] for r in res} or None
+    except igapi.ApiError as e:
+        return {"error": e.body.get("message") if isinstance(e.body, dict) else str(e.body)}
+
+
 summary = {}
 for a in igapi.accounts():
     tok = os.environ.get(a["token_env"], "").strip()
@@ -37,6 +48,8 @@ for a in igapi.accounts():
     rec = {"date": today.isoformat(), "profile": prof, "account_last_7_days": {}, "media": []}
     for m in ACCOUNT_METRICS:
         rec["account_last_7_days"][m] = metric(tok, host, f"{a['user_id']}/insights", m, period="day", metric_type="total_value", since=since, until=until)
+    # Wer folgt, wen erreichen wir? Alter und Geschlecht (Carl, 01.01.2027) – Instagram liefert das erst ab 100 Followern
+    rec["demografie"] = {f"{m}_{b}": demographics(tok, host, f"{a['user_id']}/insights", m, b) for m in DEMOGRAPHICS for b in ("age", "gender")}
     try:
         media = igapi.call(tok, f"{a['user_id']}/media", host=host,
                            fields="id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count", limit=25).get("data", [])

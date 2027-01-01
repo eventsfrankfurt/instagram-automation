@@ -40,6 +40,18 @@
   ],
   "filter": {
     "_info": "Junge Frauen ≈18–30 (Gen Z). Recherche: feiern meist in kleinen Gruppen bzw. nur mit Freundinnen, wollen Erlebnisse zum Mitmachen (Workshops, Food, Run Clubs), Tages-/frühe Partys, Märkte/Vintage; Frauen-Rabatte und Ladies Nights stark. Alle Genres, keine Uhrzeitgrenzen (wie events.frankfurt).",
+    "audience": {
+      "_info": "Carl 01.01.2027: Wer geht wirklich hin? Anteile in %, geschätzt von efa/publikum.py. min_share = Mindestanteil der Zielgruppe im Publikum, min_appeal = Reiz 0–10.",
+      "group": "girls",
+      "label": "unter 30",
+      "ages": [
+        "u30"
+      ],
+      "min_share": 35,
+      "max_ue60": 20,
+      "min_women": 45,
+      "min_appeal": 6
+    },
     "exclude_keywords": [
       "herrenabend",
       "männerabend",
@@ -254,6 +266,7 @@
       "Konzerte, die bei jungen Frauen gerade angesagt sind"
     ],
     "avoid": [
+      "älteres oder überwiegend männliches Publikum: Volkstheater, Kabarett, Klassik, Ballett-Tourneen, Varieté, Altrock, Tribute-Bands",
       "Ü30+, Herrenabend",
       "Dinner-Shows, Gala"
     ],

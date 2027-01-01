@@ -165,6 +165,7 @@ def pick(events, fmt, start, end, n=None):
             why = "mehrtägig"
         if why:
             rejected.append({"id": x["id"], "name": x["name"], "why": why}); continue
+        x["signal"] = acc
         x["score"] += acc
         x["score"] += max((b for k, b in C.VENUE_BONUS.items() if k in x["venue"].lower()), default=0)
         x["score"] += C.CATEGORY_BONUS.get(x["tag"], C.CATEGORY_BONUS.get(x["main"], 0))
@@ -174,6 +175,16 @@ def pick(events, fmt, start, end, n=None):
         x["score"] += 3 if x["price"] else 0
         x["score"] += 6 if x.get("raw", {}).get("venue", {}).get("image_url") else 0
         cands.append(x)
+    if r.get("audience") and cands:      # Wer geht wirklich hin? (Carl, 01.01.2027) – Altersanteile, Frauenanteil, Reiz je Zielgruppe
+        from . import publikum
+        prof, passend = publikum.schaetzen(cands), []
+        for x in cands:
+            x["publikum"] = p = prof[publikum.key(x)]
+            why, fit = publikum.pruefen(p, r["audience"], x["signal"])
+            if why: rejected.append({"id": x["id"], "name": x["name"], "why": why}); continue
+            x["score"] *= 0.5 + fit          # passendere Events zuerst
+            passend.append(x)
+        cands = passend
     cands.sort(key=lambda x: -x["score"])
     picks, per_cat, per_venue, per_day, multi = [], {}, {}, {}, 0
     def bucket(x):
@@ -223,6 +234,10 @@ def pick(events, fmt, start, end, n=None):
         return [], cands
     pick.skipped = None
     return picks, cands
+
+def publikum_text(x):
+    p = x.get("publikum")
+    return f"  {p['u30']} % unter 30 · {p['a30_44']} % 30–44 · {p['ue60']} % über 60 · {p['frauen']} % Frauen [{p['quelle']}]" if p else ""
 
 def when_label(x, fmt):
     d = dt.date.fromisoformat(x["date"])

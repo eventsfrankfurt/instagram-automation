@@ -41,6 +41,17 @@
   ],
   "filter": {
     "_info": "Studierende. Budget: Ø 61–65 €/Monat für Freizeit, Kultur, Sport (Sozialerhebung DSW) → bis 20 € je Event, gratis bevorzugt. Punkte für Uni-Bezug, Mitmach-Formate, Partys. Alle Genres, keine Uhrzeitgrenzen (wie events.frankfurt). Monat nur echte Studi-Events, Studipartys nur Partys.",
+    "audience": {
+      "_info": "Carl 01.01.2027: Wer geht wirklich hin? Anteile in %, geschätzt von efa/publikum.py. min_share = Mindestanteil der Zielgruppe im Publikum, min_appeal = Reiz 0–10.",
+      "group": "studi",
+      "label": "unter 30",
+      "ages": [
+        "u30"
+      ],
+      "min_share": 35,
+      "max_ue60": 20,
+      "min_appeal": 6
+    },
     "max_price": 20,
     "allow_unknown_price": false,
     "free_bonus": 6,
@@ -215,6 +226,7 @@
       "günstige Konzerte und Clubnächte bis 20 €"
     ],
     "avoid": [
+      "Publikum über 30/60, auch wenn es gratis oder billig ist: Theaterklassiker, Kabarett, Klassik, Jazz im Saal, politische Vorträge, Literaturlesungen",
       "über 20 € (Monat 25 €) oder Preis unbekannt",
       "Dinner, Gala, Premium",
       "Ü30+"

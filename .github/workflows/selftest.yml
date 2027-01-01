@@ -74,6 +74,26 @@ jobs:
           assert lauf() == [], f"zweimal gepostet: {neu}"
           print("Zweiter Lauf postet nichts")
           EOF
+      - name: Publikum passt zur Zielgruppe (Carl, 01.01.2027)
+        run: |
+          python - <<'EOF'
+          import os
+          os.environ.pop("GEMINI_API_KEY", None)      # Ersatzweg prüfen: muss auch ohne Gemini funktionieren
+          from efa import config as C, publikum as P
+          ev = lambda name, venue, *cats: dict(name=name, venue=venue, cats=list(cats))
+          alt = [ev("Große Reihe | Mahler 2 (Test)", "Alte Oper", "Klassikkonzerte"), ev("Gratis-Theater: Die Komödie (Test)", "Volksbühne", "Theater"),
+                 ev("Mundart-Kabarett (Test)", "Die Käs", "Kabarett"), ev("Lesung mit Autor (Test)", "Haus am Dom", "Kultur & Shows")]
+          jung = ev("Semesterparty der Fachschaft (Test)", "Campus Bockenheim", "Party")
+          assert "audience" not in C.load("events.frankfurt", need_assets=False).get("filter", {}), "events.frankfurt spricht alle an – keine Publikumsgrenze"
+          for acc in ("069studentlife", "frankfurtforgirls", "069millenials"):
+              a = C.load(acc, need_assets=False)["filter"]["audience"]
+              for x in alt: assert P.pruefen(P.schaetzen([x])[P.key(x)], a, 20)[0], f"{acc}: {x['name']} darf nicht ins Reel"
+              if acc != "069millenials": assert not P.pruefen(P.schaetzen([jung])[P.key(jung)], a)[0], f"{acc}: Semesterparty fehlt"
+              assert P.pruefen(dict(u30=60, a30_44=40, a45_59=0, ue60=0, frauen=60, studi=9, girls=9, mill=9, familie=True, quelle="x"), a)[0], "Familien-Event"
+              assert P.pruefen(dict(u30=60, a30_44=40, a45_59=0, ue60=0, frauen=60, studi=2, girls=2, mill=2, quelle="x"), a)[0], "zu uninteressant"
+          for art, (v, f) in P.STATISTIK.items(): assert sum(v) == 100, f"{art}: {sum(v)} %"
+          print("Theater, Klassik, Kabarett und Lesungen bleiben draußen, Partys drin – auch ohne Gemini")
+          EOF
       - name: Auswahl und Hooks aller Accounts
         run: |
           python - <<'EOF'

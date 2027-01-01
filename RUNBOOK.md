@@ -130,6 +130,9 @@ baut danach für jeden Account „Heute“ (06:41) und „Morgen“ (12:23) und 
       Gibt es die Datei schon, nicht überschreiben, aber ergänzen, wenn zu wenige verwendbar sind.
    e. Nur events.frankfurt: `python3 -m efa.tags --account events.frankfurt --format heute|morgen --date <heute>` zeigt die Events (Louco und andere) ohne
       Instagram-Profil. Offizielle Profile der Künstler suchen (Regeln wie Schritt 3b oben) und dauerhaft in `extern/kuenstler.json` eintragen (name, instagram, quelle). Nie raten.
+   f. 069studentlife, frankfurtforgirls, 069millenials: Schritt c prüft auch das Publikum (`efa/publikum.py`: „falsches Publikum“, „zu alt“, „zu uninteressant“ → ersetzen).
+      Louco hat für diese Zielgruppen an vielen Tagen nur 0–2 passende Events – dann entsprechend mehr andere suchen, sonst fällt das Reel aus. Ganz am Ende
+      `python3 -m efa.publikum --save` (legt die Schätzungen in `extern/publikum.json` ab, damit Recherche und Reel-Bau gleich urteilen). Offensichtlich falsche Werte dort korrigieren.
 3. Nur `extern/` committen und direkt auf main pushen. Nichts bauen, nichts posten.
 4. Kurz zusammenfassen: je Account und Tag aufgenommene Events (Quelle, Beleg), verworfene mit Grund, was die Pflichtquellen lieferten.
 

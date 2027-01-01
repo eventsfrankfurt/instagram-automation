@@ -22,7 +22,7 @@ print(f"{a.account} · {a.format} · {start} – {end} · {len(events)} Louco-Ev
 if sel.pick.skipped:
     print("FÄLLT AUS:", sel.pick.skipped)
 for x in picks:
-    print(f"  ✓ {x['date']} {x['time'] or '     '}  {x['title'][:42]:42}  {x['venue'][:24]:24}  {x['price'] or '–'}  ({x['score']:.0f})")
+    print(f"  ✓ {x['date']} {x['time'] or '     '}  {x['title'][:42]:42}  {x['venue'][:24]:24}  {x['price'] or '–'}  ({x['score']:.0f})" + sel.publikum_text(x))
 for r in sel.pick.rejected[:40]:
     print(f"  ✗ {r['name'][:50]:50}  {r['why']}")
 if a.json:

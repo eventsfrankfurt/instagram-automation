@@ -72,6 +72,7 @@ jobs:
       - name: Planen (Louco) und anreichern
         if: steps.sel.outputs.go == '1'
         id: plan
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}   # schätzt das Publikum je Event (efa/publikum.py); ohne Schlüssel gilt die Statistik je Sparte
         run: |
           set -o pipefail
           T="$DAY"; [ "$FMT" = morgen ] && T=$(date -d "$DAY + 1 day" +%F)

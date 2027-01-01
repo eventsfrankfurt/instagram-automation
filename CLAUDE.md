@@ -94,7 +94,7 @@ Bedarf ändern (dann lines.txt Zeile 1 und Caption mit anpassen).
   Ergebnis ohne Tokens in `status/instagram_check.json`.
 - `tools/ig_insights.py` + Workflow **„Instagram-Statistiken“** (täglich 04:17 UTC): Account-Werte der letzten 7 Tage und
   Werte je Post (views, reach, saved, shares, likes, comments, total_interactions, bei Reels Watchtime) nach
-  `insights/<handle>/<datum>.json` und `latest.json`. Postet nichts.
+  `insights/<handle>/<datum>.json` und `latest.json`, dazu `demografie` (Alter/Geschlecht der Follower und der Aktiven, erst ab 100 Followern). Postet nichts.
 - `tools/ig_upload_test.py` + Workflow **„Instagram-Upload-Test“** (manuell, Eingaben Handle + Videopfad): lädt ein Reel als
   Container hoch, wartet auf FINISHED, ruft **nie** `media_publish` auf. Ergebnis in `status/upload_test.json`.
   Erfolgreich am 03.12. und 04.12.2026 mit events.frankfurt. Ohne Videoangabe erzeugt der Workflow ein frisches Testvideo –
@@ -146,6 +146,15 @@ Ausschlüsse mit Grund, und ob das Format ausfällt). `efa.run plan` bricht bei 
 Recherche-Auftrag je Zielgruppe: `account.json` → `research` {audience, focus, avoid, sources_extra}, ausgegeben von `python3 -m efa.extern --brief --account <handle> --format <format> --date <tag>`; `python3 -m efa.extern …` (ohne --brief) zeigt auch, welche anderen Events der Account-Filter verwirft.
 Weitere Regel-Schlüssel: `min_account_score` (mindestens ein Zielgruppen-Signal), `title_keyword_bonus` (nur Titel, gegen
 Zufallstreffer in Beschreibungen), `exclude_venues`, `allow_multi: false`.
+
+**Publikum geht vor (Carl, 01.01.2027; 069studentlife, frankfurtforgirls, 069millenials):** Ein Event kommt nur ins Reel, wenn die Zielgruppe wirklich hingeht – gratis oder billig
+allein reicht nicht. `efa/publikum.py` schätzt je Event (Louco und andere) Altersanteile, Frauenanteil und Reiz 0–10 je Zielgruppe (Gemini, verankert an gemessenen Werten je Sparte:
+Relevanzmonitor Kultur 2023, Clubcommission 2019; fällt Gemini aus, gilt die Statistik je Sparte). Schwellen in `account.json` → `filter.audience`: Studi/Girls ≥ 35 % unter 30,
+Millennials ≥ 30 % zwischen 30 und 44, alle ≤ 20 % über 60 und Reiz ≥ 6, Girls dazu ≥ 45 % Frauen. Das sind Schätzungen, Besucherdaten je Event gibt es nicht öffentlich
+(Test: 48 von Hand beurteilte Events, ≈ 90 % richtig). Passen weniger Louco-Events als die 30 %, füllen andere Anbieter auf; reicht auch das nicht, fällt das Format aus.
+Prüfen: `python3 -m efa.publikum --account <handle> --format <format> --date <tag>` bzw. `efa.auswahl`; im Plan steht es je Event unter `publikum`. Zwischenspeicher `extern/publikum.json`:
+nur die tägliche Recherche schreibt ihn (`python3 -m efa.publikum --save`), falsche Schätzung dort von Hand korrigieren. events.frankfurt hat keine Publikumsgrenze (spricht alle an).
+Rückblick Dezember: nur 53 % (Studi), 36 % (Girls), 61 % (Millennials) der gezeigten Events passten zur Zielgruppe.
 
 Für alle (config.py, gilt auch für andere Anbieter): nur Frankfurt, keine Kinder-/Familien-Events (Kategorien Kinder/Familie, „ab N Jahren“ < 16
 in Titel oder Beschreibung, „für Kinder“, Theaterhaus/Bernhard-Grzimek-Allee 1), keine Pakete/Dauerkarten/Gutscheine/Fanschals/
@@ -239,6 +248,7 @@ Netz der Stationen + Posts je Lauf mit Freigabe-Häkchen. Datenbank `approvals/<
    events.frankfurt → session_01KNQumzgqfox7MMQCs2gwjJ, 069studentlife/069millenials/frankfurtforgirls →
    session_01KNQumwTpkpeg7xGCvw7fNs („Instagram – geplante Läufe“). Läufe zur selben Zeit laufen dort nacheinander.
 5. Webhooks (Kommentare/DMs in Echtzeit) brauchen eine öffentliche Callback-URL – später.
+6. Neue Formate vorgeschlagen (01.01.2027), warten auf Carls OK: Anlass-Reels je Zielgruppe, Girls „Konzerte des Monats“, Millennials „Comedy & Podcasts live“, Studi-Monat „alles unter 20 €“, Top 5 je Zielgruppe.
 
 ## Link in Bio (GitHub Pages)
 

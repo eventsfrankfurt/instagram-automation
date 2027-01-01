@@ -163,6 +163,12 @@ def brief(account, fmt, date):
          f"Louco: {lo} passende Events → {use_lo} davon ins Reel (max. 50 %). Gesucht: mindestens {need} sehr beliebte andere Events (+1–2 Reserve), damit {n} voll werden.",
          "Wonach suchen (Zielgruppe zuerst, alle Genres erlaubt):"] + [f"  - {x}" for x in res.get("focus", [])]
     if res.get("avoid"): L += ["Nicht nehmen:"] + [f"  - {x}" for x in res["avoid"]]
+    au = r.get("audience")
+    if au:
+        rules.append(f"Publikum: mindestens {au['min_share']} % {au['label']}, höchstens {au.get('max_ue60', 100)} % über 60"
+                     + (f", mindestens {au['min_women']} % Frauen" if au.get("min_women") else "")
+                     + f", Reiz für die Zielgruppe ≥ {au.get('min_appeal', 0)}/10 – wird automatisch geschätzt (efa/publikum.py), was nicht passt, fliegt raus."
+                     " Frag dich bei jedem Event: Wer steht da wirklich im Raum? Gratis oder billig allein reicht nicht")
     if rules: L += ["Format-/Account-Regeln (gelten auch für andere Anbieter):"] + [f"  - {x}" for x in rules]
     L += ["Immer durchsehen und vergleichen: " + ", ".join(SOURCES + res.get("sources_extra", [])),
           f"Nur popularity ≥ {MIN_POPULARITY} mit Beleg (Beliebtheit BEI DIESER ZIELGRUPPE), tickets_available: true laut offizieller Seite,",

@@ -79,7 +79,7 @@ def plan(fmt, date, out, kurz=None):
                           date=x["date"], multi=x["multi"] or bool(x.get("ongoing")), score=x["score"], share_url=x["share_url"],
                           main=x["main"], spoken=x["spoken"], spoken_when=sel.when_spoken(x, fmt),
                           price=x["price"], time=x["time"], spoken_t=spoken(x["spoken"]), spoken_v=spoken(x["venue"]),
-                          kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"),
+                          kind=texte.kind(x.get("text"), x["tag"]), price_eur=x.get("price_eur"), publikum=x.get("publikum"),
                           source=x.get("source", "Louco"), extern=x.get("extern", False), url=x["share_url"],
                           photo_url=(x["raw"].get("extern") or {}).get("photo_url"), geo=_geo(x["raw"]), address=_address(x["raw"]),
                           instagram=tags.for_event(x["name"], x["raw"].get("extern"), out) if C.ACCOUNT_CFG.get("tag_kuenstler") else []))
