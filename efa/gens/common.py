@@ -4,9 +4,9 @@ Eine Seite (1080x1920) enthält je Szene ein <div class="scene" id="..."> und CS
 Startzeiten. window.seek(t) zeigt die aktive Szene und setzt alle Animationen auf t (deterministisch, bildgenau).
 """
 import asyncio, json, os, pathlib, subprocess
-from .. import ff as _ff
 
 FPS = 30
+MIX_TIMEOUT = 120                # Sekunden je Versuch der Ton-Mischung
 VOFF = 0.25                      # Stimme setzt 0,25 s nach Szenenbeginn ein
 EFA = pathlib.Path(__file__).resolve().parent.parent
 FONTS = EFA / "assets" / "fonts"
@@ -14,7 +14,7 @@ SFX = EFA / "assets_sfx"
 
 
 def dur(p):
-    return float(_ff.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], output=True).decode())
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).decode())
 
 
 def timeline(voice_files, hook_min=3.2, card_min=3.0, outro_min=3.4, tail=0.35, outro_tail=1.4):
@@ -75,7 +75,9 @@ def shoot(html, total, out_mp4=None, thumb_at=None, thumb_png=None):
 
 
 def mix(voice_files, scenes, sfx, total, out_wav):
-    """Stimme je Szene (ab Szenenbeginn + VOFF) + Effekte; Effekte werden unter der Stimme leiser; −14 LUFS."""
+    """Stimme je Szene (ab Szenenbeginn + VOFF) + Effekte; Effekte werden unter der Stimme leiser; −14 LUFS.
+    apad immer mit whole_dur: endlose Stille (apad ohne Ende) + atrim blieb mit ffmpeg 8 (GitHub, Ubuntu 26.04) zufällig für
+    immer stehen – das waren die Hänger von 069millenials im Dezember 2026."""
     ins, f = [], []
     for i, (v, (n, s, d)) in enumerate(zip(voice_files, scenes)):
         ms = int((s + VOFF) * 1000); ins += ["-i", str(v)]
@@ -84,14 +86,20 @@ def mix(voice_files, scenes, sfx, total, out_wav):
     for j, (t, name, vol) in enumerate(sfx):
         ms = int(max(t, 0) * 1000); ins += ["-i", str(SFX / f"{name}.wav")]
         f.append(f"[{nv + j}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol * 0.7:.2f},adelay={ms}|{ms}[s{j}]")
-    f.append("".join(f"[v{i}]" for i in range(nv)) + f"amix=inputs={nv}:normalize=0,apad,atrim=0:{total},asplit=2[voice][vkey]")
+    f.append("".join(f"[v{i}]" for i in range(nv)) + f"amix=inputs={nv}:normalize=0,apad=whole_dur={total},atrim=0:{total},asplit=2[voice][vkey]")
     if sfx:
-        f.append("".join(f"[s{j}]" for j in range(len(sfx))) + f"amix=inputs={len(sfx)}:normalize=0,apad,atrim=0:{total}[fx]")
+        f.append("".join(f"[s{j}]" for j in range(len(sfx))) + f"amix=inputs={len(sfx)}:normalize=0,apad=whole_dur={total},atrim=0:{total}[fx]")
         f.append("[fx][vkey]sidechaincompress=threshold=0.03:ratio=4:attack=5:release=250[duck]")
         f.append(f"[voice][duck]amix=inputs=2:normalize=0,afade=t=out:st={total - 0.5}:d=0.5,loudnorm=I=-14:TP=-1.5[out]")
     else:
         f.append(f"[voice]afade=t=out:st={total - 0.5}:d=0.5,loudnorm=I=-14:TP=-1.5[out]"); f.append("[vkey]anullsink")
-    _ff.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)])
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(f), "-map", "[out]", "-ar", "48000", str(out_wav)]
+    for attempt in range(2):      # dauert sonst wenige Sekunden; hängt ffmpeg doch, abbrechen und einmal neu versuchen
+        try:
+            subprocess.run(cmd, check=True, timeout=MIX_TIMEOUT); return
+        except subprocess.TimeoutExpired:
+            print(f"WARNUNG: Ton-Mischung nach {MIX_TIMEOUT} s abgebrochen (Versuch {attempt + 1}/2)", flush=True)
+    raise SystemExit("Ton-Mischung hängt (ffmpeg), auch im zweiten Versuch")
 
 
 def add_music(reel, events_start, music=None):
@@ -116,7 +124,7 @@ def add_music(reel, events_start, music=None):
     tmp = reel.with_name("music_tmp.mp4")
     ms = int(round(delay * 1000))
     fil = (f"[1:a]atrim=start={start:.3f}:duration={max(0.1, dur - delay):.3f},asetpts=PTS-STARTPTS,aresample=48000,"
-           f"adelay={ms}|{ms},apad,atrim=duration={dur:.3f},"
+           f"adelay={ms}|{ms},apad=whole_dur={dur:.3f},atrim=duration={dur:.3f},"
            f"loudnorm=I={lufs:.1f}:TP=-3:LRA=11,afade=t=in:d=0.4,afade=t=out:st={max(0, dur - 1.5):.3f}:d=1.5[m];"
            f"[0:a]aresample=48000[v];[v][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     sp.run(["ffmpeg", "-y", "-v", "error", "-i", str(reel), "-i", str(src), "-filter_complex", fil,
@@ -153,8 +161,8 @@ def finish(html_path, scenes, total, sfx, voice_files, out, thumb_at):
     shoot(html_path, total, nos, thumb_at, out / "thumb_reel.png")
     mix(voice_files, scenes, sfx, total, work / "mix.wav")
     tmp = out / "reel.tmp.mp4"
-    _ff.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(nos), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", str(tmp)])
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(nos), "-i", str(work / "mix.wav"), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", str(tmp)], check=True)
     ig_export(tmp, out / "reel.mp4"); os.remove(tmp)
     (work / "timeline.json").write_text(json.dumps({"scenes": scenes, "total": total, "sfx": sfx}, indent=1))
     return {"total": total, "scenes": scenes}

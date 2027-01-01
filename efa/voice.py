@@ -1,7 +1,7 @@
 """Stimme: ganzer Text in EINEM Gemini-Durchgang (gleichbleibende Stimme), danach an den Zeilen zerschnitten."""
 import base64, json, os, pathlib, re, subprocess, time, urllib.request, urllib.error
 import numpy as np
-from . import config as C, ff
+from . import config as C
 
 # Aussprache für alle Accounts – nur für die Stimme, lines.txt, Bildtexte und Caption bleiben unverändert.
 # „Main“ (Fluss) las die Stimme englisch (Carl, 30.12.2026) → „Mein“ klingt richtig; „Main Event/Stage/Floor“ bleibt englisch.
@@ -20,7 +20,7 @@ def _gemini(text, model, key):
     return base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
 
 def _load(p, sr=16000):
-    raw = ff.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "s16le", "-ac", "1", "-ar", str(sr), "-"], output=True)
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(p), "-f", "s16le", "-ac", "1", "-ar", str(sr), "-"])
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 def _norm(w): return re.sub(r"[^a-zäöüß0-9]", "", w.lower())
@@ -48,7 +48,7 @@ def synthesize(lines, work):
     full = work / "voice_full.wav"
     (work / "voice_full.pcm").write_bytes(pcm)
     tempo = ["-af", f"atempo={C.TTS_TEMPO}"] if abs(C.TTS_TEMPO - 1) > 1e-3 else []   # z. B. 069studentlife +10 %
-    ff.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(work / "voice_full.pcm"), *tempo, "-ar", "44100", str(full)])
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", str(work / "voice_full.pcm"), *tempo, "-ar", "44100", str(full)], check=True)
     return split(lines, full, work), used
 
 def split(lines, full, work):
@@ -88,8 +88,8 @@ def split(lines, full, work):
     for i, (a, b) in enumerate(zip(starts, ends)):
         t0 = max(0, ws[a][1] - 0.08); t1 = ws[b - 1][2] + 0.2; d = t1 - t0
         p = pathlib.Path(work) / f"l{i+1}.wav"
-        ff.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}", "-t", f"{d:.3f}", "-i", str(full),
-                        "-af", f"afade=t=in:d=0.02,afade=t=out:st={max(0, d-0.08):.3f}:d=0.08", str(p)])
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}", "-t", f"{d:.3f}", "-i", str(full),
+                        "-af", f"afade=t=in:d=0.02,afade=t=out:st={max(0, d-0.08):.3f}:d=0.08", str(p)], check=True)
         out.append(p)
     (pathlib.Path(work) / "voice_check.txt").write_text("\n".join(
         f"{i+1}: {''.join(w[0] for w in ws[a:b]).strip()}" for i, (a, b) in enumerate(zip(starts, ends))), encoding="utf8")
