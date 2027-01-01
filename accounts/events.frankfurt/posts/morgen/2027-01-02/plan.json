@@ -1,0 +1,331 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "map3d": true,
+ "hook": {
+  "spoken": "Ihr habt für morgen noch keinen Plan? Hier kommen 3 Ideen.",
+  "screen": "Noch keinen Plan?",
+  "id": "pool:teaser4",
+  "full": true,
+  "ctx": {
+   "n": 3,
+   "wann": "morgen",
+   "fuer": "für morgen",
+   "k1": "Musical",
+   "k2": ""
+  }
+ },
+ "format": "morgen",
+ "start": "2027-01-02",
+ "end": "2027-01-02",
+ "teaser": false,
+ "thumb": {
+  "fmt": "morgen",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Samstag, 2. Januar",
+  "word": "Morgen",
+  "sub": "Sa 2. Januar · 3 Tipps"
+ },
+ "intro_title": "Noch keinen Plan?",
+ "intro_pill": "Samstag, 2. Januar",
+ "events": [
+  {
+   "id": "ext_707ca855d0",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "14:30 Uhr",
+   "info": "14:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 806.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18802",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 14 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "14:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18802",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "geo": [
+    50.116032,
+    8.671916,
+    1
+   ],
+   "address": "Opernplatz 1, 60313 Frankfurt am Main",
+   "instagram": [
+    {
+     "instagram": "romeoundjuliaunddieamme",
+     "name": "Romeo & Julia – Liebe ist alles"
+    }
+   ],
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "title": "Schwanensee",
+   "tag": "Ballett & Tanz",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Messe Frankfurt / Congress Center · ab 19,95 €",
+   "venue": "Messe Frankfurt / Congress Center",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_255eee4e91.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#101010",
+    "tb": "#020202"
+   },
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 17.0,
+   "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "main": "Kultur & Shows",
+   "spoken": "Schwanensee",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 19,95 €",
+   "time": "20:00",
+   "spoken_t": "Schwanensee",
+   "spoken_v": "Messe Frankfurt / Congress Center",
+   "kind": "Ballett & Tanz",
+   "price_eur": 19.95,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "photo_url": null,
+   "geo": [
+    50.1127,
+    8.65011
+   ],
+   "address": "Ludwig-Erhard-Anlage",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-in-frankfurt-messe-frankfurt-congress-center-am-2-1-2027/e2582558"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_be20zxiiim",
+   "name": "Internationale Varietérevue 2026/27",
+   "title": "Internationale Varietérevue 2026/27",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "22:00 Uhr",
+   "info": "22:00 Uhr · Tigerpalast · ab 89 €",
+   "venue": "Tigerpalast",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/morgen/img/event_04161cb5f6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.708,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_be20zxiiim",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Internationale Varietérevue 2026/27",
+   "spoken_when": "Um 22 Uhr",
+   "price": "ab 89 €",
+   "time": "22:00",
+   "spoken_t": "Internationale Varietérevue 2026/27",
+   "spoken_v": "Tigerpalast",
+   "kind": "Event",
+   "price_eur": 89.0,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/internationale-varieterevue-202627-evnt_be20zxiiim",
+   "photo_url": null,
+   "geo": [
+    50.1154154,
+    8.6916451
+   ],
+   "address": "Heiligkreuzgasse 16, 60313 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_be20zxiiim",
+    "description": "Sie können selbstverständlich das Menü und das Show-Ticket unabhängig voneinander buchen. Bitte kontaktieren Sie bei nicht vorhandenen Preisstufen den Verkauf des Tigerpalastes unter 069 / 9200220.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-internationale-varieterevue-202627-in-frankfurt-am-main-tigerpalast-variete-theater-am-2-1-2027/e2578546"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 2,
+  "ext": 1,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_707ca855d0",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2027-01-02",
+   "venue": "Alte Oper",
+   "score": 806.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t2la28jo",
+   "name": "Der Nussknacker - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 17.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_be20zxiiim",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2027-01-02",
+   "venue": "Tigerpalast",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "f45247f930fb4dd6a85f51203b45032d9c6b2044",
+  "event": null,
+  "reused": true
+ }
+}
