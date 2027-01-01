@@ -69,6 +69,11 @@ Account-Filter an; `render` nimmt den Generator aus `account.json` → `generato
   der Veranstalter oder die Location genau dieses Profil verlinkt; bei Zweifel (zwei Profile, Namensvetter, andere Produktion desselben Stücks) weglassen.
   Tribute-Shows markieren nie das Original. Vor dem Posten prüft `efa/instagram.py` jedes Profil bei Instagram und wirft falsche raus; lehnt Instagram eine
   Markierung ab, geht der Post ohne sie online. Trial-Versionen markieren niemanden (sonst 3 Nachrichten je Reel). Prüfen: `python3 -m efa.tags --account events.frankfurt --format <format> --date <tag>`.
+- **Ersatz-Reel an ruhigen Tagen, 069studentlife** (Carl, 01.01.2027): Fällt „Heute“ aus (unter 3 passende Events), baut der Workflow „Tages-Reels“ stattdessen eine zeitlose
+  Top-5-Liste im Papercut-Stil (`efa/ersatz.py`, `efa/gens/studi/top5.py`), Ablage `posts/top5/<datum>/`. Höchstens 2 je Woche, 2 Tage Abstand, nicht Mo/Do, kein Thema zweimal in 8 Wochen
+  (`account.json` → `ersatz`). Mindestzahl 3, 20 € und Publikumsregel bleiben. Listen: `spots/069studentlife/*.json`, der Reihe nach dem Dateinamen; ohne frische Liste fällt der Tag aus.
+  Ohne Musik, kein 3D; `foto_credit` ist Pflicht (steht auf der Karte und in der Caption). Fotos: wie bei Top 5, Seiten mit „nur privater Gebrauch“ nicht nehmen.
+  Außerdem übernehmen „Heute“/„Morgen“ die geprüften Events anderer Anbieter aus dem eigenen Wochen-/Wochenend-Reel (höchstens 3 Tage alt, `funde_wiederverwenden`).
 - **CTA „Link in Bio“** (Carl, 10.12.2026): am Ende jedes Reels gesprochen (Outro-Satz in `efa/run.py` bzw. `texte.OUTRO`) und im Outro-Bild (Pill/Stempel/Streifen je Stil).
 - Stimme: `tts_voice`, `tts_tempo` (Studi 1.1), `tts_style` (Sprech-Anweisung, Girls/Millennials) in `account.json`.
 - **Musik** (Carl, 09.12.2026): events.frankfurt nutzt „Upbeat Funk Retro Vlog“ von Infraction (`assets_music/infraction_upbeat_funk_retro_vlog.mp3`, erste 110 s der 5-Titel-Datei), `account.json` → `music` {file, volume 0.304 (Carl 14.12.: 20 % leiser), **drop 17.0**}. **Sekunde 17 im Song fällt immer genau auf das erste Event** (`efa/gens/common.add_music`): ist das Intro/der Hook kürzer, startet der Song mittendrin; ist es länger als 17 s, setzt der Song entsprechend später ein. Andere Accounts erst nach Carls OK (Musik hängt bisher nur am efa-Generator). Ohne `music` laufen Reels ohne Musik.

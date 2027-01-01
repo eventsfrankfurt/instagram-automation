@@ -113,6 +113,12 @@ Regeln: CLAUDE.md „Top-5-Listen“. Gepostet wird automatisch am Posttag 5–1
 6. `spots/<slug>.json` und `accounts/events.frankfurt/posts/top5/<Posttag>/` committen, direkt auf main pushen. Nicht selbst posten.
 7. Kurz zusammenfassen: Thema, Spots mit Quellen, Foto-Freigaben, Länge, offene Punkte.
 
+## Ersatz-Listen 069studentlife (ruhige Tage)
+
+Neue Liste = `spots/069studentlife/<nr>-<thema>.json` (Vorlage `01-museen-gratis.json`, Felder wie Top-5-Liste). Themen für Studi-Budget, nie Spots oder Texte aus den Listen von
+events.frankfurt. Preis bzw. freien Eintritt auf der eigenen Seite jedes Spots prüfen (Sammelseiten wie museumsufer.de widersprechen ihr teils), `foto_credit` immer, `gueltig_bis` setzen,
+wenn etwas ausläuft. Prüfen ohne Stimme: `python3 -m efa.top5 --account 069studentlife --spots <datei> --out out/069studentlife/top5 --silent`. Was als Nächstes käme: `python3 -m efa.ersatz --account 069studentlife --date <tag>`.
+
 ## Tägliche Recherche (alle Accounts, Tages-Reels)
 
 Für die geplante Claude-Aufgabe „Tägliche Recherche“ (05:21 Europe/Berlin). Der GitHub-Workflow „Tages-Reels (alle Accounts)“
