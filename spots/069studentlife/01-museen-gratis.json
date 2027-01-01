@@ -84,7 +84,8 @@
    "fotos": [
     {
      "url": "https://www.bundesbank.de/resource/blob/645356/d5e2372540efc3c9d88e9ef02c846fdc/A90E23B1BB664D58A8AFAF87FA8EA0BE/geldmuseum-besucherin-data.jpg",
-     "quelle_seite": "https://www.bundesbank.de/de/presse/pressematerial/bildarchiv (redaktionelle Nutzung mit Copyright und Quelle; nur Farbkorrektur, Ausschnitt, Verkleinerung)"
+     "quelle_seite": "https://www.bundesbank.de/de/presse/pressematerial/bildarchiv (redaktionelle Nutzung mit Copyright und Quelle; nur Farbkorrektur, Ausschnitt, Verkleinerung)",
+     "menschen": true
     }
    ],
    "foto_credit": "Foto: Uwe Nölke, Quelle: Deutsche Bundesbank",
