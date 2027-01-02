@@ -1,0 +1,434 @@
+{
+ "account": "events.frankfurt",
+ "handle": "events.frankfurt",
+ "generator": "efa",
+ "style": "kurz",
+ "map3d": true,
+ "hook": {
+  "spoken": "Stopp! Heute schon was vor? Hier sind 4 Ideen für euren Tag in Frankfurt.",
+  "screen": "Stopp! Schon was vor?",
+  "id": "pool:hart1",
+  "full": true,
+  "ctx": {
+   "n": 4,
+   "wann": "heute",
+   "fuer": "für heute",
+   "k1": "Musical",
+   "k2": "Theater"
+  }
+ },
+ "format": "heute",
+ "start": "2027-01-02",
+ "end": "2027-01-02",
+ "teaser": false,
+ "thumb": {
+  "fmt": "heute",
+  "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_ee18a6eaa5.jpg",
+  "photo_aspect": 1.816,
+  "photo_bg": null,
+  "credit": "Alte Oper",
+  "day": "Samstag, 2. Januar",
+  "word": "Heute",
+  "sub": "Sa 2. Januar · 4 Tipps"
+ },
+ "intro_title": "Stopp! Schon was vor?",
+ "intro_pill": "Samstag, 2. Januar",
+ "events": [
+  {
+   "id": "ext_707ca855d0",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "title": "Romeo & Julia – Liebe ist alles",
+   "tag": "Musical",
+   "when": "14:30 Uhr",
+   "info": "14:30 Uhr · Alte Oper · ab 69,99 €",
+   "venue": "Alte Oper",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_ee18a6eaa5.jpg",
+   "credit": "Bild: Imke Trapp / Alte Oper",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.816,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 806.0,
+   "share_url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18802",
+   "main": "Musical",
+   "spoken": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_when": "Um 14 Uhr 30",
+   "price": "ab 69,99 €",
+   "time": "14:30",
+   "spoken_t": "Romeo und Julia – Liebe ist alles in der Alten Oper",
+   "spoken_v": "Alte Oper",
+   "kind": "Musical",
+   "price_eur": 69.99,
+   "publikum": null,
+   "source": "Alte Oper Frankfurt",
+   "extern": true,
+   "url": "https://www.alteoper.de/de/programm/romeo-julia-liebe-ist-alles/18802",
+   "photo_url": "https://www.alteoper.de/media/filer_public_thumbnails/filer_public/06/21/0621e885-7961-4da2-8604-64d12b38f293/romeo-und-julia_foto-01_credit-imke-trapp-fotografie-2026.jpg__1620x892_q85_crop_subject_location-905%2C381_subsampling-2_upscale.jpg",
+   "geo": [
+    50.116032,
+    8.671916,
+    1
+   ],
+   "address": "Opernplatz 1, 60313 Frankfurt am Main",
+   "instagram": [
+    {
+     "instagram": "romeoundjuliaunddieamme",
+     "name": "Romeo & Julia – Liebe ist alles"
+    }
+   ],
+   "louco": null,
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Ort",
+     "nicht in Louco"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "title": "Schwanensee",
+   "tag": "Ballett & Tanz",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Messe Frankfurt / Congress Center · ab 19,95 €",
+   "venue": "Messe Frankfurt / Congress Center",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_255eee4e91.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.0,
+   "photo_bg": {
+    "lr": "#101010",
+    "tb": "#020202"
+   },
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 21.0,
+   "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "main": "Kultur & Shows",
+   "spoken": "Schwanensee",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 19,95 €",
+   "time": "20:00",
+   "spoken_t": "Schwanensee",
+   "spoken_v": "Messe Frankfurt / Congress Center",
+   "kind": "Ballett & Tanz",
+   "price_eur": 19.95,
+   "publikum": null,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+   "photo_url": null,
+   "geo": [
+    50.1127,
+    8.65011
+   ],
+   "address": "Ludwig-Erhard-Anlage",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-evnt_88t4k9z3r6",
+    "description": "",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-schwanensee-grand-classic-ballet-die-traditionelle-wintertournee-in-frankfurt-messe-frankfurt-congress-center-am-2-1-2027/e2582558"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_534625_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_e61e3s1ubb",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "title": "Oh mein Gott!",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "20:00 Uhr",
+   "info": "20:00 Uhr · Kulturhaus Frankfurt · ab 25,40 €",
+   "venue": "Kulturhaus Frankfurt",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_6e811e9325.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 1.25,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 9.0,
+   "share_url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61e3s1ubb",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Oh mein Gott",
+   "spoken_when": "Um 20 Uhr",
+   "price": "ab 25,40 €",
+   "time": "20:00",
+   "spoken_t": "Oh mein Gott",
+   "spoken_v": "Kulturhaus Frankfurt",
+   "kind": "Theater",
+   "price_eur": 25.4,
+   "publikum": null,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61e3s1ubb",
+   "photo_url": null,
+   "geo": [
+    50.11553,
+    8.69585
+   ],
+   "address": "Pfingstweidstraße 2, 60316 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/oh-mein-gott-komodie-von-anat-gov-evnt_e61e3s1ubb",
+    "description": "Ist es ein prominenter Politiker, ein Agent des Mossad? - \"Nennen Sie mich G.\" ist alles, was er zu seiner Identität äußert. Er bittet um eine Therapiestunde, andernfalls droht er mit Selbstmord. In der Sitzung stellt sich heraus, dass es sich um niemand Geringeren als Gott höchstpersönlich handelt, der.in einer tiefen Depression steckt. Er droht damit, sich und seine Schöpfung auszulöschen. Ela bleibt nur eine Stunde Zeit, ihren inneren Konflikt mit Gott zu überwinden, seine Pläne zu ändern und somit die Welt zu retten.\n\nAnat Gov hat mit OH GOTT ein vergnügliches, intelligentes und berührendes Theaterstück geschrieben in dem so existenzielle Fragen wie die der Beziehung des Menschen zu Gott verhandelt werden. Quasi nebenbei erfährt noch eine Menge über das alte Testament. Sie gehört zu Israels bedeutendsten Autorinnen. Ihre Stücke feierten national wie international große Erfolge. OH GOTT wurde 2010 von der European Theatre Convention unter die „120 best Contemporary European Plays“ gewählt und in viele Sprachen übersetzt. Anat Gov starb im Dezember 2012 mit 58 Jahren.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-oh-mein-gott-komoedie-von-anat-gov-in-frankfurt-am-main-kulturhaus-frankfurt-am-2-1-2027/e2618638"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_553342_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  },
+  {
+   "id": "evnt_be20zxiiim",
+   "name": "Internationale Varietérevue 2026/27",
+   "title": "Internationale Varietérevue 2026/27",
+   "tag": "Aktivitäten (Indoor & Outdoor)",
+   "when": "22:00 Uhr",
+   "info": "22:00 Uhr · Tigerpalast · ab 89 €",
+   "venue": "Tigerpalast",
+   "photo": "/home/runner/work/instagram-automation/instagram-automation/out/events.frankfurt/heute/img/event_04161cb5f6.jpg",
+   "credit": "Bild: Veranstalter",
+   "real_photo": true,
+   "photo_kind": "event",
+   "photo_aspect": 0.708,
+   "photo_bg": null,
+   "date": "2027-01-02",
+   "multi": false,
+   "score": 14.0,
+   "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_be20zxiiim",
+   "main": "Freizeitaktivitäten",
+   "spoken": "Internationale Varietérevue 2026/27",
+   "spoken_when": "Um 22 Uhr",
+   "price": "ab 89 €",
+   "time": "22:00",
+   "spoken_t": "Internationale Varietérevue 2026/27",
+   "spoken_v": "Tigerpalast",
+   "kind": "Event",
+   "price_eur": 89.0,
+   "publikum": null,
+   "source": "Louco",
+   "extern": false,
+   "url": "https://louco.app/events/internationale-varieterevue-202627-evnt_be20zxiiim",
+   "photo_url": null,
+   "geo": [
+    50.1154154,
+    8.6916451
+   ],
+   "address": "Heiligkreuzgasse 16, 60313 Frankfurt am Main, Deutschland",
+   "instagram": [],
+   "louco": {
+    "share_url": "https://louco.app/events/internationale-varieterevue-202627-evnt_be20zxiiim",
+    "description": "Sie können selbstverständlich das Menü und das Show-Ticket unabhängig voneinander buchen. Bitte kontaktieren Sie bei nicht vorhandenen Preisstufen den Verkauf des Tigerpalastes unter 069 / 9200220.",
+    "information": "",
+    "line_up": [],
+    "ticket_links": [
+     "https://www.reservix.de/tickets-internationale-varieterevue-202627-in-frankfurt-am-main-tigerpalast-variete-theater-am-2-1-2027/e2578546"
+    ],
+    "venue_website": null,
+    "media": [
+     {
+      "slot": "hero",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "hero",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "card",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "16:9",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     },
+     {
+      "slot": "details",
+      "ratio": "9:16",
+      "url": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+     }
+    ],
+    "video_thumbnail": "https://cdn.reservix.com/core/img/eventgroup/slideGroup_528593_0.jpg"
+   },
+   "research": {
+    "status": "offen",
+    "check": [
+     "Datum/Uhrzeit",
+     "Preis",
+     "Einlass/Ort"
+    ],
+    "image_candidates": [],
+    "notes": ""
+   }
+  }
+ ],
+ "mix": {
+  "louco": 3,
+  "ext": 1,
+  "louco_min": 2,
+  "louco_max": 3,
+  "andere_max": 4
+ },
+ "extern_report": {
+  "datei": "extern.json",
+  "verwendbar": 1,
+  "verworfen": []
+ },
+ "candidates": [
+  {
+   "id": "ext_707ca855d0",
+   "name": "Romeo & Julia – Liebe ist alles",
+   "date": "2027-01-02",
+   "venue": "Alte Oper",
+   "score": 806.0,
+   "source": "Alte Oper Frankfurt"
+  },
+  {
+   "id": "evnt_88t4k9z3r6",
+   "name": "Schwanensee - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 21.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_88t2la28jo",
+   "name": "Der Nussknacker - Grand Classic Ballet - Die traditionelle Wintertournee",
+   "date": "2027-01-02",
+   "venue": "Messe Frankfurt / Congress Center",
+   "score": 18.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_be20zxiiim",
+   "name": "Internationale Varietérevue 2026/27",
+   "date": "2027-01-02",
+   "venue": "Tigerpalast",
+   "score": 14.0,
+   "source": "Louco"
+  },
+  {
+   "id": "evnt_e61e3s1ubb",
+   "name": "Oh mein Gott! - Komödie von Anat Gov",
+   "date": "2027-01-02",
+   "venue": "Kulturhaus Frankfurt",
+   "score": 9.0,
+   "source": "Louco"
+  }
+ ],
+ "stage": "angereichert",
+ "cover": {
+  "photo_sha": "836a2cc8b16862fa73438149562c33a56ae95040",
+  "event": "evnt_e61e3s1ubb",
+  "reused": true
+ }
+}
