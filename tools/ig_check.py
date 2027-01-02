@@ -24,11 +24,17 @@ for a in igapi.accounts():
         ("insights_account", f"{a['user_id']}/insights", {"metric": "reach", "period": "day", "metric_type": "total_value"}),
         ("recent_media", f"{a['user_id']}/media", {"fields": "id,media_type,timestamp,like_count,comments_count", "limit": 3}),
         ("permissions", "me/permissions", {}),
+        ("bio", a["user_id"], {"fields": "website,biography"}),
     ]:
         try:
             r[name] = {"ok": True, "data": igapi.call(tok, path, host=host, **params)}
         except igapi.ApiError as e:
             r[name] = {"ok": False, "code": e.code, "error": e.body}
+    # Link in der Bio (Carl 02.01.2027: Link führte erst zu Instagram): muss direkt auf die Link-Seite des Accounts zeigen
+    r["bio_link_soll"] = "https://eventsfrankfurt.github.io/" + ("" if a["handle"] == "events.frankfurt" else a["handle"] + "/")
+    if r["bio"]["ok"]:
+        r["bio_link_ok"] = (r["bio"]["data"].get("website") or "").rstrip("/") == r["bio_link_soll"].rstrip("/")
+        print(f"  {a['handle']}: Link in der Bio = {r['bio']['data'].get('website')!r} (soll {r['bio_link_soll']})")
     r["ok"] = r["handle_matches"]
     r["can_publish"] = r["publishing_limit"]["ok"]
     r["can_read_insights"] = r["insights_account"]["ok"]
