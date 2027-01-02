@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T16:35:45Z",
+ "checked_at": "2027-01-02T15:41:50Z",
  "api_version": "v25.0",
  "accounts": {
   "events.frankfurt": {
@@ -9,8 +9,8 @@
    "host": "https://graph.facebook.com",
    "profile": {
     "id": "17841456557485017",
-    "followers_count": 244,
-    "media_count": 53,
+    "followers_count": 625,
+    "media_count": 58,
     "name": "Events in Frankfurt",
     "username": "events.frankfurt"
    },
@@ -20,7 +20,7 @@
     "data": {
      "data": [
       {
-       "quota_usage": 10,
+       "quota_usage": 6,
        "config": {
         "quota_total": 100,
         "quota_duration": 86400
@@ -40,13 +40,13 @@
        "title": "Erreichte Konten",
        "description": "So viele individuelle Konten haben deinen Content, auch in Werbeanzeigen, mindestens einmal gesehen. Dazu zählen Beiträge, Stories, Reels, Videos und Live-Videos. Reichweite unterscheidet sich von Impressionen, denn Letztere können auch mehrfache Aufrufe deines Contents durch dieselben Konten umfassen. Diese Kennzahl ist ein Schätzwert und noch in Entwicklung.",
        "total_value": {
-        "value": 4120
+        "value": 7703
        }
       }
      ],
      "paging": {
-      "previous": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798302945&until=1798475745",
-      "next": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798648547&until=1798821347"
+      "previous": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798558911&until=1798731711",
+      "next": "https://graph.facebook.com/v27.0/17841456557485017/insights?metric=reach&period=day&metric_type=total_value&since=1798904513&until=1799077313"
      }
     }
    },
@@ -55,33 +55,33 @@
     "data": {
      "data": [
       {
-       "id": "18137692207831238",
+       "id": "18040617926909334",
        "comments_count": 0,
        "like_count": 0,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-30T16:18:52+0000"
+       "timestamp": "2027-01-02T15:39:34+0000"
       },
       {
-       "id": "18190339930421828",
+       "id": "18106734014536011",
        "comments_count": 0,
-       "like_count": 0,
+       "like_count": 6,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-30T16:18:08+0000"
+       "timestamp": "2027-01-02T06:38:59+0000"
       },
       {
-       "id": "18234896872329992",
+       "id": "18125011570770783",
        "comments_count": 0,
-       "like_count": 0,
+       "like_count": 1,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-30T13:24:56+0000"
+       "timestamp": "2027-01-02T06:38:12+0000"
       }
      ],
      "paging": {
       "cursors": {
-       "before": "QVFIVHZAtT2VuWVRWTkZApNzVmTDdJV0pCLW9PeldwS0JDTzN6Sm1TQUxJWTNhQkowMF9yMlBVc3FSUjc1VDFSNDNmWkh4M1F5SU0yeVFER3RSRGVmOHdCeUNB",
-       "after": "QVFIVGxLQ1BiNkxjRldndzl0RXY3bTFJcDBDVWc1VVdFTkVkQUs3UmxaaDNYbzJsZAXJ6SlBVSVZAWRGVkZA3diUnNxMmZAZAb3UxMnRRY0xPeWR2akxPSkNCaWxB"
+       "before": "QVFIVFljaS15UXZArVzR0WGlIbkNOQW5KcHJqZA3hnM2JHOFMzX2VUVjNMRGtmcDFKZAWFkaFJrZAEFSa3NxVVFvS0hoaTU1WWdhcjk2LTRzY2VsWks4ZAWl4WWNB",
+       "after": "QVFIVFpTRm1wZAmlxeDRTLW9jd3pqdnJMR3E4TkptTE5EV0tzT3BGdldneTlNTDVvZAENtck1xM2JGdVVEdlV3X2Rtbllkb0JlUV9UYXIzaUlvMUNqRXZACMGFn"
       },
-      "next": "https://graph.facebook.com/v27.0/17841456557485017/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVGxLQ1BiNkxjRldndzl0RXY3bTFJcDBDVWc1VVdFTkVkQUs3UmxaaDNYbzJsZAXJ6SlBVSVZAWRGVkZA3diUnNxMmZAZAb3UxMnRRY0xPeWR2akxPSkNCaWxB"
+      "next": "https://graph.facebook.com/v27.0/17841456557485017/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVFpTRm1wZAmlxeDRTLW9jd3pqdnJMR3E4TkptTE5EV0tzT3BGdldneTlNTDVvZAENtck1xM2JGdVVEdlV3X2Rtbllkb0JlUV9UYXIzaUlvMUNqRXZACMGFn"
      }
     }
    },
@@ -136,6 +136,16 @@
      ]
     }
    },
+   "bio": {
+    "ok": true,
+    "data": {
+     "id": "17841456557485017",
+     "biography": "Was geht in Frankfurt? 🦅🥂\n📅 Monat · Woche · Wochenende\nParty, Konzerte, Märkte & Geheimtipps\n👇 Alle Events & Tickets",
+     "website": "https://eventsfrankfurt.github.io/"
+    }
+   },
+   "bio_link_soll": "https://eventsfrankfurt.github.io/",
+   "bio_link_ok": true,
    "ok": true,
    "can_publish": true,
    "can_read_insights": true
@@ -148,7 +158,7 @@
    "profile": {
     "id": "17841429130844105",
     "followers_count": 23,
-    "media_count": 42,
+    "media_count": 46,
     "name": "Nur für frankfurter girls 🌇",
     "username": "frankfurtforgirls"
    },
@@ -158,7 +168,7 @@
     "data": {
      "data": [
       {
-       "quota_usage": 4,
+       "quota_usage": 0,
        "config": {
         "quota_total": 100,
         "quota_duration": 86400
@@ -174,7 +184,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AU5ZMGxBydWjr3Tp9zLSLQQ"
+     "fbtrace_id": "A3EdzqpcssVHNkM58ngp8Tl"
     }
    },
    "recent_media": {
@@ -182,33 +192,33 @@
     "data": {
      "data": [
       {
-       "id": "18369847252247824",
+       "id": "18034671923874318",
        "comments_count": 0,
-       "like_count": 0,
+       "like_count": 1,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-30T12:28:12+0000"
+       "timestamp": "2027-01-01T13:11:51+0000"
       },
       {
-       "id": "18444183352146305",
+       "id": "18140343601708247",
        "comments_count": 0,
        "like_count": 0,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-30T07:28:40+0000"
+       "timestamp": "2026-12-31T07:06:46+0000"
       },
       {
-       "id": "18198314389406824",
+       "id": "18046121849891338",
        "comments_count": 0,
        "like_count": 0,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-29T13:02:59+0000"
+       "timestamp": "2026-12-31T07:04:43+0000"
       }
      ],
      "paging": {
       "cursors": {
-       "before": "QVFIVHctallXY190X01EZA2RuVzdQZAHRqQmgwb2NiZA0NYNHAtbnpGVjJmaWtpU2VCUHI1Rk5qTW4yVFowVjZAUV0cwQjhNSm1nOG4weHB1R01DVHJpUjdESFhn",
-       "after": "QVFIVGlJYlBrQ0tRMFc3Tmg4eGtBUTRWdFFncExXTDdTc2tvZAWU0RDYzMFR2dTZAycFR2NFJTY1pLbHZAQYXJXYTFyckJlZAG5jX1pvRFFHLU42NFowR196MXFn"
+       "before": "QVFIVHk2cHpTSWhHVFpVZAWZADMDNFOVJkYVkyOEJ6YzgxZAUR5WmZAJRVhSSVB1YnJqNzhXU2MtY0Y5cWFocFBab0dtdE9nUE9RRTVGRWUyUm9ZAZAk1zV1V5NW9B",
+       "after": "QVFIVEF5MkJ2RnF4Um12bm1zbGxISVFLQ3hQS0MtYnRkVTFQemwtMFVDWnlDb0wyblo4RDhMT0U2dlUtNUFGNUMwSVFSaFhRdVRqby16djdLOTBPc1JqQ1VR"
       },
-      "next": "https://graph.facebook.com/v27.0/17841429130844105/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVGlJYlBrQ0tRMFc3Tmg4eGtBUTRWdFFncExXTDdTc2tvZAWU0RDYzMFR2dTZAycFR2NFJTY1pLbHZAQYXJXYTFyckJlZAG5jX1pvRFFHLU42NFowR196MXFn"
+      "next": "https://graph.facebook.com/v27.0/17841429130844105/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVEF5MkJ2RnF4Um12bm1zbGxISVFLQ3hQS0MtYnRkVTFQemwtMFVDWnlDb0wyblo4RDhMT0U2dlUtNUFGNUMwSVFSaFhRdVRqby16djdLOTBPc1JqQ1VR"
      }
     }
    },
@@ -247,6 +257,16 @@
      ]
     }
    },
+   "bio": {
+    "ok": true,
+    "data": {
+     "id": "17841429130844105",
+     "biography": "Euer neuer Lieblings-Gruppenchat 💌\nwo wir diese woche hingehen 👇\n(nicht weitersagen)",
+     "website": "https://eventsfrankfurt.github.io/frankfurtforgirls/"
+    }
+   },
+   "bio_link_soll": "https://eventsfrankfurt.github.io/frankfurtforgirls/",
+   "bio_link_ok": true,
    "ok": true,
    "can_publish": true,
    "can_read_insights": false
@@ -284,7 +304,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "Azt5k8MVL0WQFW4YHG5g9-N"
+     "fbtrace_id": "AdltL11FAkmD-wmXzVxQYZA"
     }
    },
    "recent_media": {
@@ -357,6 +377,16 @@
      ]
     }
    },
+   "bio": {
+    "ok": true,
+    "data": {
+     "id": "17841463637452254",
+     "biography": "Dein Semester in Frankfurt 🎓\nErstiwoche, Partys, Campus-Events & günstige Tickets\n👇 alle Tickets",
+     "website": "https://eventsfrankfurt.github.io/069studentlife/"
+    }
+   },
+   "bio_link_soll": "https://eventsfrankfurt.github.io/069studentlife/",
+   "bio_link_ok": true,
    "ok": true,
    "can_publish": true,
    "can_read_insights": false
@@ -369,7 +399,7 @@
    "profile": {
     "id": "17841451011299166",
     "followers_count": 1,
-    "media_count": 29,
+    "media_count": 32,
     "username": "069millenials"
    },
    "handle_matches": true,
@@ -378,7 +408,7 @@
     "data": {
      "data": [
       {
-       "quota_usage": 2,
+       "quota_usage": 0,
        "config": {
         "quota_total": 100,
         "quota_duration": 86400
@@ -394,7 +424,7 @@
      "message": "(#10) Application does not have permission for this action",
      "code": 10,
      "type": "OAuthException",
-     "fbtrace_id": "AwshZ9m5oQGk5Y6MMAUtHo_"
+     "fbtrace_id": "AtIABp-cs6cHAURdOK74SiM"
     }
    },
    "recent_media": {
@@ -402,33 +432,33 @@
     "data": {
      "data": [
       {
-       "id": "17911427301346098",
+       "id": "18115911233628951",
        "comments_count": 0,
        "like_count": 0,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-30T12:26:04+0000"
+       "timestamp": "2026-12-31T07:28:25+0000"
       },
       {
-       "id": "18131982485290433",
+       "id": "18115336910345480",
        "comments_count": 0,
        "like_count": 0,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-29T07:15:08+0000"
+       "timestamp": "2026-12-31T06:58:47+0000"
       },
       {
-       "id": "17923684779471634",
-       "comments_count": 1,
+       "id": "18137093008691775",
+       "comments_count": 0,
        "like_count": 0,
        "media_type": "VIDEO",
-       "timestamp": "2026-12-28T12:28:29+0000"
+       "timestamp": "2026-12-31T06:48:33+0000"
       }
      ],
      "paging": {
       "cursors": {
-       "before": "QVFIVFNLcVVkSGFlbkEzeG5NUXZAybFVvYTJxT20tU0NzbGhuZAEx3UmM3NUdadjFKSUQtaHlkS08zNVFpM2lwNXdicm9xTmtORGU3NXJSLTZArMEhEQWp1NGpB",
-       "after": "QVFIVF8yYXFEZAVhYTjRyMndvU0ZAucnkydk40NUp0cTNZARVVKVGZAuVVBXZA0ppeHp3SWVodnk0NlFKanlIMVZA5MWNpeGlpRmlrdTRxMVNGSGhxWHZAzdHVlaWh3"
+       "before": "QVFIVEJyV2xtQkpFTHplMzhFT3VFRTNYaUJfaUd2WDRyYnJ4TGd5d3UyUk5Wc1lqU3RMY2JpanItX2R5UzVTRDJib3J3YXJlZAGtlOUViU05DemZAVM0treXpn",
+       "after": "QVFIVDJIN2NFNkljNE42NUZAnVlBCX1VkLTNMN1VJN3BSSkJwaUZAUTzFPTlRFakM4bGNHSXNkVXpNQzlEZAW1jc2hXai10cl9fV01SbGRMdG9UYVZAhakNsNWln"
       },
-      "next": "https://graph.facebook.com/v27.0/17841451011299166/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVF8yYXFEZAVhYTjRyMndvU0ZAucnkydk40NUp0cTNZARVVKVGZAuVVBXZA0ppeHp3SWVodnk0NlFKanlIMVZA5MWNpeGlpRmlrdTRxMVNGSGhxWHZAzdHVlaWh3"
+      "next": "https://graph.facebook.com/v27.0/17841451011299166/media?fields=id%2Cmedia_type%2Ctimestamp%2Clike_count%2Ccomments_count&limit=3&after=QVFIVDJIN2NFNkljNE42NUZAnVlBCX1VkLTNMN1VJN3BSSkJwaUZAUTzFPTlRFakM4bGNHSXNkVXpNQzlEZAW1jc2hXai10cl9fV01SbGRMdG9UYVZAhakNsNWln"
      }
     }
    },
@@ -467,6 +497,15 @@
      ]
     }
    },
+   "bio": {
+    "ok": true,
+    "data": {
+     "id": "17841451011299166",
+     "website": "https://eventsfrankfurt.github.io/069millenials/"
+    }
+   },
+   "bio_link_soll": "https://eventsfrankfurt.github.io/069millenials/",
+   "bio_link_ok": true,
    "ok": true,
    "can_publish": true,
    "can_read_insights": false
@@ -478,7 +517,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841418599598931",
-    "followers_count": 8624,
+    "followers_count": 8646,
     "name": "Django Asül",
     "username": "djangoasuel"
    }
@@ -488,7 +527,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841401336517286",
-    "followers_count": 681568,
+    "followers_count": 682526,
     "name": "EHRLICH BROTHERS",
     "username": "ehrlichbrothers"
    }
@@ -498,7 +537,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400900276626",
-    "followers_count": 1351502,
+    "followers_count": 1350654,
     "name": "Eintracht Frankfurt Official",
     "username": "eintrachtfrankfurt"
    }
@@ -508,7 +547,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841403275266251",
-    "followers_count": 26395,
+    "followers_count": 26505,
     "name": "Feuerwerk der Turnkunst",
     "username": "feuerwerkderturnkunst"
    }
@@ -518,7 +557,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400279970022",
-    "followers_count": 49144,
+    "followers_count": 49157,
     "name": "Löwen Frankfurt",
     "username": "loewenfrankfurt"
    }
@@ -528,7 +567,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841405551513950",
-    "followers_count": 16073,
+    "followers_count": 16092,
     "name": "Romeo & Julia - Liebe ist alles - Das Musical",
     "username": "romeoundjuliaunddieamme"
    }
@@ -538,7 +577,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400483741671",
-    "followers_count": 26171,
+    "followers_count": 26185,
     "name": "SKYLINERS Frankfurt",
     "username": "skyliners_frankfurt"
    }
@@ -548,7 +587,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841400651455026",
-    "followers_count": 43309,
+    "followers_count": 43312,
     "name": "Takida",
     "username": "takidamusic"
    }
@@ -558,7 +597,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841402938274210",
-    "followers_count": 6042,
+    "followers_count": 6057,
     "name": "Tigerpalast Varieté",
     "username": "tigerpalast"
    }
@@ -568,7 +607,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841402173120455",
-    "followers_count": 238468,
+    "followers_count": 239205,
     "name": "Unheilig",
     "username": "unheilig_official"
    }
@@ -578,7 +617,7 @@
    "ergebnis": "ok",
    "antwort": {
     "id": "17841455032354471",
-    "followers_count": 82173,
+    "followers_count": 82442,
     "name": "Urban Priol",
     "username": "urbanpriol"
    }
@@ -596,7 +635,7 @@
      "is_transient": false,
      "error_user_msg": "Der Nutzer mit dem Benutzernamen gibt.es.nicht.ffm4711 kann nicht gefunden werden.",
      "error_user_title": "Nutzer kann nicht gefunden werden",
-     "fbtrace_id": "AHkRErwvGPz_hcFgD7J0l7C"
+     "fbtrace_id": "ABekMBuBrUNF1TjLxGTnlT7"
     }
    }
   }
