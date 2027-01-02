@@ -1,0 +1,40 @@
+[
+ {
+  "title": "Die Nacht vor Weihnachten",
+  "date": "2027-01-03",
+  "time": "15:30",
+  "venue": "Oper Frankfurt",
+  "address": "Willy-Brandt-Platz 1, 60311 Frankfurt am Main",
+  "city": "Frankfurt am Main",
+  "category": "Oper",
+  "price": "",
+  "url": "https://oper-frankfurt.de/de/spielplan/die-nacht-vor-weihnachten_4/",
+  "source": "Oper Frankfurt",
+  "photo_url": "https://oper-frankfurt.de/media/image/produktionen/galerie/die-nacht-vor-weihnachten_org_4321.jpg",
+  "credit": "Bild: Barbara Aumüller / Oper Frankfurt",
+  "popularity": 7,
+  "popularity_reason": "Laut Spielplan der Oper Frankfurt nur noch Restkarten für 3.1., 'zum letzten Mal in dieser Spielzeit'; Rimski-Korsakows Wintermärchen im Opernhaus",
+  "tickets_available": true,
+  "spoken": "Die Nacht vor Weihnachten in der Oper Frankfurt",
+  "description": "Rimski-Korsakows funkelnde Wintermärchen-Oper – zum letzten Mal in dieser Spielzeit, nur noch Restkarten."
+ },
+ {
+  "title": "Feuerwerk der Turnkunst – hope Tournee 2027",
+  "date": "2027-01-03",
+  "time": "19:00",
+  "venue": "Festhalle Frankfurt",
+  "city": "Frankfurt am Main",
+  "category": "Show",
+  "price": "",
+  "url": "https://festhalle.messefrankfurt.com/frankfurt/en/event-calendar/feuerwerk-der-turnkunst.html",
+  "source": "Festhalle Frankfurt",
+  "photo_url": "https://festhalle.messefrankfurt.com/content/dam/eventsearch/keyvisuals/10000457202701.jpg",
+  "credit": "Bild: Feuerwerk der Turnkunst / Festhalle",
+  "popularity": 7,
+  "popularity_reason": "'Europas erfolgreichste Turnshow' (offizielles Keyvisual), zwei Shows in der Festhalle (14 und 19 Uhr); Festhalle-Seite mit Eventim-Link, kein Ausverkauft-Hinweis",
+  "tickets_available": true,
+  "spoken": "Feuerwerk der Turnkunst in der Festhalle",
+  "description": "Artistik und Spitzenturnen mit der neuen Show 'hope' in der Festhalle.",
+  "address": "Ludwig-Erhard-Anlage 1, 60327 Frankfurt am Main"
+ }
+]
